@@ -24,6 +24,12 @@ func _test_action_request_surface() -> void:
 	var session := fixture.get("session", null) as KarmanyFullMatchSession
 	var router := KarmanyPhase46ChoiceRouter.new()
 	_expect(router.configure(session), "ACTION: router no configuro.")
+	var player := session.runtime.local_session.turn_manager.get_active_player()
+	player.mn = 10
+	player.mr = 10
+	player.ek = 10
+	player.fa = 10
+	var saw_cost := false
 	var choice := router.get_pending_choice()
 	var options: Array = choice.get("options", [])
 	_expect(int(choice.get("kind", -1)) == KarmanyPhase46ChoiceRouter.ChoiceKind.ACTION, "ACTION: no presento ChoiceRequest legal.")
@@ -34,10 +40,17 @@ func _test_action_request_surface() -> void:
 		_expect(not String(row.get("label", "")).is_empty(), "ACTION: opcion sin etiqueta legible.")
 		_expect(row.has("action_type"), "ACTION: falta el tipo autorizado.")
 		_expect(not row.has("payload"), "ACTION: la carga interna llegó a la proyección.")
+		if row.has("resource_cost"):
+			var amounts: Dictionary = row["resource_cost"]
+			for key in amounts:
+				_expect(key in ["MN", "MR", "EK", "FA"], "ACTION: clave de coste incompatible con el cliente de red.")
+			_expect(KarmanyNetProtocol.to_wire(amounts) == amounts, "ACTION: el coste cambió al serializarlo.")
+			saw_cost = true
 		if int(row.get("action_type", -1)) == KarmanyAiActionCandidate.ActionType.IMPROVE_BOOK:
 			_expect(row.get("book", false) and not row.has("target_coord"), "ACTION: el Libro global se asoció con una loseta.")
 		else:
 			_expect(row.get("target_coord") is Vector2i, "ACTION: la loseta debe tener un destino tipado.")
+	_expect(saw_cost, "ACTION: la prueba no ejercitó ningún coste de recursos.")
 
 
 func _test_aeterna_reward_and_followup_surface() -> void:

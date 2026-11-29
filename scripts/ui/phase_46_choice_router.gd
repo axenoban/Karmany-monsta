@@ -110,7 +110,10 @@ func get_pending_choice() -> Dictionary:
 				option["market_equipment_id"] = row["market_equipment_id"]
 			var cost: Dictionary = row["resource_cost"]
 			if not cost.is_empty():
-				option["resource_cost"] = cost
+				var amounts: Dictionary = {}
+				for resource_type: int in cost:
+					amounts[_resource_label(resource_type)] = cost[resource_type]
+				option["resource_cost"] = amounts
 				option["detail"] += " · " + KarmanyPhase46AlphaHudBridge.format_cost(cost)
 			action_options.append(option)
 		return {
@@ -237,4 +240,6 @@ func _resource_label(resource_type: int) -> String:
 			return "MR"
 		KarmanyEffectData.ResourceType.EK:
 			return "EK"
+		KarmanyEffectData.ResourceType.FA:
+			return "FA"
 	return "?"
