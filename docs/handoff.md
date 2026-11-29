@@ -30,7 +30,7 @@ Fecha: 2026-11-29. Último baseline de gameplay validado: `868eae2` (M0–M5 int
 - **Tests headless (como el CI):**
   - Comando: `tools/ci/run_tests.sh <godot>`.
   - Va en paralelo y **sin** las variables `KARMANY_LOCAL_*`.
-  - Resultado esperado: 105 escenas, 100 PASS y 5 fallos preexistentes documentados en `tools/ci/known_failures.txt`.
+  - Resultado esperado: 106 escenas, 101 PASS y 5 fallos preexistentes documentados en `tools/ci/known_failures.txt`.
 - **Tests SQL:** `tools/ci/run_sql_tests.sh "host=... port=... user=postgres"` (Postgres 16).
 - **Tests en línea, en secuencia y sobre una pila recién creada:**
   1. Arrancar la pila local: `tools/dev/local_supabase.sh "<conexión psql>" 54330 ws://127.0.0.1:18930 <binario postgrest>`. Imprime las variables `KARMANY_LOCAL_REST`, `KARMANY_LOCAL_JWT_SECRET` y `KARMANY_LOCAL_SERVER_SECRET`.
@@ -67,7 +67,7 @@ Detalle en `docs/roadmap_online.md` y en cada `docs/mN_*.md`.
 | M5 | Límites, retención de 90 días, filtro de nombres, reportes, borrar cuenta, registros y salud |
 
 ## 5. Qué falta (orden aprobado en `docs/roadmap_online.md`)
-1. **UX-1 · Interacción directa con componentes** (siguiente). Ver el plan abajo.
+1. **UX-1 · Interacción directa con componentes** en validación de la feature. Ver la sección 6.
 2. **F48 · Cobertura canónica:**
    - Cerrar o justificar los componentes `PARTIAL` y `DATA_ONLY` (14 FULLY, 155 PARTIAL, 36 DATA_ONLY).
    - Bloques de 8–15 componentes con tests por componente.
@@ -81,42 +81,22 @@ Decisiones del propietario vigentes:
 - retención de 90 días;
 - filtro de nombres con reporte.
 
-## 6. UX-1 · Inventario completado sobre dev 529f236
-Objetivo, pedido del propietario: actuar **sobre los componentes** en lugar de elegir en una lista.
-- **Inventario del contrato real.** En preparación, `get_seat_view` entrega candidatos con `karmany_id`, nombre y poder. En juego, el puente del HUD obtiene la decisión del router solo para el asiento autorizado. Cada fila lleva `option_id`, `label` y `detail`. La decisión agrupa las filas con `kind`, `prompt` y `required_count`.
+## 6. UX-1 · Interacción directa en red
 
-| Decisión | Información que recibe el asiento |
+El inventario de `91d936f` identificó una pérdida de información entre el request de la sesión y el router de presentación. El propietario autorizó la opción A: ampliar la vista privada por asiento. Rama `feature/ux1-component-interaction`, derivada de `529f236`; pendiente de «prueba correcta».
+
+| Decisión | Asociación y uso |
 |---|---|
-| ACTION | El request interno conoce tipo, destino e índice. El router solo conserva el destino dentro de `detail`. Faltan destino tipado, tipo, vínculo al origen y coste estructurado. Esto afecta losetas, mercado, Equipo, Libro y Karmany según la acción. |
-| COMBAT_RESONANCE | Opciones de carta y de pasar. Nombre y texto para mostrar, sin vínculo explícito entre opción y copia de mano. |
-| HAND_DISCARD / AETERNA_RESONANCE_DISCARD | Identificadores de opción y cantidad exigida. Falta una referencia a cada carta seleccionable. |
-| INSTINCT | Una opción explícita para lanzar el dado. |
-| AETERNA_REWARD | Recompensa de Resonancias o Equipo. Hay IDs de reemplazo y bandera a nivel de decisión. La fila de Equipo carece de campo separado de carta o posición de mercado. |
-| AETERNA_RESOURCE_DISCARD | Tipo de recurso en el identificador, cantidad disponible por opción y repetición permitida. |
+| Preparación | Cada candidato identifica su Karmany. Pulsar y confirmar utiliza el comando de preparación existente. |
+| Acción | El router presenta el tipo y el destino de los candidatos de loseta. El Libro se identifica por separado porque su candidato global usa una coordenada predeterminada. Crafteo y sus variantes de Interactuar conservan el ID del Equipo visible y su coste. El Karmany activo ofrece las opciones de combate asociadas. |
+| Combate y descartes de Resonancia | El request valida la unicidad de los IDs de carta. El asiento autorizado recibe ese ID junto a la opción. «Sin Resonancia» conserva su propia opción. |
+| Instinto y consecuencias | La decisión obligatoria abre un panel modal. Aeterna identifica los Equipos del mercado y presenta el reemplazo cuando corresponde. Los descartes de recursos respetan repetición y cantidad disponible. |
 
-El tablero en red dibuja celdas y ocupantes. La pantalla presenta mano, Equipo, Libro y Karmany como texto y resuelve decisiones con botones de lista y confirmación. La vista incluye el mercado visible con IDs, pero la pantalla no ofrece interacción sobre sus cartas. El nombre, el orden visual y el texto de destino no son contratos de identidad.
+Solo se presentan campos escogidos. El payload de ejecución, los resultados aleatorios y la mano rival permanecen en la autoridad. La red serializa coordenadas como pares. La elección de turno sigue enviando los IDs de opción existentes. Las referencias de presentación son opcionales: la lista completa permite operar con un servidor anterior.
 
-**Punto de decisión antes de implementar UI:** autorizar campos opcionales de presentación en la vista por asiento para relacionar opciones legales con componentes visibles (requiere actualizar el servidor), o conservar la vista exacta y reducir el alcance y el criterio de prueba a los componentes inequívocos.
-  - Se sigue enviando `option_id` por el protocolo M2.
-  - No cambian las reglas.
-  - La lista actual se mantiene como alternativa accesible.
-- **Pasos** (seguir `godot-scene-design` y `godot-code-generation`):
-  1. **Inventario:**
-     - qué opciones llegan en la vista por asiento (`KarmanyMatchAuthority.get_seat_view`);
-     - qué datos traen;
-     - qué pinta hoy `scripts/net/online_board.gd` y `online_match_screen.gd`.
-  2. **Losetas:**
-     - al pulsar una loseta del tablero en red, mostrar solo las opciones legales con ese `target_coord`, con su coste y su información pública;
-     - confirmar envía el `option_id`.
-  3. **Mano, Equipo, mercado, Karmany, Libro:**
-     - cada panel muestra sus componentes y ofrece las opciones cuyo origen es ese componente.
-     - Si la opción no identifica su componente, **detenerse y documentar** qué falta. No adivinar.
-  4. **Decisiones forzadas** (descarte por límite, Instinto, consecuencias Aeterna): siguen siendo modales explícitos.
-  5. **Tests:**
-     - test de UI que juegue una partida completa en red solo con clics sobre componentes (como `m3_online_lobby_ui_test`);
-     - test de que cada opción legal es alcanzable desde algún componente o desde la lista.
-  6. **Capturas reales** para el propietario: `xvfb-run` con Vulkan lavapipe, `--rendering-driver vulkan`.
-- **Criterio de cierre:** toda acción disponible desde su componente; la lista sigue como respaldo; suite y CI en verde.
+**Validación.** Ejecutar `tools/ci/run_tests.sh <godot-4.7.1>`. La nueva escena `res://tests/ux1_component_ui_test.tscn` aloja una partida WebSocket y envía eventos de puntero al viewport hasta el resultado, comprueba la cobertura de las opciones recibidas y ejercita descartes y reemplazos. La regresión `m2_online_ui_test` cubre la lista con dos clientes. Para las pruebas con base de datos seguir la secuencia de la sección 2.
+
+**Prueba del propietario.** En la web entrar a una partida en línea, elegir el Karmany inicial, tocar una loseta resaltada y confirmar. Activar «Lista completa» para comparar sus opciones. La rama está incluida en la publicación del binario del servidor. Si el servidor de Render todavía sirve el anterior, la lista seguirá disponible. Capturas de Godot 4.7.1 en [preparación](capturas/ux1_preparacion.webp) y [tablero](capturas/ux1_tablero.webp).
 
 ## 7. Si algo falla
 - **Postgres local tras reiniciar el contenedor:** borrar `postmaster.pid` y arrancar con `pg_ctl` (puerto 54329, socket `/tmp`).

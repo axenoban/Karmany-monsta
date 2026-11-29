@@ -215,7 +215,7 @@ func inspect_equipment(equipment_id: StringName) -> Dictionary:
 			return {
 				"title": card.display_name,
 				"subtitle": "%s · %s" % [String(card.equipment_id), card.get_rarity_label()],
-				"body": "%s\nCoste: %s" % [card.rules_text, _format_cost(card.get_cost())],
+				"body": "%s\nCoste: %s" % [card.rules_text, format_cost(card.get_cost())],
 			}
 	return {}
 
@@ -327,7 +327,7 @@ func _build_equipment_rows(cards: Array[KarmanyEquipmentData]) -> Array[Dictiona
 			"equipment_id": card.equipment_id,
 			"display_name": card.display_name,
 			"rarity": card.get_rarity_label(),
-			"cost": _format_cost(card.get_cost()),
+			"cost": format_cost(card.get_cost()),
 			"rules_text": card.rules_text,
 		})
 	return result
@@ -375,7 +375,7 @@ func _build_visible_effects(tile: KarmanyTileData) -> PackedStringArray:
 	return result
 
 
-func _format_cost(cost: Dictionary) -> String:
+static func format_cost(cost: Dictionary) -> String:
 	var parts := PackedStringArray()
 	for resource_type in [
 		KarmanyEffectData.ResourceType.MN,
@@ -389,7 +389,7 @@ func _format_cost(cost: Dictionary) -> String:
 	return "-" if parts.is_empty() else " · ".join(parts)
 
 
-func _resource_label(resource_type: int) -> String:
+static func _resource_label(resource_type: int) -> String:
 	match resource_type:
 		KarmanyEffectData.ResourceType.MN:
 			return "MN"

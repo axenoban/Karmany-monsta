@@ -65,6 +65,7 @@ func get_pending_choice() -> Dictionary:
 				"option_id": StringName(row.get("option_id", "")),
 				"label": String(row.get("display_name", "Resonancia")),
 				"detail": String(row.get("rules_text", "")),
+				"resonance_id": String(row.get("resonance_id", "")),
 			})
 		return {
 			"kind": ChoiceKind.COMBAT_RESONANCE,
@@ -89,11 +90,29 @@ func get_pending_choice() -> Dictionary:
 	if action_request != null:
 		var action_options: Array[Dictionary] = []
 		for row in action_request.get_options():
-			action_options.append({
-				"option_id": StringName(row.get("option_id", "")),
-				"label": String(row.get("label", row.get("action_name", "Accion"))),
-				"detail": "Destino %s" % str(row.get("target_coord", Vector2i.ZERO)),
-			})
+			var action: int = int(row["action_type"])
+			var coord: Vector2i = row["target_coord"]
+			var option := {
+				"option_id": row["option_id"],
+				"label": row["label"],
+				"action_type": action,
+				"action_cost": 1,
+				"detail": "1 acción",
+			}
+			if action == KarmanyAiActionCandidate.ActionType.IMPROVE_BOOK:
+				option["book"] = true
+			else:
+				option["target_coord"] = coord
+				option["detail"] += " · Destino %s" % str(coord)
+			if action in [KarmanyAiActionCandidate.ActionType.FIGHT_BEAST, KarmanyAiActionCandidate.ActionType.PVP, KarmanyAiActionCandidate.ActionType.AETERNA, KarmanyAiActionCandidate.ActionType.BOND_COMBAT]:
+				option["active_karmany"] = true
+			if not String(row["market_equipment_id"]).is_empty():
+				option["market_equipment_id"] = row["market_equipment_id"]
+			var cost: Dictionary = row["resource_cost"]
+			if not cost.is_empty():
+				option["resource_cost"] = cost
+				option["detail"] += " · " + KarmanyPhase46AlphaHudBridge.format_cost(cost)
+			action_options.append(option)
 		return {
 			"kind": ChoiceKind.ACTION,
 			"prompt": "Elige una accion legal",
@@ -151,6 +170,7 @@ func _present_aeterna_reward(request: KarmanyAeternaRewardChoiceRequest) -> Dict
 			"option_id": StringName(row.get("option_id", "")),
 			"label": "Equipo ancestral: %s" % String(row.get("display_name", "")),
 			"detail": "Recompensa gratuita desde el mercado visible.",
+			"market_equipment_id": row["equipment_id"],
 		})
 	return {
 		"kind": ChoiceKind.AETERNA_REWARD,
@@ -199,6 +219,7 @@ func _present_resonance_discard(
 			"option_id": StringName(row.get("option_id", "")),
 			"label": String(row.get("display_name", "Resonancia")),
 			"detail": String(row.get("rules_text", "")),
+			"resonance_id": String(row.get("resonance_id", "")),
 		})
 	return {
 		"kind": kind,

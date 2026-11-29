@@ -4,6 +4,9 @@ extends Control
 # Tablero MAP41 en 2D a partir de la vista pública (M2.5): nivel por color,
 # nombre de la loseta solo si está revelada, fichas de los participantes.
 
+signal tile_pressed(coord: Vector2i)
+
+var legal_coords: Dictionary = {}
 var cells: Array = []
 var participants: Array = []
 var viewer: String = ""
@@ -24,7 +27,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.09, 0.13, 0.22))
 	if cells.is_empty():
 		return
-	var radius := minf(size.x / (9.0 * sqrt(3.0)), size.y / 14.0) * 0.98
+	var radius := _radius()
 	var center := size / 2.0
 	var font := get_theme_default_font()
 	for row in cells:
@@ -35,13 +38,10 @@ func _draw() -> void:
 		var color: Color = KarmanyOnlineMatchScreen.LEVEL_COLORS.get(level, Color(0.3, 0.3, 0.3))
 		if not revealed:
 			color = color.darkened(0.45)
-		var points := PackedVector2Array()
-		for i in range(6):
-			var a := deg_to_rad(30.0 + 60.0 * i)
-			points.append(pos + Vector2(cos(a), sin(a)) * radius * 0.94)
+		var points := _polygon(pos, radius)
 		draw_colored_polygon(points, color)
 		points.append(points[0])
-		draw_polyline(points, Color(0.78, 0.6, 0.33), 1.5)
+		draw_polyline(points, Color.AQUAMARINE if legal_coords.has(coord) else Color(0.78, 0.6, 0.33), 3.0 if legal_coords.has(coord) else 1.5)
 		var label: String = str(row.get("display_name", "")) if revealed else ("N%d" % level if level >= 1 and level <= 3 else ("S" if level == 4 else ""))
 		if label.length() > 12:
 			label = label.substr(0, 11) + "…"
@@ -69,3 +69,27 @@ func _coord(value: Variant) -> Vector2i:
 	if value is Vector2i:
 		return value
 	return Vector2i.ZERO
+
+
+func _radius() -> float:
+	return minf(size.x / (9.0 * sqrt(3.0)), size.y / 14.0) * 0.98
+
+
+func cell_center(coord: Vector2i) -> Vector2:
+	return size / 2.0 + _axial(coord, _radius())
+
+
+func _polygon(center: Vector2, radius: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for i in range(6):
+		points.append(center + Vector2.from_angle(deg_to_rad(30.0 + 60.0 * i)) * radius * 0.94)
+	return points
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		for coord: Vector2i in legal_coords:
+			if Geometry2D.is_point_in_polygon(event.position, _polygon(cell_center(coord), _radius())):
+				tile_pressed.emit(coord)
+				accept_event()
+				return

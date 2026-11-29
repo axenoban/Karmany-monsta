@@ -32,6 +32,12 @@ func _test_action_request_surface() -> void:
 	for row_value in options:
 		var row: Dictionary = row_value
 		_expect(not String(row.get("label", "")).is_empty(), "ACTION: opcion sin etiqueta legible.")
+		_expect(row.has("action_type"), "ACTION: falta el tipo autorizado.")
+		_expect(not row.has("payload"), "ACTION: la carga interna llegó a la proyección.")
+		if int(row.get("action_type", -1)) == KarmanyAiActionCandidate.ActionType.IMPROVE_BOOK:
+			_expect(row.get("book", false) and not row.has("target_coord"), "ACTION: el Libro global se asoció con una loseta.")
+		else:
+			_expect(row.get("target_coord") is Vector2i, "ACTION: la loseta debe tener un destino tipado.")
 
 
 func _test_aeterna_reward_and_followup_surface() -> void:
@@ -68,6 +74,8 @@ func _test_aeterna_reward_and_followup_surface() -> void:
 	var followup_options: Array = followup.get("options", [])
 	_expect(int(followup.get("kind", -1)) == KarmanyPhase46ChoiceRouter.ChoiceKind.AETERNA_RESONANCE_DISCARD, "AETERNA REWARD: no mostro descarte de 1 de las 3 robadas.")
 	_expect(int(followup.get("required_count", 0)) == 1, "AETERNA REWARD: descarte posterior no requiere exactamente 1.")
+	for card: Dictionary in followup_options:
+		_expect(not str(card.get("resonance_id", "")).is_empty(), "AETERNA REWARD: falta el vínculo con la carta privada.")
 	_expect(followup_options.size() == 3, "AETERNA REWARD: HUD no limita opciones a las 3 Resonancias nuevas.")
 
 

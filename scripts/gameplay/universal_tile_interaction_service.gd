@@ -480,6 +480,9 @@ func _wrap_option_as_candidate(
 	if option.has("underlying"):
 		var underlying := option.get("underlying", null) as KarmanyAiActionCandidate
 		if underlying != null:
+			for key in ["market_equipment_id", "resource_cost"]:
+				if underlying.payload.has(key):
+					candidate.payload[key] = underlying.payload[key]
 			candidate.base_utility = underlying.base_utility
 			candidate.exploration_value = underlying.exploration_value
 			candidate.economy_value = underlying.economy_value

@@ -24,7 +24,7 @@ Las reglas no se reescriben: el mismo GDScript corre en el servidor. El cliente 
 | **M3 · Cuentas y lobby** | Supabase Auth, perfiles, salas por código y públicas, «listo», relleno con IA | Cuenta → sala → invitación → inicio | **Integrado en dev** («prueba correcta» 2026-11-29: partida real de 2 jugadores) |
 | **M4 · Partida en línea completa** | Temporizador, abandono/reconexión, resultados e historial | 4 personas reales en equipos distintos terminan | **Integrado en dev** (`1bcc82b`, «prueba correcta» 2026-11-29) |
 | **M5 · Seguridad y operación** | Límites, logs, copias, monitorización, privacidad, moderación de nombres | Revisión de seguridad aprobada | **Listo para validar** (`docs/m5_security_ops.md`) |
-| **UX-1 · Interacción directa con componentes** | Ver abajo | Toda acción disponible desde su componente | Inventario completado sobre `529f236`. Pendiente decidir alcance de la vista por asiento | |
+| **UX-1 · Interacción directa con componentes** | Ver abajo | Toda acción disponible desde su componente | Implementado en la feature. Pendiente de prueba del propietario | |
 | **F48 · Cobertura canónica** | Cerrar o justificar los componentes `PARTIAL`/`DATA_ONLY` (hoy 14 FULLY · 155 PARTIAL · 36 DATA_ONLY) | Ningún componente sin disposición aceptada | — |
 | **M6 · Beta cerrada** | Pruebas con jugadores reales | Lista de correcciones priorizada | — |
 
@@ -38,7 +38,7 @@ Hoy el jugador elige su acción en una lista del panel de decisiones. Es válido
 - **Mano de Resonancias, Equipo, mercado, Karmany y Libro:** cada componente ofrece sus acciones (jugar, descartar, craftear, mejorar, vincular…).
 - **Decisiones forzadas** (descarte por límite, Instinto, consecuencias Aeterna) siguen pidiéndose de forma explícita, sin poder ignorarse.
 
-El request interno de acción conoce destino y tipo. El router proyecta el destino como texto y omite el tipo en la vista por asiento. El inventario de la sección 6 de `docs/handoff.md` detalla los vínculos que faltan antes de construir la interfaz. No cambia reglas, no cambia el protocolo de red de M2 (se sigue enviando `option_id`) y la lista actual se conserva como alternativa accesible. Se sitúa después de M5 para diseñarla una sola vez sobre el cliente en red; se puede adelantar si las pruebas con personas lo piden.
+Opción A autorizada. El router proyecta el tipo, el destino aplicable y las referencias públicas o privadas permitidas para el asiento. El cliente asocia cada componente con las opciones que recibió. La sección 6 de `docs/handoff.md` detalla el contrato y su validación. No cambia reglas, no cambia el protocolo de red de M2 (se sigue enviando `option_id`) y la lista actual se conserva como alternativa accesible. Se sitúa después de M5 para diseñarla una sola vez sobre el cliente en red; se puede adelantar si las pruebas con personas lo piden.
 
 ## Componentes aún no implementados del todo
 

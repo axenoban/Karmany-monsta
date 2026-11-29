@@ -67,6 +67,8 @@ func get_options() -> Array[Dictionary]:
 			"label": candidate.debug_label,
 			"target_coord": candidate.target_coord,
 			"option_index": candidate.option_index,
+			"market_equipment_id": String(candidate.payload.get("market_equipment_id", "")),
+			"resource_cost": (candidate.payload.get("resource_cost", {}) as Dictionary).duplicate(),
 		})
 	return result
 

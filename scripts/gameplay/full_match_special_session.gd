@@ -36,6 +36,7 @@ func _append_bond_candidate(result: Array[KarmanyAiActionCandidate], player: Kar
 	var candidate := KarmanyAiActionCandidate.new()
 	candidate.action_type = KarmanyAiActionCandidate.ActionType.BOND_PAYMENT
 	candidate.target_coord = player.current_coord
+	candidate.payload["resource_cost"] = data.get_bond_cost()
 	candidate.debug_label = "Vincular %s" % data.display_name
 	candidate.base_utility = 2.0
 	candidate.progress_value = 2.5
@@ -212,6 +213,8 @@ func _append_craft_candidate(result: Array[KarmanyAiActionCandidate], player: Ka
 		candidate.progress_value = 2.0
 		candidate.payload["craft_context"] = context
 		candidate.payload["visible_index"] = index
+		candidate.payload["market_equipment_id"] = equipment.equipment_id
+		candidate.payload["resource_cost"] = cost
 		result.append(candidate)
 
 
@@ -257,6 +260,10 @@ func _append_forge_candidate(
 	candidate.economy_value = 2.0
 	candidate.progress_value = 2.5
 
+	var cost: Dictionary = {}
+	for resource in pair:
+		cost[resource] = int(cost.get(resource, 0)) + 1
+	candidate.payload["resource_cost"] = cost
 	candidate.payload["first_resource"] = pair[0]
 	candidate.payload["second_resource"] = pair[1]
 
