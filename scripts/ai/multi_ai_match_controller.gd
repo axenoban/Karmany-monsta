@@ -38,7 +38,10 @@ const AI_NO_LEGAL_ACTION_BUDGET_ID: StringName = &"ai_no_legal_action_budget"
 
 var local_session: KarmanyLocalMultiplayerSession = null
 var coordinator: KarmanyMatchCoordinator = null
+# Asiento humano principal (vista local y compatibilidad F34-F46).
 var human_player_id: StringName = &""
+# M1.1: todos los asientos humanos, en orden de asiento. Incluye human_player_id.
+var human_player_ids: Array[StringName] = []
 var controller_types: Dictionary = {}
 var ai_controllers: Dictionary = {}
 var ai_profile_types: Dictionary = {}
@@ -56,7 +59,8 @@ func configure(
 	p_local_session: KarmanyLocalMultiplayerSession,
 	p_coordinator: KarmanyMatchCoordinator,
 	p_human_player_id: StringName,
-	seed_value: int
+	seed_value: int,
+	p_additional_human_ids: Array[StringName] = []
 ) -> bool:
 	if p_local_session == null or not p_local_session.configured:
 		return false
@@ -70,10 +74,16 @@ func configure(
 		return false
 	if p_local_session.get_player_by_id(p_human_player_id) == null:
 		return false
+	var human_set: Dictionary = {p_human_player_id: true}
+	for extra_id in p_additional_human_ids:
+		if extra_id == &"" or human_set.has(extra_id) or p_local_session.get_player_by_id(extra_id) == null:
+			return false
+		human_set[extra_id] = true
 
 	local_session = p_local_session
 	coordinator = p_coordinator
 	human_player_id = p_human_player_id
+	human_player_ids.clear()
 	controller_types.clear()
 	ai_controllers.clear()
 	ai_profile_types.clear()
@@ -82,8 +92,9 @@ func configure(
 	for player in local_session.players:
 		if player == null or player.player_id == &"":
 			return false
-		if player.player_id == human_player_id:
+		if human_set.has(player.player_id):
 			controller_types[player.player_id] = KarmanyPlayerControllerType.Kind.HUMAN
+			human_player_ids.append(player.player_id)
 			continue
 
 		controller_types[player.player_id] = KarmanyPlayerControllerType.Kind.AI
@@ -96,7 +107,9 @@ func configure(
 		ai_profile_types[player.player_id] = profile_type
 		ai_ordinal += 1
 
-	configured = ai_controllers.size() == local_session.get_player_count() - 1
+	# Los perfiles y seeds IA se asignan por ordinal entre asientos IA: con un
+	# solo humano el resultado es identico al de F34-F46.
+	configured = ai_controllers.size() == local_session.get_player_count() - human_player_ids.size()
 	_clear_last_turn_state()
 	return configured
 
@@ -111,6 +124,10 @@ func is_human_player(player_id: StringName) -> bool:
 
 func is_ai_player(player_id: StringName) -> bool:
 	return configured and get_controller_kind(player_id) == KarmanyPlayerControllerType.Kind.AI
+
+
+func get_human_player_ids() -> Array[StringName]:
+	return human_player_ids.duplicate()
 
 
 func get_ai_controller_count() -> int:

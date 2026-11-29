@@ -27,6 +27,8 @@ var alpha_content_notes: PackedStringArray = PackedStringArray()
 
 var match_seed: int = 0
 var human_player_id: StringName = &""
+# M1.1: asientos humanos además de human_player_id (orden de asiento).
+var additional_human_player_ids: Array[StringName] = []
 var configured: bool = false
 
 var _content_rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -35,7 +37,8 @@ var _content_rng: RandomNumberGenerator = RandomNumberGenerator.new()
 func configure_new(
 	player_count: int,
 	seed_value: int,
-	p_human_player_id: StringName = &"player_1"
+	p_human_player_id: StringName = &"player_1",
+	p_additional_human_ids: Array[StringName] = []
 ) -> bool:
 	var generated_board := _build_canonical_board()
 	if generated_board == null:
@@ -59,7 +62,8 @@ func configure_new(
 		seed_value,
 		generated_board,
 		generated_content,
-		p_human_player_id
+		p_human_player_id,
+		p_additional_human_ids
 	)
 
 
@@ -68,7 +72,8 @@ func configure_existing(
 	seed_value: int,
 	p_board_state: KarmanyBoardState,
 	p_content_session: KarmanyMap41ContentSession,
-	p_human_player_id: StringName = &"player_1"
+	p_human_player_id: StringName = &"player_1",
+	p_additional_human_ids: Array[StringName] = []
 ) -> bool:
 	if p_board_state == null or p_content_session == null:
 		return false
@@ -157,6 +162,7 @@ func configure_existing(
 	equipment_market = new_equipment_market
 	match_seed = seed_value
 	human_player_id = p_human_player_id
+	additional_human_player_ids = p_additional_human_ids.duplicate()
 	content_inventory = KarmanyPhase37AlphaContentCatalog.build_inventory()
 	alpha_content_notes = PackedStringArray()
 	_content_rng.seed = _derive_content_seed(seed_value, CONTENT_SEED_KARMANY)
@@ -212,7 +218,8 @@ func configure_existing(
 		local_session,
 		coordinator,
 		human_player_id,
-		match_seed
+		match_seed,
+		additional_human_player_ids
 	):
 		local_session.turn_manager.stop_match()
 		local_session.clear_registered_occupancy(board_state)
@@ -705,4 +712,5 @@ func _reset_runtime_references() -> void:
 	alpha_content_notes = PackedStringArray()
 	match_seed = 0
 	human_player_id = &""
+	additional_human_player_ids.clear()
 	configured = false
