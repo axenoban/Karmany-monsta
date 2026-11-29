@@ -7,3 +7,6 @@
 
 # Builds de exportación (M0)
 build/
+
+# Salida local de tools/ci/run_tests.sh
+test-results/
