@@ -1,29 +1,45 @@
 class_name KarmanyMatchServer
 extends Node
 
-# M2.2: servidor de una partida en red. Escucha WebSocket, autentica cada
-# conexión con asiento + código secreto, pasa los comandos por la
-# KarmanyMatchAuthority y envía a cada cliente solo la vista de su asiento.
-# M2.4: tras cada comando aceptado guarda el estado (registro + códigos) en
-# disco; al reiniciar, lo reconstruye rejugando el registro.
+# M2.2/M3.2: servidor de partidas en red. Escucha WebSocket y aloja varias
+# salas a la vez. Cada conexión se identifica con sala + asiento + código
+# secreto; los comandos pasan por la KarmanyMatchAuthority de su sala y cada
+# cliente recibe solo la vista de su asiento.
+#
+# - Sala LAN (M2): creada al arrancar con start_new/start_from_state; el
+#   cliente no envía "room".
+# - Salas en línea (M3): se resuelven con un resolutor (Supabase) cuando llega
+#   el primer jugador; el estado de cada sala se guarda en disco tras cada
+#   comando y se reconstruye si el servidor se reinicia.
 
 signal match_changed(version: int)
 signal client_bound(seat: StringName)
 signal client_unbound(seat: StringName)
+signal room_finished(room_id: String)
 
+const LAN_ROOM: String = "lan"
 const CODE_ALPHABET: String = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 const CODE_LENGTH: int = 6
 const STATE_FORMAT: String = "karmany_server_state"
 const HELLO_TIMEOUT_MS: int = 10000
+const MAX_ROOMS: int = 200
 
-var authority: KarmanyMatchAuthority = null
-var seat_codes: Dictionary = {}          # StringName -> String (secreto)
-var state_path: String = ""
-var state_version: int = 0
+# Compatibilidad M2: alias de la sala LAN.
+var authority: KarmanyMatchAuthority:
+	get: return _room_authority(LAN_ROOM)
+var seat_codes: Dictionary:
+	get: return (rooms[LAN_ROOM].codes if rooms.has(LAN_ROOM) else {})
+var state_version: int:
+	get: return int(rooms[LAN_ROOM].version) if rooms.has(LAN_ROOM) else 0
+
+var rooms: Dictionary = {}               # room_id -> {authority, codes, version, state_path, finished_reported}
+var resolver: Object = null              # resolve_room(room_id) -> {"ok", "seed", "seats":[{seat, code}]}; finish_room(room_id, ranking)
+var state_dir: String = ""
 var last_error: String = ""
 
 var _tcp: TCPServer = null
-var _peers: Array[Dictionary] = []       # {ws, seat, since, events_sent}
+var _peers: Array[Dictionary] = []       # {ws, room, seat, since, events_sent}
+var _resolving: Dictionary = {}          # room_id -> [peer, msg] pendientes
 
 
 # --- Arranque --------------------------------------------------------------
@@ -35,38 +51,46 @@ func start_new(port: int, seed_value: int, primary: StringName, extra: Array[Str
 	var codes: Dictionary = {}
 	for seat in new_authority.get_human_seats():
 		codes[seat] = _generate_code()
-	return _start(port, new_authority, codes, p_state_path)
+	if not _listen(port):
+		return false
+	_add_room(LAN_ROOM, new_authority, codes, p_state_path, 0)
+	return true
 
 
 func start_from_state(port: int, p_state_path: String) -> bool:
-	if not FileAccess.file_exists(p_state_path):
-		return _fail("No existe el estado del servidor.")
-	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(p_state_path)) != OK or not (json.data is Dictionary):
-		return _fail("Estado del servidor ilegible.")
-	var data: Dictionary = json.data
-	if String(data.get("format", "")) != STATE_FORMAT or not (data.get("codes") is Dictionary):
-		return _fail("Estado del servidor no compatible.")
-	var restored := KarmanyMatchAuthority.restore(data.get("record"))
-	if not bool(restored.get("ok", false)):
-		return _fail("No se pudo reconstruir la partida: %s" % restored.get("error", ""))
-	var codes: Dictionary = {}
-	for seat in data["codes"].keys():
-		codes[StringName(String(seat))] = String(data["codes"][seat])
-	state_version = int(data.get("version", 0))
-	return _start(port, restored["authority"], codes, p_state_path)
+	var loaded := _load_room_state(p_state_path)
+	if not bool(loaded.ok):
+		return _fail(loaded.error)
+	if not _listen(port):
+		return false
+	_add_room(LAN_ROOM, loaded.authority, loaded.codes, p_state_path, loaded.version)
+	return true
 
 
-func _start(port: int, p_authority: KarmanyMatchAuthority, codes: Dictionary, p_state_path: String) -> bool:
+# Modo servicio (M3): sin sala LAN; las salas se cargan bajo demanda.
+func start_service(port: int, p_resolver: Object, p_state_dir: String) -> bool:
+	if p_resolver == null:
+		return _fail("Falta el resolutor de salas.")
+	resolver = p_resolver
+	state_dir = p_state_dir
+	if not state_dir.is_empty():
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(state_dir))
+	return _listen(port)
+
+
+func _listen(port: int) -> bool:
+	if _tcp != null:
+		return true
 	var tcp := TCPServer.new()
 	if tcp.listen(port) != OK:
 		return _fail("No se pudo escuchar en el puerto %d." % port)
 	_tcp = tcp
-	authority = p_authority
-	seat_codes = codes
-	state_path = p_state_path
-	_save_state()
 	return true
+
+
+func _add_room(room_id: String, p_authority: KarmanyMatchAuthority, codes: Dictionary, path: String, version: int) -> void:
+	rooms[room_id] = {"authority": p_authority, "codes": codes, "version": version, "state_path": path, "finished_reported": false}
+	_save_room(room_id)
 
 
 func stop() -> void:
@@ -82,15 +106,23 @@ func get_port() -> int:
 	return _tcp.get_local_port() if _tcp != null else 0
 
 
-func get_seat_code(seat: StringName) -> String:
-	return String(seat_codes.get(seat, ""))
+func get_seat_code(seat: StringName, room_id: String = LAN_ROOM) -> String:
+	return String(rooms[room_id].codes.get(seat, "")) if rooms.has(room_id) else ""
 
 
-func is_seat_connected(seat: StringName) -> bool:
+func get_room_authority(room_id: String) -> KarmanyMatchAuthority:
+	return _room_authority(room_id)
+
+
+func is_seat_connected(seat: StringName, room_id: String = LAN_ROOM) -> bool:
 	for peer in _peers:
-		if peer.seat == seat and (peer.ws as WebSocketPeer).get_ready_state() == WebSocketPeer.STATE_OPEN:
+		if peer.room == room_id and peer.seat == seat and (peer.ws as WebSocketPeer).get_ready_state() == WebSocketPeer.STATE_OPEN:
 			return true
 	return false
+
+
+func _room_authority(room_id: String) -> KarmanyMatchAuthority:
+	return rooms[room_id].authority if rooms.has(room_id) else null
 
 
 # --- Bucle -----------------------------------------------------------------
@@ -107,7 +139,7 @@ func poll() -> void:
 		ws.inbound_buffer_size = KarmanyNetProtocol.MAX_CLIENT_MESSAGE_BYTES * 2
 		ws.outbound_buffer_size = KarmanyNetProtocol.MAX_SERVER_MESSAGE_BYTES
 		if ws.accept_stream(_tcp.take_connection()) == OK:
-			_peers.append({"ws": ws, "seat": &"", "since": Time.get_ticks_msec(), "events_sent": 0})
+			_peers.append({"ws": ws, "room": "", "seat": &"", "since": Time.get_ticks_msec(), "events_sent": 0})
 	var now := Time.get_ticks_msec()
 	for peer in _peers.duplicate():
 		var ws: WebSocketPeer = peer.ws
@@ -116,12 +148,20 @@ func poll() -> void:
 		if state == WebSocketPeer.STATE_OPEN:
 			while ws.get_available_packet_count() > 0:
 				_handle(peer, ws.get_packet().get_string_from_utf8())
-			if peer.seat == &"" and now - int(peer.since) > HELLO_TIMEOUT_MS:
+			if peer.seat == &"" and not _is_waiting(peer) and now - int(peer.since) > HELLO_TIMEOUT_MS:
 				ws.close(4001, "Sin identificación")
 		elif state == WebSocketPeer.STATE_CLOSED:
 			_peers.erase(peer)
 			if peer.seat != &"":
 				client_unbound.emit(peer.seat)
+
+
+func _is_waiting(peer: Dictionary) -> bool:
+	for list in _resolving.values():
+		for item in list:
+			if item[0] == peer:
+				return true
+	return false
 
 
 func _handle(peer: Dictionary, text: String) -> void:
@@ -140,56 +180,135 @@ func _handle(peer: Dictionary, text: String) -> void:
 
 
 func _handle_hello(peer: Dictionary, msg: Dictionary) -> void:
+	var room_id: String = String(msg.get("room", "")) if String(msg.get("room", "")) != "" else LAN_ROOM
+	if not rooms.has(room_id):
+		if room_id == LAN_ROOM or resolver == null:
+			_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "room_unavailable", "message": "La sala no existe en este servidor."})
+			return
+		if _resolving.has(room_id):
+			_resolving[room_id].append([peer, msg])
+			return
+		if rooms.size() >= MAX_ROOMS:
+			_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "server_full", "message": "Servidor lleno."})
+			return
+		_resolving[room_id] = [[peer, msg]]
+		_resolve_room(room_id)
+		return
+	var room: Dictionary = rooms[room_id]
 	var seat: StringName = msg.seat
-	if not seat_codes.has(seat) or String(seat_codes[seat]) != String(msg.code):
+	if not room.codes.has(seat) or String(room.codes[seat]) != String(msg.code):
 		_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "bad_code", "message": "Asiento o código incorrecto."})
 		return
-	# Reconexión: la conexión anterior de ese asiento se cierra.
 	for other in _peers:
-		if other != peer and other.seat == seat:
+		if other != peer and other.room == room_id and other.seat == seat:
 			(other.ws as WebSocketPeer).close(4002, "Sustituida por una nueva conexión")
 			other.seat = &""
+	peer.room = room_id
 	peer.seat = seat
 	peer.events_sent = 0
 	var seats: Array = []
-	for value in seat_codes.keys():
+	for value in room.codes.keys():
 		seats.append(String(value))
-	_send(peer, KarmanyNetProtocol.T_WELCOME, {"v": KarmanyNetProtocol.PROTOCOL_VERSION, "seat": seat, "seats": seats})
+	_send(peer, KarmanyNetProtocol.T_WELCOME, {"v": KarmanyNetProtocol.PROTOCOL_VERSION, "room": room_id, "seat": seat, "seats": seats})
 	_push_to(peer)
 	client_bound.emit(seat)
 
 
+func _resolve_room(room_id: String) -> void:
+	var ok := false
+	var error := "La sala no está disponible."
+	var path := "" if state_dir.is_empty() else state_dir.path_join("%s.json" % room_id)
+	if not path.is_empty() and FileAccess.file_exists(path):
+		# Reinicio del servidor: se reconstruye la sala desde su último estado.
+		var loaded := _load_room_state(path)
+		if bool(loaded.ok):
+			_add_room(room_id, loaded.authority, loaded.codes, path, loaded.version)
+			ok = true
+		else:
+			error = loaded.error
+	else:
+		var config: Dictionary = await resolver.resolve_room(room_id)
+		var built := _build_room_from_config(config)
+		if bool(built.ok):
+			_add_room(room_id, built.authority, built.codes, path, 0)
+			ok = true
+		else:
+			error = built.error
+	var waiting: Array = _resolving.get(room_id, [])
+	_resolving.erase(room_id)
+	for item in waiting:
+		if (item[0].ws as WebSocketPeer).get_ready_state() != WebSocketPeer.STATE_OPEN:
+			continue
+		if ok:
+			_handle_hello(item[0], item[1])
+		else:
+			_send(item[0], KarmanyNetProtocol.T_ERROR, {"code": "room_unavailable", "message": error})
+
+
+# Configuración de sala del resolutor: {"ok":true,"seed":N,"seats":[{"seat":"player_1","code":"ABC123"}, ...]}
+func _build_room_from_config(config: Dictionary) -> Dictionary:
+	if not bool(config.get("ok", false)):
+		return {"ok": false, "error": String(config.get("error", "La sala no está en juego."))}
+	var seed_value := int(config.get("seed", 0))
+	var seats_raw: Variant = config.get("seats", [])
+	if seed_value <= 0 or not (seats_raw is Array) or (seats_raw as Array).is_empty() or (seats_raw as Array).size() > 4:
+		return {"ok": false, "error": "Configuración de sala no válida."}
+	var codes: Dictionary = {}
+	var ordered: Array[StringName] = []
+	for row in seats_raw:
+		if not (row is Dictionary) or not KarmanyNetProtocol.SEAT_IDS.has(String(row.get("seat", ""))) or String(row.get("code", "")).is_empty():
+			return {"ok": false, "error": "Asiento de sala no válido."}
+		var seat := StringName(String(row["seat"]))
+		codes[seat] = String(row["code"])
+		ordered.append(seat)
+	ordered.sort()
+	var extra: Array[StringName] = ordered.slice(1)
+	var new_authority := KarmanyMatchAuthority.new()
+	if not new_authority.create(seed_value, ordered[0], extra):
+		return {"ok": false, "error": "No se pudo crear la partida: %s" % new_authority.last_error}
+	return {"ok": true, "authority": new_authority, "codes": codes}
+
+
 func _handle_command(peer: Dictionary, msg: Dictionary) -> void:
-	if peer.seat == &"":
+	if peer.seat == &"" or not rooms.has(peer.room):
 		_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "not_identified", "message": "Identifícate antes de jugar."})
 		return
+	var room: Dictionary = rooms[peer.room]
+	var room_authority: KarmanyMatchAuthority = room.authority
 	var ok := false
 	if msg.type == "setup":
-		ok = authority.submit_setup_choice(peer.seat, msg.karmany_id)
+		ok = room_authority.submit_setup_choice(peer.seat, msg.karmany_id)
 	else:
-		ok = authority.submit_choice(peer.seat, msg.kind, msg.options, msg.replacement)
-	_send(peer, KarmanyNetProtocol.T_RESULT, {"seq": msg.seq, "ok": ok, "error": "" if ok else authority.last_error})
+		ok = room_authority.submit_choice(peer.seat, msg.kind, msg.options, msg.replacement)
+	_send(peer, KarmanyNetProtocol.T_RESULT, {"seq": msg.seq, "ok": ok, "error": "" if ok else room_authority.last_error})
 	if ok:
-		state_version += 1
-		_save_state()
+		room.version = int(room.version) + 1
+		_save_room(peer.room)
 		for other in _peers:
-			if other.seat != &"":
+			if other.seat != &"" and other.room == peer.room:
 				_push_to(other)
-		match_changed.emit(state_version)
+		match_changed.emit(int(room.version))
+		if room_authority.is_finished() and not bool(room.finished_reported):
+			room.finished_reported = true
+			room_finished.emit(peer.room)
+			if resolver != null and peer.room != LAN_ROOM and resolver.has_method("finish_room"):
+				resolver.finish_room(peer.room, KarmanyNetProtocol.to_wire(room_authority.session.final_result.get("ranking", [])))
 
 
-# Vista del asiento + eventos públicos pendientes de enviar a esa conexión.
 func _push_to(peer: Dictionary) -> void:
-	var view := authority.get_seat_view(peer.seat)
-	view["awaited_seat"] = authority.get_awaited_seat()
-	view["finished"] = authority.is_finished()
-	if authority.is_finished():
-		view["final_result"] = authority.session.final_result
-	_send(peer, KarmanyNetProtocol.T_VIEW, {"version": state_version, "view": view})
-	var items := authority.get_events_since(int(peer.events_sent))
+	var room: Dictionary = rooms[peer.room]
+	var room_authority: KarmanyMatchAuthority = room.authority
+	var view := room_authority.get_seat_view(peer.seat)
+	view["room"] = peer.room
+	view["awaited_seat"] = room_authority.get_awaited_seat()
+	view["finished"] = room_authority.is_finished()
+	if room_authority.is_finished():
+		view["final_result"] = room_authority.session.final_result
+	_send(peer, KarmanyNetProtocol.T_VIEW, {"version": room.version, "view": view})
+	var items := room_authority.get_events_since(int(peer.events_sent))
 	if not items.is_empty():
 		_send(peer, KarmanyNetProtocol.T_EVENTS, {"items": items})
-		peer.events_sent = authority.events.size()
+		peer.events_sent = room_authority.events.size()
 
 
 func _send(peer: Dictionary, type: String, fields: Dictionary) -> void:
@@ -200,21 +319,41 @@ func _send(peer: Dictionary, type: String, fields: Dictionary) -> void:
 
 # --- Persistencia -------------------------------------------------------------
 
-func _save_state() -> void:
-	if state_path.is_empty():
+func _save_room(room_id: String) -> void:
+	var room: Dictionary = rooms[room_id]
+	var path: String = room.state_path
+	if path.is_empty():
 		return
 	var codes: Dictionary = {}
-	for seat in seat_codes.keys():
-		codes[String(seat)] = seat_codes[seat]
-	var payload := {"format": STATE_FORMAT, "version": state_version, "record": authority.to_record(), "codes": codes}
-	var tmp := state_path + ".tmp"
+	for seat in room.codes.keys():
+		codes[String(seat)] = room.codes[seat]
+	var payload := {"format": STATE_FORMAT, "room": room_id, "version": room.version, "record": (room.authority as KarmanyMatchAuthority).to_record(), "codes": codes}
+	var tmp := path + ".tmp"
 	var file := FileAccess.open(tmp, FileAccess.WRITE)
 	if file == null:
 		push_error("SERVIDOR: no se pudo escribir %s" % tmp)
 		return
 	file.store_string(JSON.stringify(payload))
 	file.close()
-	DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(state_path))
+	DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(path))
+
+
+func _load_room_state(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {"ok": false, "error": "No existe el estado del servidor."}
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not (json.data is Dictionary):
+		return {"ok": false, "error": "Estado del servidor ilegible."}
+	var data: Dictionary = json.data
+	if String(data.get("format", "")) != STATE_FORMAT or not (data.get("codes") is Dictionary):
+		return {"ok": false, "error": "Estado del servidor no compatible."}
+	var restored := KarmanyMatchAuthority.restore(data.get("record"))
+	if not bool(restored.get("ok", false)):
+		return {"ok": false, "error": "No se pudo reconstruir la partida: %s" % restored.get("error", "")}
+	var codes: Dictionary = {}
+	for seat in data["codes"].keys():
+		codes[StringName(String(seat))] = String(data["codes"][seat])
+	return {"ok": true, "authority": restored["authority"], "codes": codes, "version": int(data.get("version", 0))}
 
 
 func _generate_code() -> String:

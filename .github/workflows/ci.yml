@@ -78,6 +78,47 @@ jobs:
       - name: Migraciones y tests
         run: tools/ci/run_sql_tests.sh "host=$RUNNER_TEMP/pg port=54329 user=postgres"
 
+  online:
+    name: Integración en línea (PostgREST + RLS + servidor)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Caché de Godot
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-linux-${{ env.GODOT_VERSION }}
+      - name: Descargar Godot ${{ env.GODOT_VERSION }}
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+          mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 godot && chmod +x godot
+      - name: PostgreSQL y PostgREST locales
+        run: |
+          PGBIN=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)
+          mkdir -p "$RUNNER_TEMP/pg"
+          "$PGBIN/initdb" -D "$RUNNER_TEMP/pg/data" -A trust -U postgres >/dev/null
+          "$PGBIN/pg_ctl" -D "$RUNNER_TEMP/pg/data" -o "-p 54329 -k $RUNNER_TEMP/pg" -l "$RUNNER_TEMP/pg/log" start
+          curl -fsSL -o "$RUNNER_TEMP/pgrst.tar.xz" https://github.com/PostgREST/postgrest/releases/download/v12.2.3/postgrest-v12.2.3-linux-static-x64.tar.xz
+          tar xf "$RUNNER_TEMP/pgrst.tar.xz" -C "$RUNNER_TEMP"
+          KARMANY_LOCAL_WORK="$RUNNER_TEMP/stack" tools/dev/local_supabase.sh "host=$RUNNER_TEMP/pg port=54329 user=postgres" 54330 ws://127.0.0.1:18930 "$RUNNER_TEMP/postgrest" | tee -a "$GITHUB_ENV"
+      - name: Importar proyecto
+        run: |
+          ~/godot/godot --headless --path . --editor --import --quit || true
+          ~/godot/godot --headless --path . --editor --import --quit
+      - name: Tests en línea
+        run: |
+          for t in m3_online_e2e_test; do
+            timeout 300 ~/godot/godot --headless --path . "res://tests/$t.tscn" > "$t.out" 2> "$t.err"; code=$?
+            cat "$t.out"; grep -E "^ERROR|SCRIPT ERROR" "$t.err" | grep -v "resources still in use" && exit 1
+            [ $code -eq 0 ] || exit $code
+            grep -q "OK - " "$t.out" || { echo "Sin marcador OK en $t"; exit 1; }
+          done
+
   builds:
     name: Builds Web y Windows + humo web
     runs-on: ubuntu-24.04
@@ -174,7 +215,7 @@ jobs:
   pages:
     name: Publicar build web
     if: github.event_name == 'push'
-    needs: [tests, sql, builds]
+    needs: [tests, sql, online, builds]
     runs-on: ubuntu-24.04
     permissions:
       pages: write

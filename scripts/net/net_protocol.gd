@@ -4,7 +4,8 @@ extends RefCounted
 # M2.1: protocolo de la partida en red. Mensajes JSON sobre WebSocket.
 #
 # Cliente -> servidor
-#   {"t":"hello","v":1,"seat":"player_2","code":"ABC123"}
+#   {"t":"hello","v":1,"seat":"player_2","code":"ABC123","room":"<id de sala>"}
+#     "room" es opcional (M3): vacío = partida LAN del servidor.
 #   {"t":"command","seq":4,"type":"setup","karmany_id":"K-01"}
 #   {"t":"command","seq":5,"type":"choice","kind":1,"options":["..."],"replacement":""}
 #   {"t":"ping"}
@@ -24,6 +25,7 @@ const MAX_SEQ: int = 1000000000
 const MAX_OPTIONS: int = 16
 const MAX_ID_LENGTH: int = 96
 const SEAT_IDS: Array[String] = ["player_1", "player_2", "player_3", "player_4"]
+static var ROOM_ID_REGEX: RegEx = RegEx.create_from_string("^[A-Za-z0-9_-]{1,64}$")
 
 const T_HELLO: String = "hello"
 const T_COMMAND: String = "command"
@@ -53,7 +55,10 @@ static func parse_client_message(text: String) -> Dictionary:
 				return _bad("Asiento no válido.")
 			if not _is_id(data.get("code")):
 				return _bad("Código no válido.")
-			return {"ok": true, "msg": {"t": T_HELLO, "seat": StringName(String(data["seat"])), "code": String(data["code"])}}
+			var room: Variant = data.get("room", "")
+			if not (room is String) or String(room).length() > 64 or not ROOM_ID_REGEX.search(String(room) if String(room) != "" else "lan"):
+				return _bad("Sala no válida.")
+			return {"ok": true, "msg": {"t": T_HELLO, "seat": StringName(String(data["seat"])), "code": String(data["code"]), "room": String(room)}}
 		T_COMMAND:
 			if not _is_int(data.get("seq")) or int(data["seq"]) < 0 or int(data["seq"]) > MAX_SEQ:
 				return _bad("Secuencia no válida.")
@@ -95,8 +100,11 @@ static func parse_server_message(text: String) -> Dictionary:
 	return {"ok": true, "msg": data}
 
 
-static func hello(seat: StringName, code: String) -> String:
-	return JSON.stringify({"t": T_HELLO, "v": PROTOCOL_VERSION, "seat": String(seat), "code": code})
+static func hello(seat: StringName, code: String, room: String = "") -> String:
+	var payload := {"t": T_HELLO, "v": PROTOCOL_VERSION, "seat": String(seat), "code": code}
+	if room != "":
+		payload["room"] = room
+	return JSON.stringify(payload)
 
 
 static func setup_command(seq: int, karmany_id: StringName) -> String:

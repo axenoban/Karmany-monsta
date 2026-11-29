@@ -17,6 +17,7 @@ const RETRY_MS: int = 1000
 var url: String = ""
 var seat: StringName = &""
 var code: String = ""
+var room: String = ""
 var auto_reconnect: bool = true
 var view: Dictionary = {}
 var view_version: int = -1
@@ -30,10 +31,11 @@ var _next_retry_ms: int = 0
 var _active: bool = false
 
 
-func connect_to(p_url: String, p_seat: StringName, p_code: String) -> bool:
+func connect_to(p_url: String, p_seat: StringName, p_code: String, p_room: String = "") -> bool:
 	url = p_url
 	seat = p_seat
 	code = p_code
+	room = p_room
 	_active = true
 	return _open()
 
@@ -92,7 +94,7 @@ func poll() -> void:
 		if not _was_open:
 			_was_open = true
 			connection_changed.emit(true)
-			_send(KarmanyNetProtocol.hello(seat, code))
+			_send(KarmanyNetProtocol.hello(seat, code, room))
 		while _ws.get_available_packet_count() > 0:
 			_handle(_ws.get_packet().get_string_from_utf8())
 	elif state == WebSocketPeer.STATE_CLOSED:
