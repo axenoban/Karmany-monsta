@@ -1,6 +1,6 @@
 # M2 — Red
 
-> Estado: **EN CURSO**. Rama `feature/m2-network`, creada desde `origin/dev/karmany-core` = `5100c20` (M1 integrado, «prueba correcta» 2026-11-29).
+> Estado: **READY_FOR_VALIDATION**, pendiente de «prueba correcta». Rama `feature/m2-network`, creada desde `origin/dev/karmany-core` = `5100c20` (M1 integrado, «prueba correcta» 2026-11-29).
 > Criterio de cierre (`roadmap_online.md`): partida en red local completa con 4 clientes, incluida una desconexión y reconexión a mitad de partida.
 
 ## 1. Objetivo
@@ -35,3 +35,38 @@ Jugar una partida de Karmany Monsta entre varias personas conectadas por red. Un
 - Cada asiento tiene un código secreto aleatorio; sin él no se puede jugar en ese asiento.
 - Tamaño máximo de mensaje y validación de esquema antes de procesar.
 - Sin cifrado en LAN: aceptable para pruebas locales; el cifrado llega en M4.
+
+## 5. Implementación y evidencia
+
+| Parte | Archivos | Test | Resultado |
+|---|---|---|---|
+| M2.1 | `scripts/net/net_protocol.gd` | `m2_protocol_test` | 4 mensajes válidos; 15 inválidos rechazados con motivo |
+| M2.2–M2.4 | `scripts/net/match_server.gd`, `scripts/net/net_client.gd`, `server/match_server.tscn`, eventos en `match_authority.gd` | `m2_network_match_test` | 4 clientes WebSocket hasta FINISHED (76 comandos), caída y reconexión de player_3, código falso / fuera de turno / basura rechazados, ningún cliente recibe misiones ajenas, todos reciben los 69 eventos públicos |
+| M2.4 | ídem | `m2_server_recovery_test` | Servidor detenido a mitad de partida, reconstruido desde disco en el mismo puerto sin perder comandos ni cambiar códigos; clientes reconectados hasta FINISHED |
+| M2.5–M2.6 | `scripts/net/online_match_screen.gd`, `scripts/net/online_board.gd`, `scripts/net/lan_lobby.gd`, `scripts/app/main.gd` | `m2_online_ui_test` | Anfitrión (desde el menú) e invitado juegan pulsando botones hasta el resultado (34 decisiones); sin botones fuera de turno; salida limpia y servidor liberado |
+| M2.7 | CI | Suite completa | **99 escenas · 94 PASS · 5 preexistentes · 0 nuevos**; humo web actualizado al nuevo menú |
+
+Servidor sin pantalla verificado desde línea de comandos:
+
+```
+godot --headless --path . res://server/match_server.tscn -- --port=8910 --seed=777 --humans=3
+SERVIDOR KARMANY listo en el puerto 8910 · seed 777
+  player_1 · código EX4CCQ   (los códigos son aleatorios en cada partida)
+```
+
+## 6. Cómo probarlo (Axe)
+
+Con la build de Windows (`karmany-windows`):
+
+1. **Mismo PC, dos ventanas:** abre el `.exe` dos veces. En la primera: *PARTIDA EN RED LOCAL → 2 humanos → CREAR Y ALOJAR*. Anota el código de `player_2` y pulsa *ENTRAR COMO player_1*. En la segunda: *PARTIDA EN RED LOCAL →* IP `127.0.0.1`, puerto `8910`, asiento `player_2`, el código → *UNIRSE*.
+2. **Dos PCs en la misma red:** igual, pero en el segundo PC usa la IP que muestra el anfitrión.
+3. **Firewall de Windows:** la primera vez que alojes, Windows pedirá permiso para que el juego acepte conexiones; acepta para redes privadas.
+4. **Desconexión:** cierra la ventana del invitado a mitad de partida y vuelve a unirte con el mismo código: la partida continúa donde estaba.
+
+La build web muestra el botón desactivado: jugar desde el navegador llega en M4, con servidor en Internet y conexión cifrada.
+
+## 7. Límites conocidos
+
+- Si un jugador no vuelve, la partida espera indefinidamente: temporizador y relevo por IA en M4.
+- La pantalla en red es funcional, sin arte; las acciones se eligen en una lista (UX-1 lo cambiará).
+- Los códigos de asiento viajan sin cifrar por la LAN; el cifrado llega en M4.
