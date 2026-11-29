@@ -4,3 +4,6 @@
 
 # Godot/editor temporary save artifacts
 *.tmp
+
+# Builds de exportación (M0)
+build/

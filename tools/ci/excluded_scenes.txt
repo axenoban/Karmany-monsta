@@ -1,0 +1,3 @@
+# Escenas en tests/ que no son pruebas automáticas (se ejecutan a mano).
+# Formato: escena | motivo
+phase_42_game_shell_visual_probe | Sonda visual manual: abre el shell y espera interacción humana; no emite veredicto

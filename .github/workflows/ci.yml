@@ -1,0 +1,175 @@
+name: CI Godot
+
+# Tests headless, builds Web/Windows, prueba de humo en navegador con capturas
+# y publicación de la build web en GitHub Pages para pruebas remotas.
+on:
+  push:
+    branches: ["dev/karmany-core", "feature/**", "main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.1"
+  GODOT_BUILD: "4.7.1.stable"
+
+jobs:
+  tests:
+    name: Tests headless
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Caché de Godot
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-linux-${{ env.GODOT_VERSION }}
+
+      - name: Descargar Godot ${{ env.GODOT_VERSION }}
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+          mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 godot && chmod +x godot
+
+      - name: Importar proyecto
+        run: |
+          ~/godot/godot --version
+          ~/godot/godot --headless --path . --editor --import --quit || true
+          ~/godot/godot --headless --path . --editor --import --quit
+
+      - name: Ejecutar tests
+        run: tools/ci/run_tests.sh ~/godot/godot test-results 4
+
+      - name: Resumen
+        if: always()
+        run: cat test-results/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Guardar logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: test-results
+          retention-days: 14
+
+  builds:
+    name: Builds Web y Windows + humo web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Caché de Godot
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-linux-${{ env.GODOT_VERSION }}
+
+      - name: Descargar Godot ${{ env.GODOT_VERSION }}
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+          mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 godot && chmod +x godot
+
+      - name: Caché de plantillas de exportación
+        id: tpl-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates/${{ env.GODOT_BUILD }}
+          key: godot-templates-web-win-${{ env.GODOT_VERSION }}
+
+      - name: Descargar plantillas (solo Web sin hilos y Windows x86_64)
+        if: steps.tpl-cache.outputs.cache-hit != 'true'
+        run: |
+          T=~/.local/share/godot/export_templates/${GODOT_BUILD}
+          mkdir -p "$T"
+          curl -fsSL -o /tmp/tpl.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -o -j -q /tmp/tpl.tpz templates/version.txt templates/web_nothreads_release.zip templates/web_nothreads_debug.zip \
+            templates/windows_release_x86_64.exe templates/windows_debug_x86_64.exe \
+            templates/windows_release_x86_64_console.exe templates/windows_debug_x86_64_console.exe -d "$T"
+          rm /tmp/tpl.tpz
+
+      - name: Importar proyecto
+        run: |
+          ~/godot/godot --headless --path . --editor --import --quit || true
+          ~/godot/godot --headless --path . --editor --import --quit
+
+      - name: Exportar
+        run: |
+          mkdir -p build/web build/windows && touch build/.gdignore
+          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
+          ~/godot/godot --headless --path . --export-release "Windows Desktop" build/windows/KarmanyMonsta.exe
+          test -s build/web/index.wasm && test -s build/web/index.pck && test -s build/windows/KarmanyMonsta.exe
+          printf '%s\n' "branch=${GITHUB_REF_NAME}" "commit=${GITHUB_SHA}" "run=${GITHUB_RUN_ID}" > build/web/version.txt
+
+      - name: Prueba de humo en navegador
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --silent playwright@1.49.1
+          npx playwright install --with-deps chromium
+          cd "$GITHUB_WORKSPACE"
+          (cd build/web && python3 -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
+          NODE_PATH=/tmp/pw/node_modules node tools/ci/web_smoke.cjs http://127.0.0.1:8765/index.html smoke
+
+      - name: Capturas en el resumen
+        if: always()
+        run: |
+          echo "### Prueba de humo web" >> "$GITHUB_STEP_SUMMARY"
+          echo "Capturas en el artefacto **smoke-screenshots** (menú, setup, PLAYING con HUD F46)." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-screenshots
+          path: smoke
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karmany-web
+          path: build/web
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karmany-windows
+          path: build/windows/KarmanyMonsta.exe
+          retention-days: 14
+
+      - name: Preparar sitio de Pages
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  pages:
+    name: Publicar build web
+    if: github.event_name == 'push'
+    needs: [tests, builds]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
