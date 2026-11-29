@@ -6,11 +6,11 @@ extends RefCounted
 # las políticas RLS y las funciones SQL. La clave de servicio NUNCA va aquí:
 # solo existe como variable de entorno del servidor de partida.
 #
-# Se rellenan al crear el proyecto Supabase del juego. Para pruebas locales se
+# Proyecto Supabase "karmany" (sa-east-1). Clave anon (legacy JWT), pública por diseño. Para pruebas locales se
 # pueden sobrescribir en user://online_override.cfg (sección [online]).
 
-const SUPABASE_URL: String = ""
-const SUPABASE_ANON_KEY: String = ""
+const SUPABASE_URL: String = "https://zygilmwrifybfksngrpq.supabase.co"
+const SUPABASE_ANON_KEY: String = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5Z2lsbXdyaWZ5YmZrc25ncnBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NTE0NzQsImV4cCI6MjExMTUyNzQ3NH0.FkyyY7gVvCmHL6kJheukizs2MbmfwU8HHFWcKL-KTR0"
 const OVERRIDE_PATH: String = "user://online_override.cfg"
 
 

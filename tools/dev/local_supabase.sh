@@ -14,6 +14,7 @@ POSTGREST="${4:-postgrest}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DB=karmany_local
 SECRET="karmany-local-test-secret-0123456789-abcdef"
+SERVER_SECRET="karmany-local-server-secret-0123456789-abcdef-0123"
 WORK="${KARMANY_LOCAL_WORK:-/var/tmp/karmany_local_supabase}"
 mkdir -p "$WORK"
 
@@ -34,6 +35,8 @@ grep -v '^create role' "$ROOT/supabase/tests/local_supabase_stub.sql" | psql "$C
 for f in "$ROOT"/supabase/migrations/*.sql; do psql "$CONN dbname=$DB" -v ON_ERROR_STOP=1 -q -f "$f"; done
 psql "$CONN dbname=$DB" -v ON_ERROR_STOP=1 -q <<SQL
 update karmany_private.app_config set value = '$GAME_URL' where key = 'game_server_url';
+insert into karmany_private.server_secrets (secret_sha256)
+values (encode(extensions.digest('$SERVER_SECRET', 'sha256'), 'hex'));
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000a1', 'alice@local', '{"username":"Alice"}'),
   ('00000000-0000-0000-0000-0000000000b2', 'bob@local', '{"username":"Bob"}'),
@@ -60,3 +63,4 @@ done
 [ "$ready" = 1 ] || { cat "$WORK/postgrest.log"; exit 1; }
 echo "KARMANY_LOCAL_REST=http://127.0.0.1:$REST_PORT"
 echo "KARMANY_LOCAL_JWT_SECRET=$SECRET"
+echo "KARMANY_LOCAL_SERVER_SECRET=$SERVER_SECRET"

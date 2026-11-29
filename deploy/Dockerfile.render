@@ -1,0 +1,23 @@
+# Servidor de partidas para Render (u otro proveedor que construya desde el
+# repositorio). Descarga el binario que publica el CI en la release
+# "server-latest", así el proveedor no necesita Godot ni sus plantillas.
+# Variables en el proveedor: SUPABASE_URL, SUPABASE_ANON_KEY, KARMANY_SERVER_SECRET
+# (secreto). Render inyecta PORT.
+FROM debian:bookworm-slim
+ARG SERVER_URL=https://github.com/axenoban/Karmany-monsta/releases/download/server-latest/KarmanyServer.x86_64
+# Cambiar CACHE_BUST en cada despliegue fuerza a descargar el binario nuevo.
+ARG CACHE_BUST=0
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd --create-home --uid 10001 karmany \
+ && mkdir -p /app/rooms \
+ && echo "build ${CACHE_BUST}" \
+ && curl -fsSL -o /app/KarmanyServer.x86_64 "$SERVER_URL" \
+ && chmod +x /app/KarmanyServer.x86_64 \
+ && chown -R karmany /app
+USER karmany
+WORKDIR /app
+ENV PORT=8910 STATE_DIR=/app/rooms
+EXPOSE 8910
+CMD ["sh", "-c", "exec stdbuf -oL /app/KarmanyServer.x86_64 --headless -- --service --port=${PORT} --state-dir=${STATE_DIR}"]

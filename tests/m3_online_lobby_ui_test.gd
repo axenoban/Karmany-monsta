@@ -60,7 +60,7 @@ func _run() -> void:
 	add_child(resolver)
 	var helper = E2E.new()
 	helper.secret = secret
-	resolver.configure(rest_url, helper._jwt({"role": "service_role"}), "")
+	resolver.configure(rest_url, helper._jwt({"role": "anon"}), "", OS.get_environment("KARMANY_LOCAL_SERVER_SECRET"))
 	helper.free()
 	var server := KarmanyMatchServer.new()
 	add_child(server)

@@ -123,6 +123,8 @@ jobs:
     name: Builds Web y Windows + humo web
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -216,6 +218,18 @@ jobs:
           name: karmany-windows
           path: build/windows/KarmanyMonsta.exe
           retention-days: 14
+
+      - name: Publicar binario del servidor (release server-latest)
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/dev/karmany-core' || startsWith(github.ref, 'refs/heads/feature/m3'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view server-latest >/dev/null 2>&1; then
+            gh release upload server-latest build/server/KarmanyServer.x86_64 --clobber
+            gh release edit server-latest --notes "Servidor de partidas · rama ${GITHUB_REF_NAME} · commit ${GITHUB_SHA}"
+          else
+            gh release create server-latest build/server/KarmanyServer.x86_64 --prerelease --title "Servidor de partidas (último build)" --notes "Servidor de partidas · rama ${GITHUB_REF_NAME} · commit ${GITHUB_SHA}"
+          fi
 
       - name: Preparar sitio de Pages
         if: github.event_name == 'push'

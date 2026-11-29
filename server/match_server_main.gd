@@ -21,12 +21,15 @@ func _ready() -> void:
 	var port := int(args.get("port", DEFAULT_PORT))
 	var ok := false
 	if args.has("service"):
+		# Producción: SUPABASE_URL + SUPABASE_ANON_KEY + KARMANY_SERVER_SECRET
+		# (mínimo privilegio). Alternativa: SUPABASE_SERVICE_ROLE_KEY.
 		var url := OS.get_environment("SUPABASE_URL")
-		var key := OS.get_environment("SUPABASE_SERVICE_ROLE_KEY")
+		var secret := OS.get_environment("KARMANY_SERVER_SECRET")
+		var key := OS.get_environment("SUPABASE_ANON_KEY") if not secret.is_empty() else OS.get_environment("SUPABASE_SERVICE_ROLE_KEY")
 		var resolver := KarmanySupabaseRoomResolver.new()
 		add_child(resolver)
-		if not resolver.configure(url, key):
-			push_error("SERVIDOR KARMANY: faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY.")
+		if not resolver.configure(url, key, "/rest/v1", secret):
+			push_error("SERVIDOR KARMANY: faltan SUPABASE_URL y SUPABASE_ANON_KEY + KARMANY_SERVER_SECRET (o SUPABASE_SERVICE_ROLE_KEY).")
 			get_tree().quit(1)
 			return
 		if not server.start_service(port, resolver, String(args.get("state-dir", "user://rooms"))):

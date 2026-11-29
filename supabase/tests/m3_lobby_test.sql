@@ -118,3 +118,22 @@ select t_expect_error('select public.create_room(2, true)', 'anónimo no crea sa
 select t_expect_error('select * from public.rooms', 'anónimo no lee salas');
 reset role;
 \echo 'M3.1 SQL OK - salas, asientos, códigos privados, RLS y funciones de servidor verificados.'
+
+-- Secreto del servidor (segunda migración).
+insert into karmany_private.server_secrets (secret_sha256)
+values (encode(extensions.digest('secreto-de-prueba-del-servidor-0123456789abcdef', 'sha256'), 'hex'));
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a"}', false) \gset
+set role authenticated;
+select id as room3, code as rcode3 from public.create_room(1, true) \gset
+select public.start_room(:'room3') \gset
+reset role;
+set role anon;
+select set_config('request.jwt.claims', '', false) \gset
+select t_expect_error(format('select public.server_get_room_with_secret(%L, %L)', :'room3', 'secreto-incorrecto-secreto-incorrecto-xx'), 'secreto incorrecto rechazado');
+select t_expect_error(format('select public.server_get_room_with_secret(%L, NULL)', :'room3'), 'sin secreto rechazado');
+select t_assert(jsonb_array_length(public.server_get_room_with_secret(:'room3', 'secreto-de-prueba-del-servidor-0123456789abcdef') -> 'seats') = 1, 'secreto correcto carga la sala');
+select public.server_finish_room_with_secret(:'room3', '[]'::jsonb, 'secreto-de-prueba-del-servidor-0123456789abcdef') \gset
+select t_expect_error('select * from karmany_private.server_secrets', 'huella del secreto ilegible');
+reset role;
+select t_assert((select status from public.rooms where id = :'room3') = 'finished', 'el servidor con secreto registra el resultado');
+\echo 'M3.1 SQL OK - secreto del servidor verificado (incorrecto, ausente y correcto).'

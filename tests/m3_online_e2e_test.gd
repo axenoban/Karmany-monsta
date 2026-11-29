@@ -104,7 +104,8 @@ func _run() -> void:
 	# Servidor de partida con el resolutor real (rol de servicio).
 	var resolver := KarmanySupabaseRoomResolver.new()
 	add_child(resolver)
-	resolver.configure(rest_url, _jwt({"role": "service_role"}), "")
+	# Camino de producción: clave pública + secreto propio del servidor.
+	resolver.configure(rest_url, _jwt({"role": "anon"}), "", OS.get_environment("KARMANY_LOCAL_SERVER_SECRET"))
 	var server := KarmanyMatchServer.new()
 	add_child(server)
 	if not server.start_service(GAME_PORT, resolver, "user://m3_e2e_rooms"):
