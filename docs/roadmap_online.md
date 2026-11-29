@@ -19,7 +19,7 @@ Las reglas no se reescriben: el mismo GDScript corre en el servidor. El cliente 
 | Bloque | Contenido | Criterio de cierre | Estado |
 |---|---|---|---|
 | **M0 · Base remota** | CI, builds Web/Windows, humo web, Pages, HUD F46 en el shell | Cada push se prueba solo y deja builds | **Integrado en dev** (`b69e440`, «prueba correcta» 2026-11-29) |
-| **M1 · Núcleo multijugador** | M1.1 asientos humanos/IA configurables · M1.2 preparación por asiento humano · M1.3 vista privada por asiento e IA sin información oculta · M1.4 F47-A (estado completo, validado y atómico) · M1.5 registro de comandos | 4 humanos simulados en local terminan sin filtrar información | En curso |
+| **M1 · Núcleo multijugador** | M1.1 asientos humanos/IA configurables · M1.2 preparación por asiento humano · M1.3 vista privada por asiento e IA sin información oculta · M1.4 F47-A (estado completo, validado y atómico) · M1.5 registro de comandos | 4 humanos simulados en local terminan sin filtrar información | **Listo para validar** (`docs/m1_multiplayer_core.md`); persistencia por repetición de comandos (decisión 2026-11-29) |
 | **M2 · Red** | Servidor headless, protocolo comandos/eventos, reconexión, 4 clientes | Partida en red local completa con una desconexión a mitad | — |
 | **M3 · Cuentas y lobby** | Supabase Auth, perfiles, salas por código y públicas, «listo», relleno con IA | Cuenta → sala → invitación → inicio | — |
 | **M4 · Partida en línea completa** | Temporizador, abandono/reconexión, resultados e historial | 4 personas reales en equipos distintos terminan | — |
