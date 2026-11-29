@@ -8,7 +8,7 @@ const url = process.argv[2] || 'http://127.0.0.1:8765/index.html';
 const out = process.argv[3] || 'smoke';
 // Coordenadas lógicas a 1280x720 (canvas_items/expand): botones del shell F42 y del setup F41.
 const STEPS = [
-  { name: '01-menu', waitFor: 'FASE 42 GAME SHELL - MAIN_MENU listo.', click: [640, 382] },
+  { name: '01-menu', waitFor: 'FASE 42 GAME SHELL - MAIN_MENU listo.', click: [640, 346] },
   { name: '02-setup', waitFor: 'FASE 41 UX OK', click: [217, 461] },
   { name: '03-seleccion', waitFor: null, click: [906, 677], delay: 3000 },
   { name: '04-confirmado', waitFor: null, click: [1143, 677], delay: 4000 },

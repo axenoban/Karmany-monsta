@@ -12,7 +12,8 @@ enum AppState {
 	MAIN_MENU,
 	SETUP,
 	PLAYING,
-	RESULT
+	RESULT,
+	ONLINE
 }
 
 
@@ -38,6 +39,14 @@ var active_match_root: KarmanyPhase41HumanSetupBridge = null
 var active_human_setup: KarmanyHumanSetupFlow = null
 var active_full_session: KarmanyFullMatchSession = null
 var active_match_hud: KarmanyPhase46AlphaHudController = null
+
+# M2.6: partida en red local.
+const LAN_STATE_PATH: String = "user://karmany_lan_host_state.json"
+var lan_lobby: KarmanyLanLobby = null
+var lan_server: KarmanyMatchServer = null
+var online_client: KarmanyNetClient = null
+var online_screen: KarmanyOnlineMatchScreen = null
+var lan_button: Button = null
 
 var menu_overlay: Control = null
 var result_overlay: Control = null
@@ -337,6 +346,15 @@ func _build_app_ui() -> void:
 	new_match_button.custom_minimum_size = Vector2(320, 52)
 	new_match_button.pressed.connect(_on_new_match_pressed)
 	menu_box.add_child(new_match_button)
+	lan_button = Button.new()
+	lan_button.text = "PARTIDA EN RED LOCAL"
+	lan_button.custom_minimum_size = Vector2(320, 46)
+	lan_button.pressed.connect(open_lan_lobby)
+	if OS.has_feature("web"):
+		# El navegador no puede alojar ni abrir ws:// desde una página https.
+		lan_button.text = "RED LOCAL: SOLO EN WINDOWS (WEB EN M4)"
+		lan_button.disabled = true
+	menu_box.add_child(lan_button)
 	quit_button = Button.new()
 	quit_button.text = "SALIR"
 	quit_button.custom_minimum_size = Vector2(320, 46)
@@ -371,6 +389,82 @@ func _build_app_ui() -> void:
 	result_menu_button.custom_minimum_size = Vector2(320, 46)
 	result_menu_button.pressed.connect(_on_result_menu_pressed)
 	result_box.add_child(result_menu_button)
+
+
+# --- Partida en red local (M2.6) -------------------------------------------
+
+func open_lan_lobby() -> void:
+	if lan_lobby != null:
+		return
+	lan_lobby = KarmanyLanLobby.new()
+	add_child(lan_lobby)
+	lan_lobby.host_requested.connect(func(humans: int, port: int) -> void: host_lan_match(humans, port))
+	lan_lobby.enter_as_host_requested.connect(func() -> void:
+		if lan_server != null:
+			join_online("127.0.0.1", lan_server.get_port(), &"player_1", lan_server.get_seat_code(&"player_1")))
+	lan_lobby.join_requested.connect(func(host: String, port: int, seat: StringName, code: String) -> void: join_online(host, port, seat, code))
+	lan_lobby.back_requested.connect(leave_online)
+
+
+# Aloja el servidor dentro de la app. Devuelve false si el puerto está ocupado.
+func host_lan_match(humans: int, port: int, seed_value: int = 0) -> bool:
+	if lan_server != null:
+		return true
+	var extra: Array[StringName] = []
+	for i in range(2, clampi(humans, 1, 4) + 1):
+		extra.append(StringName("player_%d" % i))
+	lan_server = KarmanyMatchServer.new()
+	add_child(lan_server)
+	if not lan_server.start_new(port, seed_value if seed_value != 0 else _generate_match_seed(), &"player_1", extra, LAN_STATE_PATH):
+		var message := lan_server.last_error
+		lan_server.queue_free()
+		lan_server = null
+		if lan_lobby != null:
+			lan_lobby.show_status(message)
+		return _fail(message)
+	if lan_lobby != null:
+		var addresses := PackedStringArray()
+		for address in IP.get_local_addresses():
+			if address.count(".") == 3 and not address.begins_with("127.") and not address.begins_with("169.254."):
+				addresses.append(address)
+		lan_lobby.show_host_info(addresses, lan_server.get_port(), lan_server.seat_codes)
+	return true
+
+
+func join_online(host: String, port: int, seat: StringName, code: String) -> void:
+	_close_online_screen()
+	online_client = KarmanyNetClient.new()
+	add_child(online_client)
+	online_screen = KarmanyOnlineMatchScreen.new()
+	add_child(online_screen)
+	online_screen.connect_client(online_client)
+	online_screen.leave_requested.connect(leave_online)
+	online_client.connect_to("ws://%s:%d" % [host, port], seat, code)
+	if lan_lobby != null:
+		lan_lobby.visible = false
+	_set_app_state(AppState.ONLINE)
+
+
+func leave_online() -> void:
+	_close_online_screen()
+	if lan_server != null:
+		lan_server.stop()
+		lan_server.queue_free()
+		lan_server = null
+	if lan_lobby != null:
+		lan_lobby.queue_free()
+		lan_lobby = null
+	_show_main_menu()
+
+
+func _close_online_screen() -> void:
+	if online_client != null:
+		online_client.disconnect_from_server()
+		online_client.queue_free()
+		online_client = null
+	if online_screen != null:
+		online_screen.queue_free()
+		online_screen = null
 
 
 func _build_fullscreen_overlay(node_name: String) -> Control:
