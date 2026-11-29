@@ -1,6 +1,6 @@
 # M3 — Cuentas y lobby (y camino a la web)
 
-> Estado: **LISTO salvo el proyecto Supabase y el alojamiento** (decisiones del propietario, §3). Rama `feature/m3-accounts-lobby`, creada desde `origin/dev/karmany-core` = `d9a9981` (M2 integrado, «prueba correcta» 2026-11-29).
+> Estado: **DESPLEGADO, pendiente de «prueba correcta»** (2026-11-29). Rama `feature/m3-accounts-lobby`, creada desde `origin/dev/karmany-core` = `d9a9981` (M2 integrado, «prueba correcta» 2026-11-29).
 > Objetivo del propietario: partidas multijugador **también desde la web**.
 
 ## 1. Arquitectura
@@ -56,3 +56,17 @@ Todo lo demás avanza sin esperar.
 2. **Cliente:** poner `SUPABASE_URL` y la clave pública (*anon/publishable*) en `scripts/online/online_config.gd`. Ambas son públicas por diseño; la seguridad está en RLS.
 3. **Servidor:** construir la imagen con `deploy/Dockerfile` y configurar en el proveedor `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` como secretos. El proveedor publica el puerto 8910 tras HTTPS, lo que da `wss://`.
 4. **Web:** con lo anterior, el botón JUGAR EN LÍNEA se activa en la web y en Windows.
+
+## 6. Despliegue realizado (2026-11-29)
+
+| Pieza | Estado |
+|---|---|
+| Supabase | Proyecto `karmany` (`zygilmwrifybfksngrpq`, sa-east-1) con las migraciones `m3_accounts_lobby` y `m3_server_secret`. `evalia-qa` pausado por decisión del propietario (reactivable). Revisor de seguridad: solo avisos esperados (funciones de sala `SECURITY DEFINER` intencionadas y tablas privadas sin políticas) |
+| Servidor | Render, plan gratuito, región Virginia: `karmany-server` → `wss://karmany-server.onrender.com`, construido con `deploy/Dockerfile.render` desde la release `server-latest`. Variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `KARMANY_SERVER_SECRET` (secreto; en Supabase solo su SHA-256). Despliegue automático desactivado: se redespliega a petición |
+| Cliente | `online_config.gd` apunta al proyecto; JUGAR EN LÍNEA activo en Web y Windows |
+
+Notas de operación:
+
+- El plan gratuito de Render duerme el servidor tras 15 minutos sin uso; la primera conexión lo despierta (~1 minuto) y el cliente reintenta solo.
+- Las comprobaciones de puerto de Render llegan como HTTP sin WebSocket y aparecen como errores de handshake en el log; no afectan a las partidas.
+- El correo de confirmación de Supabase, sin SMTP propio, solo se envía a direcciones del equipo de la organización. Para que se registren otros jugadores hace falta un SMTP propio o desactivar temporalmente «Confirm email» (decisión del propietario).
