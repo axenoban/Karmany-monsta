@@ -31,6 +31,9 @@ var match_seed: int = 0
 var primary_seat: StringName = &""
 var extra_human_seats: Array[StringName] = []
 var commands: Array[Dictionary] = []
+# M2.3: eventos públicos (acción resuelta de cada jugador). Se regeneran
+# idénticos al rejugar, por eso no forman parte del registro.
+var events: Array[Dictionary] = []
 var last_error: String = ""
 
 var _bridges: Dictionary = {}
@@ -56,6 +59,7 @@ func create(seed_value: int, p_primary: StringName, p_extra: Array[StringName] =
 	primary_seat = p_primary
 	extra_human_seats = p_extra.duplicate()
 	commands.clear()
+	events.clear()
 	_bridges.clear()
 	return true
 
@@ -106,11 +110,14 @@ func submit_setup_choice(seat: StringName, karmany_id: StringName) -> bool:
 	if not setup_flow.select_starting_candidate_for(seat, index) or not setup_flow.confirm_starting_candidate_for(seat):
 		return _fail("El setup rechazó la elección: %s" % setup_flow.last_error)
 	commands.append({"type": CMD_SETUP, "seat": String(seat), "karmany_id": String(karmany_id)})
+	_add_event(seat, "Eligió su Karmany inicial.", true)
 	if setup_flow.is_ready_to_play():
 		if not setup_flow.start_playing():
 			return _fail("No se pudo iniciar PLAYING: %s" % setup_flow.last_error)
 		session = setup_flow.get_full_session()
 		session.verbose_console_output = false
+		session.full_action_resolved.connect(_on_action_resolved)
+		_add_event(&"", "Preparación completada. Comienza la Ronda 1.", true)
 		router = KarmanyPhase46ChoiceRouter.new()
 		router.configure(session)
 		if not advance():
@@ -158,6 +165,21 @@ func advance() -> bool:
 			continue
 		return _fail("%s no tiene decisión pendiente ni puede cerrar turno." % String(active.player_id))
 	return true
+
+
+func get_events_since(index: int) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for i in range(maxi(0, index), events.size()):
+		result.append(events[i])
+	return result
+
+
+func _on_action_resolved(player_id: StringName, label: String, success: bool) -> void:
+	_add_event(player_id, label, success)
+
+
+func _add_event(seat: StringName, text: String, success: bool) -> void:
+	events.append({"n": events.size(), "seat": String(seat), "text": text, "ok": success})
 
 
 # --- Vistas -----------------------------------------------------------------
