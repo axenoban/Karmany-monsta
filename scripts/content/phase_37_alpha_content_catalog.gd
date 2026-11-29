@@ -76,11 +76,10 @@ static func load_category(category: StringName) -> Array[Resource]:
 	var directory_path: String = String(CATEGORY_DIRS.get(category, ""))
 	if directory_path.is_empty():
 		return result
-	var directory := DirAccess.open(directory_path)
-	if directory == null:
+	# Igual que en editor y en builds exportadas (.tres remapeados a binario).
+	var file_names: PackedStringArray = ResourceLoader.list_directory(directory_path)
+	if file_names.is_empty():
 		return result
-
-	var file_names: PackedStringArray = directory.get_files()
 	file_names.sort()
 	for file_name in file_names:
 		if not file_name.ends_with(".tres"):

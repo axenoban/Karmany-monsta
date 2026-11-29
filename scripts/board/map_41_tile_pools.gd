@@ -14,12 +14,12 @@ func load_from_project() -> bool:
 	}
 	loaded = false
 
-	var directory := DirAccess.open(TILE_DIRECTORY)
-	if directory == null:
+	# ResourceLoader.list_directory devuelve los nombres originales tambien en
+	# builds exportadas, donde los .tres quedan como .remap (DirAccess no los ve).
+	var file_names: PackedStringArray = ResourceLoader.list_directory(TILE_DIRECTORY)
+	if file_names.is_empty():
 		push_error("FASE 32 ERROR: No se pudo abrir %s." % TILE_DIRECTORY)
 		return false
-
-	var file_names: PackedStringArray = directory.get_files()
 	file_names.sort()
 	for file_name in file_names:
 		if not file_name.ends_with(".tres"):
