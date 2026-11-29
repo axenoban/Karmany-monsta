@@ -23,6 +23,13 @@ const CODE_LENGTH: int = 6
 const STATE_FORMAT: String = "karmany_server_state"
 const HELLO_TIMEOUT_MS: int = 10000
 const MAX_ROOMS: int = 200
+# M5: límites contra abuso y para un servidor pequeño.
+const MAX_PEERS: int = 400
+const RATE_WINDOW_MS: int = 10000
+const RATE_MAX_MESSAGES: int = 80        # por conexión y ventana
+const MAX_BAD_MESSAGES: int = 10         # mensajes inválidos antes de cerrar
+const MAX_RESOLVING: int = 20            # cargas de sala simultáneas desde la base
+const UNAVAILABLE_CACHE_MS: int = 30000  # una sala rechazada no se vuelve a consultar en 30 s
 
 # Compatibilidad M2: alias de la sala LAN.
 var authority: KarmanyMatchAuthority:
@@ -37,6 +44,10 @@ var rooms: Dictionary = {}               # room_id -> {authority, codes, version
 # la IA de relevo decide por ese asiento (comando "auto" del registro).
 var turn_seconds: float = 90.0
 var away_seconds: float = 20.0
+# M5: una sala en línea sin nadie conectado se descarga de memoria tras este
+# tiempo (su registro ya está en la base y se reconstruye al volver).
+var room_idle_seconds: float = 300.0
+var log_events: bool = true
 var resolver: Object = null              # resolve_room(room_id) -> {"ok", "seed", "seats":[{seat, code}]}; finish_room(room_id, ranking)
 var state_dir: String = ""
 var last_error: String = ""
@@ -44,6 +55,7 @@ var last_error: String = ""
 var _tcp: TCPServer = null
 var _peers: Array[Dictionary] = []       # {ws, room, seat, since, events_sent}
 var _resolving: Dictionary = {}          # room_id -> [peer, msg] pendientes
+var _unavailable: Dictionary = {}        # room_id -> ticks hasta los que no se reconsulta
 
 
 # --- Arranque --------------------------------------------------------------
@@ -93,7 +105,7 @@ func _listen(port: int) -> bool:
 
 
 func _add_room(room_id: String, p_authority: KarmanyMatchAuthority, codes: Dictionary, path: String, version: int) -> void:
-	rooms[room_id] = {"authority": p_authority, "codes": codes, "version": version, "state_path": path, "finished_reported": false, "awaited_key": "", "awaited_since": Time.get_ticks_msec()}
+	rooms[room_id] = {"authority": p_authority, "codes": codes, "version": version, "state_path": path, "finished_reported": p_authority.is_finished(), "awaited_key": "", "awaited_since": Time.get_ticks_msec(), "empty_since": Time.get_ticks_msec()}
 	_save_room(room_id)
 
 
@@ -142,15 +154,24 @@ func poll() -> void:
 		var ws := WebSocketPeer.new()
 		ws.inbound_buffer_size = KarmanyNetProtocol.MAX_CLIENT_MESSAGE_BYTES * 2
 		ws.outbound_buffer_size = KarmanyNetProtocol.MAX_SERVER_MESSAGE_BYTES
-		if ws.accept_stream(_tcp.take_connection()) == OK:
-			_peers.append({"ws": ws, "room": "", "seat": &"", "since": Time.get_ticks_msec(), "events_sent": 0})
+		var connection := _tcp.take_connection()
+		if _peers.size() >= MAX_PEERS:
+			connection.disconnect_from_host()
+			_log("peer_rejected", {"reason": "server_full"})
+			continue
+		if ws.accept_stream(connection) == OK:
+			_peers.append({"ws": ws, "room": "", "seat": &"", "since": Time.get_ticks_msec(), "events_sent": 0, "win_start": Time.get_ticks_msec(), "win_count": 0, "bad": 0})
 	var now := Time.get_ticks_msec()
 	for peer in _peers.duplicate():
 		var ws: WebSocketPeer = peer.ws
 		ws.poll()
 		var state := ws.get_ready_state()
 		if state == WebSocketPeer.STATE_OPEN:
-			while ws.get_available_packet_count() > 0:
+			while ws.get_available_packet_count() > 0 and ws.get_ready_state() == WebSocketPeer.STATE_OPEN:
+				if not _within_rate(peer, now):
+					ws.close(4008, "Demasiados mensajes")
+					_log("peer_rejected", {"reason": "rate", "room": peer.room})
+					break
 				_handle(peer, ws.get_packet().get_string_from_utf8())
 			if peer.seat == &"" and not _is_waiting(peer) and now - int(peer.since) > HELLO_TIMEOUT_MS:
 				ws.close(4001, "Sin identificación")
@@ -160,6 +181,54 @@ func poll() -> void:
 				client_unbound.emit(peer.seat)
 				_push_room(peer.room)   # los demás ven al asiento como ausente
 	_check_timers(now)
+	_evict_idle_rooms(now)
+
+
+func _within_rate(peer: Dictionary, now: int) -> bool:
+	if now - int(peer.win_start) >= RATE_WINDOW_MS:
+		peer.win_start = now
+		peer.win_count = 0
+	peer.win_count = int(peer.win_count) + 1
+	return int(peer.win_count) <= RATE_MAX_MESSAGES
+
+
+# M5: libera las salas en línea abandonadas. El registro ya está guardado en
+# la base (se espera a que no haya escritura pendiente) y la sala se vuelve a
+# cargar desde ahí si alguien regresa; una sala terminada ya no se recarga.
+func _evict_idle_rooms(now: int) -> void:
+	for room_id in rooms.keys():
+		if room_id == LAN_ROOM:
+			continue
+		var room: Dictionary = rooms[room_id]
+		if _connected_count(room_id) > 0:
+			room.empty_since = now
+			continue
+		if now - int(room.empty_since) < int(room_idle_seconds * 1000.0):
+			continue
+		if resolver != null and resolver.has_method("is_saving") and resolver.is_saving(room_id):
+			continue
+		var room_authority: KarmanyMatchAuthority = room.authority
+		rooms.erase(room_id)
+		_log("room_unloaded", {"room": room_id, "finished": room_authority.is_finished(), "commands": room_authority.commands.size()})
+
+
+func _connected_count(room_id: String) -> int:
+	var count := 0
+	for peer in _peers:
+		if peer.room == room_id and peer.seat != &"" and (peer.ws as WebSocketPeer).get_ready_state() == WebSocketPeer.STATE_OPEN:
+			count += 1
+	return count
+
+
+# M5: registro de operación en una línea legible (lo recogen los logs del
+# alojamiento). Nunca incluye códigos de asiento ni datos de cuentas.
+func _log(event: String, fields: Dictionary = {}) -> void:
+	if not log_events:
+		return
+	var parts := PackedStringArray(["KARMANY", "event=%s" % event])
+	for key in fields.keys():
+		parts.append("%s=%s" % [key, str(fields[key])])
+	print(" ".join(parts))
 
 
 func _check_timers(now: int) -> void:
@@ -176,10 +245,15 @@ func _check_timers(now: int) -> void:
 			continue
 		if awaited == &"":
 			continue
+		if room_id != LAN_ROOM and _connected_count(room_id) == 0:
+			# M5: sin nadie conectado la partida se pausa (no juega la IA sola).
+			room.awaited_since = now
+			continue
 		var elapsed := now - int(room.awaited_since)
 		var connected := is_seat_connected(awaited, room_id)
 		if elapsed >= int(turn_seconds * 1000.0) or (not connected and elapsed >= int(away_seconds * 1000.0)):
 			if room_authority.submit_relief(awaited):
+				_log("relief", {"room": room_id, "seat": awaited, "reason": "timeout" if connected else "away"})
 				_after_room_change(room_id)
 			else:
 				push_error("SERVIDOR: el relevo de %s en %s falló: %s" % [awaited, room_id, room_authority.last_error])
@@ -197,6 +271,11 @@ func _is_waiting(peer: Dictionary) -> bool:
 func _handle(peer: Dictionary, text: String) -> void:
 	var parsed := KarmanyNetProtocol.parse_client_message(text)
 	if not bool(parsed.ok):
+		peer.bad = int(peer.get("bad", 0)) + 1
+		if int(peer.bad) >= MAX_BAD_MESSAGES:
+			(peer.ws as WebSocketPeer).close(4003, "Demasiados mensajes inválidos")
+			_log("peer_rejected", {"reason": "bad_messages", "room": peer.room})
+			return
 		_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "bad_message", "message": parsed.error})
 		return
 	var msg: Dictionary = parsed.msg
@@ -215,11 +294,17 @@ func _handle_hello(peer: Dictionary, msg: Dictionary) -> void:
 		if room_id == LAN_ROOM or resolver == null:
 			_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "room_unavailable", "message": "La sala no existe en este servidor."})
 			return
+		if room_id.length() > KarmanyNetProtocol.MAX_ID_LENGTH or Time.get_ticks_msec() < int(_unavailable.get(room_id, 0)):
+			_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "room_unavailable", "message": "La sala no está disponible."})
+			return
 		if _resolving.has(room_id):
 			_resolving[room_id].append([peer, msg])
 			return
 		if rooms.size() >= MAX_ROOMS:
 			_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "server_full", "message": "Servidor lleno."})
+			return
+		if _resolving.size() >= MAX_RESOLVING:
+			_send(peer, KarmanyNetProtocol.T_ERROR, {"code": "server_busy", "message": "Servidor ocupado; reintenta en unos segundos."})
 			return
 		_resolving[room_id] = [[peer, msg]]
 		_resolve_room(room_id)
@@ -264,6 +349,11 @@ func _resolve_room(room_id: String) -> void:
 			ok = true
 		else:
 			error = built.error
+	if ok:
+		_log("room_loaded", {"room": room_id, "commands": (rooms[room_id].authority as KarmanyMatchAuthority).commands.size()})
+	else:
+		_unavailable[room_id] = Time.get_ticks_msec() + UNAVAILABLE_CACHE_MS
+		_log("room_rejected", {"room": room_id})
 	var waiting: Array = _resolving.get(room_id, [])
 	_resolving.erase(room_id)
 	for item in waiting:
@@ -340,6 +430,7 @@ func _after_room_change(room_id: String) -> void:
 	match_changed.emit(int(room.version))
 	if room_authority.is_finished() and not bool(room.finished_reported):
 		room.finished_reported = true
+		_log("room_finished", {"room": room_id, "commands": room_authority.commands.size()})
 		room_finished.emit(room_id)
 		if resolver != null and room_id != LAN_ROOM and resolver.has_method("finish_room"):
 			resolver.finish_room(room_id, KarmanyNetProtocol.to_wire(room_authority.session.final_result.get("ranking", [])))

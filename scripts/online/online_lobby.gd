@@ -21,6 +21,11 @@ var room_view: VBoxContainer = null
 var history_view: VBoxContainer = null
 var history_summary: Label = null
 var history_box: VBoxContainer = null
+var rename_edit: LineEdit = null
+var delete_button: Button = null
+var report_target: OptionButton = null
+var report_reason: LineEdit = null
+var _delete_armed_until := 0
 var status_label: Label = null
 var email_edit: LineEdit = null
 var password_edit: LineEdit = null
@@ -156,7 +161,18 @@ func _build() -> void:
 	history_box = VBoxContainer.new()
 	history_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	history_scroll.add_child(history_box)
-	_button(history_view, "VOLVER AL LOBBY", _on_hide_history)
+	# M5: perfil (cambio de nombre) y borrado de la cuenta.
+	var rename_row := HBoxContainer.new()
+	history_view.add_child(rename_row)
+	rename_edit = _edit(rename_row, "")
+	rename_edit.placeholder_text = "Nuevo nombre (3-20 letras, números o _)"
+	rename_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button(rename_row, "CAMBIAR NOMBRE", _on_rename).name = "RenameButton"
+	var profile_row := HBoxContainer.new()
+	history_view.add_child(profile_row)
+	_button(profile_row, "VOLVER AL LOBBY", _on_hide_history)
+	delete_button = _button(profile_row, "BORRAR MI CUENTA", _on_delete_account)
+	delete_button.name = "DeleteAccountButton"
 
 	room_view = _view(box)
 	room_title = _label("")
@@ -172,6 +188,16 @@ func _build() -> void:
 	start_button = _button(room_row, "INICIAR PARTIDA", _on_start)
 	start_button.name = "StartButton"
 	_button(room_row, "SALIR DE LA SALA", _on_leave_room)
+	# M5: reportar a un jugador de la sala.
+	var report_row := HBoxContainer.new()
+	room_view.add_child(report_row)
+	report_target = OptionButton.new()
+	report_target.name = "ReportTarget"
+	report_row.add_child(report_target)
+	report_reason = _edit(report_row, "")
+	report_reason.placeholder_text = "Motivo del reporte"
+	report_reason.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_button(report_row, "REPORTAR", _on_report).name = "ReportButton"
 
 	status_label = _label("")
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -241,6 +267,63 @@ func show_history(rows: Array) -> void:
 		var when := String(row.get("finished_at", "")).substr(0, 16).replace("T", " ")
 		history_box.add_child(_label("%s · sala %s · puesto %d de %d humanos · %d PL%s" % [when, String(row.get("code", "")), int(row.get("rank", 0)), int(row.get("humans", 0)), int(row.get("legacy_points", 0)), " · VICTORIA" if bool(row.get("won", false)) else ""]))
 	_show(history_view)
+
+
+func _on_rename() -> void:
+	if not _begin("Cambiando nombre…"):
+		return
+	var result: Dictionary = await backend.change_username(rename_edit.text)
+	_end()
+	if result.ok:
+		hello_label.text = "Hola, %s" % backend.username
+		rename_edit.text = ""
+		_set_status("Nombre cambiado a %s." % backend.username)
+	else:
+		_set_status(result.error)
+
+
+# Borrar exige pulsar dos veces en 5 segundos.
+func _on_delete_account() -> void:
+	if Time.get_ticks_msec() > _delete_armed_until:
+		_delete_armed_until = Time.get_ticks_msec() + 5000
+		_set_status("Pulsa otra vez BORRAR MI CUENTA en 5 s para confirmar. Se borran tu cuenta, tu nombre y tu historial.")
+		return
+	_delete_armed_until = 0
+	if not _begin("Borrando cuenta…"):
+		return
+	var result: Dictionary = await backend.delete_account()
+	_end()
+	if result.ok:
+		_poll.stop()
+		_show(auth_view)
+		_set_status("Cuenta borrada.")
+	else:
+		_set_status(result.error)
+
+
+func _refresh_report_targets() -> void:
+	var previous: Variant = report_target.get_selected_metadata() if report_target.selected >= 0 else null
+	report_target.clear()
+	for member in current_members:
+		if String(member.user_id) == backend.get_user_id():
+			continue
+		report_target.add_item(String((member.get("profiles", {}) as Dictionary).get("username", "?")))
+		report_target.set_item_metadata(report_target.item_count - 1, String(member.user_id))
+		if previous != null and String(previous) == String(member.user_id):
+			report_target.select(report_target.item_count - 1)
+	report_target.get_parent().visible = report_target.item_count > 0
+
+
+func _on_report() -> void:
+	if report_target.selected < 0 or not _begin("Enviando reporte…"):
+		return
+	var result: Dictionary = await backend.report_player(String(report_target.get_selected_metadata()), current_room_id, report_reason.text)
+	_end()
+	if result.ok:
+		report_reason.text = ""
+		_set_status("Reporte enviado. Gracias.")
+	else:
+		_set_status(result.error)
 
 
 func _on_hide_history() -> void:
@@ -346,6 +429,7 @@ func refresh_room() -> void:
 	if free > 0:
 		lines.append("%d asiento(s) libre(s) · los asientos sin humano los juega la IA" % free)
 	members_label.text = "\n".join(lines)
+	_refresh_report_targets()
 	room_title.text = "Sala %s · %s" % [String(current_room.code), {"lobby": "en espera", "playing": "en juego", "finished": "terminada", "closed": "cerrada"}.get(String(current_room.status), "")]
 	ready_button.visible = not is_host
 	ready_button.text = "YA NO ESTOY LISTO" if my_ready else "ESTOY LISTO"

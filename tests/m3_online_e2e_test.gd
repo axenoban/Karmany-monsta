@@ -180,6 +180,18 @@ func _run() -> void:
 	_expect(history_c.ok and (history_c.data as Array).is_empty(), "Carol ve partidas ajenas en su historial.")
 	var summary := KarmanyOnlineBackend.summarize_history(history_a.data if history_a.ok else [])
 	_expect(int(summary.games) == 1, "El resumen del historial no cuenta la partida.")
+	# M5: código falso, nombres, reportes y borrado de cuenta.
+	var fake: Dictionary = await carol.join_room("ZZZZZZ")
+	_expect(not fake.ok and String(fake.error).contains("No existe"), "Un código inexistente no dio el error esperado (%s)." % fake.error)
+	var banned: Dictionary = await bob.change_username("fuck_m5")
+	_expect(not banned.ok and String(banned.error).contains("no está permitido"), "Se aceptó un nombre prohibido.")
+	var renamed: Dictionary = await bob.change_username("Bob_M5")
+	_expect(renamed.ok and bob.username == "Bob_M5", "Bob no pudo cambiar su nombre: %s" % renamed.error)
+	_expect((await bob.change_username("Bob")).ok, "Bob no pudo recuperar su nombre.")
+	_expect((await alice.report_player(BOB, room_id, "Prueba de reporte")).ok, "Alice no pudo reportar a Bob.")
+	_expect(not (await carol.report_player(BOB, room_id, "Sin sala común")).ok, "Carol reportó a alguien de una sala ajena.")
+	var deleted: Dictionary = await carol.delete_account()
+	_expect(deleted.ok and not carol.is_signed_in(), "Carol no pudo borrar su cuenta: %s" % deleted.error)
 	print("M3 E2E | sala %s | comandos=%d | reinicio sin disco recuperado desde la base=%s | resultado guardado=%s" % [code, finished_authority.commands.size() if finished_authority != null else 0, str(restarted), str(result_rows.size() == 1)])
 	for bot in bots:
 		bot.client.disconnect_from_server()

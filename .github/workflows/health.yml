@@ -1,0 +1,40 @@
+name: Salud del servicio en línea
+
+# M5.5: comprobación cada 6 horas (y a mano). Si falla, GitHub avisa por
+# correo al propietario del repositorio. No mantiene el servidor despierto:
+# una comprobación cada 6 h solo lo despierta un momento (decisión 2026-11-29).
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: Supabase y servidor de partidas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Supabase Auth responde
+        run: |
+          url=$(grep -oP 'SUPABASE_URL: String = "\K[^"]+' scripts/online/online_config.gd)
+          key=$(grep -oP 'SUPABASE_ANON_KEY: String = "\K[^"]+' scripts/online/online_config.gd)
+          code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 -H "apikey: $key" "$url/auth/v1/health")
+          echo "Supabase Auth: HTTP $code"
+          [ "$code" = "200" ]
+      - name: Servidor de partidas acepta WebSocket (puede despertar, ~1 min)
+        run: |
+          for attempt in 1 2 3; do
+            status=$(curl -sS -i --http1.1 --max-time 120 -o - \
+              -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" \
+              -H "Sec-WebSocket-Key: a2FybWFueS1zYWx1ZC0xNg==" \
+              https://karmany-server.onrender.com/ 2>/dev/null | grep -a -m 1 "^HTTP" | tr -d '\r' || true)
+            echo "Intento $attempt: ${status:-sin respuesta}"
+            case "$status" in *" 101"*) exit 0;; esac
+            sleep 20
+          done
+          exit 1

@@ -20,7 +20,14 @@ func configure(url: String, api_key: String, rest_prefix: String = "/rest/v1", p
 	return client.configure(url, api_key)
 
 
+const ROOM_ID_PATTERN: String = "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+var _room_id_regex := RegEx.create_from_string(ROOM_ID_PATTERN)
+
+
 func resolve_room(room_id: String) -> Dictionary:
+	# M5: las salas de Supabase son UUID; otra cosa no llega a la base.
+	if _room_id_regex.search(room_id) == null:
+		return {"ok": false, "error": "La sala no está disponible."}
 	var result: Dictionary
 	if server_secret.is_empty():
 		result = await client.call_rpc("server_get_room", {"p_room": room_id})
@@ -59,6 +66,10 @@ func save_record(room_id: String, record: Dictionary) -> void:
 		if not bool(result.ok):
 			push_error("SERVIDOR: no se pudo guardar el registro de %s: %s" % [room_id, result.error])
 	_saving.erase(room_id)
+
+
+func is_saving(room_id: String) -> bool:
+	return bool(_saving.get(room_id, false)) or _latest_record.has(room_id)
 
 
 func finish_room(room_id: String, ranking: Array) -> void:

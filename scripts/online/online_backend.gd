@@ -145,6 +145,27 @@ func sign_out() -> void:
 	username = ""
 
 
+# --- M5: perfil, reportes y borrado ------------------------------------------
+
+func change_username(p_username: String) -> Dictionary:
+	var result := _wrap(await client.call_rpc("change_username", {"p_username": p_username.strip_edges()}))
+	if result.ok:
+		username = String(result.data)
+	return result
+
+
+func report_player(user_id: String, room_id: String, reason: String) -> Dictionary:
+	return _wrap(await client.call_rpc("report_player", {"p_user": user_id, "p_room": room_id, "p_reason": reason.strip_edges()}))
+
+
+func delete_account() -> Dictionary:
+	var result := _wrap(await client.call_rpc("delete_my_account"))
+	if result.ok:
+		client.clear_session()
+		username = ""
+	return result
+
+
 func _load_profile() -> Dictionary:
 	var result: Dictionary = await client.select("profiles?select=username&id=eq.%s" % client.user_id)
 	if result.ok and result.data is Array and not (result.data as Array).is_empty():
@@ -163,7 +184,11 @@ func create_room(max_humans: int, is_public: bool) -> Dictionary:
 
 
 func join_room(code: String) -> Dictionary:
-	return _wrap(await client.call_rpc("join_room", {"p_code": code.strip_edges().to_upper()}))
+	var result := _wrap(await client.call_rpc("join_room", {"p_code": code.strip_edges().to_upper()}))
+	# M5: un código inexistente llega como fila vacía (cuenta para el límite).
+	if result.ok and (not (result.data is Dictionary) or (result.data as Dictionary).get("id") == null):
+		return _bad("No existe una sala con ese código.")
+	return result
 
 
 func set_ready(room_id: String, ready: bool) -> Dictionary:

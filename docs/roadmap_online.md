@@ -22,8 +22,8 @@ Las reglas no se reescriben: el mismo GDScript corre en el servidor. El cliente 
 | **M1 · Núcleo multijugador** | M1.1 asientos humanos/IA configurables · M1.2 preparación por asiento humano · M1.3 vista privada por asiento e IA sin información oculta · M1.4 F47-A (estado completo, validado y atómico) · M1.5 registro de comandos | 4 humanos simulados en local terminan sin filtrar información | **Integrado en dev** (`5100c20`, «prueba correcta» 2026-11-29) |
 | **M2 · Red** | Servidor headless, protocolo comandos/eventos, reconexión, 4 clientes | Partida en red local completa con una desconexión a mitad | **Integrado en dev** («prueba correcta» 2026-11-29) |
 | **M3 · Cuentas y lobby** | Supabase Auth, perfiles, salas por código y públicas, «listo», relleno con IA | Cuenta → sala → invitación → inicio | **Integrado en dev** («prueba correcta» 2026-11-29: partida real de 2 jugadores) |
-| **M4 · Partida en línea completa** | Temporizador, abandono/reconexión, resultados e historial | 4 personas reales en equipos distintos terminan | **Listo para validar** (`docs/m4_online_complete.md`; Google y correo propio esperan la configuración del propietario) |
-| **M5 · Seguridad y operación** | Límites, logs, copias, monitorización, privacidad, moderación de nombres | Revisión de seguridad aprobada | — |
+| **M4 · Partida en línea completa** | Temporizador, abandono/reconexión, resultados e historial | 4 personas reales en equipos distintos terminan | **Integrado en dev** (`1bcc82b`, «prueba correcta» 2026-11-29) |
+| **M5 · Seguridad y operación** | Límites, logs, copias, monitorización, privacidad, moderación de nombres | Revisión de seguridad aprobada | **Listo para validar** (`docs/m5_security_ops.md`) |
 | **UX-1 · Interacción directa con componentes** | Ver abajo | Toda acción disponible desde su componente | — |
 | **F48 · Cobertura canónica** | Cerrar o justificar los componentes `PARTIAL`/`DATA_ONLY` (hoy 14 FULLY · 155 PARTIAL · 36 DATA_ONLY) | Ningún componente sin disposición aceptada | — |
 | **M6 · Beta cerrada** | Pruebas con jugadores reales | Lista de correcciones priorizada | — |

@@ -40,7 +40,8 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 select public.join_room(:'rcode') \gset
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000d"}', false) \gset
 select t_expect_error(format('select public.join_room(%L)', :'rcode'), 'sala llena');
-select t_expect_error('select public.join_room(''ZZZZZZ'')', 'código inexistente');
+-- M5: un código inexistente no une y devuelve fila vacía (el intento cuenta para el límite).
+select t_assert((select id from public.join_room('ZZZZZZ')) is null, 'código inexistente');
 
 -- Eve (fuera de la sala) ve la sala pública pero no sus miembros.
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000e"}', false) \gset
@@ -106,8 +107,9 @@ select t_assert((select status from public.rooms where id = :'room2') = 'closed'
 
 -- Perfil: solo el propio nombre.
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
-update public.profiles set username = 'Bobby' where id = auth.uid();
-update public.profiles set username = 'Hacker' where id = '00000000-0000-0000-0000-00000000000a';
+-- M5: el nombre se cambia solo con change_username; la tabla no admite escrituras directas.
+select public.change_username('Bobby') \gset
+select t_expect_error(format('update public.profiles set username = %L where id = %L', 'Hacker', '00000000-0000-0000-0000-00000000000a'), 'perfil ajeno no editable');
 select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-00000000000a') = 'Alice', 'no se edita el perfil ajeno');
 select t_assert((select username from public.profiles where id = auth.uid()) = 'Bobby', 'se edita el propio');
 
@@ -171,3 +173,62 @@ select t_assert((select username from public.profiles where id = '00000000-0000-
 select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-0000000000f2') like 'AnaMara\_%', 'nombre de Google repetido recibe sufijo');
 select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-0000000000f3') like 'jugador%', 'nombre de Google demasiado corto usa jugador');
 \echo 'M4 SQL OK - registro de partida en la base e historial por jugador verificados.'
+
+-- M5: límites, nombres, reportes, borrado de cuenta y retención.
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-000000000051', 'm1@test', '{"username":"Mara"}'),
+  ('00000000-0000-0000-0000-000000000052', 'm2@test', '{"username":"Nico"}'),
+  ('00000000-0000-0000-0000-000000000053', 'm3@test', '{"username":"xX_PuT4_Xx"}'),
+  ('00000000-0000-0000-0000-000000000054', 'm4@test', '{"username":"Otto"}');
+select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-000000000053') like 'jugador%', 'nombre ofensivo al alta usa jugador');
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000051"}', false) \gset
+select t_expect_error('select public.change_username(''shit_lord'')', 'nombre prohibido');
+select t_expect_error('select public.change_username(''Fuck3r'')', 'nombre prohibido con mayúsculas y números');
+select t_expect_error('select public.change_username(''Bobby'')', 'nombre en uso');
+select t_expect_error('select public.change_username(''a b'')', 'formato inválido');
+select t_assert(public.change_username('Marita') = 'Marita', 'cambio de nombre válido');
+select public.change_username('Mara2') \gset
+select public.change_username('Mara3') \gset
+select public.change_username('Mara4') \gset
+select public.change_username('Mara5') \gset
+select t_expect_error('select public.change_username(''Mara6'')', 'límite de cambios de nombre');
+-- Adivinar códigos: 30 intentos cada 10 minutos.
+select count(*) from generate_series(1, 30) g, lateral public.join_room('QQQQQ' || (g % 10)::text) j \gset
+select t_expect_error('select public.join_room(''QQQQQQ'')', 'límite de intentos de unirse');
+-- Crear salas: 10 por hora.
+do $$ begin for i in 1..10 loop perform public.create_room(1, false); perform public.leave_room((select r.id from public.rooms r where r.host_id = auth.uid() and r.status = 'lobby')); end loop; end $$;
+select t_expect_error('select public.create_room(1, false)', 'límite de salas por hora');
+-- Reportes: solo a jugadores con quienes compartiste sala.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000052"}', false) \gset
+select id as room5, code as rcode5 from public.create_room(2, true) \gset
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000054"}', false) \gset
+select public.join_room(:'rcode5') \gset
+select public.report_player('00000000-0000-0000-0000-000000000052', :'room5', 'Insultos en el nombre') \gset
+select t_expect_error(format('select public.report_player(%L, %L, %L)', '00000000-0000-0000-0000-000000000051', :'room5', 'sin sala común'), 'reporte sin sala compartida');
+select t_expect_error(format('select public.report_player(%L, %L, %L)', '00000000-0000-0000-0000-000000000054', :'room5', 'yo mismo'), 'auto reporte');
+select t_expect_error('select * from karmany_private.player_reports', 'reportes privados');
+-- Borrar cuenta: Nico (anfitrión con Otto en la sala) borra; la sala pasa a Otto.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000052"}', false) \gset
+select public.delete_my_account() \gset
+reset role;
+select t_assert(not exists (select 1 from auth.users where id = '00000000-0000-0000-0000-000000000052'), 'cuenta borrada');
+select t_assert(not exists (select 1 from public.profiles where id = '00000000-0000-0000-0000-000000000052'), 'perfil borrado');
+select t_assert((select host_id from public.rooms where id = :'room5') = '00000000-0000-0000-0000-000000000054', 'la sala pasa a otro miembro');
+select t_assert((select count(*) from karmany_private.player_reports where reported = '00000000-0000-0000-0000-000000000052') = 0, 'reportes del borrado eliminados');
+-- No se borra con partida en juego.
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-000000000054"}', false) \gset
+select public.start_room(:'room5') \gset
+select t_expect_error('select public.delete_my_account()', 'no se borra con partida en juego');
+reset role;
+-- Retención: registros de más de 90 días se purgan; el resultado queda.
+update karmany_private.match_records set updated_at = now() - interval '91 days' where room_id = :'room4';
+select karmany_private.purge_expired() \gset
+select t_assert(not exists (select 1 from karmany_private.match_records where room_id = :'room4'), 'registro de más de 90 días purgado');
+select t_assert(exists (select 1 from public.match_results where room_id = :'room4'), 'el resultado se conserva tras la purga');
+set role anon;
+select t_expect_error('select public.delete_my_account()', 'anónimo no borra cuentas');
+select t_expect_error('select public.change_username(''Anon'')', 'anónimo no cambia nombres');
+reset role;
+\echo 'M5 SQL OK - límites, filtro de nombres, reportes, borrado de cuenta y retención de 90 días verificados.'
