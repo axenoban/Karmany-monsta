@@ -264,7 +264,7 @@ func run_ai_until_human() -> bool:
 func get_public_level(coord: Vector2i) -> int:
 	if board_state == null:
 		return -1
-	return board_state.get_structural_level(coord)
+	return board_state.get_public_structural_level(coord)
 
 
 func get_public_tile_data(coord: Vector2i) -> KarmanyTileData:

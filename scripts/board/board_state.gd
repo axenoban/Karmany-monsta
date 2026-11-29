@@ -84,6 +84,7 @@ func set_structural_level(
 	if cell == null or level < -1:
 		return false
 	cell.structural_level = level
+	cell.structural_level_public = level >= 0
 	return true
 
 
@@ -92,6 +93,17 @@ func get_structural_level(coord: Vector2i) -> int:
 	if cell == null:
 		return -1
 	return cell.structural_level
+
+
+# Nivel que un jugador o la IA pueden conocer: el del layout publico, o el de
+# la loseta cuando ya esta revelada. -1 si solo lo sabe el contenido oculto.
+func get_public_structural_level(coord: Vector2i) -> int:
+	var cell := get_cell(coord)
+	if cell == null:
+		return -1
+	if cell.structural_level_public or cell.revealed:
+		return cell.structural_level
+	return -1
 
 
 func has_structural_level(coord: Vector2i) -> bool:

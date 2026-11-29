@@ -125,7 +125,7 @@ static func _append_move_and_explore(
 			explore.base_utility = 1.0
 			explore.exploration_value = 3.0
 			explore.opportunity_value = 0.75
-			var public_level: int = coordinator.board_state.get_structural_level(coord)
+			var public_level: int = coordinator.board_state.get_public_structural_level(coord)
 			if public_level >= 0:
 				explore.payload["public_level"] = public_level
 				explore.progress_value = 1.0 + maxf(float(public_level), 0.0) * 0.20

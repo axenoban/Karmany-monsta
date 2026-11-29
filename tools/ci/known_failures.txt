@@ -1,7 +1,6 @@
 # Fallos preexistentes en dev/karmany-core a92e7e6, reproducidos en la línea base M0
 # (Godot 4.7.1.stable.official.a13da4feb, headless). No se modifican sus asserts.
 # Formato: escena | causa observada | bloque responsable
-phase_25_ai_system_test | "La IA obtuvo valor distinto segun el contenido de una loseta oculta": la evaluación IA depende de información oculta | M1 (privacidad por asiento)
 phase_36_responsive_layout_test | Espera viewport 1280x720 y headless reporta 1152x648; dependiente del entorno, sin override de content_scale | M0 seguimiento / F51
 phase_43_1_tiles_complete_test | Espera losetas marcadas pending_f44; F44 automatizó después esos contenidos (expectativa histórica superada) | F48 (re-auditoría canónica)
 phase_43_1_tiles_n1_additional_test | Igual: N1 marcada como automatización pendiente F44 | F48
