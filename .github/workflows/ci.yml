@@ -146,7 +146,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.local/share/godot/export_templates/${{ env.GODOT_BUILD }}
-          key: godot-templates-web-win-${{ env.GODOT_VERSION }}
+          key: godot-templates-web-win-linux-${{ env.GODOT_VERSION }}
 
       - name: Descargar plantillas (solo Web sin hilos y Windows x86_64)
         if: steps.tpl-cache.outputs.cache-hit != 'true'
@@ -156,7 +156,8 @@ jobs:
           curl -fsSL -o /tmp/tpl.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
           unzip -o -j -q /tmp/tpl.tpz templates/version.txt templates/web_nothreads_release.zip templates/web_nothreads_debug.zip \
             templates/windows_release_x86_64.exe templates/windows_debug_x86_64.exe \
-            templates/windows_release_x86_64_console.exe templates/windows_debug_x86_64_console.exe -d "$T"
+            templates/windows_release_x86_64_console.exe templates/windows_debug_x86_64_console.exe \
+            templates/linux_release.x86_64 templates/linux_debug.x86_64 -d "$T"
           rm /tmp/tpl.tpz
 
       - name: Importar proyecto
@@ -169,7 +170,11 @@ jobs:
           mkdir -p build/web build/windows && touch build/.gdignore
           ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
           ~/godot/godot --headless --path . --export-release "Windows Desktop" build/windows/KarmanyMonsta.exe
-          test -s build/web/index.wasm && test -s build/web/index.pck && test -s build/windows/KarmanyMonsta.exe
+          mkdir -p build/server
+          ~/godot/godot --headless --path . --export-release "Linux Server" build/server/KarmanyServer.x86_64
+          test -s build/web/index.wasm && test -s build/web/index.pck && test -s build/windows/KarmanyMonsta.exe && test -s build/server/KarmanyServer.x86_64
+          timeout 10 build/server/KarmanyServer.x86_64 --headless --quit-after 30 -- --port=18950 --humans=2 --seed=7 | tee server-smoke.log
+          grep -q "SERVIDOR KARMANY listo" server-smoke.log
           printf '%s\n' "branch=${GITHUB_REF_NAME}" "commit=${GITHUB_SHA}" "run=${GITHUB_RUN_ID}" > build/web/version.txt
 
       - name: Prueba de humo en navegador
@@ -198,6 +203,12 @@ jobs:
         with:
           name: karmany-web
           path: build/web
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: karmany-server-linux
+          path: build/server/KarmanyServer.x86_64
           retention-days: 14
 
       - uses: actions/upload-artifact@v4

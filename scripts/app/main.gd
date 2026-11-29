@@ -64,6 +64,11 @@ var _seed_counter: int = 0
 
 
 func _ready() -> void:
+	# Binario de servidor dedicado (preset "Linux Server"): arranca el servidor
+	# de partidas en lugar del menú.
+	if OS.has_feature("dedicated_server"):
+		get_tree().change_scene_to_file.call_deferred("res://server/match_server.tscn")
+		return
 	_build_app_ui()
 	_show_main_menu()
 	print("FASE 42 GAME SHELL - MAIN_MENU listo.")
