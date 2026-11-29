@@ -112,7 +112,7 @@ jobs:
           ~/godot/godot --headless --path . --editor --import --quit
       - name: Tests en línea
         run: |
-          for t in m3_online_e2e_test; do
+          for t in m3_online_e2e_test m3_online_lobby_ui_test; do
             timeout 300 ~/godot/godot --headless --path . "res://tests/$t.tscn" > "$t.out" 2> "$t.err"; code=$?
             cat "$t.out"; grep -E "^ERROR|SCRIPT ERROR" "$t.err" | grep -v "resources still in use" && exit 1
             [ $code -eq 0 ] || exit $code

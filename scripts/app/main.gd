@@ -47,6 +47,10 @@ var lan_server: KarmanyMatchServer = null
 var online_client: KarmanyNetClient = null
 var online_screen: KarmanyOnlineMatchScreen = null
 var lan_button: Button = null
+# M3.4: juego en línea (Supabase + servidor de partida).
+var online_button: Button = null
+var online_backend: KarmanyOnlineBackend = null
+var online_lobby: KarmanyOnlineLobby = null
 
 var menu_overlay: Control = null
 var result_overlay: Control = null
@@ -346,6 +350,14 @@ func _build_app_ui() -> void:
 	new_match_button.custom_minimum_size = Vector2(320, 52)
 	new_match_button.pressed.connect(_on_new_match_pressed)
 	menu_box.add_child(new_match_button)
+	online_button = Button.new()
+	online_button.text = "JUGAR EN LÍNEA"
+	online_button.custom_minimum_size = Vector2(320, 46)
+	online_button.pressed.connect(func() -> void: open_online_lobby())
+	if not KarmanyOnlineConfig.is_configured():
+		online_button.text = "EN LÍNEA: SERVICIO SIN CONFIGURAR"
+		online_button.disabled = true
+	menu_box.add_child(online_button)
 	lan_button = Button.new()
 	lan_button.text = "PARTIDA EN RED LOCAL"
 	lan_button.custom_minimum_size = Vector2(320, 46)
@@ -431,7 +443,33 @@ func host_lan_match(humans: int, port: int, seed_value: int = 0) -> bool:
 	return true
 
 
+# Abre el lobby en línea. Los tests pueden inyectar un backend ya configurado.
+func open_online_lobby(p_backend: KarmanyOnlineBackend = null) -> void:
+	if online_lobby != null:
+		return
+	if p_backend == null:
+		p_backend = KarmanyOnlineBackend.new()
+		add_child(p_backend)
+		if not p_backend.configure_from_project():
+			p_backend.queue_free()
+			_fail("El servicio en línea no está configurado.")
+			return
+	elif p_backend.get_parent() == null:
+		add_child(p_backend)
+	online_backend = p_backend
+	online_lobby = KarmanyOnlineLobby.new()
+	add_child(online_lobby)
+	online_lobby.match_ready.connect(func(url: String, seat: StringName, code: String, room_id: String) -> void: join_online_url(url, seat, code, room_id))
+	online_lobby.back_requested.connect(leave_online)
+	online_lobby.start(online_backend)
+	_set_app_state(AppState.ONLINE)
+
+
 func join_online(host: String, port: int, seat: StringName, code: String) -> void:
+	join_online_url("ws://%s:%d" % [host, port], seat, code, "")
+
+
+func join_online_url(url: String, seat: StringName, code: String, room_id: String) -> void:
 	_close_online_screen()
 	online_client = KarmanyNetClient.new()
 	add_child(online_client)
@@ -439,9 +477,11 @@ func join_online(host: String, port: int, seat: StringName, code: String) -> voi
 	add_child(online_screen)
 	online_screen.connect_client(online_client)
 	online_screen.leave_requested.connect(leave_online)
-	online_client.connect_to("ws://%s:%d" % [host, port], seat, code)
+	online_client.connect_to(url, seat, code, room_id)
 	if lan_lobby != null:
 		lan_lobby.visible = false
+	if online_lobby != null:
+		online_lobby.visible = false
 	_set_app_state(AppState.ONLINE)
 
 
@@ -454,6 +494,12 @@ func leave_online() -> void:
 	if lan_lobby != null:
 		lan_lobby.queue_free()
 		lan_lobby = null
+	if online_lobby != null:
+		online_lobby.queue_free()
+		online_lobby = null
+	if online_backend != null:
+		online_backend.queue_free()
+		online_backend = null
 	_show_main_menu()
 
 
