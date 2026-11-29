@@ -44,6 +44,18 @@ No cambia reglas, balance, contenido ni la autoridad de `KarmanyFullMatchSession
 
 No se modificaron sus asserts. El job de tests falla ante cualquier fallo nuevo y también si uno de estos empieza a pasar, para que la lista se mantenga exacta.
 
+## 4.1 Corrección tras la prueba de Axe en Windows (2026-11-29)
+
+**Reporte:** la build de Windows crea la partida y P1 juega unas acciones, pero la partida se queda esperando a un jugador IA.
+
+**Causa (preexistente en F38, destapada al usar ese flujo en el juego real):** el conductor de IA de `KarmanyPhase38FullMatchBridge` espera la presentación de cada turno con `wait_for_presentation_idle()`, limitada a 360 *frames*. A 144–400 fps ese límite dura menos que la animación de un turno IA; la espera devuelve `false`, el conductor lo interpreta como fin y sale. El siguiente turno IA ya no tiene quien lo ejecute (`_on_turn_started` lo había descartado porque el conductor seguía ocupado).
+
+**Reproducción:** `m0_shell_ai_turns_test` juega 3 partidas en el shell real: P1 pulsa la primera opción del HUD F46 y la IA avanza en tiempo real a 400 fps. Sin la corrección se detiene en R1 con `activo=player_3 ai_busy=false` tras `PLAYER_2: Explorar (0, 2)`; a 60 fps o acelerado no aparece.
+
+**Corrección:** `KarmanyPhase35FourPlayerVisualBridge.wait_until_presentation_idle()` espera hasta que la presentación termina y solo devuelve `false` si la partida se destruye. Los tres puntos de F38 que abortaban (conductor IA, autopartida visual y reconciliación visual) la usan. No se alarga ningún tiempo ni se añade watchdog: se elimina un límite que dependía de los fps. `wait_for_presentation_idle()` se conserva para F36.
+
+**Resultado:** las 3 partidas llegan a RESULT (8 rondas, 16 decisiones de P1 cada una). Suite: 90 escenas · 84 PASS · 6 preexistentes · 0 nuevos. El runner ya no aplica `--quit-after` a los tests que se cierran solos.
+
 ## 5. Acciones del propietario
 
 1. **Activar GitHub Pages:** *Settings → Pages → Build and deployment → Source: GitHub Actions*.

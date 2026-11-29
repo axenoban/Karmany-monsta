@@ -39,8 +39,12 @@ list_tests() {
 run_one() {
   local n="$1" start end ex status leaks
   start=$(date +%s)
+  # Solo los tests historicos que no llaman quit() reciben --quit-after; los que
+  # se cierran solos (partidas completas en tiempo real) no deben cortarse.
+  local cap=(--quit-after "$QUIT_AFTER")
+  grep -q "get_tree().quit(" "$ROOT/tests/$n.gd" 2>/dev/null && cap=()
   timeout "$TIMEOUT_S" "$GODOT" --headless --path "$ROOT" "res://tests/$n.tscn" \
-    --quit-after "$QUIT_AFTER" >"$OUT/logs/$n.out" 2>"$OUT/logs/$n.err"
+    "${cap[@]}" >"$OUT/logs/$n.out" 2>"$OUT/logs/$n.err"
   ex=$?
   end=$(date +%s)
   status=PASS
