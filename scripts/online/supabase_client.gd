@@ -121,6 +121,10 @@ func _request(method: int, path: String, body: Variant, authorized: bool) -> Dic
 		return {"ok": false, "status": 0, "data": null, "error": "Servicio en línea no configurado."}
 	var http := HTTPRequest.new()
 	http.timeout = TIMEOUT_S
+	# En web el navegador ya descomprime la respuesta; si Godot ve la cabecera
+	# Content-Encoding intenta descomprimir de nuevo y falla
+	# (RESULT_BODY_DECOMPRESS_FAILED) aunque el servidor respondió 200.
+	http.accept_gzip = not OS.has_feature("web")
 	add_child(http)
 	var headers := PackedStringArray([
 		"apikey: %s" % api_key,
@@ -143,7 +147,7 @@ func _request(method: int, path: String, body: Variant, authorized: bool) -> Dic
 		if json.parse(text) == OK:
 			data = json.data
 	if int(response[0]) != HTTPRequest.RESULT_SUCCESS:
-		return {"ok": false, "status": status, "data": data, "error": "Sin conexión con el servicio en línea."}
+		return {"ok": false, "status": status, "data": data, "error": "Sin conexión con el servicio en línea (código %d)." % int(response[0])}
 	if status < 200 or status >= 300:
 		return {"ok": false, "status": status, "data": data, "error": _error_message(data, status)}
 	return {"ok": true, "status": status, "data": data, "error": ""}
