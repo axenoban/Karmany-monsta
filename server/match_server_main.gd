@@ -6,7 +6,8 @@ extends Node
 #   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... godot --headless --path . res://server/match_server.tscn -- --service --port=8910
 # Opciones: --port (8910), --seed (aleatoria), --humans (2-4, asientos player_1..N),
 # --state (ruta del estado; por defecto user://karmany_server_state.json), --resume (ruta a reanudar),
-# --service (salas en línea de Supabase; claves por variables de entorno), --state-dir (estado por sala).
+# --service (salas en línea de Supabase; claves por variables de entorno), --state-dir (estado por sala),
+# --turn-seconds (90) y --away-seconds (20) o TURN_SECONDS / AWAY_SECONDS.
 
 const DEFAULT_PORT: int = 8910
 const DEFAULT_STATE: String = "user://karmany_server_state.json"
@@ -19,6 +20,9 @@ func _ready() -> void:
 	server = KarmanyMatchServer.new()
 	add_child(server)
 	var port := int(args.get("port", DEFAULT_PORT))
+	# M4.1: plazo por decisión y gracia por desconexión (segundos).
+	server.turn_seconds = float(args.get("turn-seconds", OS.get_environment("TURN_SECONDS") if OS.get_environment("TURN_SECONDS") != "" else "90"))
+	server.away_seconds = float(args.get("away-seconds", OS.get_environment("AWAY_SECONDS") if OS.get_environment("AWAY_SECONDS") != "" else "20"))
 	var ok := false
 	if args.has("service"):
 		# Producción: SUPABASE_URL + SUPABASE_ANON_KEY + KARMANY_SERVER_SECRET

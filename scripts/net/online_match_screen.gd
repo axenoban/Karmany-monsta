@@ -25,6 +25,8 @@ var result_panel: PanelContainer = null
 var result_label: Label = null
 
 var _view: Dictionary = {}
+var timer_label: Label = null
+var _deadline_ms: int = 0
 var _selected: Array[String] = []
 var _waiting_result := false
 
@@ -66,6 +68,10 @@ func _build() -> void:
 	top_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_label.add_theme_font_size_override("font_size", 18)
 	top_row.add_child(top_label)
+	timer_label = Label.new()
+	timer_label.name = "TurnTimer"
+	timer_label.add_theme_font_size_override("font_size", 18)
+	top_row.add_child(timer_label)
 	status_label = Label.new()
 	top_row.add_child(status_label)
 	var leave := Button.new()
@@ -158,9 +164,21 @@ func _text_panel(parent: Control, width: float) -> RichTextLabel:
 
 # --- Estado -----------------------------------------------------------------
 
+func _process(_delta: float) -> void:
+	if timer_label == null:
+		return
+	if _view.is_empty() or bool(_view.get("finished", false)) or str(_view.get("awaited_seat", "")) == "":
+		timer_label.text = ""
+		return
+	var left := maxi(0, int(ceil((_deadline_ms - Time.get_ticks_msec()) / 1000.0)))
+	timer_label.text = "⏱ %d s%s  " % [left, " · tu turno" if is_my_turn() else ""]
+	timer_label.modulate = Color(1.0, 0.45, 0.4) if left <= 10 else Color.WHITE
+
+
 func _on_view(_version: int, view: Dictionary) -> void:
 	var previous_key := _decision_key(_view)
 	_view = view
+	_deadline_ms = Time.get_ticks_msec() + int(view.get("seconds_left", 0)) * 1000
 	if _decision_key(view) != previous_key:
 		_selected.clear()
 		_waiting_result = false
@@ -266,11 +284,16 @@ func _render_participants() -> void:
 		for row in (_view.get("public", {}) as Dictionary).get("players", []):
 			lines.append("%s · %s · %s" % [str(row.get("player_id", "")), str(row.get("trainer", "")), str(row.get("starting_karmany", ""))])
 	else:
+		var away: Array = _view.get("away_seats", [])
 		for row in _view.get("participants", []):
 			var res: Dictionary = row.get("resources", {})
+			var seat_id := str(row.get("player_id", ""))
+			var tag := " (tú)" if bool(row.get("is_viewer", false)) else ("" if bool(row.get("is_human", false)) else " IA")
+			if bool(row.get("is_human", false)) and away.has(seat_id):
+				tag += " · desconectado (juega la IA)"
 			lines.append("[color=#%s]■[/color] %s%s · %s · %d PL · %d Res · MN%d MR%d EK%d FA%d · %s" % [
-				(SEAT_COLORS.get(str(row.get("player_id", "")), Color.WHITE) as Color).to_html(false),
-				str(row.get("player_id", "")), " (tú)" if bool(row.get("is_viewer", false)) else ("" if bool(row.get("is_human", false)) else " IA"),
+				(SEAT_COLORS.get(seat_id, Color.WHITE) as Color).to_html(false),
+				seat_id, tag,
 				str(row.get("trainer", "")), int(row.get("pl", 0)), int(row.get("resonance_count", 0)),
 				int(res.get("MN", 0)), int(res.get("MR", 0)), int(res.get("EK", 0)), int(res.get("FA", 0)),
 				str((row.get("active_karmany", {}) as Dictionary).get("display_name", "")),

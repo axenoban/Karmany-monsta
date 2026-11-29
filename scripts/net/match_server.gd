@@ -33,6 +33,10 @@ var state_version: int:
 	get: return int(rooms[LAN_ROOM].version) if rooms.has(LAN_ROOM) else 0
 
 var rooms: Dictionary = {}               # room_id -> {authority, codes, version, state_path, finished_reported}
+# M4.1: plazo por decisión y gracia para un asiento desconectado. Al vencer,
+# la IA de relevo decide por ese asiento (comando "auto" del registro).
+var turn_seconds: float = 90.0
+var away_seconds: float = 20.0
 var resolver: Object = null              # resolve_room(room_id) -> {"ok", "seed", "seats":[{seat, code}]}; finish_room(room_id, ranking)
 var state_dir: String = ""
 var last_error: String = ""
@@ -89,7 +93,7 @@ func _listen(port: int) -> bool:
 
 
 func _add_room(room_id: String, p_authority: KarmanyMatchAuthority, codes: Dictionary, path: String, version: int) -> void:
-	rooms[room_id] = {"authority": p_authority, "codes": codes, "version": version, "state_path": path, "finished_reported": false}
+	rooms[room_id] = {"authority": p_authority, "codes": codes, "version": version, "state_path": path, "finished_reported": false, "awaited_key": "", "awaited_since": Time.get_ticks_msec()}
 	_save_room(room_id)
 
 
@@ -154,6 +158,32 @@ func poll() -> void:
 			_peers.erase(peer)
 			if peer.seat != &"":
 				client_unbound.emit(peer.seat)
+				_push_room(peer.room)   # los demás ven al asiento como ausente
+	_check_timers(now)
+
+
+func _check_timers(now: int) -> void:
+	for room_id in rooms.keys():
+		var room: Dictionary = rooms[room_id]
+		var room_authority: KarmanyMatchAuthority = room.authority
+		if room_authority.is_finished():
+			continue
+		var awaited := room_authority.get_awaited_seat()
+		var key := "%s|%d" % [String(awaited), room_authority.commands.size()]
+		if key != String(room.awaited_key):
+			room.awaited_key = key
+			room.awaited_since = now
+			continue
+		if awaited == &"":
+			continue
+		var elapsed := now - int(room.awaited_since)
+		var connected := is_seat_connected(awaited, room_id)
+		if elapsed >= int(turn_seconds * 1000.0) or (not connected and elapsed >= int(away_seconds * 1000.0)):
+			if room_authority.submit_relief(awaited):
+				_after_room_change(room_id)
+			else:
+				push_error("SERVIDOR: el relevo de %s en %s falló: %s" % [awaited, room_id, room_authority.last_error])
+				room.awaited_since = now
 
 
 func _is_waiting(peer: Dictionary) -> bool:
@@ -210,7 +240,7 @@ func _handle_hello(peer: Dictionary, msg: Dictionary) -> void:
 	for value in room.codes.keys():
 		seats.append(String(value))
 	_send(peer, KarmanyNetProtocol.T_WELCOME, {"v": KarmanyNetProtocol.PROTOCOL_VERSION, "room": room_id, "seat": seat, "seats": seats})
-	_push_to(peer)
+	_push_room(room_id)   # incluye a este cliente; los demás ven que volvió
 	client_bound.emit(seat)
 
 
@@ -282,17 +312,29 @@ func _handle_command(peer: Dictionary, msg: Dictionary) -> void:
 		ok = room_authority.submit_choice(peer.seat, msg.kind, msg.options, msg.replacement)
 	_send(peer, KarmanyNetProtocol.T_RESULT, {"seq": msg.seq, "ok": ok, "error": "" if ok else room_authority.last_error})
 	if ok:
-		room.version = int(room.version) + 1
-		_save_room(peer.room)
-		for other in _peers:
-			if other.seat != &"" and other.room == peer.room:
-				_push_to(other)
-		match_changed.emit(int(room.version))
-		if room_authority.is_finished() and not bool(room.finished_reported):
-			room.finished_reported = true
-			room_finished.emit(peer.room)
-			if resolver != null and peer.room != LAN_ROOM and resolver.has_method("finish_room"):
-				resolver.finish_room(peer.room, KarmanyNetProtocol.to_wire(room_authority.session.final_result.get("ranking", [])))
+		_after_room_change(peer.room)
+
+
+func _after_room_change(room_id: String) -> void:
+	var room: Dictionary = rooms[room_id]
+	var room_authority: KarmanyMatchAuthority = room.authority
+	room.version = int(room.version) + 1
+	_save_room(room_id)
+	_push_room(room_id)
+	match_changed.emit(int(room.version))
+	if room_authority.is_finished() and not bool(room.finished_reported):
+		room.finished_reported = true
+		room_finished.emit(room_id)
+		if resolver != null and room_id != LAN_ROOM and resolver.has_method("finish_room"):
+			resolver.finish_room(room_id, KarmanyNetProtocol.to_wire(room_authority.session.final_result.get("ranking", [])))
+
+
+func _push_room(room_id: String) -> void:
+	if not rooms.has(room_id):
+		return
+	for other in _peers:
+		if other.seat != &"" and other.room == room_id:
+			_push_to(other)
 
 
 func _push_to(peer: Dictionary) -> void:
@@ -300,8 +342,17 @@ func _push_to(peer: Dictionary) -> void:
 	var room_authority: KarmanyMatchAuthority = room.authority
 	var view := room_authority.get_seat_view(peer.seat)
 	view["room"] = peer.room
-	view["awaited_seat"] = room_authority.get_awaited_seat()
+	var awaited := room_authority.get_awaited_seat()
+	view["awaited_seat"] = awaited
 	view["finished"] = room_authority.is_finished()
+	var elapsed := Time.get_ticks_msec() - int(room.awaited_since)
+	view["seconds_left"] = maxi(0, int(ceil(turn_seconds - elapsed / 1000.0))) if awaited != &"" else 0
+	view["turn_seconds"] = int(turn_seconds)
+	var away: Array = []
+	for seat in room.codes.keys():
+		if not is_seat_connected(seat, peer.room):
+			away.append(String(seat))
+	view["away_seats"] = away
 	if room_authority.is_finished():
 		view["final_result"] = room_authority.session.final_result
 	_send(peer, KarmanyNetProtocol.T_VIEW, {"version": room.version, "view": view})

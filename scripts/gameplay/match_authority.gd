@@ -37,6 +37,10 @@ var events: Array[Dictionary] = []
 var last_error: String = ""
 
 var _bridges: Dictionary = {}
+# M4.1: IA de relevo para asientos ausentes o fuera de plazo. Su RNG no forma
+# parte del estado de la partida: cada decisión suya se registra como comando
+# "auto", y rejugar el registro la reproduce sin consultarla.
+var _relief_brain: KarmanyAiBrain = KarmanyAiBrain.new()
 
 
 # --- Creación -------------------------------------------------------------
@@ -61,6 +65,8 @@ func create(seed_value: int, p_primary: StringName, p_extra: Array[StringName] =
 	commands.clear()
 	events.clear()
 	_bridges.clear()
+	_relief_brain = KarmanyAiBrain.new()
+	_relief_brain.configure(KarmanyAiProfile.ProfileType.OPTIMIZER, seed_value + 4040)
 	return true
 
 
@@ -94,7 +100,7 @@ func get_awaited_seat() -> StringName:
 
 # --- Comandos ---------------------------------------------------------------
 
-func submit_setup_choice(seat: StringName, karmany_id: StringName) -> bool:
+func submit_setup_choice(seat: StringName, karmany_id: StringName, auto: bool = false) -> bool:
 	last_error = ""
 	if not is_setup_phase():
 		return _fail("No hay setup en curso.")
@@ -109,8 +115,11 @@ func submit_setup_choice(seat: StringName, karmany_id: StringName) -> bool:
 		return _fail("%s no está entre las opciones de %s." % [String(karmany_id), String(seat)])
 	if not setup_flow.select_starting_candidate_for(seat, index) or not setup_flow.confirm_starting_candidate_for(seat):
 		return _fail("El setup rechazó la elección: %s" % setup_flow.last_error)
-	commands.append({"type": CMD_SETUP, "seat": String(seat), "karmany_id": String(karmany_id)})
-	_add_event(seat, "Eligió su Karmany inicial.", true)
+	var command := {"type": CMD_SETUP, "seat": String(seat), "karmany_id": String(karmany_id)}
+	if auto:
+		command["auto"] = true
+	commands.append(command)
+	_add_event(seat, "La IA de relevo eligió su Karmany inicial por ausencia." if auto else "Eligió su Karmany inicial.", true)
 	if setup_flow.is_ready_to_play():
 		if not setup_flow.start_playing():
 			return _fail("No se pudo iniciar PLAYING: %s" % setup_flow.last_error)
@@ -125,7 +134,7 @@ func submit_setup_choice(seat: StringName, karmany_id: StringName) -> bool:
 	return true
 
 
-func submit_choice(seat: StringName, kind: int, option_ids: Array[StringName], replacement: StringName = &"") -> bool:
+func submit_choice(seat: StringName, kind: int, option_ids: Array[StringName], replacement: StringName = &"", auto: bool = false) -> bool:
 	last_error = ""
 	if not is_playing():
 		return _fail("La partida no está en juego.")
@@ -134,13 +143,69 @@ func submit_choice(seat: StringName, kind: int, option_ids: Array[StringName], r
 	var pending := router.get_pending_choice()
 	if int(pending.get("kind", -1)) != kind:
 		return _fail("La decisión enviada no corresponde a la pendiente.")
+	var before := compute_fingerprint()
+	var partial := false
 	if not router.resolve_choice(kind, option_ids, replacement):
-		return _fail("Decisión rechazada por el estado actual.")
+		# Red de seguridad: si la regla devolvió «rechazada» pero ya cambió el
+		# estado, la decisión se registra igualmente. Al rejugar ocurre lo mismo,
+		# así registro y clientes nunca se desincronizan.
+		if compute_fingerprint() == before:
+			return _fail("Decisión rechazada por el estado actual.")
+		partial = true
 	var ids: Array = []
 	for option_id in option_ids:
 		ids.append(String(option_id))
-	commands.append({"type": CMD_CHOICE, "seat": String(seat), "kind": kind, "options": ids, "replacement": String(replacement)})
+	var command := {"type": CMD_CHOICE, "seat": String(seat), "kind": kind, "options": ids, "replacement": String(replacement)}
+	if partial:
+		command["partial"] = true
+	if auto:
+		command["auto"] = true
+		_add_event(seat, "La IA de relevo decidió por ausencia.", true)
+	commands.append(command)
 	return advance()
+
+
+# M4.1: decide por el asiento esperado cuando vence su plazo o está
+# desconectado. Acción general: el cerebro IA elige entre las opciones del
+# ChoiceRequest. Resto de decisiones: una elección válida por defecto.
+func submit_relief(seat: StringName) -> bool:
+	last_error = ""
+	if seat == &"" or seat != get_awaited_seat():
+		return _fail("No hay decisión pendiente para %s." % String(seat))
+	if is_setup_phase():
+		var candidates := setup_flow.get_human_starting_candidates(seat)
+		if candidates.is_empty():
+			return _fail("Sin candidatos de setup para el relevo.")
+		return submit_setup_choice(seat, candidates[0].karmany_id, true)
+	var choice := router.get_pending_choice()
+	var kind := int(choice.get("kind", -1))
+	var selected: Array[StringName] = []
+	if kind == KarmanyPhase46ChoiceRouter.ChoiceKind.ACTION:
+		var request := session.get_pending_human_choice_request()
+		if request != null:
+			var candidates: Array[KarmanyAiActionCandidate] = []
+			var ids_by_candidate: Dictionary = {}
+			for option_id in request.get_option_ids():
+				var candidate := request._candidate_by_option_id.get(option_id, null) as KarmanyAiActionCandidate
+				if candidate != null:
+					candidates.append(candidate)
+					ids_by_candidate[candidate] = option_id
+			var best := _relief_brain.choose_action(candidates)
+			if best != null:
+				selected.append(ids_by_candidate[best])
+	if selected.is_empty():
+		var required := int(choice.get("required_count", 1))
+		var repeat := bool(choice.get("allow_repeated_options", false))
+		for row in choice.get("options", []):
+			var copies := int(row.get("available_count", 1)) if repeat else 1
+			for _i in range(copies):
+				if selected.size() < required:
+					selected.append(StringName(row.get("option_id", "")))
+	var replacement: StringName = &""
+	var ids: Array = choice.get("replacement_equipment_ids", [])
+	if bool(choice.get("requires_equipment_replacement", false)) and not ids.is_empty():
+		replacement = StringName(ids[0])
+	return submit_choice(seat, kind, selected, replacement, true)
 
 
 # Avanza todo lo que no requiere decisión humana: cierre de turno humano sin
@@ -250,12 +315,12 @@ static func restore(record: Variant) -> Dictionary:
 		var ok := false
 		var seat := StringName(String(command["seat"]))
 		if String(command["type"]) == CMD_SETUP:
-			ok = candidate.submit_setup_choice(seat, StringName(String(command["karmany_id"])))
+			ok = candidate.submit_setup_choice(seat, StringName(String(command["karmany_id"])), bool(command.get("auto", false)))
 		else:
 			var ids: Array[StringName] = []
 			for option_id in command["options"]:
 				ids.append(StringName(String(option_id)))
-			ok = candidate.submit_choice(seat, int(command["kind"]), ids, StringName(String(command["replacement"])))
+			ok = candidate.submit_choice(seat, int(command["kind"]), ids, StringName(String(command["replacement"])), bool(command.get("auto", false)))
 		if not ok:
 			return {"ok": false, "error": "El comando %d no se pudo rejugar: %s" % [index, candidate.last_error]}
 		index += 1
@@ -287,6 +352,10 @@ static func validate_record(record: Variant) -> String:
 	for command in list:
 		if not (command is Dictionary) or not (command.get("seat") is String):
 			return "Comando mal formado."
+		if command.has("auto") and not (command["auto"] is bool):
+			return "Marca de relevo mal formada."
+		if command.has("partial") and not (command["partial"] is bool):
+			return "Marca de aplicación parcial mal formada."
 		match String(command.get("type", "")):
 			CMD_SETUP:
 				if not (command.get("karmany_id") is String):
