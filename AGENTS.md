@@ -12,3 +12,4 @@
 - Trabajar en bloques cohesionados. Tras cada checkpoint completo y estable, crear un commit semántico y hacer push a la feature; revisar exactamente qué archivos se incluyen. Preservar y clasificar los `.uid` de Godot, sin borrarlos o incorporarlos a ciegas.
 - Ante una decisión real de producto/canon o una operación destructiva/arquitectónica irreversible, detener ese punto y pedir decisión; continuar las partes independientes. No introducir políticas de guardado no aprobadas.
 - Entregar evidencia, pruebas y siguiente alcance para validación. No integrar en `dev/karmany-core` sin la validación del propietario (**“prueba correcta”**) ni publicar en `main` automáticamente. Si el bloque exige detenerse, no implementar el siguiente.
+- Estado actual, entorno y siguiente bloque: leer `docs/handoff.md` al empezar; guías de Godot en `.claude/skills/`.
