@@ -1,0 +1,120 @@
+-- Tests M3.1: flujos de sala y abusos. Ejecutar con psql -v ON_ERROR_STOP=1.
+\set QUIET on
+create function public.t_assert(ok boolean, msg text) returns void language plpgsql as $$
+begin
+  if ok is not true then raise exception 'FALLO: %', msg; end if;
+end $$;
+create function public.t_expect_error(stmt text, msg text) returns void language plpgsql as $$
+begin
+  execute stmt;
+  raise exception 'FALLO (se esperaba error): %', msg;
+exception when others then
+  if sqlerrm like 'FALLO (se esperaba error)%' then raise; end if;
+end $$;
+grant execute on function public.t_assert(boolean, text), public.t_expect_error(text, text) to anon, authenticated, service_role;
+
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-00000000000a', 'alice@test', '{"username":"Alice"}'),
+  ('00000000-0000-0000-0000-00000000000b', 'bob@test', '{"username":"Bob"}'),
+  ('00000000-0000-0000-0000-00000000000c', 'carol@test', '{"username":"Carol"}'),
+  ('00000000-0000-0000-0000-00000000000d', 'dave@test', '{"username":"Da ve!"}'),
+  ('00000000-0000-0000-0000-00000000000e', 'eve@test', '{"username":"Alice"}');
+select t_assert((select count(*) from public.profiles) = 5, 'cada usuario tiene perfil');
+select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-00000000000d') = 'Dave', 'nombre saneado');
+select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-00000000000e') like 'Alice\_%', 'nombre repetido recibe sufijo');
+
+-- Alice crea una sala de 3 humanos.
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a"}', false) \gset
+select id as room, code as rcode from public.create_room(3, true) \gset
+select t_assert((select seat from public.room_members where room_id = :'room') = 'player_1', 'el anfitrión ocupa player_1');
+select t_expect_error('select public.create_room(2, true)', 'no puede tener dos salas activas');
+select t_expect_error('select public.create_room(5, true)', 'máximo 4 humanos');
+
+-- Bob y Carol se unen; Dave encuentra la sala llena.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
+select public.join_room(lower(:'rcode')) \gset
+select t_assert((select seat from public.room_members where room_id = :'room' and user_id = auth.uid()) = 'player_2', 'Bob recibe player_2');
+select t_assert((select count(*) from public.room_members where room_id = :'room') = 2, 'Bob ve a los miembros de su sala');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000c"}', false) \gset
+select public.join_room(:'rcode') \gset
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000d"}', false) \gset
+select t_expect_error(format('select public.join_room(%L)', :'rcode'), 'sala llena');
+select t_expect_error('select public.join_room(''ZZZZZZ'')', 'código inexistente');
+
+-- Eve (fuera de la sala) ve la sala pública pero no sus miembros.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000e"}', false) \gset
+select t_assert((select count(*) from public.rooms where id = :'room') = 1, 'sala pública visible');
+select t_assert((select count(*) from public.room_members where room_id = :'room') = 0, 'miembros ocultos a no miembros');
+select t_assert((select count(*) from public.list_open_rooms() where id = :'room' and members = 3) = 1, 'lista de salas abiertas');
+
+-- Escrituras directas bloqueadas.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
+select t_expect_error(format('update public.rooms set status = %L where id = %L', 'playing', :'room'), 'no se puede cambiar la sala directamente');
+select t_expect_error(format('insert into public.room_members (room_id, user_id, seat) values (%L, %L, %L)', :'room', '00000000-0000-0000-0000-00000000000e', 'player_4'), 'no se puede insertar miembros');
+select t_expect_error('select * from karmany_private.seat_secrets', 'códigos privados ilegibles');
+select t_expect_error('select * from karmany_private.app_config', 'configuración privada ilegible');
+select t_expect_error(format('select public.start_room(%L)', :'room'), 'solo el anfitrión inicia');
+select t_expect_error(format('select public.server_get_room(%L)', :'room'), 'función de servidor prohibida a clientes');
+
+-- Inicio: requiere que todos estén listos.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a"}', false) \gset
+select t_expect_error(format('select public.start_room(%L)', :'room'), 'no se inicia sin todos listos');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
+select public.set_ready(:'room', true) \gset
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000c"}', false) \gset
+select public.set_ready(:'room', true) \gset
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a"}', false) \gset
+select status as started_status, match_seed as seed from public.start_room(:'room') \gset
+select t_assert(:'started_status' = 'playing' and :'seed'::bigint > 0, 'sala en juego con seed positiva');
+
+-- Cada jugador obtiene solo su código.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
+select seat as bob_seat, code as bob_code from public.get_my_seat_ticket(:'room') \gset
+select t_assert(:'bob_seat' = 'player_2' and length(:'bob_code') = 6, 'Bob recibe su asiento y código');
+select t_assert((select count(*) from public.get_my_seat_ticket(:'room')) = 1, 'un único ticket por jugador');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000e"}', false) \gset
+select t_assert((select count(*) from public.get_my_seat_ticket(:'room')) = 0, 'no miembro sin ticket');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000d"}', false) \gset
+select t_expect_error(format('select public.join_room(%L)', :'rcode'), 'no se entra a una sala en juego');
+
+-- El servidor (service_role) carga la sala y registra el resultado.
+reset role;
+set role service_role;
+select t_assert(jsonb_array_length(public.server_get_room(:'room') -> 'seats') = 3, 'el servidor ve los 3 asientos');
+select t_assert((public.server_get_room(:'room') -> 'seats' -> 1 ->> 'code') = :'bob_code', 'el código del servidor coincide con el ticket');
+select public.server_finish_room(:'room', '[{"player_id":"player_2","rank":1}]'::jsonb) \gset
+reset role;
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
+select t_assert((select status from public.rooms where id = :'room') = 'finished', 'sala terminada');
+select t_assert((select count(*) from public.match_results where room_id = :'room') = 1, 'miembro ve el resultado');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000e"}', false) \gset
+select t_assert((select count(*) from public.match_results where room_id = :'room') = 0, 'no miembro no ve el resultado');
+
+-- Salir: un invitado sale; si sale el anfitrión, la sala se cierra.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000d"}', false) \gset
+select id as room2, code as rcode2 from public.create_room(2, false) \gset
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000e"}', false) \gset
+select t_assert((select count(*) from public.rooms where id = :'room2') = 0, 'sala privada invisible a no miembros');
+select public.join_room(:'rcode2') \gset
+select public.leave_room(:'room2') \gset
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000d"}', false) \gset
+select t_assert((select count(*) from public.room_members where room_id = :'room2') = 1, 'el invitado salió');
+select public.leave_room(:'room2') \gset
+select t_assert((select status from public.rooms where id = :'room2') = 'closed', 'sala cerrada al salir el anfitrión');
+
+-- Perfil: solo el propio nombre.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
+update public.profiles set username = 'Bobby' where id = auth.uid();
+update public.profiles set username = 'Hacker' where id = '00000000-0000-0000-0000-00000000000a';
+select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-00000000000a') = 'Alice', 'no se edita el perfil ajeno');
+select t_assert((select username from public.profiles where id = auth.uid()) = 'Bobby', 'se edita el propio');
+
+-- Anónimo: nada.
+reset role;
+set role anon;
+select t_expect_error('select public.create_room(2, true)', 'anónimo no crea salas');
+select t_expect_error('select * from public.rooms', 'anónimo no lee salas');
+reset role;
+\echo 'M3.1 SQL OK - salas, asientos, códigos privados, RLS y funciones de servidor verificados.'
