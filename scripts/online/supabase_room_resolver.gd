@@ -62,6 +62,11 @@ func save_record(room_id: String, record: Dictionary) -> void:
 
 
 func finish_room(room_id: String, ranking: Array) -> void:
+	# El registro deja de servir al terminar: se descarta el pendiente y se
+	# espera al que esté en vuelo, para que no llegue con la sala ya cerrada.
+	_latest_record.erase(room_id)
+	while bool(_saving.get(room_id, false)):
+		await get_tree().process_frame
 	var result: Dictionary
 	if server_secret.is_empty():
 		result = await client.call_rpc("server_finish_room", {"p_room": room_id, "p_ranking": ranking})

@@ -155,7 +155,7 @@ func _run() -> void:
 		guest_lobby._show(guest_lobby.lobby_view)
 		(guest_lobby.find_child("HistoryButton", true, false) as Button).pressed.emit()
 		await _until(func() -> bool: return not guest_lobby._busy)
-		if guest_lobby.history_view.visible and (guest_lobby.find_child("HistorySummary", true, false) as Label).text.contains("partidas 1"):
+		if guest_lobby.history_view.visible and guest_lobby.history_box.get_children().any(func(row: Node) -> bool: return row is Label and not row.is_queued_for_deletion() and (row as Label).text.contains("sala %s" % code)):
 			history_ok = true
 			break
 		await get_tree().create_timer(0.5).timeout
