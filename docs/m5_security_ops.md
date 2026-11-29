@@ -73,7 +73,7 @@ El servidor de partida no escribe en sus registros códigos de asiento, correos 
   - `peer_rejected` (`rate`, `bad_messages` o `server_full`)
 
   Se ven en Render → Logs.
-- **Salud** (`.github/workflows/health.yml`): cada 6 h comprueba que Supabase Auth responde y que el servidor acepta WebSocket (espera a que despierte). Si falla, GitHub avisa por correo. También se puede lanzar a mano desde Actions.
+- **Salud** (`.github/workflows/health.yml`): cada 6 h comprueba que Supabase Auth responde y que el servidor acepta WebSocket (espera a que despierte). Si falla, GitHub avisa por correo. También se puede lanzar a mano desde Actions. **GitHub solo ejecuta tareas programadas desde la rama principal (`main`)**: se activa al publicar en `main`. Sus dos comprobaciones se probaron a mano contra los servicios reales (Supabase Auth 200, servidor WebSocket 101).
 
 ### M5.6 Revisión de seguridad
 Revisión de toda la superficie en línea:
@@ -99,6 +99,7 @@ Avisos del panel de Supabase que quedan, revisados y aceptados:
 - `m3_lobby_test.sql` «se edita el propio perfil»: antes por `UPDATE` directo; ahora por `change_username`, que aplica el filtro. El perfil ajeno sigue sin poder editarse.
 
 ## Pruebas
+- Suite local: se ejecuta como el CI. `run_tests.sh` va en paralelo y sin las variables `KARMANY_LOCAL_*`; los tests en línea van aparte y en secuencia contra una pila recién creada (comparten puerto y base).
 - `m5_server_limits_test` (nuevo):
   - inundación de mensajes y basura cortadas;
   - sala rechazada en caché;
