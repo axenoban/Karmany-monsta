@@ -12,6 +12,7 @@ extends Node
 const ALICE: String = "00000000-0000-0000-0000-0000000000a1"
 const BOB: String = "00000000-0000-0000-0000-0000000000b2"
 const CAROL: String = "00000000-0000-0000-0000-0000000000c3"
+const DANA: String = "00000000-0000-0000-0000-0000000000d4"   # M5: cuenta que se borra
 const GAME_PORT: int = 18930
 const BotScript := preload("res://tests/m2_network_match_test.gd")
 
@@ -171,15 +172,19 @@ func _run() -> void:
 	# M4: historial por jugador, solo con sus propias partidas.
 	var history_a: Dictionary = await alice.get_match_history()
 	var history_c: Dictionary = await carol.get_match_history()
-	var row_a: Dictionary = (history_a.data as Array)[0] if history_a.ok and (history_a.data as Array).size() == 1 else {}
+	var row_a: Dictionary = {}
+	if history_a.ok:
+		for row in history_a.data:
+			if String(row.get("room_id", "")) == room_id:
+				row_a = row
 	_expect(String(row_a.get("room_id", "")) == room_id and String(row_a.get("seat", "")) == "player_1" and int(row_a.get("humans", 0)) == 2 and int(row_a.get("rank", 0)) >= 1, "El historial de Alice no muestra su partida: %s" % str(history_a))
 	if result_rows.size() == 1:
 		for ranked in result_rows[0].ranking:
 			if String(ranked.get("player_id", "")) == "player_1":
 				_expect(int(row_a.get("legacy_points", -1)) == int(ranked.legacy_points) and bool(row_a.get("won", false)) == (int(ranked.rank) == 1), "El historial de Alice no coincide con el resultado registrado.")
-	_expect(history_c.ok and (history_c.data as Array).is_empty(), "Carol ve partidas ajenas en su historial.")
+	_expect(history_c.ok and not (history_c.data as Array).any(func(r: Dictionary) -> bool: return String(r.get("room_id", "")) == room_id), "Carol ve partidas ajenas en su historial.")
 	var summary := KarmanyOnlineBackend.summarize_history(history_a.data if history_a.ok else [])
-	_expect(int(summary.games) == 1, "El resumen del historial no cuenta la partida.")
+	_expect(int(summary.games) == (history_a.data as Array).size() and int(summary.games) >= 1, "El resumen del historial no cuenta las partidas.")
 	# M5: código falso, nombres, reportes y borrado de cuenta.
 	var fake: Dictionary = await carol.join_room("ZZZZZZ")
 	_expect(not fake.ok and String(fake.error).contains("No existe"), "Un código inexistente no dio el error esperado (%s)." % fake.error)
@@ -190,8 +195,11 @@ func _run() -> void:
 	_expect((await bob.change_username("Bob")).ok, "Bob no pudo recuperar su nombre.")
 	_expect((await alice.report_player(BOB, room_id, "Prueba de reporte")).ok, "Alice no pudo reportar a Bob.")
 	_expect(not (await carol.report_player(BOB, room_id, "Sin sala común")).ok, "Carol reportó a alguien de una sala ajena.")
-	var deleted: Dictionary = await carol.delete_account()
-	_expect(deleted.ok and not carol.is_signed_in(), "Carol no pudo borrar su cuenta: %s" % deleted.error)
+	var dana := _backend(DANA)
+	var deleted: Dictionary = await dana.delete_account()
+	_expect(deleted.ok and not dana.is_signed_in(), "Dana no pudo borrar su cuenta: %s" % deleted.error)
+	var gone: Dictionary = await alice.client.select("profiles?select=id&id=eq.%s" % DANA)
+	_expect(gone.ok and (gone.data as Array).is_empty(), "El perfil de Dana sigue existiendo.")
 	print("M3 E2E | sala %s | comandos=%d | reinicio sin disco recuperado desde la base=%s | resultado guardado=%s" % [code, finished_authority.commands.size() if finished_authority != null else 0, str(restarted), str(result_rows.size() == 1)])
 	for bot in bots:
 		bot.client.disconnect_from_server()

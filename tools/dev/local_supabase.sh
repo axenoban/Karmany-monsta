@@ -40,7 +40,8 @@ values (encode(extensions.digest('$SERVER_SECRET', 'sha256'), 'hex'));
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-0000000000a1', 'alice@local', '{"username":"Alice"}'),
   ('00000000-0000-0000-0000-0000000000b2', 'bob@local', '{"username":"Bob"}'),
-  ('00000000-0000-0000-0000-0000000000c3', 'carol@local', '{"username":"Carol"}');
+  ('00000000-0000-0000-0000-0000000000c3', 'carol@local', '{"username":"Carol"}'),
+  ('00000000-0000-0000-0000-0000000000d4', 'dana@local', '{"username":"Dana"}');
 notify pgrst, 'reload schema';
 SQL
 SOCK=$(echo "$CONN" | sed -n 's/.*host=\([^ ]*\).*/\1/p')
