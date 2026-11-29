@@ -5,6 +5,8 @@ extends RefCounted
 signal setup_state_changed(state_value: int)
 signal starting_candidate_selected(candidate_index: int)
 signal human_setup_confirmed()
+# M1.2: un asiento humano confirmo su Karmany; puede quedar otro pendiente.
+signal seat_setup_confirmed(player_id: StringName)
 signal playing_started()
 
 
@@ -29,9 +31,18 @@ var selected_candidate_index: int = -1
 var confirmed: bool = false
 var last_error: String = ""
 
+# M1.2: los humanos eligen en orden de asiento y en privado. El reparto es
+# secuencial (la eleccion de un asiento cambia lo que recibe el siguiente),
+# por eso cada asiento ve sus 3 candidatos solo cuando le toca.
+var human_seat_ids: Array[StringName] = []
+var pending_player_id: StringName = &""
+var confirmed_choice_by_player: Dictionary = {}
+
 var _preview_plan: KarmanyStartingKarmanySetupPlan = null
 var _human_candidates: Array[KarmanyData] = []
 var _human_trainer: KarmanyTrainerData = null
+var _trainers: Array[KarmanyTrainerData] = []
+var _starting_karmanys: Array[KarmanyData] = []
 
 
 func configure(p_runtime: KarmanyMultiAiAlphaRuntime) -> bool:
@@ -40,8 +51,11 @@ func configure(p_runtime: KarmanyMultiAiAlphaRuntime) -> bool:
 		return _fail("Runtime no configurado para setup humano F41.")
 	if p_runtime.local_session == null or p_runtime.local_session.get_player_count() != EXPECTED_PLAYER_COUNT:
 		return _fail("F41 requiere exactamente 4 participantes.")
-	if p_runtime.human_player_id != HUMAN_PLAYER_ID:
-		return _fail("F41 Alpha requiere P1 como jugador humano.")
+	if p_runtime.ai_match_controller == null:
+		return _fail("Runtime sin controlador de asientos.")
+	var humans: Array[StringName] = p_runtime.ai_match_controller.get_human_player_ids()
+	if humans.is_empty() or not humans.has(p_runtime.human_player_id):
+		return _fail("El setup requiere al menos un asiento humano, incluido el principal.")
 	if p_runtime.board_state == null or p_runtime.board_state.get_cell_count() != 41:
 		return _fail("F41 requiere el MAP41 canonico.")
 
@@ -63,37 +77,20 @@ func configure(p_runtime: KarmanyMultiAiAlphaRuntime) -> bool:
 	if starting_karmanys.size() != EXPECTED_STARTING_KARMANYS:
 		return _fail("F41 no encontro los 8 Karmany iniciales canonicos.")
 
-	var preview_rng := RandomNumberGenerator.new()
-	preview_rng.seed = _derive_seed(p_runtime.match_seed, SETUP_SEED_SALT)
-	var plan := KarmanyStartingKarmanySetupPlan.new()
-	if not plan.build(
-		p_runtime.local_session.players,
-		trainers,
-		starting_karmanys,
-		preview_rng,
-		{},
-		p_runtime.human_player_id
-	):
-		return _fail(plan.last_error)
-	if plan.pending_player_id != p_runtime.human_player_id:
-		return _fail("El plan F41 no quedo detenido ante la decision privada de P1.")
-
-	var candidates: Array[KarmanyData] = plan.get_offered(p_runtime.human_player_id)
-	if candidates.size() != 3 or not _are_unique_valid_starting_karmanys(candidates):
-		return _fail("P1 debe recibir exactamente 3 Karmany iniciales validos y unicos.")
-	var trainer: KarmanyTrainerData = plan.get_trainer(p_runtime.human_player_id)
-	if trainer == null:
-		return _fail("P1 no recibio Entrenador determinado por seed.")
+	runtime = p_runtime
+	_trainers = trainers
+	_starting_karmanys = starting_karmanys
+	human_seat_ids = humans
+	confirmed_choice_by_player.clear()
+	if not _prepare_seat(humans[0]):
+		runtime = null
+		return false
 
 	# Autoridad logica: durante SETUP no existe presupuesto de acciones activo.
 	# El TurnManager se reiniciara en Ronda 1 solamente al comenzar PLAYING.
 	if not manager.stop_match():
 		return _fail("No se pudo pausar el presupuesto de turnos durante SETUP F41.")
 
-	runtime = p_runtime
-	_preview_plan = plan
-	_human_candidates = candidates
-	_human_trainer = trainer
 	full_session = null
 	selected_candidate_index = -1
 	confirmed = false
@@ -127,6 +124,20 @@ func confirm_starting_candidate() -> bool:
 	if selected == null or not selected.is_starting_karmany:
 		return _fail("La opcion seleccionada dejo de ser un Karmany inicial valido.")
 
+	confirmed_choice_by_player[pending_player_id] = selected.karmany_id
+	var confirmed_seat: StringName = pending_player_id
+	var next_seat: StringName = _next_human_seat(pending_player_id)
+	if next_seat != &"":
+		# Queda otro humano: se le revelan sus 3 opciones, que ya reflejan las
+		# elecciones anteriores. No se materializa la partida todavia.
+		if not _prepare_seat(next_seat):
+			confirmed_choice_by_player.erase(confirmed_seat)
+			return false
+		selected_candidate_index = -1
+		seat_setup_confirmed.emit(confirmed_seat)
+		setup_state_changed.emit(setup_state)
+		return true
+
 	var manager := runtime.local_session.turn_manager
 	if manager == null or manager.is_running:
 		return _fail("TurnManager debe permanecer detenido mientras P1 confirma setup.")
@@ -134,22 +145,22 @@ func confirm_starting_candidate() -> bool:
 		return _fail("No se pudo preparar Ronda 1 para aplicar el setup completo.")
 
 	var session := KarmanyFullMatchSession.new()
-	session.forced_starting_choice_by_player = {
-		runtime.human_player_id: selected.karmany_id
-	}
+	session.forced_starting_choice_by_player = confirmed_choice_by_player.duplicate()
 	if not session.configure(runtime):
 		manager.stop_match()
+		confirmed_choice_by_player.erase(confirmed_seat)
 		return _fail("Setup completo rechazo la eleccion humana: %s" % session.last_error)
 
-	var human_player := runtime.local_session.get_player_by_id(runtime.human_player_id)
-	var active := human_player.get_active_karmany() if human_player != null else null
-	if (
-		active == null
-		or active.karmany_data == null
-		or active.karmany_data.karmany_id != selected.karmany_id
-	):
-		manager.stop_match()
-		return _fail("La eleccion confirmada no se convirtio en Karmany activo de P1.")
+	for seat_id in human_seat_ids:
+		var human_player := runtime.local_session.get_player_by_id(seat_id)
+		var active := human_player.get_active_karmany() if human_player != null else null
+		if (
+			active == null
+			or active.karmany_data == null
+			or active.karmany_data.karmany_id != StringName(confirmed_choice_by_player.get(seat_id, &""))
+		):
+			manager.stop_match()
+			return _fail("La eleccion confirmada no se convirtio en Karmany activo de %s." % String(seat_id))
 
 	# F38 deja TurnManager listo en R1. F41 vuelve a cerrarlo hasta que el
 	# jugador pulse INICIAR PARTIDA; asi SETUP no puede gastar acciones ni
@@ -160,6 +171,7 @@ func confirm_starting_candidate() -> bool:
 	full_session = session
 	confirmed = true
 	setup_state = SetupState.READY_TO_PLAY
+	seat_setup_confirmed.emit(confirmed_seat)
 	human_setup_confirmed.emit()
 	setup_state_changed.emit(setup_state)
 	return true
@@ -181,7 +193,7 @@ func start_playing() -> bool:
 	if (
 		manager.current_round != 1
 		or manager.get_active_player() == null
-		or manager.get_active_player().player_id != runtime.human_player_id
+		or manager.get_active_player() != runtime.local_session.players[0]
 		or manager.actions_remaining != KarmanyTurnManager.ACTIONS_PER_TURN
 	):
 		manager.stop_match()
@@ -220,19 +232,19 @@ func get_full_session() -> KarmanyFullMatchSession:
 func get_human_starting_candidates(
 	viewer_player_id: StringName
 ) -> Array[KarmanyData]:
-	if runtime == null or viewer_player_id != runtime.human_player_id:
+	if not _can_view_own_setup(viewer_player_id):
 		return []
 	var result: Array[KarmanyData] = []
-	for candidate in _human_candidates:
+	for candidate in _preview_plan.get_offered(viewer_player_id):
 		if candidate != null:
 			result.append(candidate)
 	return result
 
 
 func get_human_trainer(viewer_player_id: StringName) -> KarmanyTrainerData:
-	if runtime == null or viewer_player_id != runtime.human_player_id:
+	if not _can_view_own_setup(viewer_player_id):
 		return null
-	return _human_trainer
+	return _preview_plan.get_trainer(viewer_player_id)
 
 
 func get_private_mission_for_viewer(
@@ -253,7 +265,7 @@ func get_private_resonance_hand_for_viewer(
 	var result: Array[KarmanyResonanceData] = []
 	if not confirmed or runtime == null:
 		return result
-	if viewer_player_id != target_player_id or viewer_player_id != runtime.human_player_id:
+	if viewer_player_id != target_player_id or not human_seat_ids.has(viewer_player_id):
 		return result
 	var player := runtime.local_session.get_player_by_id(target_player_id)
 	if player == null:
@@ -294,24 +306,86 @@ func get_public_setup_snapshot() -> Dictionary:
 
 
 func get_human_private_snapshot(viewer_player_id: StringName) -> Dictionary:
-	if runtime == null or viewer_player_id != runtime.human_player_id:
+	if not _can_view_own_setup(viewer_player_id):
 		return {}
 	var candidate_ids: PackedStringArray = PackedStringArray()
-	for candidate in _human_candidates:
-		if candidate != null:
-			candidate_ids.append(String(candidate.karmany_id))
+	for candidate in get_human_starting_candidates(viewer_player_id):
+		candidate_ids.append(String(candidate.karmany_id))
+	var trainer := get_human_trainer(viewer_player_id)
 	var mission := get_private_mission_for_viewer(viewer_player_id, viewer_player_id)
 	var resonance_ids: PackedStringArray = PackedStringArray()
 	for card in get_private_resonance_hand_for_viewer(viewer_player_id, viewer_player_id):
 		resonance_ids.append(String(card.resonance_id))
 	return {
 		"candidate_ids": candidate_ids,
-		"selected_index": selected_candidate_index,
-		"confirmed": confirmed,
-		"trainer_id": String(_human_trainer.trainer_id) if _human_trainer != null else "",
+		"selected_index": selected_candidate_index if viewer_player_id == pending_player_id else -1,
+		"confirmed": confirmed_choice_by_player.has(viewer_player_id),
+		"trainer_id": String(trainer.trainer_id) if trainer != null else "",
 		"mission_id": String(mission.mission_id) if mission != null else "",
 		"resonance_ids": resonance_ids
 	}
+
+
+func get_pending_setup_player_id() -> StringName:
+	return pending_player_id if setup_state == SetupState.AWAITING_STARTING_KARMANY else &""
+
+
+func select_starting_candidate_for(player_id: StringName, candidate_index: int) -> bool:
+	if player_id != get_pending_setup_player_id():
+		return false
+	return select_starting_candidate(candidate_index)
+
+
+func confirm_starting_candidate_for(player_id: StringName) -> bool:
+	if player_id != get_pending_setup_player_id():
+		return false
+	return confirm_starting_candidate()
+
+
+# Cada humano ve su Entrenador y sus 3 candidatos cuando le toca elegir o
+# despues de confirmar; nunca los de otro asiento ni antes de su turno.
+func _can_view_own_setup(viewer_player_id: StringName) -> bool:
+	if runtime == null or _preview_plan == null or not human_seat_ids.has(viewer_player_id):
+		return false
+	return viewer_player_id == pending_player_id or confirmed_choice_by_player.has(viewer_player_id)
+
+
+func _next_human_seat(after_player_id: StringName) -> StringName:
+	var index: int = human_seat_ids.find(after_player_id)
+	if index < 0 or index + 1 >= human_seat_ids.size():
+		return &""
+	return human_seat_ids[index + 1]
+
+
+func _prepare_seat(seat_id: StringName) -> bool:
+	# Se recalcula desde la misma seed que usa FullMatchSession (sal 380011):
+	# las elecciones confirmadas se fuerzan y la IA de los asientos previos
+	# consume el RNG exactamente igual que en la materializacion final.
+	var preview_rng := RandomNumberGenerator.new()
+	preview_rng.seed = _derive_seed(runtime.match_seed, SETUP_SEED_SALT)
+	var plan := KarmanyStartingKarmanySetupPlan.new()
+	if not plan.build(
+		runtime.local_session.players,
+		_trainers,
+		_starting_karmanys,
+		preview_rng,
+		confirmed_choice_by_player,
+		seat_id
+	):
+		return _fail(plan.last_error)
+	if plan.pending_player_id != seat_id:
+		return _fail("El plan de setup no quedo detenido ante la decision privada de %s." % String(seat_id))
+	var candidates: Array[KarmanyData] = plan.get_offered(seat_id)
+	if candidates.size() != 3 or not _are_unique_valid_starting_karmanys(candidates):
+		return _fail("%s debe recibir exactamente 3 Karmany iniciales validos y unicos." % String(seat_id))
+	var trainer: KarmanyTrainerData = plan.get_trainer(seat_id)
+	if trainer == null:
+		return _fail("%s no recibio Entrenador determinado por seed." % String(seat_id))
+	_preview_plan = plan
+	_human_candidates = candidates
+	_human_trainer = trainer
+	pending_player_id = seat_id
+	return true
 
 
 func get_trainer_setup_automation_note(trainer: KarmanyTrainerData) -> String:
