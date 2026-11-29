@@ -2,7 +2,10 @@ class_name KarmanyPhase46AlphaHudController
 extends Node3D
 
 
-@onready var phase_38: KarmanyPhase38FullMatchBridge = $Phase38FullMatchPrototype
+# Escena F46 de prototipo: el puente es el hijo Phase38FullMatchPrototype.
+# Game Shell (M0): el puente F41 ya existe y se inyecta con attach_to_bridge()
+# antes de add_child(), sin duplicar la partida ni la escena F38.
+var phase_38: KarmanyPhase38FullMatchBridge = null
 
 var hud_bridge: KarmanyPhase46AlphaHudBridge = KarmanyPhase46AlphaHudBridge.new()
 var choice_router: KarmanyPhase46ChoiceRouter = KarmanyPhase46ChoiceRouter.new()
@@ -27,7 +30,13 @@ var _last_choice_signature: String = ""
 var _refresh_accumulator: float = 0.0
 
 
+func attach_to_bridge(bridge: KarmanyPhase38FullMatchBridge) -> void:
+	phase_38 = bridge
+
+
 func _ready() -> void:
+	if phase_38 == null:
+		phase_38 = get_node_or_null("Phase38FullMatchPrototype") as KarmanyPhase38FullMatchBridge
 	if phase_38 == null or phase_38.full_session == null:
 		push_error("FASE 46 ERROR: F38/full_session no esta disponible.")
 		return

@@ -19,6 +19,9 @@ enum AppState {
 const PHASE_41_SCENE: PackedScene = preload(
 	"res://scenes/ui/phase_41_human_setup_prototype.tscn"
 )
+const SHELL_MATCH_HUD_SCENE: PackedScene = preload(
+	"res://scenes/app/shell_match_hud.tscn"
+)
 const DEFAULT_AUTOMATION_WATCHDOG: int = 96
 
 
@@ -34,6 +37,7 @@ var last_error: String = ""
 var active_match_root: KarmanyPhase41HumanSetupBridge = null
 var active_human_setup: KarmanyHumanSetupFlow = null
 var active_full_session: KarmanyFullMatchSession = null
+var active_match_hud: KarmanyPhase46AlphaHudController = null
 
 var menu_overlay: Control = null
 var result_overlay: Control = null
@@ -201,6 +205,31 @@ func _on_human_setup_confirmed() -> void:
 func _on_playing_started() -> void:
 	_bind_full_session()
 	_set_app_state(AppState.PLAYING)
+	# F41 termina de mostrar sus controles Alpha despues de emitir la senal;
+	# el HUD F46 se monta al cierre del frame para ocultarlos de forma estable.
+	call_deferred("_mount_match_hud")
+
+
+func _mount_match_hud() -> void:
+	if app_state != AppState.PLAYING or active_match_root == null:
+		return
+	if not is_instance_valid(active_match_root) or active_match_hud != null:
+		return
+	if active_match_root.full_session == null:
+		_fail("PLAYING sin FullMatchSession para montar el HUD F46.")
+		return
+	var hud := SHELL_MATCH_HUD_SCENE.instantiate() as KarmanyPhase46AlphaHudController
+	if hud == null:
+		_fail("No se pudo instanciar el HUD F46 del Game Shell.")
+		return
+	hud.attach_to_bridge(active_match_root)
+	# Hijo de la raiz de partida: comparte su teardown y su process_mode.
+	active_match_root.add_child(hud)
+	active_match_hud = hud
+
+
+func get_active_match_hud() -> KarmanyPhase46AlphaHudController:
+	return active_match_hud
 
 
 func _on_match_result_ready(result: Dictionary) -> void:
@@ -238,6 +267,7 @@ func _destroy_active_match() -> void:
 		match_destroyed.emit()
 
 	active_match_root = null
+	active_match_hud = null
 	active_human_setup = null
 	active_full_session = null
 	if match_host != null:
