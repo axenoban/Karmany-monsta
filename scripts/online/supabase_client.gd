@@ -46,6 +46,48 @@ func sign_in(email: String, password: String) -> Dictionary:
 	return result
 
 
+# M4: inicio de sesión con un proveedor externo (Google) por OAuth con PKCE.
+# El verificador se guarda en user:// porque en web la página se recarga al
+# volver de Google; el código de retorno solo sirve junto a ese verificador.
+const PKCE_PATH: String = "user://karmany_pkce.json"
+
+
+func build_oauth_url(provider: String, redirect_to: String) -> String:
+	var verifier := _b64url(Crypto.new().generate_random_bytes(32))
+	var file := FileAccess.open(PKCE_PATH, FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify({"verifier": verifier}))
+		file.close()
+	return "%s/auth/v1/authorize?provider=%s&redirect_to=%s&code_challenge=%s&code_challenge_method=s256" % [
+		base_url, provider.uri_encode(), redirect_to.uri_encode(), pkce_challenge(verifier)]
+
+
+static func pkce_challenge(verifier: String) -> String:
+	var hashing := HashingContext.new()
+	hashing.start(HashingContext.HASH_SHA256)
+	hashing.update(verifier.to_utf8_buffer())
+	return _b64url(hashing.finish())
+
+
+func exchange_oauth_code(auth_code: String) -> Dictionary:
+	var verifier := ""
+	if FileAccess.file_exists(PKCE_PATH):
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(PKCE_PATH)) == OK and json.data is Dictionary:
+			verifier = String(json.data.get("verifier", ""))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(PKCE_PATH))
+	if verifier.is_empty() or auth_code.is_empty():
+		return {"ok": false, "status": 0, "data": null, "error": "El inicio de sesión con Google caducó; inténtalo de nuevo."}
+	var result := await _request(HTTPClient.METHOD_POST, "/auth/v1/token?grant_type=pkce", {"auth_code": auth_code, "code_verifier": verifier}, false)
+	if result.ok:
+		_take_session(result.data)
+	return result
+
+
+static func _b64url(bytes: PackedByteArray) -> String:
+	return Marshalls.raw_to_base64(bytes).replace("+", "-").replace("/", "_").replace("=", "")
+
+
 func refresh_session() -> Dictionary:
 	if refresh_token.is_empty():
 		return {"ok": false, "status": 0, "data": null, "error": "No hay sesión guardada."}

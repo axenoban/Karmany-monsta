@@ -31,7 +31,34 @@ func resolve_room(room_id: String) -> Dictionary:
 	var data: Dictionary = result.data
 	if String(data.get("status", "")) != "playing":
 		return {"ok": false, "error": "La sala no está en juego."}
-	return {"ok": true, "seed": int(data.get("seed", 0)), "seats": data.get("seats", [])}
+	var config := {"ok": true, "seed": int(data.get("seed", 0)), "seats": data.get("seats", [])}
+	if data.get("record") is Dictionary:
+		config["record"] = data["record"]
+	return config
+
+
+# M4: el registro de la partida se guarda en la base tras cada jugada, porque
+# el plan gratuito del alojamiento no conserva disco. Una sola escritura en
+# curso por sala: si llega otra jugada, se envía después la más reciente, así
+# una respuesta lenta nunca pisa un registro más nuevo.
+var _latest_record: Dictionary = {}
+var _saving: Dictionary = {}
+
+
+func save_record(room_id: String, record: Dictionary) -> void:
+	if server_secret.is_empty():
+		return
+	_latest_record[room_id] = record
+	if bool(_saving.get(room_id, false)):
+		return
+	_saving[room_id] = true
+	while _latest_record.has(room_id):
+		var payload: Dictionary = _latest_record[room_id]
+		_latest_record.erase(room_id)
+		var result: Dictionary = await client.call_rpc("server_save_record_with_secret", {"p_room": room_id, "p_record": payload, "p_secret": server_secret})
+		if not bool(result.ok):
+			push_error("SERVIDOR: no se pudo guardar el registro de %s: %s" % [room_id, result.error])
+	_saving.erase(room_id)
 
 
 func finish_room(room_id: String, ranking: Array) -> void:

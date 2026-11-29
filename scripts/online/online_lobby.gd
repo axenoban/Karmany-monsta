@@ -18,6 +18,9 @@ var current_members: Array = []
 var auth_view: VBoxContainer = null
 var lobby_view: VBoxContainer = null
 var room_view: VBoxContainer = null
+var history_view: VBoxContainer = null
+var history_summary: Label = null
+var history_box: VBoxContainer = null
 var status_label: Label = null
 var email_edit: LineEdit = null
 var password_edit: LineEdit = null
@@ -53,6 +56,13 @@ func start(p_backend: KarmanyOnlineBackend) -> void:
 		await _enter_lobby()
 		return
 	_show(auth_view)
+	var oauth: Dictionary = await backend.complete_web_oauth()
+	if oauth.ok:
+		await _enter_lobby()
+		return
+	if not String(oauth.error).is_empty():
+		_set_status(oauth.error)
+		return
 	_set_status("Comprobando sesión guardada…")
 	var restored: Dictionary = await backend.restore_session()
 	if restored.ok:
@@ -96,6 +106,7 @@ func _build() -> void:
 	auth_view.add_child(auth_row)
 	_button(auth_row, "ENTRAR", _on_sign_in).name = "SignInButton"
 	_button(auth_row, "CREAR CUENTA", _on_sign_up).name = "SignUpButton"
+	_button(auth_view, "ENTRAR CON GOOGLE", _on_sign_in_google).name = "GoogleButton"
 
 	lobby_view = _view(box)
 	hello_label = _label("")
@@ -126,7 +137,26 @@ func _build() -> void:
 	code_edit.placeholder_text = "Código de sala"
 	code_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_button(join_row, "UNIRSE CON CÓDIGO", func() -> void: _join(code_edit.text)).name = "JoinCodeButton"
-	_button(lobby_view, "CERRAR SESIÓN", _on_sign_out)
+	var account_row := HBoxContainer.new()
+	lobby_view.add_child(account_row)
+	_button(account_row, "MIS PARTIDAS", _on_show_history).name = "HistoryButton"
+	_button(account_row, "CERRAR SESIÓN", _on_sign_out)
+
+	# M4: historial y perfil del jugador.
+	history_view = _view(box)
+	var history_title := _label("Mis partidas")
+	history_title.add_theme_font_size_override("font_size", 20)
+	history_view.add_child(history_title)
+	history_summary = _label("")
+	history_summary.name = "HistorySummary"
+	history_view.add_child(history_summary)
+	var history_scroll := ScrollContainer.new()
+	history_scroll.custom_minimum_size = Vector2(0, 260)
+	history_view.add_child(history_scroll)
+	history_box = VBoxContainer.new()
+	history_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	history_scroll.add_child(history_box)
+	_button(history_view, "VOLVER AL LOBBY", _on_hide_history)
 
 	room_view = _view(box)
 	room_title = _label("")
@@ -163,6 +193,17 @@ func _on_sign_in() -> void:
 		_set_status(result.error)
 
 
+func _on_sign_in_google() -> void:
+	if not _begin("Abriendo Google… (completa el acceso en el navegador)"):
+		return
+	var result: Dictionary = await backend.sign_in_with_google()
+	_end()
+	if not result.ok:
+		_set_status(result.error)
+	elif not bool((result.data as Dictionary).get("redirecting", false)):
+		await _enter_lobby()
+
+
 func _on_sign_up() -> void:
 	if not _begin("Creando cuenta…"):
 		return
@@ -174,6 +215,38 @@ func _on_sign_up() -> void:
 		_set_status("Cuenta creada. Revisa tu correo para confirmarla y luego entra.")
 	else:
 		await _enter_lobby()
+
+
+func _on_show_history() -> void:
+	if not _begin("Cargando historial…"):
+		return
+	var result: Dictionary = await backend.get_match_history()
+	_end()
+	if not result.ok:
+		_set_status(result.error)
+		return
+	show_history(result.data)
+	_set_status("")
+
+
+func show_history(rows: Array) -> void:
+	_poll.stop()
+	for child in history_box.get_children():
+		child.queue_free()
+	var summary := KarmanyOnlineBackend.summarize_history(rows)
+	history_summary.text = "%s · partidas %d · victorias %d · media de PL %.1f" % [backend.username if backend != null else "", int(summary.games), int(summary.wins), float(summary.average_points)]
+	if rows.is_empty():
+		history_box.add_child(_label("Aún no has terminado ninguna partida en línea."))
+	for row in rows:
+		var when := String(row.get("finished_at", "")).substr(0, 16).replace("T", " ")
+		history_box.add_child(_label("%s · sala %s · puesto %d de %d humanos · %d PL%s" % [when, String(row.get("code", "")), int(row.get("rank", 0)), int(row.get("humans", 0)), int(row.get("legacy_points", 0)), " · VICTORIA" if bool(row.get("won", false)) else ""]))
+	_show(history_view)
+
+
+func _on_hide_history() -> void:
+	_show(lobby_view)
+	await refresh_rooms()
+	_poll.start()
 
 
 func _on_sign_out() -> void:
@@ -345,7 +418,7 @@ func _on_poll() -> void:
 # --- UI ---------------------------------------------------------------------
 
 func _show(view: Control) -> void:
-	for v in [auth_view, lobby_view, room_view]:
+	for v in [auth_view, lobby_view, room_view, history_view]:
 		v.visible = v == view
 
 

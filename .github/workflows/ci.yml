@@ -220,7 +220,7 @@ jobs:
           retention-days: 14
 
       - name: Publicar binario del servidor (release server-latest)
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/dev/karmany-core' || startsWith(github.ref, 'refs/heads/feature/m3'))
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/dev/karmany-core' || startsWith(github.ref, 'refs/heads/feature/m3') || startsWith(github.ref, 'refs/heads/feature/m4'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

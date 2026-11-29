@@ -285,6 +285,7 @@ func _build_room_from_config(config: Dictionary) -> Dictionary:
 		return {"ok": false, "error": "Configuración de sala no válida."}
 	var codes: Dictionary = {}
 	var ordered: Array[StringName] = []
+	var record_value: Variant = config.get("record", null)
 	for row in seats_raw:
 		if not (row is Dictionary) or not KarmanyNetProtocol.SEAT_IDS.has(String(row.get("seat", ""))) or String(row.get("code", "")).is_empty():
 			return {"ok": false, "error": "Asiento de sala no válido."}
@@ -292,6 +293,19 @@ func _build_room_from_config(config: Dictionary) -> Dictionary:
 		codes[seat] = String(row["code"])
 		ordered.append(seat)
 	ordered.sort()
+	if record_value is Dictionary:
+		# M4: la sala ya tenía partida en curso (p. ej. el servidor se reinició
+		# sin disco): se reconstruye rejugando el registro guardado en la base.
+		var restored := KarmanyMatchAuthority.restore(record_value)
+		if not bool(restored.get("ok", false)):
+			return {"ok": false, "error": "No se pudo reconstruir la partida: %s" % restored.get("error", "")}
+		var restored_authority: KarmanyMatchAuthority = restored.authority
+		var restored_seats: Array[StringName] = [restored_authority.primary_seat]
+		restored_seats.append_array(restored_authority.extra_human_seats)
+		restored_seats.sort()
+		if restored_authority.match_seed != seed_value or restored_seats != ordered:
+			return {"ok": false, "error": "El registro guardado no corresponde a la sala."}
+		return {"ok": true, "authority": restored_authority, "codes": codes}
 	var extra: Array[StringName] = ordered.slice(1)
 	var new_authority := KarmanyMatchAuthority.new()
 	if not new_authority.create(seed_value, ordered[0], extra):
@@ -320,6 +334,8 @@ func _after_room_change(room_id: String) -> void:
 	var room_authority: KarmanyMatchAuthority = room.authority
 	room.version = int(room.version) + 1
 	_save_room(room_id)
+	if resolver != null and room_id != LAN_ROOM and resolver.has_method("save_record") and not room_authority.is_finished():
+		resolver.save_record(room_id, room_authority.to_record())
 	_push_room(room_id)
 	match_changed.emit(int(room.version))
 	if room_authority.is_finished() and not bool(room.finished_reported):

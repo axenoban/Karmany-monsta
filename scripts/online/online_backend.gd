@@ -60,6 +60,86 @@ func restore_session() -> Dictionary:
 	return await _load_profile()
 
 
+# M4: Google. En web se redirige la página y, al volver con ?code=, se
+# completa con complete_web_oauth(). En escritorio se abre el navegador y el
+# juego recibe el retorno en un puerto local (debe estar permitido como URL
+# de redirección en Supabase: http://127.0.0.1:48765/callback).
+const DESKTOP_OAUTH_PORT: int = 48765
+const DESKTOP_OAUTH_WAIT_S: float = 180.0
+
+
+func sign_in_with_google() -> Dictionary:
+	if OS.has_feature("web"):
+		var page := String(JavaScriptBridge.eval("window.location.origin + window.location.pathname", true))
+		var url := client.build_oauth_url("google", page)
+		JavaScriptBridge.eval("window.location.assign(%s)" % JSON.stringify(url), true)
+		return {"ok": true, "data": {"redirecting": true}, "error": ""}
+	var listener := TCPServer.new()
+	if listener.listen(DESKTOP_OAUTH_PORT, "127.0.0.1") != OK:
+		return _bad("No se pudo abrir el puerto local %d para el retorno de Google." % DESKTOP_OAUTH_PORT)
+	OS.shell_open(client.build_oauth_url("google", "http://127.0.0.1:%d/callback" % DESKTOP_OAUTH_PORT))
+	var auth_code := await _wait_oauth_callback(listener)
+	listener.stop()
+	if auth_code.is_empty():
+		return _bad("No llegó la respuesta de Google (tiempo agotado o cancelado).")
+	return await _finish_oauth(auth_code)
+
+
+# Web: si la página volvió de Google con ?code=, termina el inicio de sesión
+# y limpia la dirección. Devuelve ok=false con error vacío si no hay código.
+func complete_web_oauth() -> Dictionary:
+	if not OS.has_feature("web"):
+		return _bad("")
+	var auth_code := String(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('code') || ''", true))
+	if auth_code.is_empty():
+		return _bad("")
+	JavaScriptBridge.eval("history.replaceState(null, '', window.location.pathname)", true)
+	return await _finish_oauth(auth_code)
+
+
+static func parse_oauth_request(request_text: String) -> String:
+	var first_line := request_text.get_slice("\r\n", 0)
+	var target := first_line.get_slice(" ", 1)
+	if not target.begins_with("/callback?"):
+		return ""
+	for pair in target.substr(target.find("?") + 1).split("&"):
+		if pair.begins_with("code="):
+			return pair.substr(5).uri_decode()
+	return ""
+
+
+func _wait_oauth_callback(listener: TCPServer) -> String:
+	var deadline := Time.get_ticks_msec() + int(DESKTOP_OAUTH_WAIT_S * 1000.0)
+	while Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+		if not listener.is_connection_available():
+			continue
+		var peer := listener.take_connection()
+		var text := ""
+		var read_until := Time.get_ticks_msec() + 3000
+		while Time.get_ticks_msec() < read_until and not text.contains("\r\n\r\n"):
+			peer.poll()
+			var available := peer.get_available_bytes()
+			if available > 0:
+				text += peer.get_utf8_string(available)
+			else:
+				await get_tree().process_frame
+		var auth_code := parse_oauth_request(text)
+		var body := "<html><body style='font-family:sans-serif'><h2>%s</h2></body></html>" % ("Listo: ya puedes volver a Karmany Monsta." if not auth_code.is_empty() else "No se recibió el código de Google.")
+		peer.put_data(("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nConnection: close\r\nContent-Length: %d\r\n\r\n%s" % [body.to_utf8_buffer().size(), body]).to_utf8_buffer())
+		peer.disconnect_from_host()
+		if not auth_code.is_empty():
+			return auth_code
+	return ""
+
+
+func _finish_oauth(auth_code: String) -> Dictionary:
+	var result: Dictionary = await client.exchange_oauth_code(auth_code)
+	if not result.ok:
+		return _bad(result.error)
+	return await _load_profile()
+
+
 func sign_out() -> void:
 	await client.sign_out()
 	username = ""
@@ -119,6 +199,26 @@ func get_active_room() -> Dictionary:
 		if room is Dictionary and ["lobby", "playing"].has(String(room.get("status", ""))):
 			return {"ok": true, "data": {"room_id": String(row.room_id), "status": String(room.status), "code": String(room.code)}, "error": ""}
 	return {"ok": true, "data": {}, "error": ""}
+
+
+# M4: partidas terminadas del usuario (más recientes primero, máximo 100).
+func get_match_history() -> Dictionary:
+	var result := _wrap(await client.call_rpc("my_match_history"))
+	if result.ok and not (result.data is Array):
+		return _bad("Respuesta de historial no válida.")
+	return result
+
+
+# Resumen del historial: partidas, victorias y media de puntos de legado.
+static func summarize_history(rows: Array) -> Dictionary:
+	var games := rows.size()
+	var wins := 0
+	var points := 0
+	for row in rows:
+		if row is Dictionary:
+			wins += 1 if bool(row.get("won", false)) else 0
+			points += int(row.get("legacy_points", 0))
+	return {"games": games, "wins": wins, "average_points": (float(points) / games) if games > 0 else 0.0}
 
 
 func get_seat_ticket(room_id: String) -> Dictionary:

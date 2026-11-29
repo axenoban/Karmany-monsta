@@ -116,6 +116,9 @@ func _handle(text: String) -> void:
 	match String(msg.t):
 		KarmanyNetProtocol.T_WELCOME:
 			identified = true
+			# Cada bienvenida abre una sesión nueva: un servidor reiniciado
+			# (p. ej. restaurado desde la base) vuelve a numerar sus vistas.
+			view_version = -1
 			welcomed.emit(StringName(String(msg.get("seat", ""))), msg.get("seats", []))
 		KarmanyNetProtocol.T_VIEW:
 			var version := int(msg.get("version", -1))

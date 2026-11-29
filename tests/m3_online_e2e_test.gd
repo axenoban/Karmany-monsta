@@ -108,7 +108,8 @@ func _run() -> void:
 	resolver.configure(rest_url, _jwt({"role": "anon"}), "", OS.get_environment("KARMANY_LOCAL_SERVER_SECRET"))
 	var server := KarmanyMatchServer.new()
 	add_child(server)
-	if not server.start_service(GAME_PORT, resolver, "user://m3_e2e_rooms"):
+	# Sin carpeta de estado: como en Render gratis, el disco no se conserva.
+	if not server.start_service(GAME_PORT, resolver, ""):
 		_fail("El servidor de partida no arrancó: %s" % server.last_error)
 		return
 	var bots: Array = []
@@ -116,9 +117,11 @@ func _run() -> void:
 		var bot = BotScript.NetBot.new()
 		bot.policy_seed = 400 + bots.size()
 		add_child(bot)
+		bot.client.server_error.connect(func(err_code: String, message: String) -> void: push_warning("M3 E2E | error del servidor: %s %s" % [err_code, message]))
 		bot.client.connect_to(String(ticket.server_url), StringName(String(ticket.seat)), String(ticket.code), String(ticket.room_id))
 		bots.append(bot)
 	var start := Time.get_ticks_msec()
+	var restarted := false
 	while Time.get_ticks_msec() - start < 180000:
 		await get_tree().process_frame
 		for bot in bots:
@@ -126,7 +129,31 @@ func _run() -> void:
 		var room_authority := server.get_room_authority(room_id)
 		if room_authority != null and room_authority.is_finished():
 			break
+		if not restarted and room_authority != null and room_authority.commands.size() >= 14:
+			# M4: reinicio sin disco; la partida debe volver desde la base.
+			restarted = true
+			for _i in range(300):   # espera a que el último registro llegue a la base
+				await get_tree().process_frame
+				if not resolver._saving.has(room_id) and not resolver._latest_record.has(room_id):
+					break
+			var fingerprint := room_authority.compute_fingerprint()
+			var count := room_authority.commands.size()
+			server.stop()
+			server.queue_free()
+			await get_tree().create_timer(0.5).timeout
+			server = KarmanyMatchServer.new()
+			add_child(server)
+			if not server.start_service(GAME_PORT, resolver, ""):
+				_fail("El servidor no se pudo reiniciar: %s" % server.last_error)
+				return
+			for _i in range(1200):
+				await get_tree().process_frame
+				if server.get_room_authority(room_id) != null:
+					break
+			var back := server.get_room_authority(room_id)
+			_expect(back != null and back.commands.size() == count and back.compute_fingerprint() == fingerprint, "La partida no volvió idéntica desde la base tras el reinicio.")
 	var finished_authority := server.get_room_authority(room_id)
+	_expect(restarted, "No se llegó a reiniciar el servidor.")
 	_expect(finished_authority != null and finished_authority.is_finished(), "La partida en línea no terminó.")
 	if finished_authority != null:
 		_expect(finished_authority.match_seed == int(started.data.match_seed), "El servidor no usó la seed sorteada por la base de datos.")
@@ -141,7 +168,19 @@ func _run() -> void:
 	_expect(result_rows.size() == 1 and (result_rows[0].ranking as Array).size() == 4, "El resultado no quedó registrado en la base de datos.")
 	var final_state: Dictionary = await alice.get_room_state(room_id)
 	_expect(final_state.ok and String(final_state.data.room.status) == "finished", "La sala no quedó terminada.")
-	print("M3 E2E | sala %s | comandos=%d | resultado guardado=%s" % [code, finished_authority.commands.size() if finished_authority != null else 0, str(result_rows.size() == 1)])
+	# M4: historial por jugador, solo con sus propias partidas.
+	var history_a: Dictionary = await alice.get_match_history()
+	var history_c: Dictionary = await carol.get_match_history()
+	var row_a: Dictionary = (history_a.data as Array)[0] if history_a.ok and (history_a.data as Array).size() == 1 else {}
+	_expect(String(row_a.get("room_id", "")) == room_id and String(row_a.get("seat", "")) == "player_1" and int(row_a.get("humans", 0)) == 2 and int(row_a.get("rank", 0)) >= 1, "El historial de Alice no muestra su partida: %s" % str(history_a))
+	if result_rows.size() == 1:
+		for ranked in result_rows[0].ranking:
+			if String(ranked.get("player_id", "")) == "player_1":
+				_expect(int(row_a.get("legacy_points", -1)) == int(ranked.legacy_points) and bool(row_a.get("won", false)) == (int(ranked.rank) == 1), "El historial de Alice no coincide con el resultado registrado.")
+	_expect(history_c.ok and (history_c.data as Array).is_empty(), "Carol ve partidas ajenas en su historial.")
+	var summary := KarmanyOnlineBackend.summarize_history(history_a.data if history_a.ok else [])
+	_expect(int(summary.games) == 1, "El resumen del historial no cuenta la partida.")
+	print("M3 E2E | sala %s | comandos=%d | reinicio sin disco recuperado desde la base=%s | resultado guardado=%s" % [code, finished_authority.commands.size() if finished_authority != null else 0, str(restarted), str(result_rows.size() == 1)])
 	for bot in bots:
 		bot.client.disconnect_from_server()
 	server.stop()

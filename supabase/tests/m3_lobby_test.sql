@@ -137,3 +137,37 @@ select t_expect_error('select * from karmany_private.server_secrets', 'huella de
 reset role;
 select t_assert((select status from public.rooms where id = :'room3') = 'finished', 'el servidor con secreto registra el resultado');
 \echo 'M3.1 SQL OK - secreto del servidor verificado (incorrecto, ausente y correcto).'
+
+-- M4: registro en la base e historial.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
+set role authenticated;
+select id as room4, code as rcode4 from public.create_room(1, true) \gset
+select public.start_room(:'room4') \gset
+select t_expect_error(format('select public.server_save_record_with_secret(%L, %L::jsonb, %L)', :'room4', '{"a":1}', 'secreto-de-prueba-del-servidor-0123456789abcdef'), 'un jugador no guarda registros');
+reset role;
+set role anon;
+select set_config('request.jwt.claims', '', false) \gset
+select t_expect_error(format('select public.server_save_record_with_secret(%L, %L::jsonb, %L)', :'room4', '{"a":1}', 'secreto-incorrecto-secreto-incorrecto-xx'), 'registro con secreto incorrecto');
+select public.server_save_record_with_secret(:'room4', '{"commands":[1,2]}'::jsonb, 'secreto-de-prueba-del-servidor-0123456789abcdef') \gset
+select public.server_save_record_with_secret(:'room4', '{"commands":[1,2,3]}'::jsonb, 'secreto-de-prueba-del-servidor-0123456789abcdef') \gset
+select t_assert(jsonb_array_length(public.server_get_room_with_secret(:'room4', 'secreto-de-prueba-del-servidor-0123456789abcdef') -> 'record' -> 'commands') = 3, 'la carga de sala devuelve el último registro');
+select public.server_finish_room_with_secret(:'room4', '[{"player_id":"player_1","rank":1,"legacy_points":12},{"player_id":"player_2","rank":2,"legacy_points":5}]'::jsonb, 'secreto-de-prueba-del-servidor-0123456789abcdef') \gset
+select t_expect_error(format('select public.server_save_record_with_secret(%L, %L::jsonb, %L)', :'room4', '{"a":1}', 'secreto-de-prueba-del-servidor-0123456789abcdef'), 'no se guarda registro de una sala terminada');
+reset role;
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false) \gset
+select t_assert((select count(*) from public.my_match_history() where room_id = :'room4' and won and legacy_points = 12) = 1, 'Bob ve su victoria con sus PL en el historial');
+select t_assert((select count(*) from public.my_match_history() where room_id = :'room') = 1, 'Bob ve también la partida anterior');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000e"}', false) \gset
+select t_assert((select count(*) from public.my_match_history()) = 0, 'Eve no ve partidas ajenas en su historial');
+select t_expect_error('select * from karmany_private.match_records', 'registros privados ilegibles');
+reset role;
+-- Cuentas de Google: nombre tomado de la cuenta, sin símbolos; único.
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000f1', 'g1@example.com', '{"name":"Ana María","full_name":"Ana María"}'),
+  ('00000000-0000-0000-0000-0000000000f2', 'g2@example.com', '{"full_name":"Ana María"}'),
+  ('00000000-0000-0000-0000-0000000000f3', 'g3@example.com', '{"name":"Lú"}');
+select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-0000000000f1') = 'AnaMara', 'nombre de Google sin símbolos');
+select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-0000000000f2') like 'AnaMara\_%', 'nombre de Google repetido recibe sufijo');
+select t_assert((select username from public.profiles where id = '00000000-0000-0000-0000-0000000000f3') like 'jugador%', 'nombre de Google demasiado corto usa jugador');
+\echo 'M4 SQL OK - registro de partida en la base e historial por jugador verificados.'

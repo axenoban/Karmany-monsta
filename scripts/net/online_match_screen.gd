@@ -224,6 +224,9 @@ func _render_status() -> void:
 		return
 	if client == null:
 		status_label.text = "Sin conexión"
+	elif not client.is_open() and client.view_version < 0:
+		# Primera conexión: el servidor gratuito se duerme sin uso y tarda en despertar.
+		status_label.text = "Conectando con el servidor (puede tardar ~1 min si estaba dormido)…"
 	elif not client.is_open():
 		status_label.text = "Reconectando…"
 	elif not client.identified:

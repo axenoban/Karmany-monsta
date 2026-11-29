@@ -148,7 +148,19 @@ func _run() -> void:
 	host_screen.leave_requested.emit()
 	await get_tree().process_frame
 	_expect(shell.app_state == KarmanyAlphaGameShell.AppState.MAIN_MENU and shell.online_lobby == null, "SALIR no volvió al menú liberando el lobby.")
-	print("M3 LOBBY UI | sala %s | decisiones por interfaz=%d" % [code, decisions])
+	# M4: MIS PARTIDAS muestra la partida recién terminada (el resultado se
+	# registra de forma asíncrona, por eso se reintenta).
+	var history_ok := false
+	for _i in range(20):
+		guest_lobby._show(guest_lobby.lobby_view)
+		(guest_lobby.find_child("HistoryButton", true, false) as Button).pressed.emit()
+		await _until(func() -> bool: return not guest_lobby._busy)
+		if guest_lobby.history_view.visible and (guest_lobby.find_child("HistorySummary", true, false) as Label).text.contains("partidas 1"):
+			history_ok = true
+			break
+		await get_tree().create_timer(0.5).timeout
+	_expect(history_ok, "MIS PARTIDAS no mostró la partida terminada de Bob.")
+	print("M3 LOBBY UI | sala %s | decisiones por interfaz=%d | historial=%s" % [code, decisions, str(history_ok)])
 	guest_client.disconnect_from_server()
 	server.stop()
 
