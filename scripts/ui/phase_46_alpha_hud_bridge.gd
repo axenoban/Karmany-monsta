@@ -3,14 +3,21 @@ extends RefCounted
 
 
 var full_session: KarmanyFullMatchSession = null
+# M1.3: asiento desde el que se proyecta la informacion. Por defecto, el humano
+# principal (HUD local F46). El servidor crea un bridge por asiento.
+var viewer_player_id: StringName = &""
 
 
-func configure(session: KarmanyFullMatchSession) -> bool:
+func configure(session: KarmanyFullMatchSession, p_viewer_player_id: StringName = &"") -> bool:
 	if session == null or not session.configured or session.runtime == null:
 		return false
 	if session.runtime.local_session == null or session.runtime.coordinator == null:
 		return false
+	var viewer: StringName = p_viewer_player_id if p_viewer_player_id != &"" else session.runtime.human_player_id
+	if session.runtime.local_session.get_player_by_id(viewer) == null:
+		return false
 	full_session = session
+	viewer_player_id = viewer
 	return true
 
 
@@ -25,7 +32,7 @@ func get_snapshot() -> Dictionary:
 	var manager := runtime.local_session.turn_manager
 	if manager == null:
 		return {}
-	var human := runtime.local_session.get_player_by_id(runtime.human_player_id)
+	var human := runtime.local_session.get_player_by_id(viewer_player_id)
 	var active := manager.get_active_player()
 	if human == null:
 		return {}
@@ -68,6 +75,74 @@ func get_snapshot() -> Dictionary:
 	}
 
 
+# Vista de asiento para la red (M2): solo lo que este asiento puede conocer.
+# No incluye el registro en bruto: algunas lineas citan Resonancias descartadas
+# o recompensas privadas y su visibilidad se decidira con el protocolo de eventos.
+func get_seat_view(choice_router: KarmanyPhase46ChoiceRouter = null) -> Dictionary:
+	var view := get_snapshot()
+	if view.is_empty():
+		return {}
+	view.erase("recent_events")
+	view["viewer_player_id"] = viewer_player_id
+	view["board"] = _build_public_board_rows()
+	view["participants"] = _build_public_participant_rows()
+	var pending: Dictionary = {}
+	var runtime := full_session.runtime
+	var active := runtime.local_session.turn_manager.get_active_player()
+	if (
+		choice_router != null
+		and active != null
+		and active.player_id == viewer_player_id
+		and runtime.ai_match_controller.is_human_player(viewer_player_id)
+	):
+		pending = choice_router.get_pending_choice()
+	view["pending_choice"] = pending
+	return view
+
+
+func _build_public_board_rows() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var runtime := full_session.runtime
+	for coord in runtime.board_state.get_coords():
+		var row := {
+			"coord": coord,
+			"level": runtime.get_public_level(coord),
+			"revealed": runtime.board_state.is_revealed(coord),
+			"occupant": runtime.board_state.get_occupying_unit_id(coord),
+		}
+		var tile: KarmanyTileData = runtime.get_public_tile_data(coord)
+		if tile != null:
+			row["tile_id"] = StringName(tile.tile_id)
+			row["display_name"] = tile.display_name
+		result.append(row)
+	return result
+
+
+func _build_public_participant_rows() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var runtime := full_session.runtime
+	for player in runtime.local_session.players:
+		if player == null:
+			continue
+		var karmany := player.get_active_karmany()
+		var trainer := full_session.trainer_by_player.get(player.player_id, null) as KarmanyTrainerData
+		var book := runtime.coordinator.get_book_state(player.player_id)
+		result.append({
+			"player_id": player.player_id,
+			"is_human": runtime.ai_match_controller.is_human_player(player.player_id),
+			"is_viewer": player.player_id == viewer_player_id,
+			"trainer": trainer.display_name if trainer != null else "",
+			"pl": runtime.local_session.legacy_points.get_points(player.player_id),
+			"position": player.current_coord,
+			"resources": {"MN": player.mn, "MR": player.mr, "EK": player.ek, "FA": player.fa},
+			"resonance_count": player.get_resonance_count(),
+			"book_level": book.level if book != null else 0,
+			"active_karmany": _build_karmany_row(karmany.karmany_data if karmany != null else null),
+			"equipment": _build_equipment_rows(player.get_equipped_equipment()),
+		})
+	return result
+
+
 func get_recent_events(limit: int = 8) -> PackedStringArray:
 	var result := PackedStringArray()
 	if not is_configured() or limit <= 0:
@@ -83,7 +158,7 @@ func inspect_current_tile() -> Dictionary:
 	if not is_configured():
 		return {}
 	var runtime := full_session.runtime
-	var human := runtime.local_session.get_player_by_id(runtime.human_player_id)
+	var human := runtime.local_session.get_player_by_id(viewer_player_id)
 	if human == null:
 		return {}
 	var tile: KarmanyTileData = runtime.get_public_tile_data(human.current_coord)
@@ -109,7 +184,7 @@ func inspect_resonance(resonance_id: StringName) -> Dictionary:
 	if not is_configured() or resonance_id == &"":
 		return {}
 	var human := full_session.runtime.local_session.get_player_by_id(
-		full_session.runtime.human_player_id
+		viewer_player_id
 	)
 	if human == null:
 		return {}
@@ -127,7 +202,7 @@ func inspect_equipment(equipment_id: StringName) -> Dictionary:
 	if not is_configured() or equipment_id == &"":
 		return {}
 	var runtime := full_session.runtime
-	var human := runtime.local_session.get_player_by_id(runtime.human_player_id)
+	var human := runtime.local_session.get_player_by_id(viewer_player_id)
 	if human == null:
 		return {}
 	var all_cards: Array[KarmanyEquipmentData] = []
@@ -149,7 +224,7 @@ func inspect_active_karmany() -> Dictionary:
 	if not is_configured():
 		return {}
 	var human := full_session.runtime.local_session.get_player_by_id(
-		full_session.runtime.human_player_id
+		viewer_player_id
 	)
 	if human == null:
 		return {}
@@ -279,7 +354,7 @@ func _build_tile_row(tile: KarmanyTileData, coord: Vector2i) -> Dictionary:
 		"level": _tile_level_label(tile.level),
 		"coord": coord,
 		"entry_bonus_status": full_session.get_entry_bonus_status(
-			full_session.runtime.local_session.get_player_by_id(full_session.runtime.human_player_id),
+			full_session.runtime.local_session.get_player_by_id(viewer_player_id),
 			coord
 		),
 	}
