@@ -208,7 +208,12 @@ func resolve_human_resonance_discard_choice(option_ids: Array[StringName]) -> bo
 	if not runtime.coordinator.resolve_pending_resonance_discard(player, resonance_ids):
 		return false
 	_log("HAND LIMIT HUMAN | %s descarta %s" % [String(player.player_id), str(resonance_ids)])
-	return runtime.coordinator.end_turn()
+	# El descarte ya se aplicó: la decisión está aceptada. Si el cierre de turno
+	# exige otro descarte por límite de mano, queda una nueva decisión pendiente
+	# (antes devolvía false tras mutar el estado: el comando no se registraba y
+	# el cliente reintentaba con una solicitud ya consumida).
+	runtime.coordinator.end_turn()
+	return true
 
 
 func _is_human_choice_request_current(request: KarmanyChoiceRequest) -> bool:
