@@ -1,6 +1,6 @@
 # Traspaso de trabajo (para Codex, ChatGPT u otra sesión)
 
-Fecha: 2026-11-29. Último baseline validado: `dev/karmany-core` = `868eae2` (M0–M5 integrados con «prueba correcta» del propietario).
+Fecha: 2026-11-29. Último baseline de gameplay validado: `868eae2` (M0–M5 integrados con «prueba correcta» del propietario).
 
 ## 1. Cómo se trabaja (obligatorio)
 1. **Contrato:** leer `AGENTS.md` (contrato del proyecto) y respetarlo. Resumen:
@@ -81,9 +81,22 @@ Decisiones del propietario vigentes:
 - retención de 90 días;
 - filtro de nombres con reporte.
 
-## 6. Plan propuesto para UX-1 (sin empezar)
+## 6. UX-1 · Inventario completado sobre dev 529f236
 Objetivo, pedido del propietario: actuar **sobre los componentes** en lugar de elegir en una lista.
-- **Base:** cada opción de `ChoiceRequest` ya trae `target_coord` y tipo de acción. Es solo proyección del cliente.
+- **Inventario del contrato real.** En preparación, `get_seat_view` entrega candidatos con `karmany_id`, nombre y poder. En juego, el puente del HUD obtiene la decisión del router solo para el asiento autorizado. Cada fila lleva `option_id`, `label` y `detail`. La decisión agrupa las filas con `kind`, `prompt` y `required_count`.
+
+| Decisión | Información que recibe el asiento |
+|---|---|
+| ACTION | El request interno conoce tipo, destino e índice. El router solo conserva el destino dentro de `detail`. Faltan destino tipado, tipo, vínculo al origen y coste estructurado. Esto afecta losetas, mercado, Equipo, Libro y Karmany según la acción. |
+| COMBAT_RESONANCE | Opciones de carta y de pasar. Nombre y texto para mostrar, sin vínculo explícito entre opción y copia de mano. |
+| HAND_DISCARD / AETERNA_RESONANCE_DISCARD | Identificadores de opción y cantidad exigida. Falta una referencia a cada carta seleccionable. |
+| INSTINCT | Una opción explícita para lanzar el dado. |
+| AETERNA_REWARD | Recompensa de Resonancias o Equipo. Hay IDs de reemplazo y bandera a nivel de decisión. La fila de Equipo carece de campo separado de carta o posición de mercado. |
+| AETERNA_RESOURCE_DISCARD | Tipo de recurso en el identificador, cantidad disponible por opción y repetición permitida. |
+
+El tablero en red dibuja celdas y ocupantes. La pantalla presenta mano, Equipo, Libro y Karmany como texto y resuelve decisiones con botones de lista y confirmación. La vista incluye el mercado visible con IDs, pero la pantalla no ofrece interacción sobre sus cartas. El nombre, el orden visual y el texto de destino no son contratos de identidad.
+
+**Punto de decisión antes de implementar UI:** autorizar campos opcionales de presentación en la vista por asiento para relacionar opciones legales con componentes visibles (requiere actualizar el servidor), o conservar la vista exacta y reducir el alcance y el criterio de prueba a los componentes inequívocos.
   - Se sigue enviando `option_id` por el protocolo M2.
   - No cambian las reglas.
   - La lista actual se mantiene como alternativa accesible.
