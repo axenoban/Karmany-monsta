@@ -297,6 +297,23 @@ func wait_for_presentation_idle(max_frames: int = 360) -> bool:
 	return false
 
 
+# Espera hasta que la presentacion termine de verdad. Solo devuelve false si la
+# partida se esta destruyendo. wait_for_presentation_idle() limita por frames:
+# a 144-400 fps, 360 frames duran menos que la animacion de un turno de IA y el
+# conductor de IA de F38 abandonaba la partida (bloqueo reportado en M0).
+func wait_until_presentation_idle() -> bool:
+	while true:
+		if _teardown_started or not is_inside_tree():
+			return false
+		if not _presentation_busy and _queued_external_steps.is_empty():
+			return true
+		var tree := get_tree()
+		if tree == null:
+			return false
+		await tree.process_frame
+	return false
+
+
 func get_public_location_text_for_coord(coord: Vector2i) -> String:
 	if phase_34 == null or phase_34.runtime == null:
 		return "Sin ubicacion publica."
