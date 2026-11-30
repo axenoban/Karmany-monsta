@@ -119,7 +119,7 @@ Solo se presentan campos escogidos. El payload de ejecución, los resultados ale
   3. Reutilizar la secuencia de decisiones de `full_match_human_beast_defeat_session.gd` (tipo `BEAST_DEFEAT`) ampliándola con etapas de Riesgo.
   4. Validar como F48.2: test unitario, escenarios forzados por el camino real y e2e de partidas con registro restaurado.
   - R-05 es solo PvP y B-23 no tiene mazo: quedan fuera del bloque.
-- **F48.5 = PvP: HECHO** (`docs/f48_5_pvp_parity.md`). Siguiente propuesto: «Aeterna: paridad de combate». Lo que sigue es el plan original del bloque. Criterio (precedente F45.3): el atacante humano decide; el defensor, humano o IA, usa la política automática, porque las decisiones de red son del jugador activo. Plan:
+- **F48.5 = PvP: HECHO** (`docs/f48_5_pvp_parity.md`). F48.6 Aeterna: HECHO (`docs/f48_6_aeterna_parity.md`). Siguiente: G4/G5 (estado tras explorar K-25/EQ-03; recolección K-05/K-27/EQ-19), G6, G8/G9 (losetas, objetivos, misiones) y G10 (entrenadores). Lo que sigue es el plan original del bloque. Criterio (precedente F45.3): el atacante humano decide; el defensor, humano o IA, usa la política automática, porque las decisiones de red son del jugador activo. Plan:
   1. Etiquetas de situación por lado para R-03/R-06 (`resolve_pvp` acepta etiquetas extra).
   2. Dado de Riesgo en PvP para ambos lados: K-03/K-11/K-16/K-20 o Resonancia `risk_authorization` (R-02, R-05). K-28 queda fuera: solo Bestias.
   3. Consecuencias 2/4/6, K-11, descartes posteriores (R-02/R-05) y R-13 (sin retroceso del perdedor) en PvP. R-13 también en Aeterna.

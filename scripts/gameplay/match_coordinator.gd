@@ -376,7 +376,8 @@ func resolve_aeterna_combat(
 	player: KarmanyPlayerState,
 	resonance_id: StringName,
 	instinct_roll: int,
-	risk_roll: int = 0
+	risk_roll: int = 0,
+	extra_tags: PackedStringArray = PackedStringArray()
 ) -> KarmanyAeternaResult:
 	if instinct_roll < 1 or instinct_roll > 6:
 		return _aeterna_error(KarmanyAeternaResult.Status.INVALID_REQUEST, "Dado de Instinto invalido.")
@@ -385,9 +386,12 @@ func resolve_aeterna_combat(
 		card = player.resonance_hand.get_card_by_id(resonance_id)
 		if card == null or not card.can_use_in(KarmanyResonanceUseContext.WINDOW_COMBAT):
 			return _aeterna_error(KarmanyAeternaResult.Status.INVALID_REQUEST, "La Resonancia elegida no esta disponible para combate.")
+	# F48.6: autoriza el dado la Resonancia (risk_authorization) o el Karmany
+	# activo (K-03/K-11/K-16/K-20; K-28 solo contra Bestias).
+	var karmany_risk: bool = KarmanyBeastDefeatFlow.risk_available_pvp(player, &"")
 	if risk_roll != 0:
-		if risk_roll < 1 or risk_roll > 6 or card == null or not card.tags.has("risk_authorization"):
-			return _aeterna_error(KarmanyAeternaResult.Status.INVALID_REQUEST, "El Dado de Riesgo no esta autorizado por la Resonancia elegida.")
+		if risk_roll < 1 or risk_roll > 6 or not (karmany_risk or (card != null and card.tags.has("risk_authorization"))):
+			return _aeterna_error(KarmanyAeternaResult.Status.INVALID_REQUEST, "El Dado de Riesgo no esta autorizado en este combate.")
 	var attempt_preflight := _build_aeterna_context(player, instinct_roll, KarmanyCombatPowerModifiers.new(), risk_roll != 0, risk_roll)
 	if not KarmanyAeternaResolver.can_attempt(player, attempt_preflight):
 		return KarmanyAeternaResolver.resolve_combat(player, attempt_preflight)
@@ -398,11 +402,11 @@ func resolve_aeterna_combat(
 	var played_card: KarmanyResonanceData = null
 	if resonance_id != &"":
 		played_card = _play_combat_resonance(
-			player, resonance_id, combat_id, modifiers, PackedStringArray(["combat", "legendary", "aeterna"])
+			player, resonance_id, combat_id, modifiers, PackedStringArray(["combat", "legendary", "aeterna"]) + extra_tags
 		)
 		if played_card == null:
 			return _aeterna_error(KarmanyAeternaResult.Status.INVALID_REQUEST, "No se pudo jugar la Resonancia contra Aeterna.")
-	var risk_authorized: bool = played_card != null and played_card.tags.has("risk_authorization")
+	var risk_authorized: bool = karmany_risk or (played_card != null and played_card.tags.has("risk_authorization"))
 	var context := _build_aeterna_context(player, instinct_roll, modifiers, risk_authorized, risk_roll)
 	var result := KarmanyAeternaResolver.resolve_combat(player, context)
 

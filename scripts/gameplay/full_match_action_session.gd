@@ -29,6 +29,8 @@ func _execute_candidate(
 			return false
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		_prepare_pvp(player, candidate)
+	if candidate.action_type == KarmanyAiActionCandidate.ActionType.AETERNA:
+		_prepare_aeterna(player, candidate)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.FIGHT_BEAST:
 		_prepare_beast_filters(player, candidate)
 		_prepare_beast_context_tags(player, candidate)
@@ -63,6 +65,7 @@ func _execute_candidate(
 		var aeterna_result: KarmanyAeternaResult = execution.raw_result as KarmanyAeternaResult
 		if aeterna_result != null:
 			_resolve_aeterna_post_result(player, aeterna_result)
+			_resolve_aeterna_risk(player, candidate, aeterna_result)
 	var resonance_id: StringName = _candidate_resonance_id(candidate)
 	if resonance_id != &"" and _execution_is_victory(execution, player.player_id):
 		runtime.objectives_missions.record_event(player, EVENT_COMBAT_WON_WITH_RESONANCE, {"resonance_id": String(resonance_id)}, manager.current_round)
@@ -189,6 +192,32 @@ func _resolve_pvp_side(side: KarmanyPlayerState, side_result: KarmanyBeastCombat
 	_apply_k11_bonus(side, side_result)
 	_resolve_risk_consequences_ai(side, side_result)
 	_resolve_pending_hand_discard_ai(side)
+
+
+# F48.6 · Aeterna con la misma paridad: EQ-05/K-04, etiquetas de situación y
+# Dado de Riesgo (Karmany o Resonancia); consecuencias 2/4/6, K-11 y
+# descartes posteriores tras el combate. La sesión humana decide lo suyo.
+func _prepare_aeterna(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	_prepare_aeterna_choices(player, candidate)
+	candidate.payload["aeterna_tags"] = _situation_tags(player, true)
+
+
+func _prepare_aeterna_choices(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	_auto_beast_filters(player, candidate)
+	if int(candidate.payload.get("risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(player, StringName(candidate.payload.get("resonance_id", ""))):
+		candidate.payload["risk_roll"] = _action_rng.randi_range(1, 6)
+		_log("RIESGO | %s | Dado de Riesgo = %d (Aeterna)" % [String(player.player_id), int(candidate.payload["risk_roll"])])
+
+
+func _resolve_aeterna_risk(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate, aeterna: KarmanyAeternaResult) -> void:
+	if aeterna.combat_result == null or not aeterna.combat_result.is_resolved():
+		return
+	var side := KarmanyBeastCombatResult.new()
+	side.status = KarmanyBeastCombatResult.Status.RESOLVED
+	side.combat_result = aeterna.combat_result
+	side.retreat_required = false
+	side.from_pvp = true   # sin reglas exclusivas de Bestia (K-02, K-28)
+	_resolve_pvp_side(player, side, true)
 
 
 # F48.4: loseta explorada (revelada) este turno, para R-03.

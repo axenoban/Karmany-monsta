@@ -96,14 +96,16 @@ static func pay_k26(player: KarmanyPlayerState, resource_type: int, round_number
 	return KarmanyAbilityRuntimeService.mark_round_usage(k26_usage_key(player, round_number, match_scope_id))
 
 
-# Descarta de la mano la carta indicada (va al descarte del mazo).
+# Descarta de la mano la carta indicada (va al descarte del mazo). Es directo:
+# no usa el mecanismo de descartes pendientes, que puede estar ocupado por
+# otro efecto (p. ej. la derrota contra Aeterna).
 static func discard_card(player: KarmanyPlayerState, resonance_id: StringName, deck: KarmanyResonanceDeck) -> bool:
-	if not player.resonance_hand.has_card_id(resonance_id):
+	var card := player.resonance_hand.remove_card_by_id(resonance_id)
+	if card == null:
 		return false
-	if not player.resonance_hand.request_discard(1):
-		return false
-	var ids: Array[StringName] = [resonance_id]
-	return player.resonance_hand.resolve_pending_discard(ids, deck)
+	deck.discard_card(card)
+	player.resonance_hand.clamp_pending_discard_to_hand()
+	return true
 
 
 # --- F48.3 · Dado de Riesgo contra Bestias -----------------------------------

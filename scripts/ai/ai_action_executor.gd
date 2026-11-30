@@ -144,7 +144,8 @@ static func execute(
 				player,
 				aeterna_resonance_id,
 				instinct_roll,
-				risk_roll
+				risk_roll,
+				candidate.payload.get("aeterna_tags", PackedStringArray())
 			)
 			raw = aeterna_result
 			success = aeterna_result != null and aeterna_result.is_resolved()

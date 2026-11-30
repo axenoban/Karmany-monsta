@@ -88,6 +88,12 @@ func request_discard(amount: int) -> bool:
 	return true
 
 
+# F48.6: un descarte directo (fuera del mecanismo de pendientes) no puede
+# dejar más descartes pendientes que cartas en la mano.
+func clamp_pending_discard_to_hand() -> void:
+	_pending_discard_count = mini(_pending_discard_count, _cards.size())
+
+
 func request_end_turn_limit_discard() -> int:
 	var projected_count: int = maxi(
 		0,
