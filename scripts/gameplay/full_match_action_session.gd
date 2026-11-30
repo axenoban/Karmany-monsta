@@ -189,6 +189,7 @@ func _situation_tags(player: KarmanyPlayerState, is_active: bool) -> PackedStrin
 # EQ-05 / K-04 automáticos para un lado del PvP (misma política que en Bestias).
 func _prepare_pvp_side_filters(side: KarmanyPlayerState, candidate: KarmanyAiActionCandidate, resonance_key: String, _is_attacker: bool) -> void:
 	var proxy := KarmanyAiActionCandidate.new()
+	proxy.action_type = KarmanyAiActionCandidate.ActionType.PVP
 	proxy.payload["resonance_id"] = candidate.payload.get(resonance_key, "")
 	_auto_beast_filters(side, proxy)
 	var chosen := StringName(proxy.payload.get("resonance_id", ""))
@@ -413,6 +414,12 @@ func _prepare_beast_filters(player: KarmanyPlayerState, candidate: KarmanyAiActi
 
 
 func _auto_beast_filters(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	# F48.11: una Resonancia «solo PvP» no se lleva a un combate PvE.
+	var preset := StringName(candidate.payload.get("resonance_id", ""))
+	if candidate.action_type != KarmanyAiActionCandidate.ActionType.PVP and preset != &"":
+		var preset_card := player.resonance_hand.get_card_by_id(preset)
+		if preset_card != null and preset_card.tags.has("pvp_only"):
+			candidate.payload["resonance_id"] = &""
 	var manager := runtime.local_session.turn_manager
 	if KarmanyBeastDefeatFlow.eq05_available(player, manager.current_round, manager.get_instance_id()):
 		var drawn := KarmanyBeastDefeatFlow.draw_tracked(player, runtime.coordinator.resonance_deck, 2)

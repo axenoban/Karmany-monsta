@@ -62,7 +62,7 @@ const EXPECTED_BY_FAMILY: Dictionary = {
 	"karmany": {"total": 28, "fully": 15, "partial": 13, "data_only": 0, "pending": 0},
 	"beasts": {"total": 24, "fully": 6, "partial": 18, "data_only": 0, "pending": 0},
 	"equipment": {"total": 36, "fully": 9, "partial": 27, "data_only": 0, "pending": 0},
-	"resonances": {"total": 40, "fully": 11, "partial": 29, "data_only": 0, "pending": 0},
+	"resonances": {"total": 40, "fully": 12, "partial": 28, "data_only": 0, "pending": 0},
 	"objectives": {"total": 12, "fully": 8, "partial": 0, "data_only": 4, "pending": 0},
 	"missions": {"total": 16, "fully": 9, "partial": 0, "data_only": 7, "pending": 0},
 	"trainers": {"total": 8, "fully": 0, "partial": 3, "data_only": 5, "pending": 0},
@@ -70,8 +70,8 @@ const EXPECTED_BY_FAMILY: Dictionary = {
 
 const EXPECTED_GLOBAL: Dictionary = {
 	"total": 205,
-	"fully": 58,
-	"partial": 111,
+	"fully": 59,
+	"partial": 110,
 	"data_only": 36,
 	"pending": 0,
 }

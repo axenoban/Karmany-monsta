@@ -23,6 +23,7 @@ func _ready() -> void:
 	_case("R-06 con Libro II", {"resonance": "r_06_eco_del_libro", "book": 2}, "hand", true)
 	_case("R-06 con Libro I", {"resonance": "r_06_eco_del_libro", "book": 1}, "", true)
 	_test_ai()
+	_test_pvp_only()
 	if _failures.is_empty():
 		print("F48.4 DRAW FILTERS OK - EQ-05, K-04, R-03 y R-06 por el camino real y política de la IA.")
 		get_tree().quit(0)
@@ -170,3 +171,28 @@ func _expect(condition: bool, label: String, message: String) -> void:
 
 func _fail(label: String, message: String) -> void:
 	_failures.append("F48.4 [%s]: %s" % [label, message])
+
+
+# F48.11: R-05 «Solo PvP legal» no se ofrece ni se puede jugar contra una Bestia.
+func _test_pvp_only() -> void:
+	var authority := _start("R-05")
+	var runtime := authority.runtime
+	var player := runtime.local_session.turn_manager.get_active_player()
+	player.resonance_hand.add_card(load("res://data/resonances/r_05_furia_controlada.tres") as KarmanyResonanceData)
+	var candidate := KarmanyAiActionCandidate.new()
+	candidate.action_type = KarmanyAiActionCandidate.ActionType.FIGHT_BEAST
+	var offered := authority.session._get_selectable_human_combat_resonances(player, candidate).any(func(c: KarmanyResonanceData) -> bool: return c.resonance_id == &"R-05")
+	_expect(not offered, "R-05", "se ofreció contra una Bestia")
+	candidate.payload["resonance_id"] = &"R-05"
+	authority.session._auto_beast_filters(player, candidate)
+	_expect(StringName(candidate.payload.get("resonance_id", "")) != &"R-05", "R-05", "la IA la llevó a un combate contra Bestia")
+	var use_context := KarmanyResonanceUseContext.new()
+	use_context.window_id = KarmanyResonanceUseContext.WINDOW_COMBAT
+	use_context.context_tags = PackedStringArray(["combat", "pve", "beast"])
+	use_context.combat_id = &"r05_test"
+	use_context.combat_modifiers = KarmanyCombatPowerModifiers.new()
+	use_context.effect_context = runtime.coordinator.effect_context
+	use_context.usage_tracker = runtime.coordinator.resonance_usage_tracker
+	var play := KarmanyResonanceResolver.play_from_hand(player, &"R-05", runtime.coordinator.resonance_deck, use_context)
+	_expect(not play.is_success(), "R-05", "el resolutor permitió jugarla fuera de PvP")
+	print("F48.4 | R-05 fuera de PvP: ofrecida=%s jugable=%s" % [str(offered), str(play.is_success())])

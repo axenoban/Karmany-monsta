@@ -35,6 +35,12 @@ static func play_from_hand(
 			KarmanyResonancePlayResult.Status.WINDOW_NOT_ALLOWED,
 			"La Resonancia no puede jugarse en esta ventana."
 		)
+	# F48.11: «Solo PvP legal» (R-05).
+	if card.tags.has("pvp_only") and not context.context_tags.has("pvp"):
+		return _result(
+			KarmanyResonancePlayResult.Status.WINDOW_NOT_ALLOWED,
+			"Esta Resonancia solo puede jugarse en PvP."
+		)
 
 	var effective_context_tags: PackedStringArray = context.context_tags.duplicate()
 	var active_state: KarmanyRuntimeState = player.get_active_karmany()

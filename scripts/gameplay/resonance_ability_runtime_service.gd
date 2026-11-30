@@ -15,7 +15,7 @@ const CONTRACTS: Dictionary = {
 	&"R-02": {"status": STATUS_FULLY, "hook": &"risk_authorization_discard", "excluded": false, "reason": ""},
 	&"R-03": {"status": STATUS_FULLY, "hook": &"tile_recent_draw_filter", "excluded": false, "reason": ""},
 	&"R-04": {"status": STATUS_FULLY, "hook": &"beast_bonus_power", "excluded": false, "reason": ""},
-	&"R-05": {"status": STATUS_PARTIAL, "hook": &"pvp_risk_authorization", "excluded": false, "reason": "Restriccion PvP y descarte estan estructurados; falta cerrar autorizacion y exclusividad del Dado de Riesgo en el flujo PvP"},
+	&"R-05": {"status": STATUS_FULLY, "hook": &"pvp_risk_authorization", "excluded": false, "reason": ""},
 	&"R-06": {"status": STATUS_FULLY, "hook": &"book_draw_filter", "excluded": false, "reason": ""},
 	&"R-07": {"status": STATUS_FULLY, "hook": &"exact_defense_draw", "excluded": false, "reason": ""},
 	&"R-08": {"status": STATUS_FULLY, "hook": &"stable_karmany_power", "excluded": false, "reason": ""},

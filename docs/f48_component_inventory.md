@@ -8,11 +8,11 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Karmany | 15 | 13 | 0 | 1 |
 | Bestias | 6 | 18 | 0 | 0 |
 | Equipos | 9 | 27 | 0 | 0 |
-| Resonancias | 11 | 29 | 0 | 2 |
+| Resonancias | 12 | 28 | 0 | 1 |
 | Objetivos | 8 | 0 | 4 | 0 |
 | Misiones | 9 | 0 | 7 | 0 |
 | Entrenadores | 0 | 3 | 5 | 8 |
-| **Total** | **58** | **111** | **36** | **32** |
+| **Total** | **59** | **110** | **36** | **31** |
 
 ## Losetas
 
@@ -198,7 +198,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | R-02 | Golpe Salvaje | directo | FULLY | sí | risk_authorization_discard |  | 5 | Despues del combate, descarta 1 carta de tu mano. Si tu Karmany no usa Dado de Riesgo, puedes lanzar el Dado de Riesgo 2.0; aplica resultados 1-6 completos. Ese dado no puede repetirse ni modificarse por otro efecto. |
 | R-03 | Corte de Bruma | directo | FULLY | sí | tile_recent_draw_filter |  | 7 | Combate: +4 Poder. Si estas en una loseta revelada o explorada este turno, roba 2 Resonancias y descarta 1. |
 | R-04 | Embate de Raiz | directo | FULLY | sí | beast_bonus_power |  | 4 | Combate: +3 Poder. Si combates contra Bestia, gana +2 Poder adicional. |
-| R-05 | Furia Controlada | directo | PARTIAL | sí | pvp_risk_authorization | Restriccion PvP y descarte estan estructurados; falta cerrar autorizacion y exclusividad del Dado de Riesgo en el flujo PvP | 2 | Solo PvP legal. Si pierdes, descarta 1 Resonancia adicional de tu mano si tienes. Puedes lanzar Dado de Riesgo 2.0 aunque tu Karmany no sea Salvaje; aplica resultados 1-6 completos. No puede combinarse con otro efecto que permita Dado en este PvP. |
+| R-05 | Furia Controlada | directo | FULLY | sí | pvp_risk_authorization |  | 5 | Solo PvP legal. Si pierdes, descarta 1 Resonancia adicional de tu mano si tienes. Puedes lanzar Dado de Riesgo 2.0 aunque tu Karmany no sea Salvaje; aplica resultados 1-6 completos. No puede combinarse con otro efecto que permita Dado en este PvP. |
 | R-06 | Chispa del Libro | directo | FULLY | sí | book_draw_filter |  | 6 | Si tienes Libro II o III, roba 2 Resonancias y descarta 1. |
 | R-07 | Golpe Certero | directo | FULLY | sí | exact_defense_draw |  | 4 | Carta segura de buen valor. Si esta carta te hace igualar exactamente la Defensa, roba 1 Resonancia. |
 | R-08 | Resonancia Creciente | directo | FULLY | sí | stable_karmany_power |  | 2 | Combate: +3 Poder. Si usas Karmany Estable, gana +2 Poder adicional. |

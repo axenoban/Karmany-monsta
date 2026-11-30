@@ -37,8 +37,16 @@ Jugables aún no FULLY (32):
 | 8 Entrenadores | Siguiente bloque |
 | K-26 | Su cláusula de rival no tiene fuente en el contenido jugable |
 | R-22 | Mirar losetas ocultas |
-| R-05 | Solo PvP |
 
 ## Validación
 - `f48_10_objectives_missions_test` en verde.
 - Suite completa sin fallos nuevos (112 PASS y los 5 preexistentes).
+
+## F48.11 · R-05 «Solo PvP legal»
+Se encontró que R-05 podía jugarse contra Bestias. Ahora lleva la etiqueta `pvp_only` en sus datos:
+- el resolutor de Resonancias la rechaza fuera de PvP;
+- ni la elección humana ni la IA la ofrecen en combates PvE.
+
+En PvP ya autorizaba el dado y descartaba 1 adicional al perder (F48.5). Probado en `f48_4_draw_filters_test` y `f48_5_pvp_parity_test`. R-05 → **FULLY**.
+
+**Global: 59 FULLY · 110 PARTIAL · 36 DATA_ONLY.**

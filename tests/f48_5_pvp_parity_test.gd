@@ -25,6 +25,7 @@ func _ready() -> void:
 	_case("R-03 atacante con loseta explorada", {"att_resonance": "r_03_corte_de_bruma", "explored": true, "att_power": 9, "def_power": 2}, ["hand"])
 	_case("R-06 atacante con Libro II", {"att_resonance": "r_06_eco_del_libro", "book": 2, "att_power": 9, "def_power": 2}, ["hand"])
 	_case("K-04 atacante antes del PvP", {"att_karmany": "k_04_lumirra", "att_power": 9, "def_power": 2}, ["k04", "k04d", "k04p"])
+	_case("R-05 atacante pierde: dado y descarte adicional", {"att_resonance": "r_05_furia_controlada", "face": 3, "att_power": 1, "def_power": 40}, ["risk", "hand"])
 	_case("Defensor automático: K-03 + R-02 + EQ-05", {"def_karmany": "k_03_pyrox", "def_resonance": "r_02_golpe_salvaje", "def_equipment": "eq_05_nucleo_luminico", "att_power": 9, "def_power": 2, "expect_defender_auto": true}, [])
 	if _failures.is_empty():
 		print("F48.5 PVP PARITY OK - Riesgo, condiciones, filtros, consecuencias y R-13 en PvP; atacante humano decide, defensor automático.")

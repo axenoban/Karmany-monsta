@@ -142,7 +142,14 @@ func _finish_pre_combat(player: KarmanyPlayerState, chosen_resonance: StringName
 func _get_selectable_human_combat_resonances(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> Array[KarmanyResonanceData]:
 	var forced := StringName(candidate.payload.get("k04_resonance_id", "")) if candidate != null else &""
 	if forced == &"":
-		return super._get_selectable_human_combat_resonances(player, candidate)
+		var selectable := super._get_selectable_human_combat_resonances(player, candidate)
+		if candidate == null or candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
+			return selectable
+		var pve_only: Array[KarmanyResonanceData] = []
+		for card in selectable:
+			if card != null and not card.tags.has("pvp_only"):
+				pve_only.append(card)
+		return pve_only
 	var result: Array[KarmanyResonanceData] = []
 	var card := player.resonance_hand.get_card_by_id(forced)
 	if card != null:
