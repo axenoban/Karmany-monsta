@@ -37,6 +37,12 @@ func _ready() -> void:
 	get_tree().quit(1)
 
 
+func _plain_tile() -> KarmanyTileData:
+	var plain := (load("res://data/tiles/canonical_pending/n1_05_sendero_verde.tres") as KarmanyTileData).duplicate(true) as KarmanyTileData
+	plain.tile_id = "TEST-PLAIN"
+	return plain
+
+
 func _tile(file: String) -> KarmanyTileData:
 	return load("res://data/tiles/%s.tres" % file) as KarmanyTileData
 
@@ -77,7 +83,7 @@ func _explore_onto(authority: KarmanyMatchAuthority, player: KarmanyPlayerState,
 	var content: KarmanyMap41ContentSession = authority.runtime.content_session
 	for coord in content._hidden_content.keys():
 		if not authority.runtime.board_state.is_revealed(coord) and int((content._hidden_content[coord] as KarmanyTileData).level) == KarmanyTileData.TileLevel.N1:
-			content._hidden_content[coord] = _tile("canonical_pending/n1_05_sendero_verde")
+			content._hidden_content[coord] = _plain_tile()
 	for row in _pending(authority).get("options", []):
 		if int(row.get("action_type", -1)) == KarmanyAiActionCandidate.ActionType.EXPLORE:
 			authority.submit_choice(&"player_1", KarmanyPhase46ChoiceRouter.ChoiceKind.ACTION, [StringName(row.option_id)])

@@ -44,6 +44,12 @@ func _ready() -> void:
 	get_tree().quit(1)
 
 
+func _plain_tile() -> KarmanyTileData:
+	var plain := (load("res://data/tiles/canonical_pending/n1_05_sendero_verde.tres") as KarmanyTileData).duplicate(true) as KarmanyTileData
+	plain.tile_id = "TEST-PLAIN"
+	return plain
+
+
 func _tile(file: String) -> KarmanyTileData:
 	return load("res://data/tiles/%s.tres" % file) as KarmanyTileData
 
@@ -146,7 +152,7 @@ func _entry(label: String, file: String, option: String, delta: Dictionary, hand
 	var authority: KarmanyMatchAuthority = started.authority
 	var player: KarmanyPlayerState = started.player
 	var home := player.current_coord
-	var plain := _tile("canonical_pending/n1_05_sendero_verde")
+	var plain := _plain_tile()
 	for coord in _hidden_n1_coords(authority):
 		authority.runtime.content_session._hidden_content[coord] = plain
 	if not _pick_action(authority, KarmanyAiActionCandidate.ActionType.EXPLORE):
@@ -178,7 +184,7 @@ func _entry_buff() -> void:
 	var player: KarmanyPlayerState = started.player
 	var session = authority.session
 	for coord in _hidden_n1_coords(authority):
-		authority.runtime.content_session._hidden_content[coord] = _tile("canonical_pending/n1_05_sendero_verde")
+		authority.runtime.content_session._hidden_content[coord] = _plain_tile()
 	if not _pick_action(authority, KarmanyAiActionCandidate.ActionType.EXPLORE):
 		return _fail(label, "no se pudo explorar")
 	_resolve_tile_stages(authority, label, "")

@@ -13,6 +13,6 @@ on_explore_text = "Elige: revela 1 Bestia Basica y combatela; o recolecta 2 MR o
 entry_bonus_text = "Entrada: Obten 1 MR o 1 EK."
 later_use_text = "Enfrentar 1 Bestia Basica o recolectar 2 MR o 2 EK."
 limit_text = "Si la Bestia no es derrotada, permanece bloqueando la loseta."
-interaction_profile_id = &"pending_f44"
+interaction_profile_id = &"clause"
 starts_revealed = false
 can_rotate_visual = true

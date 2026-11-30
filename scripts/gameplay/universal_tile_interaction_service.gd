@@ -12,6 +12,9 @@ const PROFILE_FORGE: StringName = &"forge"
 const PROFILE_CRYSTAL_CAVE: StringName = &"crystal_cave"
 const PROFILE_AETERNA: StringName = &"aeterna"
 const PROFILE_FREE_MOVE: StringName = &"free_move"
+# F48.14: «Uso posterior» transcrito en KarmanyTileClauseCatalog; la sesión
+# construye y resuelve sus opciones (este servicio no ofrece ninguna).
+const PROFILE_CLAUSE: StringName = &"clause"
 
 const PAYLOAD_KIND: StringName = &"phase39_interaction_kind"
 const PAYLOAD_KEY: StringName = &"phase39_interaction_key"
@@ -572,7 +575,8 @@ func _is_known_profile(profile_id: StringName) -> bool:
 		PROFILE_FORGE,
 		PROFILE_CRYSTAL_CAVE,
 		PROFILE_AETERNA,
-		PROFILE_FREE_MOVE
+		PROFILE_FREE_MOVE,
+		PROFILE_CLAUSE
 	]
 
 

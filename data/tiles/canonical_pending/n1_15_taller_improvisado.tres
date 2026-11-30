@@ -13,6 +13,6 @@ on_explore_text = "Elige: craftea 1 Equipo basico pagando costo normal; o recole
 entry_bonus_text = "Entrada: Mira 1 carta de Equipo del mazo; dejala arriba o abajo."
 later_use_text = "Craftear 1 Equipo basico o recolectar 2 MN."
 limit_text = "No permite Equipo avanzado ni ancestral."
-interaction_profile_id = &"pending_f44"
+interaction_profile_id = &"clause"
 starts_revealed = false
 can_rotate_visual = true

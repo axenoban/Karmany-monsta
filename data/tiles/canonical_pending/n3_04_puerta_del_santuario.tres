@@ -13,6 +13,6 @@ on_explore_text = "Roba 3 Resonancias, conserva 2 y descarta 1."
 entry_bonus_text = "Entrada: Roba 1 Resonancia y descarta 1."
 later_use_text = "Roba 2 Resonancias, conserva 1 y descarta 1."
 limit_text = "-"
-interaction_profile_id = &"pending_f44"
+interaction_profile_id = &"clause"
 starts_revealed = false
 can_rotate_visual = true

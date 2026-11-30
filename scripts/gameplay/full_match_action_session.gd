@@ -12,6 +12,7 @@ var _combat_this_turn: Dictionary = {} # player_id -> combatió en su turno
 var _end_effects_round: Dictionary = {}# player_id -> ronda en la que ya aplicó efectos de fin de turno
 var _entry_beast_buff: Dictionary = {} # F48.12: player_id -> {min_tier, amount} (+Poder próxima Bestia este turno)
 var _tile_victory: Dictionary = {}     # F48.13: player_id -> {coord, victory} (premio si gana la Bestia revelada)
+var _tile_usage: Dictionary = {}       # F48.14: "id|player|ronda[|turno]" -> true (límites por ronda/turno)
 
 
 func _execute_candidate(
@@ -32,6 +33,8 @@ func _execute_candidate(
 		return call_success
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.BOND_COMBAT:
 		return _execute_bond_combat(player, candidate)
+	if candidate.payload.has("tile_later"):
+		return _execute_tile_later(player, candidate)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.FIGHT_BEAST and bool(candidate.payload.get("spawn_if_missing", false)) and not runtime.board_state.has_beast(player.current_coord):
 		var spawn_result := runtime.spawn_beast_from_current_tile(player, false)
 		if spawn_result == null or not spawn_result.is_spawned():
@@ -361,9 +364,19 @@ func _apply_tile_option(player: KarmanyPlayerState, tile_id: String, clause: Str
 		var service: Variant = get("universal_tile_interactions")
 		if service != null:
 			service._mark_crystal_fa_used(player.player_id, runtime.local_session.turn_manager.current_round)
-	_log("LOSETA | %s | %s %s: %s" % [String(player.player_id), tile_id, "al explorar" if clause == "explore" else "entrada", String(option.get("label", ""))])
+	_log("LOSETA | %s | %s %s: %s" % [String(player.player_id), tile_id, {"explore": "al explorar", "entry": "entrada", "later": "uso posterior"}.get(clause, clause), String(option.get("label", ""))])
 	if option.has("sanctuary_entry"):
 		_apply_sanctuary_entry(player)
+	if option.has("round_limit"):
+		_tile_usage[_tile_usage_key(player, String(option.round_limit), false)] = true
+	if option.has("turn_limit"):
+		_tile_usage[_tile_usage_key(player, String(option.turn_limit), true)] = true
+	if option.has("book"):
+		# Mejorar el Libro gasta una acción en su controlador: la loseta la concede.
+		runtime.local_session.turn_manager.grant_bonus_action()
+		var book_result := runtime.coordinator.improve_book(player)
+		if book_result == null or not book_result.is_success():
+			runtime.local_session.turn_manager.spend_action(1)
 	if option.has("reveal"):
 		_start_tile_reveal(player, option)
 		return true
@@ -386,6 +399,10 @@ func _legal_tile_options(player: KarmanyPlayerState, tile_id: String, clause: St
 func _tile_option_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
 	if not KarmanyTileClauseCatalog.is_legal(player, option):
 		return false
+	if option.has("round_limit") and _tile_usage.has(_tile_usage_key(player, String(option.round_limit), false)):
+		return false
+	if option.has("turn_limit") and _tile_usage.has(_tile_usage_key(player, String(option.turn_limit), true)):
+		return false
 	if option.has("reveal"):
 		if not player.has_active_karmany() or runtime.board_state.has_beast(player.current_coord):
 			return false
@@ -398,7 +415,20 @@ func _tile_option_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
 	if option.has("fa_tile"):
 		var service: Variant = get("universal_tile_interactions")
 		return service == null or not service._has_crystal_fa_used(player.player_id, runtime.local_session.turn_manager.current_round)
+	if option.has("book"):
+		var book := runtime.coordinator.get_book_state(player.player_id)
+		if book == null or not book.can_improve():
+			return false
+		var cost: Dictionary = KarmanyBookProgressController.get_upgrade_cost(book.get_next_level())
+		return not cost.is_empty() and player.can_afford_resources(cost)
+	if option.has("equip_renew"):
+		return runtime.coordinator.equipment_market.get_visible_count() > 0
 	return true
+
+
+# Cada jugador tiene un turno por ronda: «por turno» y «por ronda» comparten clave.
+func _tile_usage_key(player: KarmanyPlayerState, limit_id: String, _per_turn: bool) -> String:
+	return "%s|%s|%d" % [limit_id, String(player.player_id), runtime.local_session.turn_manager.current_round]
 
 
 # Elecciones de seguimiento (privadas del jugador activo): {label, a, b}.
@@ -418,6 +448,10 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 			choices.append({"label": "Poner %s al fondo del mazo" % top[0].display_name, "a": 1, "b": 0})
 	elif option.has("craft"):
 		choices = _tile_craft_choices(player)
+	elif option.has("equip_renew"):
+		var shown := market.get_visible()
+		for v in range(shown.size()):
+			choices.append({"label": "Renovar %s" % shown[v].display_name, "a": v, "b": 0})
 	return choices
 
 
@@ -457,6 +491,11 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 			market.move_top_to_bottom()
 		_log("LOSETA | %s | mira 1 Equipo del mazo" % String(player.player_id))
 		return true
+	if option.has("equip_renew"):
+		if market.discard_visible(int(choice.a)) == null:
+			return false
+		_log("LOSETA | %s | renueva 1 carta del mercado de Equipo" % String(player.player_id))
+		return true
 	if option.has("craft"):
 		var context := KarmanyEquipmentCraftContext.new()
 		context.source_id = &"tile_clause_craft"
@@ -465,6 +504,73 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 		var result := runtime.coordinator.craft_from_market(player, int(choice.a), context, StringName(String(choice.b)))
 		return result != null and result.is_success()
 	return false
+
+
+# --- F48.14 · «Uso posterior» del catálogo (perfil clause) --------------------
+func build_full_legal_actions(player: KarmanyPlayerState) -> Array[KarmanyAiActionCandidate]:
+	var result := super(player)
+	for candidate in _tile_later_candidates(player):
+		result.append(candidate)
+	return result
+
+
+func _tile_later_candidates(player: KarmanyPlayerState) -> Array[KarmanyAiActionCandidate]:
+	var result: Array[KarmanyAiActionCandidate] = []
+	if player == null or runtime == null:
+		return result
+	var manager := runtime.local_session.turn_manager
+	if manager == null or manager.get_active_player() != player or not manager.can_spend_action(1):
+		return result
+	var tile := runtime.get_public_tile_data(player.current_coord)
+	if tile == null or tile.interaction_profile_id != KarmanyUniversalTileInteractionService.PROFILE_CLAUSE:
+		return result
+	if not KarmanyTileInteractionResolver.validate_interaction(player, runtime.board_state, manager).is_success():
+		return result
+	var options := KarmanyTileClauseCatalog.options_for(String(tile.tile_id), "later")
+	for index in range(options.size()):
+		var option: Dictionary = options[index]
+		if not _tile_option_legal(player, option):
+			continue
+		var candidate := KarmanyAiActionCandidate.new()
+		candidate.action_type = KarmanyAiActionCandidate.ActionType.INTERACT
+		candidate.target_coord = player.current_coord
+		candidate.option_index = index
+		candidate.debug_label = "Interactuar · %s" % String(option.get("label", ""))
+		candidate.base_utility = 1.0
+		candidate.economy_value = 1.5 if option.has("gain") or option.has("draw") else 0.75
+		candidate.opportunity_value = candidate.economy_value + 0.5
+		if option.has("reveal"):
+			candidate.aggression_value = 2.5
+			candidate.progress_value = 2.0
+			candidate.risk_value = 1.25
+		if option.has("book") or option.has("craft"):
+			candidate.progress_value = 3.0
+		candidate.payload["tile_later"] = index
+		candidate.payload["public_tile_id"] = String(tile.tile_id)
+		result.append(candidate)
+	return result
+
+
+func _execute_tile_later(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> bool:
+	var manager := runtime.local_session.turn_manager
+	var tile := runtime.get_public_tile_data(player.current_coord)
+	if tile == null or String(tile.tile_id) != String(candidate.payload.get("public_tile_id", "")):
+		return false
+	if not KarmanyTileInteractionResolver.validate_interaction(player, runtime.board_state, manager).is_success():
+		return false
+	var options := KarmanyTileClauseCatalog.options_for(String(tile.tile_id), "later")
+	var index := int(candidate.payload.get("tile_later", -1))
+	if index < 0 or index >= options.size() or not _tile_option_legal(player, options[index]):
+		return false
+	if not manager.spend_action_for(KarmanyTileInteractionResolver.ACTION_ID_INTERACT, 1):
+		return false
+	var basic_before := _basic_snapshot(player)
+	if not _apply_tile_option(player, String(tile.tile_id), "later", options[index]):
+		return false
+	var gains := _basic_gains(player, basic_before)
+	if int(gains.get(KarmanyEffectData.ResourceType.MN, 0)) > 0 or int(gains.get(KarmanyEffectData.ResourceType.MR, 0)) > 0:
+		_on_collect(player, gains)
+	return true
 
 
 func _apply_sanctuary_entry(player: KarmanyPlayerState) -> void:

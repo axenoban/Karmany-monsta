@@ -13,6 +13,6 @@ on_explore_text = "Elige: revela 1 Bestia Basica y combatela; o mira una loseta 
 entry_bonus_text = "Entrada: Mira 1 loseta oculta adyacente."
 later_use_text = "Enfrentar 1 Bestia Basica o recolectar 2 MR."
 limit_text = "Si la Bestia no es derrotada, permanece bloqueando la loseta."
-interaction_profile_id = &"pending_f44"
+interaction_profile_id = &"clause"
 starts_revealed = false
 can_rotate_visual = true

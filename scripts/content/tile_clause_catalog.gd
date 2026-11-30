@@ -14,6 +14,12 @@ extends RefCounted
 #   equip_peek n: mira la primera; arriba o abajo
 #   craft: craftea 1 Equipo básico pagando su costo (sin gastar acción)
 #   fa_tile: 1 FA con el límite de la Cueva (1 por jugador y ronda)
+# F48.14 (tanda 3):
+#   book: mejora tu Libro pagando su costo normal
+#   equip_renew: descarta 1 carta visible del mercado y repón
+#   min_hand n: requiere n Resonancias en mano (p. ej. FA descartando 2)
+#   round_limit id / turn_limit id: 1 vez por jugador y ronda / turno
+# LATER: «Uso posterior» de losetas sin later_use_effects (perfil clause).
 
 const MN := KarmanyEffectData.ResourceType.MN
 const MR := KarmanyEffectData.ResourceType.MR
@@ -25,6 +31,15 @@ const MEDIUM := 1
 const COMPLEX := 2
 
 const EXPLORE: Dictionary = {
+	"N1-05": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
+	"N1-07": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}, {"label": "Recolectar 2 MR", "gain": {MR: 2}}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N1-14": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
+	"N1-15": [{"label": "Craftear 1 Equipo básico", "craft": true}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
+	"N1-17": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}],
+	"N2-09": [{"label": "Mirar 2 Equipos y dejar 1 en el mercado", "equip_pick": 2}, {"label": "Craftear 1 Equipo básico", "craft": true, "turn_limit": "N2-09"}],
+	"N2-12": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Mejorar tu Libro pagando su costo", "book": true}],
+	"N3-04": [{"label": "Robar 3 Resonancias, conservar 2 y descartar 1", "draw": 3, "discard": 1}],
+	"N3-06": [{"label": "Revelar 1 Bestia Compleja y combatirla", "reveal": COMPLEX}, {"label": "Recolectar 1 FA descartando 2 cartas", "min_hand": 2, "discard": 2, "gain": {FA: 1}, "round_limit": "N3-06"}],
 	"N1-02": [{"label": "Recolectar 2 MR", "gain": {MR: 2}}, {"label": "Mirar 2 Equipos y dejar 1 en el mercado", "equip_pick": 2}],
 	"N1-04": [{"label": "Craftear 1 Equipo básico", "craft": true}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
 	"N2-01": [{"label": "Revelar 1 Bestia Media y combatirla", "reveal": MEDIUM}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
@@ -43,6 +58,14 @@ const EXPLORE: Dictionary = {
 }
 
 const ENTRY: Dictionary = {
+	"N1-05": [{"label": "+1 Poder contra tu próxima Bestia este turno", "buff": {"min_tier": 0, "amount": 1}}],
+	"N1-07": [{"label": "Obtener 1 MR", "gain": {MR: 1}}, {"label": "Obtener 1 EK", "gain": {EK: 1}}],
+	"N1-14": [{"label": "+1 Poder contra tu próxima Bestia este turno", "buff": {"min_tier": 0, "amount": 1}}],
+	"N1-15": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
+	"N2-09": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
+	"N2-12": [{"label": "Obtener 1 EK", "gain": {EK: 1}}],
+	"N3-04": [{"label": "Robar 1 Resonancia y descartar 1", "draw": 1, "discard": 1}],
+	"N3-06": [{"label": "+1 Poder contra tu próxima Bestia Compleja, Jefe o Legendaria este turno", "buff": {"min_tier": 2, "amount": 1}}],
 	# L-01: si no usaste Sintonizar, la Entrada la reemplaza (gratis); si no, roba 1 y descarta 1.
 	"L-01": [{"label": "Entrada del Santuario", "sanctuary_entry": true}],
 	"N1-04": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
@@ -61,8 +84,21 @@ const ENTRY: Dictionary = {
 }
 
 
+const LATER: Dictionary = {
+	"N1-05": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}],
+	"N1-07": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}, {"label": "Recolectar 2 MR", "gain": {MR: 2}}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N1-14": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}, {"label": "Robar 2 Resonancias y descartar 1", "draw": 2, "discard": 1}],
+	"N1-15": [{"label": "Craftear 1 Equipo básico", "craft": true}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
+	"N1-17": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}, {"label": "Recolectar 2 MR", "gain": {MR: 2}}],
+	"N2-09": [{"label": "Craftear 1 Equipo básico", "craft": true, "turn_limit": "N2-09"}, {"label": "Renovar 1 carta del mercado de Equipo", "equip_renew": true}],
+	"N2-12": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Mejorar tu Libro pagando su costo", "book": true}],
+	"N3-04": [{"label": "Robar 2 Resonancias, conservar 1 y descartar 1", "draw": 2, "discard": 1}],
+	"N3-06": [{"label": "Enfrentar 1 Bestia Compleja", "reveal": COMPLEX}, {"label": "Recolectar 1 FA descartando 2 cartas", "min_hand": 2, "discard": 2, "gain": {FA: 1}, "round_limit": "N3-06"}],
+}
+
+
 static func options_for(tile_id: String, clause: String) -> Array:
-	var table: Dictionary = EXPLORE if clause == "explore" else ENTRY
+	var table: Dictionary = EXPLORE if clause == "explore" else (LATER if clause == "later" else ENTRY)
 	return (table.get(tile_id, []) as Array).duplicate(true)
 
 
@@ -71,10 +107,12 @@ static func has_clause(tile_id: String, clause: String) -> bool:
 
 
 static func is_special(option: Dictionary) -> bool:
-	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry")
+	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew")
 
 
 static func is_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
+	if player.get_resonance_count() < int(option.get("min_hand", 0)):
+		return false
 	var spend: Dictionary = option.get("spend", {})
 	for resource_type in spend.keys():
 		if player.get_resource(int(resource_type)) < int(spend[resource_type]):

@@ -13,6 +13,6 @@ on_explore_text = "Elige: revela 1 Bestia Compleja y combatela; o recolecta 1 FA
 entry_bonus_text = "Entrada: +1 Poder contra tu proxima Bestia Compleja, Jefe o Legendaria este turno."
 later_use_text = "Enfrentar 1 Bestia Compleja o recolectar 1 FA descartando 2 cartas."
 limit_text = "Maximo 1 FA por jugador por ronda desde esta loseta."
-interaction_profile_id = &"pending_f44"
+interaction_profile_id = &"clause"
 starts_revealed = false
 can_rotate_visual = true
