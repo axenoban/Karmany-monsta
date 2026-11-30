@@ -127,7 +127,11 @@ static func execute(
 					authorization_value as KarmanyPvpAuthorizationContext,
 					attacker_resonance,
 					defender_resonance,
-					trainer_bonus
+					trainer_bonus,
+					int(candidate.payload.get("attacker_risk_roll", 0)),
+					int(candidate.payload.get("defender_risk_roll", 0)),
+					candidate.payload.get("attacker_tags", PackedStringArray()),
+					candidate.payload.get("defender_tags", PackedStringArray())
 				)
 				raw = pvp_result
 				success = pvp_result != null and pvp_result.is_resolved()

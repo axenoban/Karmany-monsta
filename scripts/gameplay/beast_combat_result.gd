@@ -48,6 +48,7 @@ var risk_card_pending: int = 0          # cara 2: descartar 1 carta
 var risk_filter_pending: int = 0        # cara 4: robar 1 Resonancia y descartar 1
 var risk_reward_pending: bool = false   # cara 6 con victoria: +1 PL o 2 recursos básicos
 var k28_reward_pending: bool = false    # K-28: victoria con 5-6, +1 recurso básico
+var from_pvp: bool = false              # F48.5: lado de un PvP adaptado a este formato
 
 
 func is_resolved() -> bool:

@@ -300,7 +300,11 @@ func resolve_pvp(
 	authorization: KarmanyPvpAuthorizationContext,
 	attacker_resonance_id: StringName = &"",
 	defender_resonance_id: StringName = &"",
-	attacker_trainer_power_bonus: int = 0
+	attacker_trainer_power_bonus: int = 0,
+	attacker_risk_roll: int = 0,
+	defender_risk_roll: int = 0,
+	attacker_tags: PackedStringArray = PackedStringArray(),
+	defender_tags: PackedStringArray = PackedStringArray()
 ) -> KarmanyPvpCombatResult:
 	var preflight: KarmanyPvpCombatResult = _validate_pvp_preflight(attacker, defender, authorization)
 	if preflight != null:
@@ -322,12 +326,21 @@ func resolve_pvp(
 	context.effect_context = effect_context
 	context.combat_id = combat_id
 	context.attacker_modifiers.trainer_power += maxi(attacker_trainer_power_bonus, 0)
+	# F48.5: Dado de Riesgo por lado (la sesión ya comprobó la autorización).
+	context.attacker_risk_authorized = attacker_risk_roll != 0
+	context.attacker_risk_roll = attacker_risk_roll
+	context.defender_risk_authorized = defender_risk_roll != 0
+	context.defender_risk_roll = defender_risk_roll
+	var attacker_play_tags := PackedStringArray(["combat", "pvp"])
+	attacker_play_tags.append_array(attacker_tags)
+	var defender_play_tags := PackedStringArray(["combat", "pvp"])
+	defender_play_tags.append_array(defender_tags)
 
 	if attacker_resonance_id != &"":
-		if _play_combat_resonance(attacker, attacker_resonance_id, combat_id, context.attacker_modifiers, PackedStringArray(["combat", "pvp"])) == null:
+		if _play_combat_resonance(attacker, attacker_resonance_id, combat_id, context.attacker_modifiers, attacker_play_tags) == null:
 			return _pvp_error(KarmanyPvpCombatResult.Status.INVALID_REQUEST, "No se pudo jugar la Resonancia del atacante.")
 	if defender_resonance_id != &"":
-		if _play_combat_resonance(defender, defender_resonance_id, combat_id, context.defender_modifiers, PackedStringArray(["combat", "pvp"])) == null:
+		if _play_combat_resonance(defender, defender_resonance_id, combat_id, context.defender_modifiers, defender_play_tags) == null:
 			resonance_usage_tracker.clear_combat(combat_id)
 			return _pvp_error(KarmanyPvpCombatResult.Status.INVALID_REQUEST, "No se pudo jugar la Resonancia del defensor.")
 
@@ -337,6 +350,11 @@ func resolve_pvp(
 		var winner := turn_manager.get_player_by_id(result.winner_player_id)
 		if winner != null:
 			objectives_missions.record_event(winner, EVENT_PVP_WON, {"opponent_id": String(result.loser_player_id)})
+		# F48.5: R-13 («si pierdes, no retrocedes») jugada por el perdedor.
+		var loser_card_id := attacker_resonance_id if result.loser_player_id == attacker.player_id else defender_resonance_id
+		if result.loser_retreat_required and loser_card_id != &"" and KarmanyBeastCombatIntegrationController._prevents_retreat_on_loss(_resonance_data_by_id(loser_card_id)):
+			result.loser_retreat_required = false
+			_log("%s no retrocede (%s)" % [String(result.loser_player_id), String(loser_card_id)])
 		if result.loser_retreat_required:
 			_apply_retreat(result.loser_player_id)
 		_consume_pending_legacy_rewards()
@@ -402,7 +420,10 @@ func resolve_aeterna_combat(
 		_consume_pending_legacy_rewards()
 		_log("%s derrota Aeterna Draconis" % String(player.player_id))
 	elif result.is_defeat() and result.retreat_required:
-		_apply_retreat(player.player_id)
+		if KarmanyBeastCombatIntegrationController._prevents_retreat_on_loss(played_card):
+			_log("%s no retrocede ante Aeterna (%s)" % [String(player.player_id), String(played_card.resonance_id)])
+		else:
+			_apply_retreat(player.player_id)
 	return result
 
 
@@ -634,3 +655,11 @@ func _aeterna_error(status_value: int, text: String) -> KarmanyAeternaResult:
 func _log(message: String) -> void:
 	print("FASE 24: ", message)
 	integration_event.emit(message)
+
+
+# F48.5: datos de una Resonancia por ID (para condiciones tras jugarla).
+func _resonance_data_by_id(resonance_id: StringName) -> KarmanyResonanceData:
+	for card in KarmanyPhase37AlphaContentCatalog.get_runtime_resonances():
+		if card != null and card.resonance_id == resonance_id:
+			return card
+	return null

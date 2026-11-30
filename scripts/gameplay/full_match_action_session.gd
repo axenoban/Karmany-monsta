@@ -27,6 +27,8 @@ func _execute_candidate(
 		var spawn_result := runtime.spawn_beast_from_current_tile(player, false)
 		if spawn_result == null or not spawn_result.is_spawned():
 			return false
+	if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
+		_prepare_pvp(player, candidate)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.FIGHT_BEAST:
 		_prepare_beast_filters(player, candidate)
 		_prepare_beast_context_tags(player, candidate)
@@ -54,6 +56,8 @@ func _execute_candidate(
 			_resolve_beast_after_combat(player, beast_result)
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		statistics["pvp_resolved"] = int(statistics.get("pvp_resolved", 0)) + 1
+		if execution.raw_result is KarmanyPvpCombatResult:
+			_resolve_pvp_after_combat(player, candidate, execution.raw_result as KarmanyPvpCombatResult)
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.AETERNA:
 		statistics["aeterna_attempts"] = int(statistics.get("aeterna_attempts", 0)) + 1
 		var aeterna_result: KarmanyAeternaResult = execution.raw_result as KarmanyAeternaResult
@@ -123,6 +127,70 @@ func _execute_bond_combat(player: KarmanyPlayerState, candidate: KarmanyAiAction
 # F48.2: consecuencias de derrota contra Bestia. Esta versión decide por la IA
 # (y por cualquier controlador automático); la sesión humana la sustituye por
 # peticiones explícitas en el mismo orden: K-02, recursos, K-26/carta, retroceso.
+# F48.5 · PvP. El atacante IA decide aquí; el atacante humano ya decidió en la
+# sesión humana (la clase hija omite esa parte). El defensor —humano o IA—
+# usa siempre la política automática (precedente F45.3: las decisiones de red
+# son del jugador activo).
+func _prepare_pvp(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	var defender: Variant = candidate.payload.get("defender", null)
+	if not (defender is KarmanyPlayerState):
+		return
+	_prepare_pvp_attacker(player, candidate)
+	_prepare_pvp_side_filters(defender as KarmanyPlayerState, candidate, "defender_resonance_id", false)
+	candidate.payload["attacker_tags"] = _situation_tags(player, true)
+	candidate.payload["defender_tags"] = _situation_tags(defender as KarmanyPlayerState, false)
+	if int(candidate.payload.get("defender_risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(defender as KarmanyPlayerState, StringName(candidate.payload.get("defender_resonance_id", ""))):
+		candidate.payload["defender_risk_roll"] = _action_rng.randi_range(1, 6)
+		_log("RIESGO | %s | Dado de Riesgo = %d (defensor PvP)" % [String((defender as KarmanyPlayerState).player_id), int(candidate.payload["defender_risk_roll"])])
+
+
+func _prepare_pvp_attacker(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	_prepare_pvp_side_filters(player, candidate, "attacker_resonance_id", true)
+	if int(candidate.payload.get("attacker_risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(player, StringName(candidate.payload.get("attacker_resonance_id", ""))):
+		candidate.payload["attacker_risk_roll"] = _action_rng.randi_range(1, 6)
+		_log("RIESGO | %s | Dado de Riesgo = %d (atacante PvP)" % [String(player.player_id), int(candidate.payload["attacker_risk_roll"])])
+
+
+func _situation_tags(player: KarmanyPlayerState, is_active: bool) -> PackedStringArray:
+	var tags := PackedStringArray()
+	if is_active and (_explored_coords_this_turn.get(player.player_id, []) as Array).has(player.current_coord):
+		tags.append("tile_revealed_or_explored_this_turn")
+	var book := runtime.coordinator.get_book_state(player.player_id)
+	if book != null and book.level >= 2:
+		tags.append("book_level_2_plus")
+	return tags
+
+
+# EQ-05 / K-04 automáticos para un lado del PvP (misma política que en Bestias).
+func _prepare_pvp_side_filters(side: KarmanyPlayerState, candidate: KarmanyAiActionCandidate, resonance_key: String, _is_attacker: bool) -> void:
+	var proxy := KarmanyAiActionCandidate.new()
+	proxy.payload["resonance_id"] = candidate.payload.get(resonance_key, "")
+	_auto_beast_filters(side, proxy)
+	var chosen := StringName(proxy.payload.get("resonance_id", ""))
+	if chosen != &"" and side.resonance_hand.has_card_id(chosen):
+		candidate.payload[resonance_key] = chosen
+	elif not side.resonance_hand.has_card_id(StringName(candidate.payload.get(resonance_key, ""))):
+		candidate.payload[resonance_key] = &""
+
+
+func _resolve_pvp_after_combat(attacker: KarmanyPlayerState, candidate: KarmanyAiActionCandidate, pvp: KarmanyPvpCombatResult) -> void:
+	if not pvp.is_resolved():
+		return
+	var defender := candidate.payload.get("defender") as KarmanyPlayerState
+	var defender_side := KarmanyBeastDefeatFlow.pvp_side_result(pvp, defender.player_id, int(candidate.payload.get("defender_risk_roll", 0)), pvp.defender_pending_consequences)
+	_resolve_pvp_side(defender, defender_side, false)
+	var attacker_side := KarmanyBeastDefeatFlow.pvp_side_result(pvp, attacker.player_id, int(candidate.payload.get("attacker_risk_roll", 0)), pvp.attacker_pending_consequences)
+	_resolve_pvp_side(attacker, attacker_side, true)
+
+
+# Base: todo automático (la sesión humana sustituye el lado del atacante humano).
+func _resolve_pvp_side(side: KarmanyPlayerState, side_result: KarmanyBeastCombatResult, _is_attacker: bool) -> void:
+	KarmanyBeastDefeatFlow.prepare_risk_consequences(side, side_result)
+	_apply_k11_bonus(side, side_result)
+	_resolve_risk_consequences_ai(side, side_result)
+	_resolve_pending_hand_discard_ai(side)
+
+
 # F48.4: loseta explorada (revelada) este turno, para R-03.
 func _record_exploration(player: KarmanyPlayerState) -> void:
 	_explored_this_turn_by_player[player.player_id] = true
@@ -149,6 +217,10 @@ func _prepare_beast_context_tags(player: KarmanyPlayerState, candidate: KarmanyA
 # combate): si no lleva Resonancia elegida, descarta la de menor poder, roba 2
 # y juega la de más poder de las robadas; descarta la otra.
 func _prepare_beast_filters(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	_auto_beast_filters(player, candidate)
+
+
+func _auto_beast_filters(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
 	var manager := runtime.local_session.turn_manager
 	if KarmanyBeastDefeatFlow.eq05_available(player, manager.current_round, manager.get_instance_id()):
 		var drawn := KarmanyBeastDefeatFlow.draw_tracked(player, runtime.coordinator.resonance_deck, 2)

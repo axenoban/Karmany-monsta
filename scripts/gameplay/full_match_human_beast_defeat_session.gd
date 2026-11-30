@@ -53,6 +53,16 @@ func _finish_explicit_human_turn_or_request_discard(player: KarmanyPlayerState) 
 
 
 func _complete_explicit_human_action(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> bool:
+	if candidate != null and candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
+		# F48.5: el atacante humano decide el Dado de Riesgo antes del PvP.
+		if not bool(candidate.payload.get("risk_decided", false)) and int(candidate.payload.get("attacker_risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(player, StringName(candidate.payload.get("attacker_resonance_id", ""))):
+			_risk_candidate = candidate
+			_risk_player_id = player.player_id
+			return true
+		_explicit_human_beast_in_progress = true
+		var pvp_success: bool = super._complete_explicit_human_action(player, candidate)
+		_explicit_human_beast_in_progress = false
+		return pvp_success
 	if candidate == null or candidate.action_type != KarmanyAiActionCandidate.ActionType.FIGHT_BEAST:
 		return super._complete_explicit_human_action(player, candidate)
 	# Riesgo autorizado y aún sin decidir: se pregunta antes de combatir.
@@ -71,7 +81,7 @@ func _complete_explicit_human_action(player: KarmanyPlayerState, candidate: Karm
 # EQ-05 (roba 2 y conserva 1, obligatorio una vez por ronda) y K-04 (opcional:
 # descarta 1, roba 2 y juega 1 de las robadas en este combate).
 func _begin_human_combat_decision(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> bool:
-	if candidate == null or candidate.action_type != KarmanyAiActionCandidate.ActionType.FIGHT_BEAST or bool(candidate.payload.get("pre_combat_done", false)):
+	if candidate == null or not (candidate.action_type in [KarmanyAiActionCandidate.ActionType.FIGHT_BEAST, KarmanyAiActionCandidate.ActionType.PVP]) or bool(candidate.payload.get("pre_combat_done", false)):
 		return super._begin_human_combat_decision(player, candidate)
 	_pre_candidate = candidate
 	_pre_player_id = player.player_id
@@ -192,6 +202,21 @@ func _prepare_beast_risk(player: KarmanyPlayerState, candidate: KarmanyAiActionC
 	if _explicit_human_beast_in_progress:
 		return
 	super._prepare_beast_risk(player, candidate)
+
+
+# F48.5: en un PvP humano el atacante ya decidió filtros y dado; el defensor
+# sigue en automático (lo hace la clase base).
+func _prepare_pvp_attacker(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	if _explicit_human_beast_in_progress:
+		return
+	super._prepare_pvp_attacker(player, candidate)
+
+
+func _resolve_pvp_side(side: KarmanyPlayerState, side_result: KarmanyBeastCombatResult, is_attacker: bool) -> void:
+	if not (_explicit_human_beast_in_progress and is_attacker):
+		super._resolve_pvp_side(side, side_result, is_attacker)
+		return
+	_resolve_beast_after_combat(side, side_result)
 
 
 # En la acción humana los filtros previos ya se decidieron explícitamente.
@@ -380,7 +405,11 @@ func _resolve_risk_decision(option: String, count: int) -> bool:
 	_risk_player_id = &""
 	candidate.payload["risk_decided"] = true
 	if option == "risk:roll":
-		_roll_beast_risk(player, candidate.payload["combat_context"] as KarmanyBeastCombatContext)
+		if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
+			candidate.payload["attacker_risk_roll"] = _action_rng.randi_range(1, 6)
+			_log("RIESGO | %s | Dado de Riesgo = %d (atacante PvP)" % [String(player.player_id), int(candidate.payload["attacker_risk_roll"])])
+		else:
+			_roll_beast_risk(player, candidate.payload["combat_context"] as KarmanyBeastCombatContext)
 	return _complete_explicit_human_action(player, candidate)
 
 

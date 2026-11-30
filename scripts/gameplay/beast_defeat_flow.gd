@@ -137,7 +137,7 @@ static func prepare_risk_consequences(player: KarmanyPlayerState, result: Karman
 	result.risk_card_pending = 1 if pending.has(KarmanyCombatResolver.CONSEQUENCE_RISK_DISCARD_CARD) else 0
 	result.risk_filter_pending = 1 if pending.has(KarmanyCombatResolver.CONSEQUENCE_RISK_FILTER_RESONANCE) else 0
 	result.risk_reward_pending = KarmanyCombatConsequenceResolver.has_risk_win_reward(result.combat_result)
-	result.k28_reward_pending = active_karmany_id(player) == K28_ID and result.is_victory() and risk_roll_of(result) in [5, 6]
+	result.k28_reward_pending = not result.from_pvp and active_karmany_id(player) == K28_ID and result.is_victory() and risk_roll_of(result) in [5, 6]
 
 
 static func k11_applies(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> bool:
@@ -186,17 +186,17 @@ static func mark_eq05(player: KarmanyPlayerState, round_number: int, scope: int)
 	KarmanyAbilityRuntimeService.mark_round_usage(eq05_usage_key(player, round_number, scope))
 
 
-# Roba y devuelve los IDs que entraron en la mano (para elegir entre ellos).
+# Roba y devuelve los IDs de las cartas que entraron en la mano. Se toman por
+# posición (las robadas se añaden al final), así funciona también si el mazo
+# tiene copias de una carta que ya estaba en la mano.
 static func draw_tracked(player: KarmanyPlayerState, deck: KarmanyResonanceDeck, amount: int) -> Array[StringName]:
-	var before: Dictionary = {}
-	for card in player.get_resonance_hand():
-		if card != null:
-			before[card.resonance_id] = true
+	var before := player.get_resonance_count()
 	deck.draw_to_hand(player.resonance_hand, amount)
+	var hand := player.get_resonance_hand()
 	var drawn: Array[StringName] = []
-	for card in player.get_resonance_hand():
-		if card != null and not before.has(card.resonance_id):
-			drawn.append(card.resonance_id)
+	for index in range(before, hand.size()):
+		if hand[index] != null:
+			drawn.append(hand[index].resonance_id)
 	return drawn
 
 
@@ -213,6 +213,34 @@ static func higher_power(player: KarmanyPlayerState, ids: Array[StringName], com
 	if best == &"" and not ids.is_empty():
 		best = ids[0]
 	return best
+
+
+# --- F48.5 · PvP --------------------------------------------------------------
+
+# En PvP autorizan los mismos Karmany salvo K-28 («solo contra Bestias»).
+static func risk_available_pvp(player: KarmanyPlayerState, resonance_id: StringName) -> bool:
+	var karmany := active_karmany_id(player)
+	if karmany != K28_ID and RISK_KARMANY.has(karmany):
+		return true
+	if resonance_id == &"" or player == null:
+		return false
+	var card := player.resonance_hand.get_card_by_id(resonance_id)
+	return card != null and card.tags.has("risk_authorization")
+
+
+# Adapta un lado del PvP al formato de resultado que usa la secuencia de
+# consecuencias (F48.2/F48.3). El retroceso del PvP ya lo aplicó el coordinador.
+static func pvp_side_result(pvp: KarmanyPvpCombatResult, player_id: StringName, risk_roll: int, consequences: PackedStringArray) -> KarmanyBeastCombatResult:
+	var result := KarmanyBeastCombatResult.new()
+	result.status = KarmanyBeastCombatResult.Status.RESOLVED
+	result.combat_result = KarmanyCombatResult.new()
+	result.combat_result.status = KarmanyCombatResult.Status.RESOLVED
+	result.combat_result.outcome = KarmanyCombatResult.Outcome.VICTORY if pvp.winner_player_id == player_id else KarmanyCombatResult.Outcome.DEFEAT
+	result.combat_result.risk_roll = risk_roll
+	result.combat_result.pending_consequences = consequences.duplicate()
+	result.retreat_required = false
+	result.from_pvp = true
+	return result
 
 
 # --- Política IA determinista ------------------------------------------------
