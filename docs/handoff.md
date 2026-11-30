@@ -102,3 +102,20 @@ Solo se presentan campos escogidos. El payload de ejecución, los resultados ale
 - **Postgres local tras reiniciar el contenedor:** borrar `postmaster.pid` y arrancar con `pg_ctl` (puerto 54329, socket `/tmp`).
 - **Render:** los errores «Not enough response headers» en los logs son sondas HTTP del propio Render. Son inofensivos.
 - **Web:** `HTTPRequest.accept_gzip` está desactivado a propósito, porque el navegador ya descomprime.
+
+## 8. F48 en curso (rama `feature/f48-canonical-coverage`)
+- F48.1 (re-auditoría) y F48.2 (derrota contra Bestia, `docs/f48_2_beast_defeat.md`) hechos y validados internamente: tests `f48_2_*`, incluido un e2e de 80 partidas reales. Pendientes de integrar en `dev`.
+- **F48.3 = G2 Dado de Riesgo contra Bestias** (en curso). Hallazgo: hoy el dado nunca se lanza contra Bestias y sus consecuencias 2/4/6 no se resuelven, así que ME-O1 es imposible. Plan:
+  1. Decisión antes del combate si hay autorización:
+     - quién autoriza: Karmany K-03/K-11/K-16/K-20/K-28, o Resonancia jugada con tag `risk_authorization` (R-02);
+     - humano: elige lanzar o no; IA: lanza siempre (valor esperado +2,3 de Poder);
+     - tirada con el RNG determinista de la sesión, guardada en `combat_context.risk_roll`.
+  2. Tras el combate:
+     - 2 → descartar 1 carta (elección);
+     - 4 → robar 1 Resonancia y descartar 1 (elección);
+     - 6 con victoria → +1 PL o 2 recursos básicos (ya existen resolutores en `combat_consequence_resolver.gd`);
+     - K-11 → 6 y victoria: +1 PL, una vez por partida;
+     - K-28 → victoria con 5-6: +1 recurso básico (elección).
+  3. Reutilizar la secuencia de decisiones de `full_match_human_beast_defeat_session.gd` (tipo `BEAST_DEFEAT`) ampliándola con etapas de Riesgo.
+  4. Validar como F48.2: test unitario, escenarios forzados por el camino real y e2e de partidas con registro restaurado.
+  - R-05 es solo PvP y B-23 no tiene mazo: quedan fuera del bloque.
