@@ -107,13 +107,13 @@ func _test_ai_resolution() -> void:
 	_set_resources(player, 0, 1, 0)
 	var short := _defeat(3, 0)
 	short.retreat_required = false
-	session._resolve_beast_defeat(player, short)
+	session._resolve_beast_after_combat(player, short)
 	_expect(_basic(player) == [0, 0, 0] and short.basic_resource_loss_pending == 0, "IA: la pérdida no se limitó a lo disponible.")
 	# K-02 en la IA: reduce la pérdida en 2.
 	_set_karmany(player, "res://data/karmanys/k_02_aquaris.tres")
 	_set_resources(player, 2, 2, 2)
 	var k02 := _defeat(3, 0)
-	session._resolve_beast_defeat(player, k02)
+	session._resolve_beast_after_combat(player, k02)
 	_expect(KarmanyBeastDefeatFlow.total_basic(player) == 5 and k02.basic_resource_loss_reduction == 2, "IA K-02: no redujo la pérdida en 2.")
 
 

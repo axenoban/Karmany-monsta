@@ -12,7 +12,7 @@ const STATUS_PENDING: StringName = &"PENDING"
 # solo se promueven a FULLY cuando toda su regla tiene un camino ejecutable.
 const CONTRACTS: Dictionary = {
 	&"R-01": {"status": STATUS_FULLY, "hook": &"combat_power_win_ek", "excluded": false, "reason": ""},
-	&"R-02": {"status": STATUS_PARTIAL, "hook": &"risk_authorization_discard", "excluded": false, "reason": "Poder y descarte estan estructurados; falta cerrar bloqueo de repeticion/modificacion del Dado de Riesgo en todos los combates"},
+	&"R-02": {"status": STATUS_PARTIAL, "hook": &"risk_authorization_discard", "excluded": false, "reason": "F48.3: autorización del dado y descarte posterior inmediato contra Bestias; falta en PvP"},
 	&"R-03": {"status": STATUS_PARTIAL, "hook": &"tile_recent_draw_filter", "excluded": false, "reason": "Poder y robo/descarte estan estructurados; falta propagar de forma universal el estado de loseta revelada/explorada este turno"},
 	&"R-04": {"status": STATUS_FULLY, "hook": &"beast_bonus_power", "excluded": false, "reason": ""},
 	&"R-05": {"status": STATUS_PARTIAL, "hook": &"pvp_risk_authorization", "excluded": false, "reason": "Restriccion PvP y descarte estan estructurados; falta cerrar autorizacion y exclusividad del Dado de Riesgo en el flujo PvP"},

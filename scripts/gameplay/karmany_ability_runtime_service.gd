@@ -17,7 +17,7 @@ const CONSEQUENCE_DISCARD_3_BASIC: StringName = &"discard_3_basic_resources_choi
 const CONTRACTS: Dictionary = {
 	&"K-01": {"status": STATUS_FULLY, "hook": &"beast_combat", "reason": ""},
 	&"K-02": {"status": STATUS_FULLY, "hook": &"beast_defeat_choice", "reason": ""},
-	&"K-03": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "autoriza Riesgo, pero falta decision de lanzamiento en controlador"},
+	&"K-03": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "F48.3: decisión y tabla 2.0 completas contra Bestias; falta el Dado de Riesgo en PvP"},
 	&"K-04": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_filter", "reason": "falta flujo de descartar/robar/elegir Resonancia en combate"},
 	&"K-05": {"status": STATUS_PARTIAL, "hook": &"collect_mn", "reason": "efecto estructurado existe; falta evento central de recoleccion Karmany"},
 	&"K-06": {"status": STATUS_PARTIAL, "hook": &"after_explore_n1", "reason": "falta selector privado de loseta oculta adyacente"},
@@ -25,7 +25,7 @@ const CONTRACTS: Dictionary = {
 	&"K-08": {"status": STATUS_PARTIAL, "hook": &"resonance_draw", "reason": "falta evento central robar+descartar Resonancia"},
 	&"K-09": {"status": STATUS_FULLY, "hook": &"passive_none", "reason": ""},
 	&"K-10": {"status": STATUS_FULLY, "hook": &"beast_combat_n2", "reason": ""},
-	&"K-11": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "falta recompensa PL unica y decision de Riesgo"},
+	&"K-11": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "F48.3: Riesgo y +1 PL único (6 y victoria) contra Bestias; falta el Dado de Riesgo en PvP"},
 	&"K-12": {"status": STATUS_PARTIAL, "hook": &"defeat_beast_resource_loss", "reason": "mitigacion para consecuencias estructuradas cubierta; faltan Bestias canonical_pending sin consequence IDs ejecutables"},
 	&"K-13": {"status": STATUS_FULLY, "hook": &"beast_combat_medium", "reason": ""},
 	&"K-14": {"status": STATUS_PARTIAL, "hook": &"combat_won", "reason": "falta evento post-combate para robo de Resonancia"},
@@ -42,7 +42,7 @@ const CONTRACTS: Dictionary = {
 	&"K-25": {"status": STATUS_PARTIAL, "hook": &"after_explore", "reason": "falta estado temporal +2 proximo combate / robo fin de turno"},
 	&"K-26": {"status": STATUS_PARTIAL, "hook": &"forced_discard", "reason": "F48.2: ventana de pago en el descarte forzado por Bestia; falta el descarte forzado por un rival"},
 	&"K-27": {"status": STATUS_PARTIAL, "hook": &"collect_conversion", "reason": "requiere eleccion de conversion en primera recoleccion MN/MR"},
-	&"K-28": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "autoriza Riesgo solo contra Bestias; falta eleccion de recurso de victoria"},
+	&"K-28": {"status": STATUS_FULLY, "hook": &"beast_combat_risk", "reason": ""},
 }
 
 static var _used_round_keys: Dictionary = {}

@@ -43,6 +43,11 @@ var basic_resource_loss_mitigation_id: StringName = &""
 # de retroceso aplicada por una Resonancia jugada (R-13).
 var card_discard_pending: int = 0
 var retreat_prevented_by: StringName = &""
+# F48.3: consecuencias del Dado de Riesgo y recompensas de Karmany pendientes.
+var risk_card_pending: int = 0          # cara 2: descartar 1 carta
+var risk_filter_pending: int = 0        # cara 4: robar 1 Resonancia y descartar 1
+var risk_reward_pending: bool = false   # cara 6 con victoria: +1 PL o 2 recursos básicos
+var k28_reward_pending: bool = false    # K-28: victoria con 5-6, +1 recurso básico
 
 
 func is_resolved() -> bool:

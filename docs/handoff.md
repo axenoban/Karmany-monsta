@@ -105,7 +105,7 @@ Solo se presentan campos escogidos. El payload de ejecución, los resultados ale
 
 ## 8. F48 en curso (rama `feature/f48-canonical-coverage`)
 - F48.1 (re-auditoría) y F48.2 (derrota contra Bestia, `docs/f48_2_beast_defeat.md`) hechos y validados internamente: tests `f48_2_*`, incluido un e2e de 80 partidas reales. Pendientes de integrar en `dev`.
-- **F48.3 = G2 Dado de Riesgo contra Bestias** (en curso). Hallazgo: hoy el dado nunca se lanza contra Bestias y sus consecuencias 2/4/6 no se resuelven, así que ME-O1 es imposible. Plan:
+- **F48.3 = G2 Dado de Riesgo contra Bestias: HECHO** (`docs/f48_3_risk_die.md`). Siguiente: G3 filtros de robo de Resonancia (K-04, EQ-05, R-03, R-06, R-22). Lo que sigue es el plan original del bloque. Hallazgo: hoy el dado nunca se lanza contra Bestias y sus consecuencias 2/4/6 no se resuelven, así que ME-O1 es imposible. Plan:
   1. Decisión antes del combate si hay autorización:
      - quién autoriza: Karmany K-03/K-11/K-16/K-20/K-28, o Resonancia jugada con tag `risk_authorization` (R-02);
      - humano: elige lanzar o no; IA: lanza siempre (valor esperado +2,3 de Poder);

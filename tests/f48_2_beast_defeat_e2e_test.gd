@@ -12,7 +12,7 @@ const LOSS := {"B-01": 2, "B-07": 2, "B-15": 2, "B-22": 3}
 const CARD := {"B-15": 1}
 
 var _failures: Array[String] = []
-var _stats := {"partidas": 0, "derrotas_humano": 0, "derrotas_ia": 0, "etapa_k02": 0, "etapa_recursos": 0, "etapa_k26": 0, "etapa_carta": 0, "sin_retroceso": 0, "restauradas": 0}
+var _stats := {"riesgo_lanzado": 0, "riesgo_omitido": 0, "etapa_riesgo_carta": 0, "etapa_riesgo_filtro": 0, "etapa_riesgo_premio": 0, "etapa_k28": 0, "etapa_descarte_posterior": 0, "partidas": 0, "derrotas_humano": 0, "derrotas_ia": 0, "etapa_k02": 0, "etapa_recursos": 0, "etapa_k26": 0, "etapa_carta": 0, "sin_retroceso": 0, "restauradas": 0}
 var _by_beast: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
 var _fight: Dictionary = {}   # combate humano en curso: {beast_id, target}
@@ -75,13 +75,21 @@ func _play(seed_value: int) -> void:
 			_settle_fight(authority, seed_value, player)
 			_human_action(authority, seed_value, player, choice)
 		elif kind == KarmanyPhase46ChoiceRouter.ChoiceKind.BEAST_DEFEAT:
-			if _fight.is_empty():
-				_fail(seed_value, "decisión de derrota sin combate humano previo")
-				return
-			_stats.derrotas_humano += 1
-			var beast_id := String(_fight.beast_id)
-			_by_beast[beast_id] = int(_by_beast.get(beast_id, 0)) + 1
-			_resolve_defeat(authority, seed_value, player, beast_id)
+			var first := String((choice.get("options", []) as Array)[0].option_id)
+			if first.begins_with("risk:"):
+				# Decisión previa al combate (F48.3): al azar entre lanzar u omitir.
+				var roll := _rng.randi_range(0, 1) == 0
+				_stats["riesgo_lanzado" if roll else "riesgo_omitido"] += 1
+				if not authority.submit_choice(seat, kind, [StringName("risk:roll" if roll else "risk:skip")]):
+					_fail(seed_value, "decisión de Riesgo rechazada")
+					return
+				continue
+			var beast_id := String(_fight.get("beast_id", "?"))
+			var defeated := not _fight.is_empty() and authority.runtime.board_state.get_beast(_fight.target) != null
+			if defeated:
+				_stats.derrotas_humano += 1
+				_by_beast[beast_id] = int(_by_beast.get(beast_id, 0)) + 1
+			_resolve_defeat(authority, seed_value, player, beast_id if defeated else "")
 			_fight = {}
 		else:
 			if not authority.submit_choice(seat, kind, _default_selection(choice), _replacement(choice)):
@@ -175,6 +183,14 @@ func _resolve_defeat(authority: KarmanyMatchAuthority, seed_value: int, player: 
 			_stats.etapa_k26 += 1
 			_expect(karmany == "K-26" and hand_card_due > 0, seed_value, "etapa K-26 indebida (%s, %s)" % [karmany, beast_id])
 			selected.append(StringName(options[_rng.randi_range(0, options.size() - 1)].option_id))
+		elif first.begins_with("rcard:") or first.begins_with("rfilter:") or first.begins_with("hand:") or first.begins_with("reward:") or first.begins_with("k28:"):
+			var key: String = {"rcard": "etapa_riesgo_carta", "rfilter": "etapa_riesgo_filtro", "hand": "etapa_descarte_posterior", "reward": "etapa_riesgo_premio", "k28": "etapa_k28"}[first.get_slice(":", 0)]
+			_stats[key] += 1
+			if first.begins_with("k28:"):
+				_expect(karmany == "K-28", seed_value, "etapa K-28 con Karmany %s" % karmany)
+			var pool: Array = options.duplicate()
+			for _i in range(int(choice.get("required_count", 1))):
+				selected.append(StringName(pool.pop_at(_rng.randi_range(0, pool.size() - 1)).option_id))
 		elif first.begins_with("card:"):
 			_stats.etapa_carta += 1
 			_expect(hand_card_due > 0, seed_value, "%s pidió carta sin consecuencia de carta" % beast_id)
@@ -184,7 +200,7 @@ func _resolve_defeat(authority: KarmanyMatchAuthority, seed_value: int, player: 
 			return
 		if first.begins_with("res:"):
 			_expect(KarmanyBeastDefeatFlow.total_basic(player) == total_before - selected.size(), seed_value, "%s: los recursos no bajaron lo elegido" % beast_id)
-		elif first.begins_with("card:"):
+		elif first.begins_with("card:") or first.begins_with("rcard:"):
 			_expect(player.get_resonance_count() == hand_before - 1, seed_value, "%s: la carta no salió de la mano" % beast_id)
 		elif String(selected[0]).begins_with("k26:pay:"):
 			_expect(KarmanyBeastDefeatFlow.total_basic(player) == total_before - 1 and player.get_resonance_count() == hand_before, seed_value, "K-26: el pago no evitó el descarte")
@@ -194,6 +210,8 @@ func _resolve_defeat(authority: KarmanyMatchAuthority, seed_value: int, player: 
 
 
 func _on_log(seed_value: int, message: String) -> void:
+	if message.begins_with("RIESGO |") and message.contains("Dado de Riesgo ="):
+		_stats["riesgo_lanzado_total"] = int(_stats.get("riesgo_lanzado_total", 0)) + 1
 	if not message.begins_with("BEAST DEFEAT |"):
 		return
 	if message.contains("recursos descartados="):
@@ -202,6 +220,8 @@ func _on_log(seed_value: int, message: String) -> void:
 		var beast_id := parts[2] if parts.size() > 3 else ""
 		var picks := message.get_slice("recursos descartados=", 1).count(",") + 1
 		_expect(picks <= int(LOSS.get(beast_id, 0)), seed_value, "IA %s descartó %d recursos" % [beast_id, picks])
+	if message.begins_with("RIESGO |") and message.contains("Dado de Riesgo ="):
+		_stats["riesgo_ia"] = int(_stats.get("riesgo_ia", 0)) + 1
 	if message.contains("sin retroceso"):
 		_stats.sin_retroceso += 1
 

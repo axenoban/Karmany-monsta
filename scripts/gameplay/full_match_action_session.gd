@@ -27,6 +27,8 @@ func _execute_candidate(
 		var spawn_result := runtime.spawn_beast_from_current_tile(player, false)
 		if spawn_result == null or not spawn_result.is_spawned():
 			return false
+	if candidate.action_type == KarmanyAiActionCandidate.ActionType.FIGHT_BEAST:
+		_prepare_beast_risk(player, candidate)
 	var execution := KarmanyAiActionExecutor.execute(runtime.coordinator, player, candidate)
 	var success: bool = execution != null and execution.was_executed()
 	if not success:
@@ -44,8 +46,8 @@ func _execute_candidate(
 					runtime.coordinator._record_visit(player, candidate.target_coord)
 					_record_level_entry(player, origin_coord)
 					_resolve_entry_bonus_after_beast(player, candidate.target_coord)
-		elif beast_result != null and beast_result.is_defeat():
-			_resolve_beast_defeat(player, beast_result)
+		if beast_result != null and beast_result.is_resolved():
+			_resolve_beast_after_combat(player, beast_result)
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		statistics["pvp_resolved"] = int(statistics.get("pvp_resolved", 0)) + 1
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.AETERNA:
@@ -117,6 +119,96 @@ func _execute_bond_combat(player: KarmanyPlayerState, candidate: KarmanyAiAction
 # F48.2: consecuencias de derrota contra Bestia. Esta versión decide por la IA
 # (y por cualquier controlador automático); la sesión humana la sustituye por
 # peticiones explícitas en el mismo orden: K-02, recursos, K-26/carta, retroceso.
+# F48.3: decisión de lanzar el Dado de Riesgo antes del combate. La IA lanza
+# siempre que está autorizada (valor esperado +2,3 de Poder en la tabla 2.0).
+# La sesión humana la sustituye por una decisión explícita.
+func _prepare_beast_risk(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	var context: Variant = candidate.payload.get("combat_context", null)
+	if not (context is KarmanyBeastCombatContext) or (context as KarmanyBeastCombatContext).risk_roll != 0:
+		return
+	if KarmanyBeastDefeatFlow.risk_available(player, StringName(candidate.payload.get("resonance_id", ""))):
+		_roll_beast_risk(player, context as KarmanyBeastCombatContext)
+
+
+func _roll_beast_risk(player: KarmanyPlayerState, context: KarmanyBeastCombatContext) -> void:
+	context.risk_authorized = true
+	context.risk_roll = _action_rng.randi_range(1, 6)
+	_log("RIESGO | %s | Dado de Riesgo = %d" % [String(player.player_id), context.risk_roll])
+
+
+# F48.2/F48.3: todo lo que el combate contra Bestia deja pendiente.
+func _resolve_beast_after_combat(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
+	KarmanyBeastDefeatFlow.prepare_risk_consequences(player, result)
+	_apply_k11_bonus(player, result)
+	if result.is_defeat():
+		_resolve_beast_defeat(player, result)
+	_resolve_risk_consequences_ai(player, result)
+	_resolve_pending_hand_discard_ai(player)
+	if result.is_defeat():
+		_finish_beast_defeat(player, result)
+
+
+func _apply_k11_bonus(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
+	if not KarmanyBeastDefeatFlow.k11_applies(player, result):
+		return
+	var manager := runtime.local_session.turn_manager
+	var award := runtime.local_session.legacy_points.award_points(player.player_id, KarmanyLegacyPointsEntry.SourceType.CARD_EFFECT, &"K-11", 1, manager.current_round, StringName("k11_risk_6:%s" % String(player.player_id)), "K-11: Riesgo 6 y victoria, +1 PL (una vez por partida).")
+	if award != null and award.was_applied():
+		_log("RIESGO | %s | K-11 +1 PL" % String(player.player_id))
+
+
+func _resolve_risk_consequences_ai(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
+	var deck := runtime.coordinator.resonance_deck
+	if result.risk_card_pending > 0:
+		result.risk_card_pending = 0
+		KarmanyBeastDefeatFlow.clear_risk_consequence(result, KarmanyCombatResolver.CONSEQUENCE_RISK_DISCARD_CARD)
+		_discard_lowest_card(player, "Riesgo 2")
+	if result.risk_filter_pending > 0:
+		result.risk_filter_pending = 0
+		KarmanyBeastDefeatFlow.clear_risk_consequence(result, KarmanyCombatResolver.CONSEQUENCE_RISK_FILTER_RESONANCE)
+		deck.draw_to_hand(player.resonance_hand, 1)
+		_discard_lowest_card(player, "Riesgo 4")
+	if result.risk_reward_pending:
+		result.risk_reward_pending = false
+		var award := KarmanyCombatConsequenceResolver.resolve_risk_win_legacy_point(player, result.combat_result, runtime.local_session.legacy_points, runtime.local_session.turn_manager.current_round, &"risk_6")
+		_log("RIESGO | %s | 6 y victoria: +1 PL%s" % [String(player.player_id), "" if award != null and award.was_applied() else " (no aplicado)"])
+	if result.k28_reward_pending:
+		result.k28_reward_pending = false
+		var resource := KarmanyBeastDefeatFlow.ai_scarcest_resource(player)
+		player.gain_resource(resource, 1)
+		_log("RIESGO | %s | K-28 +1 recurso %d" % [String(player.player_id), resource])
+
+
+func _discard_lowest_card(player: KarmanyPlayerState, reason: String) -> void:
+	var hand: Array[KarmanyResonanceData] = []
+	for card in player.get_resonance_hand():
+		if card != null:
+			hand.append(card)
+	if hand.is_empty():
+		return
+	_sort_resonances_low_power_first(hand)
+	if KarmanyBeastDefeatFlow.discard_card(player, hand[0].resonance_id, runtime.coordinator.resonance_deck):
+		_log("RIESGO | %s | %s: descarta %s" % [String(player.player_id), reason, String(hand[0].resonance_id)])
+
+
+# Descartes «después del combate» que un efecto dejó pendientes (p. ej. R-02):
+# se resuelven al momento, no al final del turno.
+func _resolve_pending_hand_discard_ai(player: KarmanyPlayerState) -> void:
+	var pending := player.resonance_hand.get_pending_discard_count()
+	if pending <= 0:
+		return
+	var hand: Array[KarmanyResonanceData] = []
+	for card in player.get_resonance_hand():
+		if card != null:
+			hand.append(card)
+	_sort_resonances_low_power_first(hand)
+	var ids: Array[StringName] = []
+	for index in range(mini(pending, hand.size())):
+		ids.append(hand[index].resonance_id)
+	if ids.size() == pending and runtime.coordinator.resolve_pending_resonance_discard(player, ids):
+		_log("COMBATE | %s | descarte posterior %s" % [String(player.player_id), str(ids)])
+
+
 func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
 	var k02 := KarmanyBeastDefeatFlow.k02_options(player, result)
 	if not k02.is_empty():
@@ -130,7 +222,6 @@ func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastComba
 			_log("BEAST DEFEAT | %s | %s | recursos descartados=%s" % [String(player.player_id), _beast_label(result), str(picks)])
 	if result.card_discard_pending > 0:
 		_resolve_beast_defeat_card_ai(player, result)
-	_finish_beast_defeat(player, result)
 
 
 func _resolve_beast_defeat_card_ai(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:

@@ -47,7 +47,7 @@ const FAMILY_LABELS: Dictionary = {
 
 const EXPECTED_BY_FAMILY: Dictionary = {
 	"tiles": {"total": 41, "fully": 0, "partial": 21, "data_only": 20, "pending": 0},
-	"karmany": {"total": 28, "fully": 7, "partial": 21, "data_only": 0, "pending": 0},
+	"karmany": {"total": 28, "fully": 8, "partial": 20, "data_only": 0, "pending": 0},
 	"beasts": {"total": 24, "fully": 6, "partial": 18, "data_only": 0, "pending": 0},
 	"equipment": {"total": 36, "fully": 1, "partial": 35, "data_only": 0, "pending": 0},
 	"resonances": {"total": 40, "fully": 5, "partial": 35, "data_only": 0, "pending": 0},
@@ -58,8 +58,8 @@ const EXPECTED_BY_FAMILY: Dictionary = {
 
 const EXPECTED_GLOBAL: Dictionary = {
 	"total": 205,
-	"fully": 19,
-	"partial": 150,
+	"fully": 20,
+	"partial": 149,
 	"data_only": 36,
 	"pending": 0,
 }

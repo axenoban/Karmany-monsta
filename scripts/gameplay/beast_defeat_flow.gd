@@ -106,6 +106,68 @@ static func discard_card(player: KarmanyPlayerState, resonance_id: StringName, d
 	return player.resonance_hand.resolve_pending_discard(ids, deck)
 
 
+# --- F48.3 · Dado de Riesgo contra Bestias -----------------------------------
+# K-03/K-11/K-16/K-20/K-28 autorizan el dado (contrato F44.2); R-02 lo autoriza
+# al jugarse («si tu Karmany no usa Dado de Riesgo, puedes lanzarlo»).
+
+const RISK_KARMANY: Array[StringName] = [&"K-03", &"K-11", &"K-16", &"K-20", &"K-28"]
+const K11_ID: StringName = &"K-11"
+const K28_ID: StringName = &"K-28"
+
+
+static func risk_available(player: KarmanyPlayerState, resonance_id: StringName) -> bool:
+	if RISK_KARMANY.has(active_karmany_id(player)):
+		return true
+	if resonance_id == &"" or player == null:
+		return false
+	var card := player.resonance_hand.get_card_by_id(resonance_id)
+	return card != null and card.tags.has("risk_authorization")
+
+
+static func risk_roll_of(result: KarmanyBeastCombatResult) -> int:
+	return result.combat_result.risk_roll if result != null and result.combat_result != null else 0
+
+
+# Marca en el resultado las consecuencias de Riesgo y de K-28 que requieren
+# una elección. K-11 no requiere elección: lo aplica la sesión.
+static func prepare_risk_consequences(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
+	if result == null or result.combat_result == null:
+		return
+	var pending := result.combat_result.pending_consequences
+	result.risk_card_pending = 1 if pending.has(KarmanyCombatResolver.CONSEQUENCE_RISK_DISCARD_CARD) else 0
+	result.risk_filter_pending = 1 if pending.has(KarmanyCombatResolver.CONSEQUENCE_RISK_FILTER_RESONANCE) else 0
+	result.risk_reward_pending = KarmanyCombatConsequenceResolver.has_risk_win_reward(result.combat_result)
+	result.k28_reward_pending = active_karmany_id(player) == K28_ID and result.is_victory() and risk_roll_of(result) in [5, 6]
+
+
+static func k11_applies(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> bool:
+	return active_karmany_id(player) == K11_ID and result.is_victory() and risk_roll_of(result) == 6
+
+
+static func clear_risk_consequence(result: KarmanyBeastCombatResult, consequence: String) -> void:
+	var index := result.combat_result.pending_consequences.find(consequence)
+	if index >= 0:
+		result.combat_result.pending_consequences.remove_at(index)
+
+
+# Combinaciones legales de «2 recursos básicos» (orden indiferente).
+static func resource_pairs() -> Array[Array]:
+	var pairs: Array[Array] = []
+	for i in range(BASIC_TYPES.size()):
+		for j in range(i, BASIC_TYPES.size()):
+			pairs.append([BASIC_TYPES[i], BASIC_TYPES[j]])
+	return pairs
+
+
+# IA: el +1 PL de Riesgo; K-28 toma el recurso que menos tiene.
+static func ai_scarcest_resource(player: KarmanyPlayerState) -> int:
+	var best: int = BASIC_TYPES[0]
+	for resource_type in BASIC_TYPES:
+		if player.get_resource(resource_type) < player.get_resource(best):
+			best = resource_type
+	return best
+
+
 # --- Política IA determinista ------------------------------------------------
 
 # Reducir la pérdida conserva recursos; si no hay pérdida, evitar el retroceso.

@@ -5,14 +5,14 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Familia | FULLY | PARTIAL | DATA_ONLY | Jugables no FULLY |
 |---|---:|---:|---:|---:|
 | Losetas | 0 | 21 | 20 | 21 |
-| Karmany | 7 | 21 | 0 | 9 |
+| Karmany | 8 | 20 | 0 | 8 |
 | Bestias | 6 | 18 | 0 | 0 |
 | Equipos | 1 | 35 | 0 | 5 |
 | Resonancias | 5 | 35 | 0 | 8 |
 | Objetivos | 0 | 8 | 4 | 8 |
 | Misiones | 0 | 9 | 7 | 9 |
 | Entrenadores | 0 | 3 | 5 | 8 |
-| **Total** | **19** | **150** | **36** | **68** |
+| **Total** | **20** | **149** | **36** | **67** |
 
 ## Losetas
 
@@ -81,17 +81,17 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | K-23 | Eryndra | canonical_pending | PARTIAL | no | combat_resonance_zero | falta adaptador de Resonancia +0 a +4 una vez por combate | 2 | Derrota Defensa 16 o paga 1 FA + 2 EK |
 | K-01 | Terrakor | directo | FULLY | sí | beast_combat |  | 13 | Karmany inicial |
 | K-02 | Aquaris | directo | FULLY | sí | beast_defeat_choice |  | 6 | Karmany inicial. |
-| K-03 | Pyrox | directo | PARTIAL | sí | beast_combat_risk | autoriza Riesgo, pero falta decision de lanzamiento en controlador | 3 | Karmany inicial |
+| K-03 | Pyrox | directo | PARTIAL | sí | beast_combat_risk | F48.3: decisión y tabla 2.0 completas contra Bestias; falta el Dado de Riesgo en PvP | 4 | Karmany inicial |
 | K-04 | Lumirra | directo | PARTIAL | sí | combat_resonance_filter | falta flujo de descartar/robar/elegir Resonancia en combate | 2 | Karmany inicial |
 | K-05 | Floravia | directo | PARTIAL | sí | collect_mn | efecto estructurado existe; falta evento central de recoleccion Karmany | 7 | Paga 2 MN + 1 EK o derrota Defensa 8 |
 | K-09 | Verdan | directo | FULLY | sí | passive_none |  | 4 | Derrota Defensa 9 |
 | K-10 | Brumak | directo | FULLY | sí | beast_combat_n2 |  | 9 | Paga 3 EK o derrota Defensa 12 |
-| K-11 | Rauk Colmillo | directo | PARTIAL | sí | beast_combat_risk | falta recompensa PL unica y decision de Riesgo | 2 | Derrota Defensa 14 |
+| K-11 | Rauk Colmillo | directo | PARTIAL | sí | beast_combat_risk | F48.3: Riesgo y +1 PL único (6 y victoria) contra Bestias; falta el Dado de Riesgo en PvP | 3 | Derrota Defensa 14 |
 | K-24 | Aeterna Draconis | directo | PARTIAL | sí | combat_resonance_replay | falta replay seguro de Resonancia usada una vez por partida | 6 | Solo en Santuario de Aeterna. Requiere Libro III, 1 FA disponible para intento, ronda 6 o 7 en mapa base / 8 o 9 en mapa 41 y Karmany activo. |
 | K-25 | Zephyr | directo | PARTIAL | sí | after_explore | falta estado temporal +2 proximo combate / robo fin de turno | 2 | Karmany inicial. |
 | K-26 | Umbrio | directo | PARTIAL | sí | forced_discard | F48.2: ventana de pago en el descarte forzado por Bestia; falta el descarte forzado por un rival | 5 | Karmany inicial |
 | K-27 | Gemmir | directo | PARTIAL | sí | collect_conversion | requiere eleccion de conversion en primera recoleccion MN/MR | 2 | Karmany inicial. |
-| K-28 | Vulkai | directo | PARTIAL | sí | beast_combat_risk | autoriza Riesgo solo contra Bestias; falta eleccion de recurso de victoria | 2 | Karmany inicial |
+| K-28 | Vulkai | directo | FULLY | sí | beast_combat_risk |  | 5 | Karmany inicial |
 
 ## Bestias
 
@@ -194,8 +194,8 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | R-38 | Reserva Oculta | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; regla aun no promovida a runtime directo | 1 | Despues de descartar recursos basicos por una derrota, roba 1 Resonancia y descarta 1. |
 | R-39 | Destino Cambiante | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; regla aun no promovida a runtime directo | 1 | Despues de lanzar Dado de Riesgo 2.0, repite el dado, convierte un resultado 1 en 3, o cancela el descarte de la cara 2. Si repites, debes quedarte con el nuevo resultado. No puede combinarse con Anillo del Eco en el mismo combate. |
 | R-40 | Ultimo Aliento | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; regla aun no promovida a runtime directo | 1 | Si estas perdiendo un combate por 4 o menos, juega esta carta para sumar +4 Poder. Alternativamente, puedes lanzar Dado de Riesgo 2.0 aunque tu Karmany no sea Salvaje; ese dado no puede repetirse ni modificarse por otro efecto. |
-| R-01 | Impulso Luminico | directo | FULLY | sí | combat_power_win_ek |  | 7 | Combate: +4 Poder. Si ganas, recupera 2 EK. |
-| R-02 | Golpe Salvaje | directo | PARTIAL | sí | risk_authorization_discard | Poder y descarte estan estructurados; falta cerrar bloqueo de repeticion/modificacion del Dado de Riesgo en todos los combates | 1 | Despues del combate, descarta 1 carta de tu mano. Si tu Karmany no usa Dado de Riesgo, puedes lanzar el Dado de Riesgo 2.0; aplica resultados 1-6 completos. Ese dado no puede repetirse ni modificarse por otro efecto. |
+| R-01 | Impulso Luminico | directo | FULLY | sí | combat_power_win_ek |  | 8 | Combate: +4 Poder. Si ganas, recupera 2 EK. |
+| R-02 | Golpe Salvaje | directo | PARTIAL | sí | risk_authorization_discard | F48.3: autorización del dado y descarte posterior inmediato contra Bestias; falta en PvP | 2 | Despues del combate, descarta 1 carta de tu mano. Si tu Karmany no usa Dado de Riesgo, puedes lanzar el Dado de Riesgo 2.0; aplica resultados 1-6 completos. Ese dado no puede repetirse ni modificarse por otro efecto. |
 | R-03 | Corte de Bruma | directo | PARTIAL | sí | tile_recent_draw_filter | Poder y robo/descarte estan estructurados; falta propagar de forma universal el estado de loseta revelada/explorada este turno | 3 | Combate: +4 Poder. Si estas en una loseta revelada o explorada este turno, roba 2 Resonancias y descarta 1. |
 | R-04 | Embate de Raiz | directo | FULLY | sí | beast_bonus_power |  | 4 | Combate: +3 Poder. Si combates contra Bestia, gana +2 Poder adicional. |
 | R-05 | Furia Controlada | directo | PARTIAL | sí | pvp_risk_authorization | Restriccion PvP y descarte estan estructurados; falta cerrar autorizacion y exclusividad del Dado de Riesgo en el flujo PvP | 2 | Solo PvP legal. Si pierdes, descarta 1 Resonancia adicional de tu mano si tienes. Puedes lanzar Dado de Riesgo 2.0 aunque tu Karmany no sea Salvaje; aplica resultados 1-6 completos. No puede combinarse con otro efecto que permita Dado en este PvP. |
