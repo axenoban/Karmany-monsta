@@ -294,6 +294,10 @@ func _offer_tile_options(player: KarmanyPlayerState, tile_id: String, clause: St
 	_tile_choice = {"player_id": player.player_id, "tile_id": tile_id, "clause": clause, "options": options}
 
 
+func _tile_combat_pending() -> bool:
+	return get_pending_human_combat_resonance_request() != null or _has_pending_human_beast_defeat()
+
+
 func _after_tile_peek(player: KarmanyPlayerState, coord: Vector2i, tile: KarmanyTileData) -> void:
 	if not _tile_interactive(player):
 		return

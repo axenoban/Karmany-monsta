@@ -21,6 +21,10 @@ extends RefCounted
 #   round_limit id / turn_limit id: 1 vez por jugador y ronda / turno
 #   move: muévete 1 loseta revelada adyacente (sin gastar otra acción)
 #   peek nivel: mira 1 loseta oculta adyacente de ese nivel (-1: cualquiera); privado
+# F48.15: karmany_pick n (mira n Karmany del nivel de la loseta, 1 queda visible
+#   aquí, el otro al fondo) · karmany_peek (primera carta: arriba o abajo) ·
+#   guided_bond (vínculo guiado: mira 2 y elige 1, o usa el visible, e intenta
+#   vincular de inmediato; 1 vez por turno)
 # LATER: «Uso posterior» de losetas sin later_use_effects (perfil clause).
 
 const MN := KarmanyEffectData.ResourceType.MN
@@ -44,6 +48,12 @@ const EXPLORE: Dictionary = {
 	"N1-09": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta Nivel 2 adyacente", "peek": N2_LEVEL}],
 	"N1-12": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta Nivel 2 adyacente", "peek": N2_LEVEL}],
 	"N2-10": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta Nivel 3 adyacente", "peek": N3_LEVEL}],
+	"N1-08": [{"label": "Mirar 2 Karmany N1 y dejar 1 visible aquí", "karmany_pick": 2}, {"label": "Mirar 1 loseta Nivel 2 adyacente", "peek": N2_LEVEL}],
+	"N1-13": [{"label": "Mirar 2 Karmany N1 y dejar 1 visible aquí", "karmany_pick": 2}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
+	"N2-02": [{"label": "Mirar 2 Karmany N2 y dejar 1 visible aquí", "karmany_pick": 2}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N2-06": [{"label": "Mirar 2 Karmany N2 y dejar 1 visible aquí", "karmany_pick": 2}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N2-08": [{"label": "Mirar 2 Karmany N2 y dejar 1 visible aquí", "karmany_pick": 2}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N3-05": [{"label": "Mirar 2 Karmany N3 y dejar 1 visible aquí", "karmany_pick": 2}],
 	"N2-09": [{"label": "Mirar 2 Equipos y dejar 1 en el mercado", "equip_pick": 2}, {"label": "Craftear 1 Equipo básico", "craft": true, "turn_limit": "N2-09"}],
 	"N2-12": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Mejorar tu Libro pagando su costo", "book": true}],
 	"N3-04": [{"label": "Robar 3 Resonancias, conservar 2 y descartar 1", "draw": 3, "discard": 1}],
@@ -75,6 +85,12 @@ const ENTRY: Dictionary = {
 	"N1-12": [{"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
 	"N2-10": [{"label": "Mirar 1 loseta N3 oculta adyacente", "peek": N3_LEVEL}],
 	"N2-09": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
+	"N1-08": [{"label": "Mirar la primera carta de Karmany N1", "karmany_peek": 1}],
+	"N1-13": [{"label": "Mirar la primera carta de Karmany N1", "karmany_peek": 1}],
+	"N2-02": [{"label": "Mirar la primera carta de Karmany N2", "karmany_peek": 1}],
+	"N2-06": [{"label": "Mirar la primera carta de Karmany N2", "karmany_peek": 1}],
+	"N2-08": [{"label": "Mirar la primera carta de Karmany N2", "karmany_peek": 1}],
+	"N3-05": [{"label": "Mirar la primera carta de Karmany N3", "karmany_peek": 1}],
 	"N2-12": [{"label": "Obtener 1 EK", "gain": {EK: 1}}],
 	"N3-04": [{"label": "Robar 1 Resonancia y descartar 1", "draw": 1, "discard": 1}],
 	"N3-06": [{"label": "+1 Poder contra tu próxima Bestia Compleja, Jefe o Legendaria este turno", "buff": {"min_tier": 2, "amount": 1}}],
@@ -105,6 +121,12 @@ const LATER: Dictionary = {
 	"N1-14": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}, {"label": "Robar 2 Resonancias y descartar 1", "draw": 2, "discard": 1}],
 	"N1-15": [{"label": "Craftear 1 Equipo básico", "craft": true}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
 	"N1-17": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}, {"label": "Recolectar 2 MR", "gain": {MR: 2}}],
+	"N1-08": [{"label": "Vínculo guiado N1", "guided_bond": true, "turn_limit": "guided"}],
+	"N1-13": [{"label": "Vínculo guiado N1", "guided_bond": true, "turn_limit": "guided"}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
+	"N2-02": [{"label": "Vínculo guiado N2", "guided_bond": true, "turn_limit": "guided"}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N2-06": [{"label": "Vínculo guiado N2", "guided_bond": true, "turn_limit": "guided"}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N2-08": [{"label": "Vínculo guiado N2", "guided_bond": true, "turn_limit": "guided"}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N3-05": [{"label": "Vínculo guiado N3", "guided_bond": true, "turn_limit": "guided"}],
 	"N2-09": [{"label": "Craftear 1 Equipo básico", "craft": true, "turn_limit": "N2-09"}, {"label": "Renovar 1 carta del mercado de Equipo", "equip_renew": true}],
 	"N2-12": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Mejorar tu Libro pagando su costo", "book": true}],
 	"N3-04": [{"label": "Robar 2 Resonancias, conservar 1 y descartar 1", "draw": 2, "discard": 1}],
@@ -122,7 +144,7 @@ static func has_clause(tile_id: String, clause: String) -> bool:
 
 
 static func is_special(option: Dictionary) -> bool:
-	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew") or option.has("move") or option.has("peek")
+	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew") or option.has("move") or option.has("peek") or option.has("karmany_pick") or option.has("karmany_peek") or option.has("guided_bond")
 
 
 static func is_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:

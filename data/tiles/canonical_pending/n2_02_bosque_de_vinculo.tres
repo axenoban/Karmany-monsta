@@ -13,6 +13,6 @@ on_explore_text = "Elige: mira 2 Karmany N2, deja 1 visible y devuelve el otro a
 entry_bonus_text = "Entrada: Mira la primera carta de Karmany N2; dejala arriba o abajo."
 later_use_text = "Vinculo guiado N2: mira 2 Karmany N2, elige 1 y puedes intentar vincularlo inmediatamente; si ya hay uno visible, puedes intentar vincular ese. Tambien puedes recolectar 2 EK."
 limit_text = "Vinculo guiado maximo 1 vez por turno."
-interaction_profile_id = &"pending_f44"
+interaction_profile_id = &"clause"
 starts_revealed = false
 can_rotate_visual = true

@@ -30,6 +30,9 @@ func _ready() -> void:
 	_explore_move()
 	_entry_peek_private()
 	_later_move()
+	_karmany_pick()
+	_karmany_entry_peek()
+	_guided_bond_payment()
 	if _failures.is_empty():
 		print("F48.14 TILES 3A OK - Bestia Básica, Uso posterior del catálogo, Libro, mercado, conservar 2 de 3 y FA por cartas.")
 		get_tree().quit(0)
@@ -342,6 +345,80 @@ func _later_move() -> void:
 	_drain(authority)
 	_expect(player.current_coord == home, label, "no se movió")
 	print("F48.14 ESCENARIO | %s | ok" % label)
+
+
+func _karmany_pick() -> void:
+	var label := "N1-13 al explorar: mira 2 Karmany N1 y deja 1 visible"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	var runtime := authority.runtime
+	_explore_onto(authority, player, "canonical_pending/n1_13_refugio_menor")
+	var top := runtime.karmany_deck_top(KarmanyData.Rank.N1, 2)
+	if not _submit(authority, "tile:0"):
+		return _fail(label, "no se pudo elegir mirar Karmany")
+	if not _submit(authority, "tsub:1"):
+		return _fail(label, "no se pudo elegir el Karmany")
+	var visible := runtime.coordinator.encounter_resolver.get_visible_encounters_at(player.current_coord)
+	_expect(visible.size() == 1 and visible[0].get_karmany_data() == top[1], label, "no quedó visible el Karmany elegido")
+	var deck := runtime.get_karmany_pool_for_rank(KarmanyData.Rank.N1)
+	_expect(deck[deck.size() - 2] == top[0] and deck[deck.size() - 1] == top[1], label, "las cartas miradas no fueron al fondo")
+	print("F48.14 ESCENARIO | %s | %s visible" % [label, top[1].display_name])
+
+
+func _karmany_entry_peek() -> void:
+	var label := "N1-08 Entrada: mira la primera carta de Karmany N1 y la pone al fondo"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	var runtime := authority.runtime
+	_explore_onto(authority, player, "canonical_pending/n1_08_puente_de_musgo")
+	authority.session._tile_choice = {}
+	var top_before := runtime.karmany_deck_top(KarmanyData.Rank.N1, 1)[0]
+	authority.session._explicit_human_action_depth += 1
+	authority.session._on_tile_entered(player, _tile("canonical_pending/n1_08_puente_de_musgo"))
+	authority.session._explicit_human_action_depth -= 1
+	if not _submit(authority, "tsub:1"):
+		return _fail(label, "no se ofreció arriba/fondo")
+	_expect(runtime.karmany_deck_top(KarmanyData.Rank.N1, 1)[0] != top_before, label, "la carta siguió arriba")
+	var calls := runtime.build_random_karmany_call_candidates(player)
+	_expect(calls.size() == 2 and calls[0] == runtime.karmany_deck_top(KarmanyData.Rank.N1, 1)[0], label, "Llamar no toma las cartas de arriba del mazo")
+	print("F48.14 ESCENARIO | %s | ok" % label)
+
+
+func _guided_bond_payment() -> void:
+	var label := "N1-13 uso posterior: vínculo guiado pagando de inmediato"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	for t in [MN, MR, EK, FA]:
+		player.add_resource(t, 15)
+	authority.runtime.coordinator.get_book_state(player.player_id).set_level(3)
+	_explore_onto(authority, player, "canonical_pending/n1_13_refugio_menor")
+	authority.session._tile_choice = {}
+	authority.session._pending_human_choice_request = null
+	var linked_before := player.get_linked_karmanys().size()
+	var looked := authority.runtime.karmany_deck_top(KarmanyData.Rank.N1, 2)
+	var pick_index := 0 if looked[0].has_payment_method() else 1
+	if not looked[pick_index].has_payment_method():
+		return _fail(label, "ninguno de los 2 Karmany de arriba admite pago (semilla)")
+	if not _pick_interact(authority, "Vínculo guiado"):
+		return _fail(label, "no se ofreció el vínculo guiado")
+	if not _submit(authority, "tsub:%d" % pick_index):
+		return _fail(label, "no se pudo elegir el Karmany")
+	var bond_options: Array = _pending(authority).get("options", [])
+	var pay := ""
+	for row in bond_options:
+		if String(row.label).ends_with("(pagar)"):
+			pay = String(row.option_id)
+	if pay.is_empty():
+		return _fail(label, "no se ofreció pagar el vínculo %s" % str(bond_options.map(func(r): return r.label)))
+	_submit(authority, pay)
+	_drain(authority)
+	_expect(player.get_linked_karmanys().size() == linked_before + 1, label, "no se vinculó el Karmany")
+	# El turno ya pasó (2 acciones gastadas): se comprueba la marca de esa ronda.
+	_expect(authority.session._tile_usage.has("guided|player_1|1"), label, "no se marcó el vínculo guiado de la ronda")
+	print("F48.14 ESCENARIO | %s | Karmany %d→%d" % [label, linked_before, player.get_linked_karmanys().size()])
 
 
 func _expect(condition: bool, label: String, message: String) -> void:

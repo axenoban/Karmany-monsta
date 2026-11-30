@@ -424,11 +424,75 @@ func _tile_option_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
 		return not cost.is_empty() and player.can_afford_resources(cost)
 	if option.has("equip_renew"):
 		return runtime.coordinator.equipment_market.get_visible_count() > 0
+	if option.has("karmany_pick"):
+		return _tile_karmany_rank(player) >= 0 and runtime.karmany_deck_top(_tile_karmany_rank(player), 2).size() == 2 and _tile_visible_encounter(player) == null and not runtime.board_state.is_blocked_by_beast(player.current_coord)
+	if option.has("karmany_peek"):
+		return _tile_karmany_rank(player) >= 0 and not runtime.karmany_deck_top(_tile_karmany_rank(player), 1).is_empty()
+	if option.has("guided_bond"):
+		var book := runtime.coordinator.get_book_state(player.player_id)
+		if book == null or not book.can_hold_karmany_count(player.get_linked_karmanys().size() + 1):
+			return false
+		if _tile_visible_encounter(player) != null:
+			return not _tile_bond_choices(player).is_empty()
+		return _tile_karmany_rank(player) >= 0 and runtime.karmany_deck_top(_tile_karmany_rank(player), 2).size() == 2 and not runtime.board_state.is_blocked_by_beast(player.current_coord)
 	if option.has("move"):
 		return not _tile_move_targets(player).is_empty()
 	if option.has("peek"):
 		return not _tile_peek_targets(player, int(option.peek)).is_empty()
 	return true
+
+
+func _tile_karmany_rank(player: KarmanyPlayerState) -> int:
+	return _rank_from_tile_level(runtime.get_public_level(player.current_coord))
+
+
+func _tile_visible_encounter(player: KarmanyPlayerState) -> KarmanyEncounterState:
+	var visible := runtime.coordinator.encounter_resolver.get_visible_encounters_at(player.current_coord)
+	return visible[0] if visible.size() == 1 else null
+
+
+# Intento de vínculo inmediato (pagar o combatir) o no intentarlo.
+func _tile_bond_choices(player: KarmanyPlayerState) -> Array[Dictionary]:
+	var choices: Array[Dictionary] = []
+	var built: Array[KarmanyAiActionCandidate] = []
+	_append_bond_candidate(built, player)
+	if not built.is_empty():
+		choices.append({"label": built[0].debug_label + " (pagar)", "a": 0, "b": 0, "bond": 0})
+	built.clear()
+	_append_bond_combat_candidate(built, player)
+	if not built.is_empty():
+		choices.append({"label": built[0].debug_label, "a": 1, "b": 0, "bond": 1})
+	if not choices.is_empty() or _tile_visible_encounter(player) != null:
+		choices.append({"label": "No intentar vincular ahora", "a": 2, "b": 0, "bond": 2})
+	return choices
+
+
+func _attempt_tile_bond(player: KarmanyPlayerState, kind: int) -> bool:
+	if kind == 2:
+		return true
+	var built: Array[KarmanyAiActionCandidate] = []
+	if kind == 0:
+		_append_bond_candidate(built, player)
+	else:
+		_append_bond_combat_candidate(built, player)
+	if built.is_empty():
+		return false
+	built[0].payload["tile_reveal"] = true
+	var manager := runtime.local_session.turn_manager
+	manager.grant_bonus_action()
+	var granted := manager.actions_remaining
+	if kind == 0:
+		_execute_candidate(player, built[0])
+	else:
+		_run_tile_reveal_combat(player, built[0])
+	# Vínculo por combate de la IA rechazado: la acción concedida no sobrevive.
+	if kind == 1 and manager.actions_remaining == granted and not _tile_combat_pending():
+		manager.spend_action(1)
+	return true
+
+
+func _tile_combat_pending() -> bool:
+	return false
 
 
 func _tile_move_targets(player: KarmanyPlayerState) -> Array[Vector2i]:
@@ -484,6 +548,17 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 		var shown := market.get_visible()
 		for v in range(shown.size()):
 			choices.append({"label": "Renovar %s" % shown[v].display_name, "a": v, "b": 0})
+	elif option.has("karmany_pick") or (option.has("guided_bond") and _tile_visible_encounter(player) == null):
+		var looked := runtime.karmany_deck_top(_tile_karmany_rank(player), 2)
+		for i in range(looked.size()):
+			choices.append({"label": "Dejar visible a %s" % looked[i].display_name, "a": i, "b": 0})
+	elif option.has("guided_bond") or option.has("bond_attempt"):
+		choices = _tile_bond_choices(player)
+	elif option.has("karmany_peek"):
+		var top := runtime.karmany_deck_top(_tile_karmany_rank(player), 1)
+		if not top.is_empty():
+			choices.append({"label": "Dejar a %s arriba del mazo" % top[0].display_name, "a": 0, "b": 0})
+			choices.append({"label": "Poner a %s al fondo del mazo" % top[0].display_name, "a": 1, "b": 0})
 	elif option.has("move"):
 		for coord in _tile_move_targets(player):
 			var tile := runtime.get_public_tile_data(coord)
@@ -529,6 +604,34 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 		if int(choice.a) == 1:
 			market.move_top_to_bottom()
 		_log("LOSETA | %s | mira 1 Equipo del mazo" % String(player.player_id))
+		return true
+	if option.has("karmany_peek"):
+		var rank := _tile_karmany_rank(player)
+		var top := runtime.karmany_deck_top(rank, 1)
+		if top.is_empty():
+			return false
+		if int(choice.a) == 1:
+			runtime.karmany_deck_send_to_bottom(rank, top[0])
+		_log("LOSETA | %s | mira la primera carta de Karmany" % String(player.player_id))
+		return true
+	if option.has("bond_attempt") or (option.has("guided_bond") and int(choice.get("bond", -1)) >= 0):
+		return _attempt_tile_bond(player, int(choice.get("bond", 2)))
+	if option.has("karmany_pick") or option.has("guided_bond"):
+		var pick_rank := _tile_karmany_rank(player)
+		var looked := runtime.karmany_deck_top(pick_rank, 2)
+		var index := int(choice.a)
+		if looked.size() != 2 or index < 0 or index > 1:
+			return false
+		var encounter := runtime.coordinator.encounter_resolver.create_visible_encounter(looked[index], player.current_coord, pick_rank, player.player_id)
+		if encounter == null:
+			return false
+		runtime.karmany_deck_send_to_bottom(pick_rank, looked[1 - index])
+		runtime.karmany_deck_send_to_bottom(pick_rank, looked[index])
+		_log("LOSETA | %s | deja visible a %s" % [String(player.player_id), looked[index].display_name])
+		if option.has("guided_bond"):
+			var bond_choices := _tile_bond_choices(player)
+			if not bond_choices.is_empty():
+				_resolve_tile_special(player, {"label": "Intentar vincular ahora", "bond_attempt": true}, bond_choices)
 		return true
 	if option.has("move"):
 		var target := Vector2i(int(choice.a), int(choice.b))

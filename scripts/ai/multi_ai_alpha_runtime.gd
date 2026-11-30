@@ -339,13 +339,9 @@ func build_random_karmany_call_candidates(
 	var pool: Array[KarmanyData] = get_karmany_pool_for_rank(rank_value)
 	if pool.size() < 2:
 		return result
-
-	var indices: Array[int] = []
-	for index in range(pool.size()):
-		indices.append(index)
-	_shuffle_ints(indices, _content_rng)
-	result.append(pool[indices[0]])
-	result.append(pool[indices[1]])
+	# F48.15: las 2 de arriba del mazo ordenado del nivel.
+	result.append(pool[0])
+	result.append(pool[1])
 	return result
 
 
@@ -357,12 +353,16 @@ func call_random_karmany(
 	if candidates.size() != 2:
 		return null
 	var rank_value: int = board_state.get_structural_level(player.current_coord)
-	return coordinator.call_karmany(
+	var call_result := coordinator.call_karmany(
 		player,
 		candidates,
 		selected_index,
 		rank_value
 	)
+	if call_result != null and call_result.is_success():
+		karmany_deck_send_to_bottom(rank_value, candidates[1 - selected_index])
+		karmany_deck_send_to_bottom(rank_value, candidates[selected_index])
+	return call_result
 
 
 func spawn_beast_from_current_tile(
@@ -555,6 +555,31 @@ func _build_karmany_pools(cards: Array[KarmanyData]) -> void:
 		var pool: Array = karmany_pools_by_rank[card.rank]
 		pool.append(card)
 		karmany_pools_by_rank[card.rank] = pool
+	# F48.15 (decisión del propietario): cada nivel es un mazo barajado; Llamar y
+	# las losetas toman las cartas de arriba y devuelven al fondo.
+	for rank_key in karmany_pools_by_rank.keys():
+		var deck: Array = karmany_pools_by_rank[rank_key]
+		for index in range(deck.size() - 1, 0, -1):
+			var swap_index: int = _content_rng.randi_range(0, index)
+			var temp: Variant = deck[index]
+			deck[index] = deck[swap_index]
+			deck[swap_index] = temp
+		karmany_pools_by_rank[rank_key] = deck
+
+
+func karmany_deck_top(rank_value: int, count: int) -> Array[KarmanyData]:
+	var pool := get_karmany_pool_for_rank(rank_value)
+	return pool.slice(0, mini(count, pool.size()))
+
+
+func karmany_deck_send_to_bottom(rank_value: int, data: KarmanyData) -> void:
+	var deck: Array = karmany_pools_by_rank.get(rank_value, [])
+	var index := deck.find(data)
+	if index < 0:
+		return
+	deck.remove_at(index)
+	deck.append(data)
+	karmany_pools_by_rank[rank_value] = deck
 
 
 func _build_beast_decks(
