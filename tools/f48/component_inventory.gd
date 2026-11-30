@@ -22,10 +22,34 @@ const TEXT_FIELDS: Array[String] = ["rules_text", "on_explore_text", "entry_bonu
 	"condition_text", "passive_text", "active_text", "setup_bonus_text", "defeat_text", "reward_text", "acquisition_text"]
 
 var _test_sources: Array[String] = []
+var _runtime_ids: Dictionary = {}   # familia -> IDs que entran de verdad en los pools de partida
+
+
+func _load_runtime_pools() -> void:
+	var pools := {
+		"karmany": KarmanyPhase37AlphaContentCatalog.get_runtime_karmanys(),
+		"beasts": KarmanyPhase37AlphaContentCatalog.get_runtime_beasts(),
+		"equipment": KarmanyPhase37AlphaContentCatalog.get_runtime_equipment(),
+		"resonances": KarmanyPhase37AlphaContentCatalog.get_runtime_resonances(),
+		"objectives": KarmanyPhase37AlphaContentCatalog.get_runtime_objectives(),
+		"missions": KarmanyPhase37AlphaContentCatalog.get_runtime_missions(),
+	}
+	var keys := {"karmany": "karmany_id", "beasts": "beast_id", "equipment": "equipment_id", "resonances": "resonance_id", "objectives": "objective_id", "missions": "mission_id"}
+	for family_id in pools.keys():
+		var ids: Dictionary = {}
+		for item in pools[family_id]:
+			if item != null:
+				ids[String(item.get(String(keys[family_id])))] = true
+		_runtime_ids[family_id] = ids
+	# Los Karmany iniciales se eligen en la preparación (no se invocan).
+	for item in KarmanyPhase37AlphaContentCatalog.get_starting_karmanys():
+		if item != null:
+			(_runtime_ids["karmany"] as Dictionary)[String(item.karmany_id)] = true
 
 
 func _initialize() -> void:
 	_load_tests()
+	_load_runtime_pools()
 	var rows: Array[Dictionary] = []
 	for family in FAMILIES:
 		for path in _list_tres(String(family.dir)):
@@ -66,6 +90,10 @@ func _row(family: Dictionary, path: String) -> Dictionary:
 	var excluded: bool = excluded_value == true if excluded_value is bool else (pending if String(family.id) != "trainers" else false)
 	if String(family.id) == "tiles" and KarmanyPhase44FinalRuntimeAudit.APPROVED_TILE_PENDING_PARTIAL_IDS.has(id):
 		excluded = false
+	# Familias con pool de partida explícito: «Jugable» = está en ese pool
+	# (el flag del contrato no basta: p. ej. no hay mazo de Bestias medias).
+	if _runtime_ids.has(String(family.id)):
+		excluded = not (_runtime_ids[String(family.id)] as Dictionary).has(id)
 	return {
 		"family": String(family.label),
 		"id": card_id if not card_id.is_empty() else id,
@@ -143,7 +171,7 @@ func _render(rows: Array[Dictionary]) -> String:
 	var lines := PackedStringArray()
 	lines.append("# F48.1 · Inventario de componentes")
 	lines.append("")
-	lines.append("Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y motivo salen de los contratos runtime vigentes; «Jugable» indica si el componente entra hoy en los pools de una partida normal; «Tests» cuenta archivos de `tests/` que citan su ID o nombre.")
+	lines.append("Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y motivo salen de los contratos runtime vigentes; «Jugable» indica si el componente entra hoy en los pools reales de una partida normal (catálogo runtime F37; Losetas y Entrenadores por su contrato); «Tests» cuenta archivos de `tests/` que citan su ID o nombre.")
 	lines.append("")
 	var summary: Dictionary = {}
 	for row in rows:

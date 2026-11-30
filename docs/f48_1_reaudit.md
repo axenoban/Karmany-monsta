@@ -7,7 +7,7 @@ Rama: `feature/f48-canonical-coverage` (desde `dev/karmany-core` = `a4b0076`). B
   - Comando: `godot --headless --path . -s res://tools/f48/component_inventory.gd`.
   - Estado, hook y «hueco declarado» salen de los contratos runtime vigentes (`*_ability_runtime_service.gd`).
   - Para Losetas, Objetivos y Misiones aplica la misma regla que la auditoría F44.8.
-  - «Jugable» indica si el componente entra hoy en los pools de una partida normal.
+  - «Jugable» indica si el componente entra hoy en los pools **reales** de una partida normal (catálogo runtime y Karmany iniciales). Corrección tras F48.2: antes seguía el contrato y contaba como jugables a B-07 y B-23, que no tienen mazo. Ahora son **68** jugables no FULLY, frente a 77.
 - Cuadra con la auditoría oficial F44.8: **14 FULLY · 155 PARTIAL · 36 DATA_ONLY**.
 
 ## Prioridad
