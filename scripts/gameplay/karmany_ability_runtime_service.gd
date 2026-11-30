@@ -19,7 +19,7 @@ const CONTRACTS: Dictionary = {
 	&"K-02": {"status": STATUS_FULLY, "hook": &"beast_defeat_choice", "reason": ""},
 	&"K-03": {"status": STATUS_FULLY, "hook": &"beast_combat_risk", "reason": ""},
 	&"K-04": {"status": STATUS_FULLY, "hook": &"combat_resonance_filter", "reason": ""},
-	&"K-05": {"status": STATUS_PARTIAL, "hook": &"collect_mn", "reason": "efecto estructurado existe; falta evento central de recoleccion Karmany"},
+	&"K-05": {"status": STATUS_FULLY, "hook": &"collect_mn", "reason": ""},
 	&"K-06": {"status": STATUS_PARTIAL, "hook": &"after_explore_n1", "reason": "falta selector privado de loseta oculta adyacente"},
 	&"K-07": {"status": STATUS_PARTIAL, "hook": &"defeat_resource_loss", "reason": "mitigacion estructurada contra derrota de Bestia cubierta; falta extender el trigger generico a otras derrotas"},
 	&"K-08": {"status": STATUS_PARTIAL, "hook": &"resonance_draw", "reason": "falta evento central robar+descartar Resonancia"},
@@ -39,9 +39,9 @@ const CONTRACTS: Dictionary = {
 	&"K-22": {"status": STATUS_FULLY, "hook": &"high_tier_combat", "reason": ""},
 	&"K-23": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_zero", "reason": "falta adaptador de Resonancia +0 a +4 una vez por combate"},
 	&"K-24": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_replay", "reason": "falta replay seguro de Resonancia usada una vez por partida"},
-	&"K-25": {"status": STATUS_PARTIAL, "hook": &"after_explore", "reason": "falta estado temporal +2 proximo combate / robo fin de turno"},
+	&"K-25": {"status": STATUS_FULLY, "hook": &"after_explore", "reason": ""},
 	&"K-26": {"status": STATUS_PARTIAL, "hook": &"forced_discard", "reason": "F48.2: ventana de pago en el descarte forzado por Bestia; ningún contenido jugable obliga hoy a un rival a hacerte descartar (sin fuente para esa cláusula)"},
-	&"K-27": {"status": STATUS_PARTIAL, "hook": &"collect_conversion", "reason": "requiere eleccion de conversion en primera recoleccion MN/MR"},
+	&"K-27": {"status": STATUS_FULLY, "hook": &"collect_conversion", "reason": ""},
 	&"K-28": {"status": STATUS_FULLY, "hook": &"beast_combat_risk", "reason": ""},
 }
 

@@ -26,6 +26,9 @@ var _pre_candidate: KarmanyAiActionCandidate = null
 var _pre_player_id: StringName = &""
 var _pre_stage: int = PreStage.NONE
 var _pre_drawn: Array[StringName] = []
+# F48.7: conversión opcional de K-27 tras la primera recolección de la ronda.
+var _k27_player_id: StringName = &""
+var _k27_types: Array[int] = []
 
 
 func build_human_action_choice_request() -> KarmanyChoiceRequest:
@@ -207,6 +210,38 @@ func _ids_options(player: KarmanyPlayerState, ids: Array[StringName], prefix: St
 	return options
 
 
+func _resolve_k27(player: KarmanyPlayerState, obtained: Array[int]) -> void:
+	if not _explicit_human_beast_in_progress and not runtime.ai_match_controller.is_human_player(player.player_id):
+		super._resolve_k27(player, obtained)
+		return
+	if not runtime.ai_match_controller.is_human_player(player.player_id):
+		super._resolve_k27(player, obtained)
+		return
+	_k27_player_id = player.player_id
+	_k27_types = obtained.duplicate()
+
+
+func _resolve_k27_choice(option: String, count: int) -> bool:
+	var player := runtime.local_session.turn_manager.get_active_player()
+	if count != 1 or player == null or player.player_id != _k27_player_id:
+		return false
+	if option != "k27:skip":
+		var from_type := int(option.get_slice(":", 1))
+		var to_type := int(option.get_slice(":", 2))
+		if not option.begins_with("k27:") or not _k27_types.has(from_type) or not KarmanyBeastDefeatFlow.BASIC_TYPES.has(to_type) or to_type == from_type:
+			return false
+		if not player.spend_resource(from_type, 1):
+			return false
+		player.gain_resource(to_type, 1)
+		_log("RECOLECCIÓN HUMANA | %s | K-27 convierte 1 %d → %d" % [String(player.player_id), from_type, to_type])
+	_k27_player_id = &""
+	_k27_types.clear()
+	var manager := runtime.local_session.turn_manager
+	if manager.get_active_player() == player and manager.actions_remaining == 0:
+		return _finish_explicit_human_turn_or_request_discard(player)
+	return true
+
+
 # La decisión humana ya se tomó (o no aplica): no se lanza automáticamente.
 func _prepare_beast_risk(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
 	if _explicit_human_beast_in_progress:
@@ -271,6 +306,16 @@ func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastComba
 
 # Presentación para el router (formato de get_pending_choice). Vacío si no hay.
 func get_pending_human_beast_defeat_choice() -> Dictionary:
+	if _k27_player_id != &"":
+		var k27_player := runtime.local_session.turn_manager.get_active_player()
+		if k27_player == null or k27_player.player_id != _k27_player_id:
+			return {}
+		var k27_options: Array[Dictionary] = [{"option_id": &"k27:skip", "label": "No convertir", "detail": ""}]
+		for from_type in _k27_types:
+			for to_type in KarmanyBeastDefeatFlow.BASIC_TYPES:
+				if to_type != from_type:
+					k27_options.append({"option_id": StringName("k27:%d:%d" % [from_type, to_type]), "label": "Gemmir: convertir 1 %s en 1 %s" % [_basic_label(from_type), _basic_label(to_type)], "detail": "Primera recolección de la ronda."})
+		return _choice("Gemmir: ¿conviertes 1 recurso recolectado en otro básico?", 1, k27_options)
 	if _pre_candidate != null:
 		var pre_player := runtime.local_session.turn_manager.get_active_player()
 		return _pre_combat_choice(pre_player) if pre_player != null and pre_player.player_id == _pre_player_id else {}
@@ -326,6 +371,8 @@ func get_pending_human_beast_defeat_choice() -> Dictionary:
 func resolve_human_beast_defeat_choice(option_ids: Array[StringName]) -> bool:
 	if option_ids.is_empty():
 		return false
+	if _k27_player_id != &"":
+		return _resolve_k27_choice(String(option_ids[0]), option_ids.size())
 	if _pre_candidate != null:
 		var pre_player := runtime.local_session.turn_manager.get_active_player()
 		if pre_player == null or pre_player.player_id != _pre_player_id:
@@ -514,7 +561,7 @@ func _choice(prompt: String, required: int, options: Array[Dictionary]) -> Dicti
 
 
 func _has_pending_human_beast_defeat() -> bool:
-	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null
+	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null or _k27_player_id != &""
 
 
 func _beast_defeat_player() -> KarmanyPlayerState:

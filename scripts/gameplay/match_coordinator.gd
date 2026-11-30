@@ -304,7 +304,8 @@ func resolve_pvp(
 	attacker_risk_roll: int = 0,
 	defender_risk_roll: int = 0,
 	attacker_tags: PackedStringArray = PackedStringArray(),
-	defender_tags: PackedStringArray = PackedStringArray()
+	defender_tags: PackedStringArray = PackedStringArray(),
+	defender_power_bonus: int = 0
 ) -> KarmanyPvpCombatResult:
 	var preflight: KarmanyPvpCombatResult = _validate_pvp_preflight(attacker, defender, authorization)
 	if preflight != null:
@@ -326,6 +327,7 @@ func resolve_pvp(
 	context.effect_context = effect_context
 	context.combat_id = combat_id
 	context.attacker_modifiers.trainer_power += maxi(attacker_trainer_power_bonus, 0)
+	context.defender_modifiers.other_power += maxi(defender_power_bonus, 0)   # F48.7 (K-25)
 	# F48.5: Dado de Riesgo por lado (la sesión ya comprobó la autorización).
 	context.attacker_risk_authorized = attacker_risk_roll != 0
 	context.attacker_risk_roll = attacker_risk_roll
@@ -377,7 +379,8 @@ func resolve_aeterna_combat(
 	resonance_id: StringName,
 	instinct_roll: int,
 	risk_roll: int = 0,
-	extra_tags: PackedStringArray = PackedStringArray()
+	extra_tags: PackedStringArray = PackedStringArray(),
+	power_bonus: int = 0
 ) -> KarmanyAeternaResult:
 	if instinct_roll < 1 or instinct_roll > 6:
 		return _aeterna_error(KarmanyAeternaResult.Status.INVALID_REQUEST, "Dado de Instinto invalido.")
@@ -399,6 +402,7 @@ func resolve_aeterna_combat(
 	_combat_serial += 1
 	var combat_id := StringName("phase24_aeterna_%d_r%d" % [_combat_serial, turn_manager.current_round])
 	var modifiers := KarmanyCombatPowerModifiers.new()
+	modifiers.other_power += maxi(power_bonus, 0)   # F48.7 (K-25/EQ-03)
 	var played_card: KarmanyResonanceData = null
 	if resonance_id != &"":
 		played_card = _play_combat_resonance(

@@ -3,6 +3,13 @@ extends KarmanyFullMatchSpecialSession
 
 
 const EVENT_COMBAT_WON_WITH_RISK: StringName = &"combat_won_with_risk"
+const COMBAT_TYPES: Array[int] = [KarmanyAiActionCandidate.ActionType.FIGHT_BEAST, KarmanyAiActionCandidate.ActionType.PVP, KarmanyAiActionCandidate.ActionType.AETERNA, KarmanyAiActionCandidate.ActionType.BOND_COMBAT]
+
+# F48.7: estado transitorio de turno/ronda (se reconstruye al rejugar el registro).
+var _k25_round: Dictionary = {}        # player_id -> ronda en la que exploró con K-25
+var _eq03_round: Dictionary = {}       # player_id -> ronda en la que exploró con EQ-03 (solo su turno)
+var _combat_this_turn: Dictionary = {} # player_id -> combatió en su turno
+var _end_effects_round: Dictionary = {}# player_id -> ronda en la que ya aplicó efectos de fin de turno
 
 
 func _execute_candidate(
@@ -27,6 +34,9 @@ func _execute_candidate(
 		var spawn_result := runtime.spawn_beast_from_current_tile(player, false)
 		if spawn_result == null or not spawn_result.is_spawned():
 			return false
+	if COMBAT_TYPES.has(candidate.action_type):
+		_combat_this_turn[player.player_id] = true
+	var basic_before := _basic_snapshot(player)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		_prepare_pvp(player, candidate)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.AETERNA:
@@ -41,6 +51,11 @@ func _execute_candidate(
 		return false
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.EXPLORE:
 		_record_exploration(player)
+		_record_explore_bonuses(player)
+	if candidate.action_type == KarmanyAiActionCandidate.ActionType.INTERACT:
+		var gains := _basic_gains(player, basic_before)
+		if int(gains.get(KarmanyEffectData.ResourceType.MN, 0)) > 0 or int(gains.get(KarmanyEffectData.ResourceType.MR, 0)) > 0:
+			_on_collect(player, gains)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.BOND_PAYMENT:
 		statistics["karmany_links"] = int(statistics.get("karmany_links", 0)) + 1
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.FIGHT_BEAST:
@@ -87,6 +102,7 @@ func _execute_bond_combat(player: KarmanyPlayerState, candidate: KarmanyAiAction
 		runtime.coordinator.encounter_resolver.complete_defeat_bond(encounter, player, false)
 		return false
 	var modifiers := KarmanyCombatPowerModifiers.new()
+	modifiers.other_power += _take_explore_power_bonus(player, true)
 	KarmanyEquipmentCombatRules.apply_to_combat_modifiers(player.equipment_inventory, KarmanyCombatRequest.TargetType.UNBOUND_KARMANY, modifiers)
 	var combat_id := StringName("phase38_bond_%s_r%d_%d" % [String(player.player_id), runtime.local_session.turn_manager.current_round, statistics.get("actions", 0)])
 	var resonance_id: StringName = StringName(candidate.payload.get("resonance_id", ""))
@@ -141,6 +157,8 @@ func _prepare_pvp(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidat
 	_prepare_pvp_attacker(player, candidate)
 	_prepare_pvp_side_filters(defender as KarmanyPlayerState, candidate, "defender_resonance_id", false)
 	candidate.payload["attacker_tags"] = _situation_tags(player, true)
+	candidate.payload["attacker_trainer_power_bonus"] = int(candidate.payload.get("attacker_trainer_power_bonus", 0)) + _take_explore_power_bonus(player, true)
+	candidate.payload["defender_power_bonus"] = _take_explore_power_bonus(defender as KarmanyPlayerState, false)
 	candidate.payload["defender_tags"] = _situation_tags(defender as KarmanyPlayerState, false)
 	if int(candidate.payload.get("defender_risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(defender as KarmanyPlayerState, StringName(candidate.payload.get("defender_resonance_id", ""))):
 		candidate.payload["defender_risk_roll"] = _action_rng.randi_range(1, 6)
@@ -200,6 +218,7 @@ func _resolve_pvp_side(side: KarmanyPlayerState, side_result: KarmanyBeastCombat
 func _prepare_aeterna(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
 	_prepare_aeterna_choices(player, candidate)
 	candidate.payload["aeterna_tags"] = _situation_tags(player, true)
+	candidate.payload["power_bonus"] = _take_explore_power_bonus(player, true)
 
 
 func _prepare_aeterna_choices(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
@@ -218,6 +237,126 @@ func _resolve_aeterna_risk(player: KarmanyPlayerState, candidate: KarmanyAiActio
 	side.retreat_required = false
 	side.from_pvp = true   # sin reglas exclusivas de Bestia (K-02, K-28)
 	_resolve_pvp_side(player, side, true)
+
+
+# --- F48.7 · Estado tras explorar (K-25, EQ-03) --------------------------------
+# K-25: tras explorar una loseta oculta, +2 Poder en su próximo combate de la
+# ronda (también defendiendo en PvP); si no combate en su turno, roba 1
+# Resonancia al final del turno. EQ-03: tras Explorar, +2 Poder en su próximo
+# combate de ese turno.
+func _record_explore_bonuses(player: KarmanyPlayerState) -> void:
+	var round_number := runtime.local_session.turn_manager.current_round
+	if KarmanyBeastDefeatFlow.active_karmany_id(player) == &"K-25":
+		_k25_round[player.player_id] = round_number
+	if player.equipment_inventory.has_equipment_id(&"EQ-03"):
+		_eq03_round[player.player_id] = round_number
+
+
+func _take_explore_power_bonus(player: KarmanyPlayerState, is_active_player: bool) -> int:
+	if player == null:
+		return 0
+	var manager := runtime.local_session.turn_manager
+	var bonus := 0
+	if int(_k25_round.get(player.player_id, -1)) == manager.current_round:
+		_k25_round.erase(player.player_id)
+		bonus += 2
+		_log("TRAS EXPLORAR | %s | K-25 +2 Poder" % String(player.player_id))
+	if is_active_player and manager.get_active_player() == player and int(_eq03_round.get(player.player_id, -1)) == manager.current_round:
+		_eq03_round.erase(player.player_id)
+		bonus += 2
+		_log("TRAS EXPLORAR | %s | EQ-03 +2 Poder" % String(player.player_id))
+	return bonus
+
+
+func _reset_turn_rule_trackers(player: KarmanyPlayerState) -> void:
+	super._reset_turn_rule_trackers(player)
+	if player != null:
+		_combat_this_turn[player.player_id] = false
+		_eq03_round.erase(player.player_id)   # EQ-03 solo vale en el turno en que exploró
+
+
+func _apply_end_of_turn_effects(player: KarmanyPlayerState) -> void:
+	var manager := runtime.local_session.turn_manager
+	if player == null or int(_end_effects_round.get(player.player_id, -1)) == manager.current_round:
+		return
+	_end_effects_round[player.player_id] = manager.current_round
+	if KarmanyBeastDefeatFlow.active_karmany_id(player) == &"K-25" and int(_k25_round.get(player.player_id, -1)) == manager.current_round and not bool(_combat_this_turn.get(player.player_id, false)):
+		runtime.coordinator.resonance_deck.draw_to_hand(player.resonance_hand, 1)
+		_log("FIN DE TURNO | %s | K-25 roba 1 Resonancia (no combatió)" % String(player.player_id))
+
+
+func _end_turn_with_hand_limit(player: KarmanyPlayerState) -> bool:
+	_apply_end_of_turn_effects(player)
+	return super._end_turn_with_hand_limit(player)
+
+
+func _finish_explicit_human_turn_or_request_discard(player: KarmanyPlayerState) -> bool:
+	if player != null and runtime.local_session.turn_manager.actions_remaining == 0:
+		_apply_end_of_turn_effects(player)
+	return super._finish_explicit_human_turn_or_request_discard(player)
+
+
+# --- F48.7 · Recolección (K-05, K-27, EQ-19) ----------------------------------
+# «Recolectar» = recursos básicos que una loseta da al Interactuar con ella.
+func _basic_snapshot(player: KarmanyPlayerState) -> Dictionary:
+	var snapshot: Dictionary = {}
+	for resource_type in KarmanyBeastDefeatFlow.BASIC_TYPES:
+		snapshot[resource_type] = player.get_resource(resource_type)
+	return snapshot
+
+
+func _basic_gains(player: KarmanyPlayerState, before: Dictionary) -> Dictionary:
+	var gains: Dictionary = {}
+	for resource_type in KarmanyBeastDefeatFlow.BASIC_TYPES:
+		gains[resource_type] = maxi(player.get_resource(resource_type) - int(before.get(resource_type, 0)), 0)
+	return gains
+
+
+func _on_collect(player: KarmanyPlayerState, gains: Dictionary) -> void:
+	_apply_collect_bonuses(player, gains)
+	var obtained := _k27_obtained(player, gains)
+	if not obtained.is_empty():
+		_resolve_k27(player, obtained)
+
+
+func _apply_collect_bonuses(player: KarmanyPlayerState, gains: Dictionary) -> void:
+	var manager := runtime.local_session.turn_manager
+	var scope := manager.get_instance_id()
+	if int(gains.get(KarmanyEffectData.ResourceType.MN, 0)) > 0 and KarmanyBeastDefeatFlow.active_karmany_id(player) == &"K-05":
+		if KarmanyAbilityRuntimeService.mark_round_usage(KarmanyAbilityRuntimeService.round_usage_key(scope, player.player_id, &"K-05", manager.current_round, "collect_mn_bonus")):
+			player.gain_resource(KarmanyEffectData.ResourceType.MN, 2)
+			_log("RECOLECCIÓN | %s | K-05 +2 MN" % String(player.player_id))
+	if int(gains.get(KarmanyEffectData.ResourceType.MR, 0)) > 0 and player.equipment_inventory.has_equipment_id(&"EQ-19"):
+		if KarmanyAbilityRuntimeService.mark_round_usage(KarmanyAbilityRuntimeService.round_usage_key(scope, player.player_id, &"EQ-19", manager.current_round, "collect_mr_bonus")):
+			player.gain_resource(KarmanyEffectData.ResourceType.MR, 2)
+			_log("RECOLECCIÓN | %s | EQ-19 +2 MR" % String(player.player_id))
+
+
+# K-27: la primera recolección de MN o MR de la ronda abre la conversión
+# opcional de 1 recurso obtenido. Devuelve los tipos convertibles (vacío si no aplica).
+func _k27_obtained(player: KarmanyPlayerState, gains: Dictionary) -> Array[int]:
+	var obtained: Array[int] = []
+	if KarmanyBeastDefeatFlow.active_karmany_id(player) != &"K-27":
+		return obtained
+	var manager := runtime.local_session.turn_manager
+	if not KarmanyAbilityRuntimeService.mark_round_usage(KarmanyAbilityRuntimeService.round_usage_key(manager.get_instance_id(), player.player_id, &"K-27", manager.current_round, "first_collect_conversion")):
+		return obtained
+	for resource_type in [KarmanyEffectData.ResourceType.MN, KarmanyEffectData.ResourceType.MR]:
+		if int(gains.get(resource_type, 0)) > 0 and player.get_resource(resource_type) > 0:
+			obtained.append(resource_type)
+	return obtained
+
+
+# IA: convierte 1 del tipo obtenido más abundante al básico que menos tiene, si es distinto.
+func _resolve_k27(player: KarmanyPlayerState, obtained: Array[int]) -> void:
+	var from_type: int = obtained[0]
+	for resource_type in obtained:
+		if player.get_resource(resource_type) > player.get_resource(from_type):
+			from_type = resource_type
+	var to_type := KarmanyBeastDefeatFlow.ai_scarcest_resource(player)
+	if to_type != from_type and player.spend_resource(from_type, 1):
+		player.gain_resource(to_type, 1)
+		_log("RECOLECCIÓN | %s | K-27 convierte 1 %d → %d" % [String(player.player_id), from_type, to_type])
 
 
 # F48.4: loseta explorada (revelada) este turno, para R-03.
@@ -239,6 +378,7 @@ func _prepare_beast_context_tags(player: KarmanyPlayerState, candidate: KarmanyA
 	if book != null and book.level >= 2:
 		tags.append("book_level_2_plus")
 	(context as KarmanyBeastCombatContext).extra_context_tags = tags
+	(context as KarmanyBeastCombatContext).combat_modifiers.other_power += _take_explore_power_bonus(player, true)
 
 
 # F48.4: efectos de «robar y quedarse con» antes de combatir, decididos por la IA.

@@ -14,7 +14,7 @@ const STATUS_PENDING: StringName = &"PENDING"
 const CONTRACTS: Dictionary = {
 	&"EQ-01": {"status": STATUS_FULLY, "hook": &"automatic_beast_power", "excluded": false, "reason": ""},
 	&"EQ-02": {"status": STATUS_PARTIAL, "hook": &"first_zero_resonance_round", "excluded": false, "reason": "modificador estructurado; falta seguimiento de primera Resonancia +0 por ronda"},
-	&"EQ-03": {"status": STATUS_PARTIAL, "hook": &"after_explore_next_combat", "excluded": false, "reason": "modificador estructurado; falta ciclo de vida del trigger despues de Explorar"},
+	&"EQ-03": {"status": STATUS_FULLY, "hook": &"after_explore_next_combat", "excluded": false, "reason": ""},
 	&"EQ-04": {"status": STATUS_PARTIAL, "hook": &"after_pvp_draw_resonance", "excluded": false, "reason": "regla canonica directa; falta hook posterior a PvP para robar Resonancia"},
 	&"EQ-05": {"status": STATUS_FULLY, "hook": &"before_combat_resonance_filter", "excluded": false, "reason": ""},
 	&"EQ-06": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
@@ -30,7 +30,7 @@ const CONTRACTS: Dictionary = {
 	&"EQ-16": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"EQ-17": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"EQ-18": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
-	&"EQ-19": {"status": STATUS_PARTIAL, "hook": &"collect_mr_once_round", "excluded": false, "reason": "regla canonica directa; falta hook de Recolectar MR con seguimiento por ronda"},
+	&"EQ-19": {"status": STATUS_FULLY, "hook": &"collect_mr_once_round", "excluded": false, "reason": ""},
 	&"EQ-20": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"EQ-21": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"EQ-22": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},

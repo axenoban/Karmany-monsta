@@ -131,7 +131,8 @@ static func execute(
 					int(candidate.payload.get("attacker_risk_roll", 0)),
 					int(candidate.payload.get("defender_risk_roll", 0)),
 					candidate.payload.get("attacker_tags", PackedStringArray()),
-					candidate.payload.get("defender_tags", PackedStringArray())
+					candidate.payload.get("defender_tags", PackedStringArray()),
+					int(candidate.payload.get("defender_power_bonus", 0))
 				)
 				raw = pvp_result
 				success = pvp_result != null and pvp_result.is_resolved()
@@ -145,7 +146,8 @@ static func execute(
 				aeterna_resonance_id,
 				instinct_roll,
 				risk_roll,
-				candidate.payload.get("aeterna_tags", PackedStringArray())
+				candidate.payload.get("aeterna_tags", PackedStringArray()),
+				int(candidate.payload.get("power_bonus", 0))
 			)
 			raw = aeterna_result
 			success = aeterna_result != null and aeterna_result.is_resolved()

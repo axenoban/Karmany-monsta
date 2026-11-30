@@ -14,7 +14,7 @@ func _ready() -> void:
 	print("")
 	print("========================================")
 	if ok:
-		print("FASE 44.4 OK - 36/36 Equipos con contrato runtime explicito; 2 FULLY_EXECUTABLE y 34 PARTIAL sin promociones falsas.")
+		print("FASE 44.4 OK - 36/36 Equipos con contrato runtime explicito; 4 FULLY_EXECUTABLE y 32 PARTIAL sin promociones falsas.")
 	else:
 		push_error("FASE 44.4 ERROR - revisar el primer fallo real.")
 	print("========================================")
@@ -35,11 +35,11 @@ func _test_contract_coverage() -> bool:
 		if status == KarmanyEquipmentAbilityRuntimeService.STATUS_PARTIAL and String(contract.get("reason", "")).is_empty():
 			return _fail("%s es PARTIAL sin razon explicita." % String(data.equipment_id))
 	var counts := KarmanyEquipmentAbilityRuntimeService.get_contract_counts()
-	if int(counts.get(KarmanyEquipmentAbilityRuntimeService.STATUS_FULLY, 0)) != 2:
-		return _fail("Se esperaban 2 contratos FULLY_EXECUTABLE (F48.6 promovió EQ-05): %s." % str(counts))
-	if int(counts.get(KarmanyEquipmentAbilityRuntimeService.STATUS_PARTIAL, 0)) != 34:
-		return _fail("Se esperaban 34 contratos PARTIAL: %s." % str(counts))
-	print("F44.4 CONTRACTS | 36/36 | FULLY=2 PARTIAL=34 DATA_ONLY=0 PENDING=0")
+	if int(counts.get(KarmanyEquipmentAbilityRuntimeService.STATUS_FULLY, 0)) != 4:
+		return _fail("Se esperaban 4 contratos FULLY_EXECUTABLE (F48.6 EQ-05, F48.7 EQ-03/EQ-19): %s." % str(counts))
+	if int(counts.get(KarmanyEquipmentAbilityRuntimeService.STATUS_PARTIAL, 0)) != 32:
+		return _fail("Se esperaban 32 contratos PARTIAL: %s." % str(counts))
+	print("F44.4 CONTRACTS | 36/36 | FULLY=4 PARTIAL=32 DATA_ONLY=0 PENDING=0")
 	return true
 
 
