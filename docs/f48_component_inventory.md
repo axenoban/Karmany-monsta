@@ -7,12 +7,12 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Losetas | 0 | 21 | 20 | 21 |
 | Karmany | 14 | 14 | 0 | 2 |
 | Bestias | 6 | 18 | 0 | 0 |
-| Equipos | 4 | 32 | 0 | 3 |
-| Resonancias | 9 | 31 | 0 | 4 |
+| Equipos | 9 | 27 | 0 | 0 |
+| Resonancias | 11 | 29 | 0 | 2 |
 | Objetivos | 0 | 8 | 4 | 8 |
 | Misiones | 0 | 9 | 7 | 9 |
 | Entrenadores | 0 | 3 | 5 | 8 |
-| **Total** | **33** | **136** | **36** | **55** |
+| **Total** | **40** | **129** | **36** | **50** |
 
 ## Losetas
 
@@ -87,7 +87,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | K-09 | Verdan | directo | FULLY | sí | passive_none |  | 4 | Derrota Defensa 9 |
 | K-10 | Brumak | directo | FULLY | sí | beast_combat_n2 |  | 9 | Paga 3 EK o derrota Defensa 12 |
 | K-11 | Rauk Colmillo | directo | FULLY | sí | beast_combat_risk |  | 6 | Derrota Defensa 14 |
-| K-24 | Aeterna Draconis | directo | PARTIAL | sí | combat_resonance_replay | falta replay seguro de Resonancia usada una vez por partida | 6 | Solo en Santuario de Aeterna. Requiere Libro III, 1 FA disponible para intento, ronda 6 o 7 en mapa base / 8 o 9 en mapa 41 y Karmany activo. |
+| K-24 | Aeterna Draconis | directo | PARTIAL | sí | combat_resonance_replay | BLOQUEO CANÓNICO pendiente de decisión: «repetir una carta de Resonancia usada en combate» admite dos lecturas (volver a jugar en este combate la carta recién usada, o recuperar una ya usada en otro combate) | 6 | Solo en Santuario de Aeterna. Requiere Libro III, 1 FA disponible para intento, ronda 6 o 7 en mapa base / 8 o 9 en mapa 41 y Karmany activo. |
 | K-25 | Zephyr | directo | FULLY | sí | after_explore |  | 4 | Karmany inicial. |
 | K-26 | Umbrio | directo | PARTIAL | sí | forced_discard | F48.2: ventana de pago en el descarte forzado por Bestia; ningún contenido jugable obliga hoy a un rival a hacerte descartar (sin fuente para esa cláusula) | 5 | Karmany inicial |
 | K-27 | Gemmir | directo | FULLY | sí | collect_conversion |  | 4 | Karmany inicial. |
@@ -154,14 +154,14 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | EQ-35 | Fragmento del Libro | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; regla aun no promovida a runtime directo | 2 | Una vez por partida, despues de usar una Resonancia, devuelvela a tu mano en vez de descartarla. |
 | EQ-36 | Corona de Resonancia | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; regla aun no promovida a runtime directo | 2 | Al final de la partida, si tienes Libro III, gana +3 PL. |
 | EQ-01 | Cristal de Crecimiento | directo | FULLY | sí | automatic_beast_power |  | 7 | Tu Karmany gana +2 Poder contra Bestias. |
-| EQ-02 | Guante Runico | directo | PARTIAL | sí | first_zero_resonance_round | modificador estructurado; falta seguimiento de primera Resonancia +0 por ronda | 4 | La primera Resonancia +0 que juegues en cada ronda gana +2 Poder. |
+| EQ-02 | Guante Runico | directo | FULLY | sí | first_zero_resonance_round |  | 6 | La primera Resonancia +0 que juegues en cada ronda gana +2 Poder. |
 | EQ-03 | Baculo de Bruma | directo | FULLY | sí | after_explore_next_combat |  | 4 | Despues de Explorar, gana +2 Poder en tu proximo combate de ese turno. |
-| EQ-04 | Daga de Resonancia | directo | PARTIAL | no | after_pvp_draw_resonance | regla canonica directa; falta hook posterior a PvP para robar Resonancia | 2 | Despues de un PvP, roba 1 Resonancia. |
+| EQ-04 | Daga de Resonancia | directo | FULLY | no | after_pvp_draw_resonance |  | 4 | Despues de un PvP, roba 1 Resonancia. |
 | EQ-05 | Nucleo Luminico | directo | FULLY | sí | before_combat_resonance_filter |  | 7 | Una vez por ronda, antes de combatir, roba 2 Resonancias y conserva 1; descarta la otra. |
-| EQ-08 | Prisma Ancestral | directo | PARTIAL | sí | resonance_played_power | modificador estructurado; falta propagar de forma canonica el trigger resonance_played al combate | 4 | La Resonancia que juegues en combate gana +2 Poder. |
-| EQ-09 | Catalizador de Aeterna | directo | PARTIAL | sí | boss_legendary_power | modificador estructurado; rama Jefe conectada en F44.4, cobertura Legendaria permanece fuera de este resolver | 6 | Contra Jefes o Legendarios, gana +4 Poder. |
+| EQ-08 | Prisma Ancestral | directo | FULLY | sí | resonance_played_power |  | 6 | La Resonancia que juegues en combate gana +2 Poder. |
+| EQ-09 | Catalizador de Aeterna | directo | FULLY | sí | boss_legendary_power |  | 7 | Contra Jefes o Legendarios, gana +4 Poder. |
 | EQ-19 | Pico Runico | directo | FULLY | no | collect_mr_once_round |  | 4 | Cuando recolectes MR, obten +2 MR adicionales. Maximo una vez por ronda. |
-| EQ-34 | Sello del Santuario | directo | PARTIAL | no | legendary_power | regla canonica directa; falta representacion estructurada y conexion al combate Legendario | 3 | Contra Legendarios, gana +4 Poder. |
+| EQ-34 | Sello del Santuario | directo | FULLY | no | legendary_power |  | 5 | Contra Legendarios, gana +4 Poder. |
 
 ## Resonancias
 
@@ -200,13 +200,13 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | R-04 | Embate de Raiz | directo | FULLY | sí | beast_bonus_power |  | 4 | Combate: +3 Poder. Si combates contra Bestia, gana +2 Poder adicional. |
 | R-05 | Furia Controlada | directo | PARTIAL | sí | pvp_risk_authorization | Restriccion PvP y descarte estan estructurados; falta cerrar autorizacion y exclusividad del Dado de Riesgo en el flujo PvP | 2 | Solo PvP legal. Si pierdes, descarta 1 Resonancia adicional de tu mano si tienes. Puedes lanzar Dado de Riesgo 2.0 aunque tu Karmany no sea Salvaje; aplica resultados 1-6 completos. No puede combinarse con otro efecto que permita Dado en este PvP. |
 | R-06 | Chispa del Libro | directo | FULLY | sí | book_draw_filter |  | 6 | Si tienes Libro II o III, roba 2 Resonancias y descarta 1. |
-| R-07 | Golpe Certero | directo | PARTIAL | sí | exact_defense_draw | Poder base ejecutable; falta comprobar causalmente que esta carta produjo la igualdad exacta para habilitar el robo | 2 | Carta segura de buen valor. Si esta carta te hace igualar exactamente la Defensa, roba 1 Resonancia. |
+| R-07 | Golpe Certero | directo | FULLY | sí | exact_defense_draw |  | 4 | Carta segura de buen valor. Si esta carta te hace igualar exactamente la Defensa, roba 1 Resonancia. |
 | R-08 | Resonancia Creciente | directo | FULLY | sí | stable_karmany_power |  | 2 | Combate: +3 Poder. Si usas Karmany Estable, gana +2 Poder adicional. |
 | R-09 | Ruptura Runica | directo | FULLY | sí | beast_win_mr |  | 3 | Combate: +4 Poder. Si ganas contra Bestia, obten +2 MR. |
 | R-13 | Defensa Instintiva | directo | FULLY | sí | prevent_retreat_on_loss |  | 7 | Combate: +3 Poder. Si pierdes, no retrocedes. |
 | R-20 | Ultima Defensa | directo | FULLY | no | loss_draw_filter |  | 3 | Si pierdes de todos modos, roba 2 Resonancias y descarta 1. |
 | R-22 | Mirada del Sendero | directo | PARTIAL | sí | exploration_peek_filter | Robo/descarte y condicion de mirar estan estructurados; falta resolver la seleccion real de loseta y la segunda mirada condicional de Nivel 1 | 2 | Mira 1 loseta oculta adyacente antes de explorar. Si es Nivel 1, puedes mirar otra Nivel 1 adyacente. Despues roba 1 Resonancia y descarta 1. |
-| R-37 | Instinto de Caza | directo | PARTIAL | sí | beast_only_power | +2 contra Bestia ejecutable; falta cerrar la restriccion de seleccion/uso exclusivo contra Bestia en todos los flujos automatizados | 4 | En un combate contra Bestia, gana +2 Poder. |
+| R-37 | Instinto de Caza | directo | FULLY | sí | beast_only_power |  | 5 | En un combate contra Bestia, gana +2 Poder. |
 
 ## Objetivos
 

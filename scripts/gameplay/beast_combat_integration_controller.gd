@@ -49,7 +49,8 @@ static func fight_with_existing_systems(
 	KarmanyEquipmentCombatRules.apply_to_combat_modifiers(
 		player.equipment_inventory,
 		equipment_target_type,
-		context.combat_modifiers
+		context.combat_modifiers,
+		KarmanyBeastDefeatFlow.combat_resonance_triggers(player, resonance_id, context.round_number, context.match_scope_id)
 	)
 
 	# Libro III: +2 Poder contra Bestias Complejas, segun v0.74.
@@ -167,6 +168,9 @@ static func fight_with_existing_systems(
 		if result.retreat_required and _prevents_retreat_on_loss(played_card):
 			result.retreat_required = false
 			result.retreat_prevented_by = played_card.resonance_id
+
+	if played_card != null and result.combat_result != null and KarmanyBeastDefeatFlow.r07_exact_draw(player, played_card, result.combat_result, coordinator.resonance_deck):
+		coordinator._log("%s iguala exactamente la Defensa con R-07: roba 1 Resonancia" % String(player.player_id))
 
 	if played_card != null:
 		var after_tags: PackedStringArray = combat_tags.duplicate()

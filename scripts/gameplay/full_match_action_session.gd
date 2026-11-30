@@ -103,9 +103,9 @@ func _execute_bond_combat(player: KarmanyPlayerState, candidate: KarmanyAiAction
 		return false
 	var modifiers := KarmanyCombatPowerModifiers.new()
 	modifiers.other_power += _take_explore_power_bonus(player, true)
-	KarmanyEquipmentCombatRules.apply_to_combat_modifiers(player.equipment_inventory, KarmanyCombatRequest.TargetType.UNBOUND_KARMANY, modifiers)
 	var combat_id := StringName("phase38_bond_%s_r%d_%d" % [String(player.player_id), runtime.local_session.turn_manager.current_round, statistics.get("actions", 0)])
 	var resonance_id: StringName = StringName(candidate.payload.get("resonance_id", ""))
+	KarmanyEquipmentCombatRules.apply_to_combat_modifiers(player.equipment_inventory, KarmanyCombatRequest.TargetType.UNBOUND_KARMANY, modifiers, KarmanyBeastDefeatFlow.combat_resonance_triggers(player, resonance_id, runtime.local_session.turn_manager.current_round, runtime.local_session.turn_manager.get_instance_id()))
 	var played_card: KarmanyResonanceData = null
 	var tags := PackedStringArray(["combat", "bond", "unbound_karmany"])
 	if resonance_id != &"":
@@ -126,6 +126,8 @@ func _execute_bond_combat(player: KarmanyPlayerState, candidate: KarmanyAiAction
 	if not combat_result.is_resolved():
 		runtime.coordinator.encounter_resolver.complete_defeat_bond(encounter, player, false)
 		return false
+	if played_card != null and KarmanyBeastDefeatFlow.r07_exact_draw(player, played_card, combat_result, runtime.coordinator.resonance_deck):
+		_log("COMBATE | %s | R-07 iguala exactamente la Defensa: roba 1 Resonancia" % String(player.player_id))
 	if played_card != null:
 		var after_tags: PackedStringArray = tags.duplicate()
 		after_tags.append("combat_won" if combat_result.is_victory() else "combat_lost")
@@ -200,6 +202,10 @@ func _resolve_pvp_after_combat(attacker: KarmanyPlayerState, candidate: KarmanyA
 	var defender := candidate.payload.get("defender") as KarmanyPlayerState
 	var defender_side := KarmanyBeastDefeatFlow.pvp_side_result(pvp, defender.player_id, int(candidate.payload.get("defender_risk_roll", 0)), pvp.defender_pending_consequences)
 	_resolve_pvp_side(defender, defender_side, false)
+	# F48.8: EQ-04 «Después de un PvP, roba 1 Resonancia», para cada lado que lo lleve.
+	for side_player in [defender, attacker]:
+		if (side_player as KarmanyPlayerState).equipment_inventory.has_equipment_id(&"EQ-04") and runtime.coordinator.resonance_deck.draw_to_hand((side_player as KarmanyPlayerState).resonance_hand, 1) == 1:
+			_log("PVP | %s | EQ-04 roba 1 Resonancia" % String((side_player as KarmanyPlayerState).player_id))
 	var attacker_side := KarmanyBeastDefeatFlow.pvp_side_result(pvp, attacker.player_id, int(candidate.payload.get("attacker_risk_roll", 0)), pvp.attacker_pending_consequences)
 	_resolve_pvp_side(attacker, attacker_side, true)
 

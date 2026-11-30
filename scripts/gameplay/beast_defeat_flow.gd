@@ -245,6 +245,39 @@ static func pvp_side_result(pvp: KarmanyPvpCombatResult, player_id: StringName, 
 	return result
 
 
+# --- F48.8 · Disparadores de combate (EQ-02, EQ-08, R-07) ---------------------
+
+const EQ02_ID: StringName = &"EQ-02"
+
+
+# Disparadores de Equipo activos al jugar `resonance_id` en un combate:
+# «resonance_played» (EQ-08) y, si es una Resonancia +0 y es la primera de la
+# ronda con EQ-02, «first_zero_resonance_each_round» (consume el uso de la ronda).
+static func combat_resonance_triggers(player: KarmanyPlayerState, resonance_id: StringName, round_number: int, scope: int) -> PackedStringArray:
+	var triggers := PackedStringArray()
+	if player == null or resonance_id == &"":
+		return triggers
+	var card := player.resonance_hand.get_card_by_id(resonance_id)
+	if card == null:
+		return triggers
+	triggers.append("resonance_played")
+	if card.printed_power == 0 and player.equipment_inventory.has_equipment_id(EQ02_ID):
+		if KarmanyAbilityRuntimeService.mark_round_usage(KarmanyAbilityRuntimeService.round_usage_key(scope, player.player_id, EQ02_ID, round_number, "first_zero_resonance")):
+			triggers.append("first_zero_resonance_each_round")
+	return triggers
+
+
+# R-07: si esta carta hizo igualar exactamente la Defensa, roba 1. Con una sola
+# Resonancia por combate, igualar con aporte de Resonancia > 0 significa que
+# sin ella no se alcanzaba la Defensa.
+static func r07_exact_draw(player: KarmanyPlayerState, card: KarmanyResonanceData, combat: KarmanyCombatResult, deck: KarmanyResonanceDeck) -> bool:
+	if card == null or card.resonance_id != &"R-07" or combat == null or not combat.is_resolved():
+		return false
+	if combat.total_power != combat.effective_defense or combat.resonance_power <= 0:
+		return false
+	return deck.draw_to_hand(player.resonance_hand, 1) == 1
+
+
 # --- Política IA determinista ------------------------------------------------
 
 # Reducir la pérdida conserva recursos; si no hay pérdida, evitar el retroceso.

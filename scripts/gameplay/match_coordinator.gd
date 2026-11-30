@@ -403,6 +403,8 @@ func resolve_aeterna_combat(
 	var combat_id := StringName("phase24_aeterna_%d_r%d" % [_combat_serial, turn_manager.current_round])
 	var modifiers := KarmanyCombatPowerModifiers.new()
 	modifiers.other_power += maxi(power_bonus, 0)   # F48.7 (K-25/EQ-03)
+	# F48.8: el Equipo también cuenta contra Aeterna (objetivo Legendario).
+	KarmanyEquipmentCombatRules.apply_to_combat_modifiers(player.equipment_inventory, KarmanyCombatRequest.TargetType.LEGENDARY, modifiers, KarmanyBeastDefeatFlow.combat_resonance_triggers(player, resonance_id, turn_manager.current_round, turn_manager.get_instance_id()))
 	var played_card: KarmanyResonanceData = null
 	if resonance_id != &"":
 		played_card = _play_combat_resonance(
@@ -414,6 +416,8 @@ func resolve_aeterna_combat(
 	var context := _build_aeterna_context(player, instinct_roll, modifiers, risk_authorized, risk_roll)
 	var result := KarmanyAeternaResolver.resolve_combat(player, context)
 
+	if played_card != null and KarmanyBeastDefeatFlow.r07_exact_draw(player, played_card, result.combat_result, resonance_deck):
+		_log("%s iguala exactamente la Defensa de Aeterna con R-07: roba 1 Resonancia" % String(player.player_id))
 	if played_card != null:
 		var after_tags := PackedStringArray(["combat", "legendary", "aeterna"])
 		if result.is_victory():

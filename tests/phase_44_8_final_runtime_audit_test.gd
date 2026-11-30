@@ -30,7 +30,7 @@ func _ready() -> void:
 	print("")
 	print("========================================")
 	if errors.is_empty():
-		print("FASE 44.8 OK - 205/205 componentes reconciliados; FULLY=33 PARTIAL=136 DATA_ONLY=36 PENDING=0.")
+		print("FASE 44.8 OK - 205/205 componentes reconciliados; FULLY=40 PARTIAL=129 DATA_ONLY=36 PENDING=0.")
 	else:
 		for error_message in errors:
 			push_error("FASE 44.8 TEST ERROR: %s" % error_message)
