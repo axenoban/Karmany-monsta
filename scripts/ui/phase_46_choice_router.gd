@@ -11,6 +11,7 @@ enum ChoiceKind {
 	AETERNA_REWARD,
 	AETERNA_RESOURCE_DISCARD,
 	AETERNA_RESONANCE_DISCARD,
+	BEAST_DEFEAT,   # F48.2 (al final: los registros guardan el número)
 }
 
 
@@ -27,6 +28,10 @@ func configure(session: KarmanyFullMatchSession) -> bool:
 func get_pending_choice() -> Dictionary:
 	if full_session == null or not full_session.configured:
 		return {}
+
+	var beast_defeat := full_session.get_pending_human_beast_defeat_choice()
+	if not beast_defeat.is_empty():
+		return beast_defeat
 
 	var aeterna_reward := full_session.get_pending_human_aeterna_reward_request()
 	if aeterna_reward != null:
@@ -157,6 +162,8 @@ func resolve_choice(
 			return full_session.resolve_human_aeterna_resource_discard_choice(resources)
 		ChoiceKind.AETERNA_RESONANCE_DISCARD:
 			return full_session.resolve_human_aeterna_resonance_discard_choice(selected_option_ids)
+		ChoiceKind.BEAST_DEFEAT:
+			return full_session.resolve_human_beast_defeat_choice(selected_option_ids)
 	return false
 
 

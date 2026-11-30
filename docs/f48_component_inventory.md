@@ -5,14 +5,14 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Familia | FULLY | PARTIAL | DATA_ONLY | Jugables no FULLY |
 |---|---:|---:|---:|---:|
 | Losetas | 0 | 21 | 20 | 21 |
-| Karmany | 6 | 22 | 0 | 10 |
-| Bestias | 2 | 22 | 0 | 5 |
+| Karmany | 7 | 21 | 0 | 9 |
+| Bestias | 6 | 18 | 0 | 1 |
 | Equipos | 1 | 35 | 0 | 8 |
 | Resonancias | 5 | 35 | 0 | 8 |
 | Objetivos | 0 | 8 | 4 | 8 |
 | Misiones | 0 | 9 | 7 | 9 |
 | Entrenadores | 0 | 3 | 5 | 8 |
-| **Total** | **14** | **155** | **36** | **77** |
+| **Total** | **19** | **150** | **36** | **72** |
 
 ## Losetas
 
@@ -80,7 +80,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | K-22 | Runakar | canonical_pending | FULLY | no | high_tier_combat |  | 4 | Derrota Defensa 20 o paga 1 FA + 3 MR |
 | K-23 | Eryndra | canonical_pending | PARTIAL | no | combat_resonance_zero | falta adaptador de Resonancia +0 a +4 una vez por combate | 2 | Derrota Defensa 16 o paga 1 FA + 2 EK |
 | K-01 | Terrakor | directo | FULLY | sí | beast_combat |  | 13 | Karmany inicial |
-| K-02 | Aquaris | directo | PARTIAL | sí | beast_defeat_choice | falta selector de evitar retroceso o reducir perdida | 2 | Karmany inicial. |
+| K-02 | Aquaris | directo | FULLY | sí | beast_defeat_choice |  | 3 | Karmany inicial. |
 | K-03 | Pyrox | directo | PARTIAL | sí | beast_combat_risk | autoriza Riesgo, pero falta decision de lanzamiento en controlador | 3 | Karmany inicial |
 | K-04 | Lumirra | directo | PARTIAL | sí | combat_resonance_filter | falta flujo de descartar/robar/elegir Resonancia en combate | 2 | Karmany inicial |
 | K-05 | Floravia | directo | PARTIAL | sí | collect_mn | efecto estructurado existe; falta evento central de recoleccion Karmany | 7 | Paga 2 MN + 1 EK o derrota Defensa 8 |
@@ -89,7 +89,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | K-11 | Rauk Colmillo | directo | PARTIAL | sí | beast_combat_risk | falta recompensa PL unica y decision de Riesgo | 2 | Derrota Defensa 14 |
 | K-24 | Aeterna Draconis | directo | PARTIAL | sí | combat_resonance_replay | falta replay seguro de Resonancia usada una vez por partida | 6 | Solo en Santuario de Aeterna. Requiere Libro III, 1 FA disponible para intento, ronda 6 o 7 en mapa base / 8 o 9 en mapa 41 y Karmany activo. |
 | K-25 | Zephyr | directo | PARTIAL | sí | after_explore | falta estado temporal +2 proximo combate / robo fin de turno | 2 | Karmany inicial. |
-| K-26 | Umbrio | directo | PARTIAL | sí | forced_discard | falta ventana de pago para cancelar descarte forzado | 2 | Karmany inicial |
+| K-26 | Umbrio | directo | PARTIAL | sí | forced_discard | F48.2: ventana de pago en el descarte forzado por Bestia; falta el descarte forzado por un rival | 3 | Karmany inicial |
 | K-27 | Gemmir | directo | PARTIAL | sí | collect_conversion | requiere eleccion de conversion en primera recoleccion MN/MR | 2 | Karmany inicial. |
 | K-28 | Vulkai | directo | PARTIAL | sí | beast_combat_risk | autoriza Riesgo solo contra Bestias; falta eleccion de recurso de victoria | 2 | Karmany inicial |
 
@@ -97,12 +97,12 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 
 | ID | Nombre | Ruta | Estado | Jugable | Hook | Hueco declarado | Tests | Texto canónico |
 |---|---|---|---|---|---|---|---:|---|
-| B-01 | Garravol | directo | PARTIAL | sí | generic_reward_defeat_choice | falta selector runtime para descartar 2 recursos basicos a eleccion | 6 | Ninguno. / Descarta 2 recursos basicos de tu eleccion. / 1 PL + 2 MN |
+| B-01 | Garravol | directo | FULLY | sí | generic_reward_defeat_choice |  | 7 | Ninguno. / Descarta 2 recursos basicos de tu eleccion. / 1 PL + 2 MN |
 | B-02 | Picorroca | directo | FULLY | sí | risk_used_plus_2_power |  | 6 | Si usaste Dado de Riesgo 2.0, gana +2 Poder. / Retrocede 1 loseta. / 1 PL + 2 MR |
 | B-04 | Murcielago Bruma | directo | FULLY | sí | generic_resonance_reward |  | 3 | Ninguno. / Descarta 1 Resonancia. / 1 PL + roba 3 Resonancias y descarta 1. |
-| B-07 | Terranuk | directo | PARTIAL | sí | stable_win_plus_2_mn | bono Estable ejecutable; falta selector runtime de descarte de recursos en derrota | 5 | Si lo derrotas con Karmany Estable, obtienes +2 MN. / Descarta 2 recursos basicos de tu eleccion y retrocedes 1 loseta. / 2 PL + 2 MR |
-| B-15 | Vermis de Cristal | directo | PARTIAL | sí | generic_reward_defeat_choice | falta selector runtime para recursos basicos y carta a descartar en derrota | 4 | Permanece si no es derrotada. / Descarta 2 recursos basicos de tu eleccion y 1 carta de la mano. / 3 PL + 1 FA |
-| B-22 | Custodio del Santuario | directo | PARTIAL | sí | requires_book_2_or_higher | restriccion de Libro ejecutable; falta selector runtime para descarte de 3 recursos basicos | 6 | Solo puede enfrentarse con Libro II o superior. / Descarta 3 recursos basicos de tu eleccion y retrocedes 1 loseta. / 5 PL + 1 FA |
+| B-07 | Terranuk | directo | FULLY | sí | stable_win_plus_2_mn |  | 6 | Si lo derrotas con Karmany Estable, obtienes +2 MN. / Descarta 2 recursos basicos de tu eleccion y retrocedes 1 loseta. / 2 PL + 2 MR |
+| B-15 | Vermis de Cristal | directo | FULLY | sí | generic_reward_defeat_choice |  | 5 | Permanece si no es derrotada. / Descarta 2 recursos basicos de tu eleccion y 1 carta de la mano. / 3 PL + 1 FA |
+| B-22 | Custodio del Santuario | directo | FULLY | sí | requires_book_2_or_higher |  | 7 | Solo puede enfrentarse con Libro II o superior. / Descarta 3 recursos basicos de tu eleccion y retrocedes 1 loseta. / 5 PL + 1 FA |
 | B-23 | Drakmaw | directo | PARTIAL | sí | risk_lock_equipment_choice | bloqueo de Riesgo ejecutable; falta seleccion de Equipo ancestral y descartes de derrota | 4 | Durante este combate no puedes repetir ni modificar el Dado de Riesgo. / Pierdes 2 recursos basicos, 1 Resonancia y retrocedes 1 loseta. / 6 PL + 2 FA + roba 2 Equipo y conserva 1 ancestral si esta disponible. |
 | B-03 | Raicillo Feral | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; reglas aun no estructuradas para runtime | 2 | Si tu Karmany es Recolector, gana +2 Poder en este combate. / Pierdes 2 MN si tienes; si no, 2 recursos basicos de tu eleccion. / 1 PL + 2 MN |
 | B-05 | Cuernillo Verde | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; reglas aun no estructuradas para runtime | 2 | No puede ser evitada con cartas de movimiento. / Descarta 2 recursos basicos de tu eleccion. / 1 PL + 2 MN o 2 EK |
@@ -203,7 +203,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | R-07 | Golpe Certero | directo | PARTIAL | sí | exact_defense_draw | Poder base ejecutable; falta comprobar causalmente que esta carta produjo la igualdad exacta para habilitar el robo | 2 | Carta segura de buen valor. Si esta carta te hace igualar exactamente la Defensa, roba 1 Resonancia. |
 | R-08 | Resonancia Creciente | directo | FULLY | sí | stable_karmany_power |  | 2 | Combate: +3 Poder. Si usas Karmany Estable, gana +2 Poder adicional. |
 | R-09 | Ruptura Runica | directo | FULLY | sí | beast_win_mr |  | 3 | Combate: +4 Poder. Si ganas contra Bestia, obten +2 MR. |
-| R-13 | Defensa Instintiva | directo | PARTIAL | sí | prevent_retreat_on_loss | La condicion de prevencion se emite; falta consumirla en las rutas reales de retroceso de Bestia/PvP/Legendario | 2 | Combate: +3 Poder. Si pierdes, no retrocedes. |
+| R-13 | Defensa Instintiva | directo | PARTIAL | sí | prevent_retreat_on_loss | F48.2: consumida en derrotas contra Bestia; falta en las rutas de retroceso de PvP y Legendario | 3 | Combate: +3 Poder. Si pierdes, no retrocedes. |
 | R-20 | Ultima Defensa | directo | FULLY | sí | loss_draw_filter |  | 3 | Si pierdes de todos modos, roba 2 Resonancias y descarta 1. |
 | R-22 | Mirada del Sendero | directo | PARTIAL | sí | exploration_peek_filter | Robo/descarte y condicion de mirar estan estructurados; falta resolver la seleccion real de loseta y la segunda mirada condicional de Nivel 1 | 2 | Mira 1 loseta oculta adyacente antes de explorar. Si es Nivel 1, puedes mirar otra Nivel 1 adyacente. Despues roba 1 Resonancia y descarta 1. |
 | R-37 | Instinto de Caza | directo | PARTIAL | sí | beast_only_power | +2 contra Bestia ejecutable; falta cerrar la restriccion de seleccion/uso exclusivo contra Bestia en todos los flujos automatizados | 4 | En un combate contra Bestia, gana +2 Poder. |

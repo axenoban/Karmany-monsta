@@ -1,5 +1,5 @@
 class_name KarmanyFullMatchResultSession
-extends KarmanyFullMatchHumanAeternaSession
+extends KarmanyFullMatchHumanBeastDefeatSession
 
 
 func _on_integration_event(message: String) -> void:

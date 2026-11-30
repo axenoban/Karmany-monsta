@@ -11,13 +11,13 @@ const STATUS_PENDING: StringName = &"PENDING"
 # Los Resources bajo canonical_pending permanecen aislados fisicamente hasta
 # que sus efectos textuales tengan representacion estructurada completa.
 const CONTRACTS: Dictionary = {
-	&"B-01": {"status": STATUS_PARTIAL, "hook": &"generic_reward_defeat_choice", "excluded": false, "reason": "falta selector runtime para descartar 2 recursos basicos a eleccion"},
+	&"B-01": {"status": STATUS_FULLY, "hook": &"generic_reward_defeat_choice", "excluded": false, "reason": ""},
 	&"B-02": {"status": STATUS_FULLY, "hook": &"risk_used_plus_2_power", "excluded": false, "reason": ""},
 	&"B-03": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-04": {"status": STATUS_FULLY, "hook": &"generic_resonance_reward", "excluded": false, "reason": ""},
 	&"B-05": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-06": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
-	&"B-07": {"status": STATUS_PARTIAL, "hook": &"stable_win_plus_2_mn", "excluded": false, "reason": "bono Estable ejecutable; falta selector runtime de descarte de recursos en derrota"},
+	&"B-07": {"status": STATUS_FULLY, "hook": &"stable_win_plus_2_mn", "excluded": false, "reason": ""},
 	&"B-08": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-09": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-10": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
@@ -25,14 +25,14 @@ const CONTRACTS: Dictionary = {
 	&"B-12": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-13": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-14": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
-	&"B-15": {"status": STATUS_PARTIAL, "hook": &"generic_reward_defeat_choice", "excluded": false, "reason": "falta selector runtime para recursos basicos y carta a descartar en derrota"},
+	&"B-15": {"status": STATUS_FULLY, "hook": &"generic_reward_defeat_choice", "excluded": false, "reason": ""},
 	&"B-16": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-17": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-18": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-19": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-20": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 	&"B-21": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
-	&"B-22": {"status": STATUS_PARTIAL, "hook": &"requires_book_2_or_higher", "excluded": false, "reason": "restriccion de Libro ejecutable; falta selector runtime para descarte de 3 recursos basicos"},
+	&"B-22": {"status": STATUS_FULLY, "hook": &"requires_book_2_or_higher", "excluded": false, "reason": ""},
 	&"B-23": {"status": STATUS_PARTIAL, "hook": &"risk_lock_equipment_choice", "excluded": false, "reason": "bloqueo de Riesgo ejecutable; falta seleccion de Equipo ancestral y descartes de derrota"},
 	&"B-24": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; reglas aun no estructuradas para runtime"},
 }

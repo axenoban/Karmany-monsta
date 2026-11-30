@@ -39,6 +39,11 @@ var basic_resource_loss_reduction: int = 0
 var basic_resource_loss_consequence_id: StringName = &""
 var basic_resource_loss_mitigation_id: StringName = &""
 
+# F48.2: carta de la mano que la derrota obliga a descartar (B-15) y prevención
+# de retroceso aplicada por una Resonancia jugada (R-13).
+var card_discard_pending: int = 0
+var retreat_prevented_by: StringName = &""
+
 
 func is_resolved() -> bool:
 	return status == Status.RESOLVED and combat_result != null

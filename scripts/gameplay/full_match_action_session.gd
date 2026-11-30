@@ -44,9 +44,8 @@ func _execute_candidate(
 					runtime.coordinator._record_visit(player, candidate.target_coord)
 					_record_level_entry(player, origin_coord)
 					_resolve_entry_bonus_after_beast(player, candidate.target_coord)
-		elif beast_result != null and beast_result.retreat_required:
-			if not runtime.coordinator._apply_retreat(player.player_id):
-				_log("WATCHDOG | no se pudo aplicar retroceso tras derrota contra Bestia.")
+		elif beast_result != null and beast_result.is_defeat():
+			_resolve_beast_defeat(player, beast_result)
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		statistics["pvp_resolved"] = int(statistics.get("pvp_resolved", 0)) + 1
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.AETERNA:
@@ -113,6 +112,54 @@ func _execute_bond_combat(player: KarmanyPlayerState, candidate: KarmanyAiAction
 			runtime.objectives_missions.record_event(player, EVENT_COMBAT_WON_WITH_RESONANCE, {"resonance_id": String(resonance_id)}, runtime.local_session.turn_manager.current_round)
 		return true
 	return complete.status == KarmanyEncounterResult.Status.COMBAT_FAILED
+
+
+# F48.2: consecuencias de derrota contra Bestia. Esta versión decide por la IA
+# (y por cualquier controlador automático); la sesión humana la sustituye por
+# peticiones explícitas en el mismo orden: K-02, recursos, K-26/carta, retroceso.
+func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
+	var k02 := KarmanyBeastDefeatFlow.k02_options(player, result)
+	if not k02.is_empty():
+		var option := KarmanyBeastDefeatFlow.ai_k02(k02)
+		KarmanyBeastDefeatFlow.apply_k02(result, option)
+		_log("BEAST DEFEAT | %s | K-02 %s" % [String(player.player_id), String(option)])
+	KarmanyBeastDefeatFlow.clamp_loss_to_available(player, result)
+	if result.basic_resource_loss_pending > 0:
+		var picks := KarmanyBeastDefeatFlow.ai_resources(player, result.basic_resource_loss_pending)
+		if KarmanyCombatConsequenceResolver.resolve_beast_basic_resource_loss_choice(player, result, picks):
+			_log("BEAST DEFEAT | %s | recursos descartados=%s" % [String(player.player_id), str(picks)])
+	if result.card_discard_pending > 0:
+		_resolve_beast_defeat_card_ai(player, result)
+	_finish_beast_defeat(player, result)
+
+
+func _resolve_beast_defeat_card_ai(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
+	var manager := runtime.local_session.turn_manager
+	var scope := manager.get_instance_id()
+	if KarmanyBeastDefeatFlow.k26_available(player, manager.current_round, scope):
+		var payment := KarmanyBeastDefeatFlow.ai_k26_payment(player)
+		if payment >= 0 and KarmanyBeastDefeatFlow.pay_k26(player, payment, manager.current_round, scope):
+			result.card_discard_pending = 0
+			_log("BEAST DEFEAT | %s | K-26 paga 1 recurso y evita el descarte" % String(player.player_id))
+			return
+	var hand: Array[KarmanyResonanceData] = []
+	for card in player.get_resonance_hand():
+		if card != null:
+			hand.append(card)
+	result.card_discard_pending = 0
+	if hand.is_empty():
+		return
+	_sort_resonances_low_power_first(hand)
+	if KarmanyBeastDefeatFlow.discard_card(player, hand[0].resonance_id, runtime.coordinator.resonance_deck):
+		_log("BEAST DEFEAT | %s | descarta %s" % [String(player.player_id), String(hand[0].resonance_id)])
+
+
+func _finish_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
+	if result.retreat_required:
+		if not runtime.coordinator._apply_retreat(player.player_id):
+			_log("WATCHDOG | no se pudo aplicar retroceso tras derrota contra Bestia.")
+	elif result.retreat_prevented_by != &"":
+		_log("BEAST DEFEAT | %s | sin retroceso (%s)" % [String(player.player_id), String(result.retreat_prevented_by)])
 
 
 func _resolve_aeterna_post_result(

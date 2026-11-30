@@ -23,7 +23,7 @@ const CONTRACTS: Dictionary = {
 	&"R-10": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"R-11": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"R-12": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
-	&"R-13": {"status": STATUS_PARTIAL, "hook": &"prevent_retreat_on_loss", "excluded": false, "reason": "La condicion de prevencion se emite; falta consumirla en las rutas reales de retroceso de Bestia/PvP/Legendario"},
+	&"R-13": {"status": STATUS_PARTIAL, "hook": &"prevent_retreat_on_loss", "excluded": false, "reason": "F48.2: consumida en derrotas contra Bestia; falta en las rutas de retroceso de PvP y Legendario"},
 	&"R-14": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"R-15": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"R-16": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},

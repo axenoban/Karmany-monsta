@@ -16,7 +16,7 @@ const CONSEQUENCE_DISCARD_3_BASIC: StringName = &"discard_3_basic_resources_choi
 # Esos casos NO se promueven silenciosamente como ejecutables.
 const CONTRACTS: Dictionary = {
 	&"K-01": {"status": STATUS_FULLY, "hook": &"beast_combat", "reason": ""},
-	&"K-02": {"status": STATUS_PARTIAL, "hook": &"beast_defeat_choice", "reason": "falta selector de evitar retroceso o reducir perdida"},
+	&"K-02": {"status": STATUS_FULLY, "hook": &"beast_defeat_choice", "reason": ""},
 	&"K-03": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "autoriza Riesgo, pero falta decision de lanzamiento en controlador"},
 	&"K-04": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_filter", "reason": "falta flujo de descartar/robar/elegir Resonancia en combate"},
 	&"K-05": {"status": STATUS_PARTIAL, "hook": &"collect_mn", "reason": "efecto estructurado existe; falta evento central de recoleccion Karmany"},
@@ -40,7 +40,7 @@ const CONTRACTS: Dictionary = {
 	&"K-23": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_zero", "reason": "falta adaptador de Resonancia +0 a +4 una vez por combate"},
 	&"K-24": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_replay", "reason": "falta replay seguro de Resonancia usada una vez por partida"},
 	&"K-25": {"status": STATUS_PARTIAL, "hook": &"after_explore", "reason": "falta estado temporal +2 proximo combate / robo fin de turno"},
-	&"K-26": {"status": STATUS_PARTIAL, "hook": &"forced_discard", "reason": "falta ventana de pago para cancelar descarte forzado"},
+	&"K-26": {"status": STATUS_PARTIAL, "hook": &"forced_discard", "reason": "F48.2: ventana de pago en el descarte forzado por Bestia; falta el descarte forzado por un rival"},
 	&"K-27": {"status": STATUS_PARTIAL, "hook": &"collect_conversion", "reason": "requiere eleccion de conversion en primera recoleccion MN/MR"},
 	&"K-28": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "autoriza Riesgo solo contra Bestias; falta eleccion de recurso de victoria"},
 }
@@ -73,6 +73,22 @@ static func get_contract_counts() -> Dictionary:
 		var status := get_status(StringName(karmany_id))
 		result[status] = int(result.get(status, 0)) + 1
 	return result
+
+
+# F48.2: habilidades «una vez por ronda» consultadas fuera del combate (K-26).
+static func round_usage_key(match_scope_id: int, player_id: StringName, karmany_id: StringName, round_number: int, hook: String) -> String:
+	return "%d:%s:%s:r%d:%s" % [match_scope_id, String(player_id), String(karmany_id), round_number, hook]
+
+
+static func is_round_usage_free(usage_key: String) -> bool:
+	return not usage_key.is_empty() and not _used_round_keys.has(usage_key)
+
+
+static func mark_round_usage(usage_key: String) -> bool:
+	if not is_round_usage_free(usage_key):
+		return false
+	_used_round_keys[usage_key] = true
+	return true
 
 
 static func clear_test_tracking() -> void:

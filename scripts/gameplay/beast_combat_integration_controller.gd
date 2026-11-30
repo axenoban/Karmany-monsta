@@ -157,6 +157,16 @@ static func fight_with_existing_systems(
 				true
 			)
 
+	# F48.2: consecuencias de derrota que el runtime deja pendientes para una
+	# elección humana o de IA (carta de la mano) y la prevención de retroceso de
+	# una Resonancia jugada («Si pierdes, no retrocedes»).
+	if result.is_defeat():
+		if result.defeat_consequence_ids.has(String(CONSEQUENCE_DISCARD_1_CARD)):
+			result.card_discard_pending = 1
+		if result.retreat_required and _prevents_retreat_on_loss(played_card):
+			result.retreat_required = false
+			result.retreat_prevented_by = played_card.resonance_id
+
 	if played_card != null:
 		var after_tags: PackedStringArray = combat_tags.duplicate()
 		if result.is_victory():
@@ -178,3 +188,19 @@ static func fight_with_existing_systems(
 		)
 
 	return result
+
+
+const CONSEQUENCE_DISCARD_1_CARD: StringName = &"discard_1_card_choice"
+const CONDITION_PREVENT_RETREAT: StringName = &"prevent_retreat_on_combat_loss"
+
+
+static func _prevents_retreat_on_loss(card: KarmanyResonanceData) -> bool:
+	if card == null:
+		return false
+	for block in card.effect_blocks:
+		if block == null or block.timing_id != &"after_combat" or not block.required_context_tags.has("combat_lost"):
+			continue
+		for effect in block.effects:
+			if effect != null and effect.condition_id == CONDITION_PREVENT_RETREAT:
+				return true
+	return false

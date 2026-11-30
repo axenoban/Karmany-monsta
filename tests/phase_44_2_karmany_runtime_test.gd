@@ -14,7 +14,7 @@ func _ready() -> void:
 	print("")
 	print("========================================")
 	if ok:
-		print("FASE 44.2 OK - 28/28 Karmany con contrato runtime explicito; 6 FULLY_EXECUTABLE y 22 PARTIAL sin promociones falsas.")
+		print("FASE 44.2 OK - 28/28 Karmany con contrato runtime explicito; 7 FULLY_EXECUTABLE y 21 PARTIAL sin promociones falsas.")
 	else:
 		push_error("FASE 44.2 ERROR - revisar el primer fallo real.")
 	print("========================================")
@@ -34,17 +34,17 @@ func _test_contract_coverage() -> bool:
 		if status == KarmanyAbilityRuntimeService.STATUS_PARTIAL and String(contract.get("reason", "")).is_empty():
 			return _fail("%s es PARTIAL sin exclusion explicita." % String(data.karmany_id))
 	var counts := KarmanyAbilityRuntimeService.get_contract_counts()
-	if int(counts.get(KarmanyAbilityRuntimeService.STATUS_FULLY, 0)) != 6:
-		return _fail("Se esperaban 6 contratos FULLY_EXECUTABLE: %s." % str(counts))
-	if int(counts.get(KarmanyAbilityRuntimeService.STATUS_PARTIAL, 0)) != 22:
-		return _fail("Se esperaban 22 contratos PARTIAL: %s." % str(counts))
+	if int(counts.get(KarmanyAbilityRuntimeService.STATUS_FULLY, 0)) != 7:
+		return _fail("Se esperaban 7 contratos FULLY_EXECUTABLE (F48.2 promovió K-02): %s." % str(counts))
+	if int(counts.get(KarmanyAbilityRuntimeService.STATUS_PARTIAL, 0)) != 21:
+		return _fail("Se esperaban 21 contratos PARTIAL: %s." % str(counts))
 	if KarmanyAbilityRuntimeService.get_status(&"K-17") != KarmanyAbilityRuntimeService.STATUS_FULLY:
 		return _fail("K-17 debe estar FULLY tras integrar su defensa PvP.")
 	if KarmanyAbilityRuntimeService.get_status(&"K-22") != KarmanyAbilityRuntimeService.STATUS_FULLY:
 		return _fail("K-22 debe estar FULLY tras cubrir Bestias altas y Legendaria.")
 	if KarmanyAbilityRuntimeService.get_status(&"K-21") != KarmanyAbilityRuntimeService.STATUS_PARTIAL:
 		return _fail("K-21 debe seguir PARTIAL hasta cubrir todas las derrotas de combate.")
-	print("F44.2 CONTRACTS | 28/28 | FULLY=6 PARTIAL=22 DATA_ONLY=0 PENDING=0")
+	print("F44.2 CONTRACTS | 28/28 | FULLY=7 PARTIAL=21 DATA_ONLY=0 PENDING=0")
 	return true
 
 

@@ -14,7 +14,7 @@ func _ready() -> void:
 	print("")
 	print("========================================")
 	if ok:
-		print("FASE 44.3 OK - 24/24 Bestias con contrato runtime explicito; 2 FULLY_EXECUTABLE y 22 PARTIAL sin reglas inventadas.")
+		print("FASE 44.3 OK - 24/24 Bestias con contrato runtime explicito; 6 FULLY_EXECUTABLE y 18 PARTIAL sin reglas inventadas.")
 	else:
 		push_error("FASE 44.3 ERROR - revisar el primer fallo real.")
 	print("========================================")
@@ -35,11 +35,11 @@ func _test_contract_coverage() -> bool:
 		if status == KarmanyBeastAbilityRuntimeService.STATUS_PARTIAL and String(contract.get("reason", "")).is_empty():
 			return _fail("%s es PARTIAL sin exclusion explicita." % String(data.beast_id))
 	var counts := KarmanyBeastAbilityRuntimeService.get_contract_counts()
-	if int(counts.get(KarmanyBeastAbilityRuntimeService.STATUS_FULLY, 0)) != 2:
-		return _fail("Se esperaban 2 contratos FULLY_EXECUTABLE: %s." % str(counts))
-	if int(counts.get(KarmanyBeastAbilityRuntimeService.STATUS_PARTIAL, 0)) != 22:
-		return _fail("Se esperaban 22 contratos PARTIAL: %s." % str(counts))
-	print("F44.3 CONTRACTS | 24/24 | FULLY=2 PARTIAL=22 DATA_ONLY=0 PENDING=0")
+	if int(counts.get(KarmanyBeastAbilityRuntimeService.STATUS_FULLY, 0)) != 6:
+		return _fail("Se esperaban 6 contratos FULLY_EXECUTABLE (F48.2 promovió B-01/B-07/B-15/B-22): %s." % str(counts))
+	if int(counts.get(KarmanyBeastAbilityRuntimeService.STATUS_PARTIAL, 0)) != 18:
+		return _fail("Se esperaban 18 contratos PARTIAL: %s." % str(counts))
+	print("F44.3 CONTRACTS | 24/24 | FULLY=6 PARTIAL=18 DATA_ONLY=0 PENDING=0")
 	return true
 
 
