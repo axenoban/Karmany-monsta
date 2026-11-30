@@ -20,6 +20,8 @@ var _beast_defeat_stage: int = Stage.NONE
 var _explicit_human_beast_in_progress: bool = false
 var _risk_candidate: KarmanyAiActionCandidate = null
 var _risk_player_id: StringName = &""
+var _k24_candidate: KarmanyAiActionCandidate = null
+var _k24_player_id: StringName = &""
 # F48.4: acciones antes de combatir (EQ-05 / K-04) previas a elegir Resonancia.
 enum PreStage { NONE, EQ05_KEEP, K04_OFFER, K04_DISCARD, K04_PICK }
 var _pre_candidate: KarmanyAiActionCandidate = null
@@ -56,6 +58,12 @@ func _finish_explicit_human_turn_or_request_discard(player: KarmanyPlayerState) 
 
 
 func _complete_explicit_human_action(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> bool:
+	# F48.9: K-24 se decide antes que el Dado de Riesgo, ya elegida la Resonancia.
+	if candidate != null and candidate.action_type in [KarmanyAiActionCandidate.ActionType.FIGHT_BEAST, KarmanyAiActionCandidate.ActionType.PVP, KarmanyAiActionCandidate.ActionType.AETERNA] and not candidate.payload.has("k24_repeat"):
+		if KarmanyBeastDefeatFlow.k24_available(player, StringName(candidate.payload.get(KarmanyBeastDefeatFlow.resonance_key_for(candidate), "")), runtime.local_session.turn_manager.get_instance_id()):
+			_k24_candidate = candidate
+			_k24_player_id = player.player_id
+			return true
 	if candidate != null and candidate.action_type == KarmanyAiActionCandidate.ActionType.AETERNA:
 		# F48.6: dado autorizado por el Karmany o la Resonancia, antes de Aeterna.
 		if not bool(candidate.payload.get("risk_decided", false)) and int(candidate.payload.get("risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(player, StringName(candidate.payload.get("resonance_id", ""))):
@@ -306,6 +314,11 @@ func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastComba
 
 # Presentación para el router (formato de get_pending_choice). Vacío si no hay.
 func get_pending_human_beast_defeat_choice() -> Dictionary:
+	if _k24_candidate != null:
+		return _choice("Aeterna Draconis (una vez por partida): ¿repites la Resonancia de este combate?", 1, [
+			{"option_id": &"k24:repeat", "label": "Repetir la Resonancia", "detail": "Su Poder cuenta dos veces en este combate."},
+			{"option_id": &"k24:skip", "label": "Guardarlo para otro combate", "detail": ""},
+		])
 	if _k27_player_id != &"":
 		var k27_player := runtime.local_session.turn_manager.get_active_player()
 		if k27_player == null or k27_player.player_id != _k27_player_id:
@@ -371,6 +384,16 @@ func get_pending_human_beast_defeat_choice() -> Dictionary:
 func resolve_human_beast_defeat_choice(option_ids: Array[StringName]) -> bool:
 	if option_ids.is_empty():
 		return false
+	if _k24_candidate != null:
+		var k24_player := runtime.local_session.turn_manager.get_active_player()
+		var k24_option := String(option_ids[0])
+		if option_ids.size() != 1 or k24_player == null or k24_player.player_id != _k24_player_id or not (k24_option in ["k24:repeat", "k24:skip"]):
+			return false
+		var k24_candidate := _k24_candidate
+		_k24_candidate = null
+		_k24_player_id = &""
+		k24_candidate.payload["k24_repeat"] = k24_option == "k24:repeat"
+		return _complete_explicit_human_action(k24_player, k24_candidate)
 	if _k27_player_id != &"":
 		return _resolve_k27_choice(String(option_ids[0]), option_ids.size())
 	if _pre_candidate != null:
@@ -561,7 +584,7 @@ func _choice(prompt: String, required: int, options: Array[Dictionary]) -> Dicti
 
 
 func _has_pending_human_beast_defeat() -> bool:
-	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null or _k27_player_id != &""
+	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null or _k27_player_id != &"" or _k24_candidate != null
 
 
 func _beast_defeat_player() -> KarmanyPlayerState:

@@ -305,7 +305,8 @@ func resolve_pvp(
 	defender_risk_roll: int = 0,
 	attacker_tags: PackedStringArray = PackedStringArray(),
 	defender_tags: PackedStringArray = PackedStringArray(),
-	defender_power_bonus: int = 0
+	defender_power_bonus: int = 0,
+	attacker_repeat_resonance: bool = false
 ) -> KarmanyPvpCombatResult:
 	var preflight: KarmanyPvpCombatResult = _validate_pvp_preflight(attacker, defender, authorization)
 	if preflight != null:
@@ -341,6 +342,8 @@ func resolve_pvp(
 	if attacker_resonance_id != &"":
 		if _play_combat_resonance(attacker, attacker_resonance_id, combat_id, context.attacker_modifiers, attacker_play_tags) == null:
 			return _pvp_error(KarmanyPvpCombatResult.Status.INVALID_REQUEST, "No se pudo jugar la Resonancia del atacante.")
+		if attacker_repeat_resonance:
+			context.attacker_modifiers.resonance_power *= 2   # F48.9: K-24
 	if defender_resonance_id != &"":
 		if _play_combat_resonance(defender, defender_resonance_id, combat_id, context.defender_modifiers, defender_play_tags) == null:
 			resonance_usage_tracker.clear_combat(combat_id)
@@ -380,7 +383,8 @@ func resolve_aeterna_combat(
 	instinct_roll: int,
 	risk_roll: int = 0,
 	extra_tags: PackedStringArray = PackedStringArray(),
-	power_bonus: int = 0
+	power_bonus: int = 0,
+	repeat_resonance: bool = false
 ) -> KarmanyAeternaResult:
 	if instinct_roll < 1 or instinct_roll > 6:
 		return _aeterna_error(KarmanyAeternaResult.Status.INVALID_REQUEST, "Dado de Instinto invalido.")
@@ -412,6 +416,8 @@ func resolve_aeterna_combat(
 		)
 		if played_card == null:
 			return _aeterna_error(KarmanyAeternaResult.Status.INVALID_REQUEST, "No se pudo jugar la Resonancia contra Aeterna.")
+		if repeat_resonance:
+			modifiers.resonance_power *= 2   # F48.9: K-24
 	var risk_authorized: bool = karmany_risk or (played_card != null and played_card.tags.has("risk_authorization"))
 	var context := _build_aeterna_context(player, instinct_roll, modifiers, risk_authorized, risk_roll)
 	var result := KarmanyAeternaResolver.resolve_combat(player, context)

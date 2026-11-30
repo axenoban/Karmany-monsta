@@ -37,6 +37,8 @@ func _execute_candidate(
 	if COMBAT_TYPES.has(candidate.action_type):
 		_combat_this_turn[player.player_id] = true
 	var basic_before := _basic_snapshot(player)
+	if COMBAT_TYPES.has(candidate.action_type) and candidate.action_type != KarmanyAiActionCandidate.ActionType.BOND_COMBAT:
+		_prepare_k24(player, candidate)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		_prepare_pvp(player, candidate)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.AETERNA:
@@ -218,6 +220,20 @@ func _resolve_pvp_side(side: KarmanyPlayerState, side_result: KarmanyBeastCombat
 	_resolve_pending_hand_discard_ai(side)
 
 
+# F48.9 · K-24: la IA repite la Resonancia en cuanto puede (una vez por partida).
+# La sesión humana lo decide explícitamente; aquí solo se consume el uso.
+func _prepare_k24(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	var scope := runtime.local_session.turn_manager.get_instance_id()
+	var resonance_id := StringName(candidate.payload.get(KarmanyBeastDefeatFlow.resonance_key_for(candidate), ""))
+	if not candidate.payload.has("k24_repeat") and KarmanyBeastDefeatFlow.k24_available(player, resonance_id, scope):
+		candidate.payload["k24_repeat"] = true
+	if bool(candidate.payload.get("k24_repeat", false)):
+		if KarmanyAbilityRuntimeService.mark_round_usage(KarmanyBeastDefeatFlow.k24_usage_key(player, scope)):
+			_log("K-24 | %s | repite %s en este combate" % [String(player.player_id), String(resonance_id)])
+		else:
+			candidate.payload["k24_repeat"] = false
+
+
 # F48.6 · Aeterna con la misma paridad: EQ-05/K-04, etiquetas de situación y
 # Dado de Riesgo (Karmany o Resonancia); consecuencias 2/4/6, K-11 y
 # descartes posteriores tras el combate. La sesión humana decide lo suyo.
@@ -384,6 +400,7 @@ func _prepare_beast_context_tags(player: KarmanyPlayerState, candidate: KarmanyA
 	if book != null and book.level >= 2:
 		tags.append("book_level_2_plus")
 	(context as KarmanyBeastCombatContext).extra_context_tags = tags
+	(context as KarmanyBeastCombatContext).repeat_resonance = bool(candidate.payload.get("k24_repeat", false))
 	(context as KarmanyBeastCombatContext).combat_modifiers.other_power += _take_explore_power_bonus(player, true)
 
 

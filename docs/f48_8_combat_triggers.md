@@ -20,7 +20,7 @@ Nota: EQ-02 y EQ-08 tienen en el catálogo reconciliado `target_tags = any_pve`,
 - **(A)** volver a jugar en ese mismo combate la carta que acabas de usar, de modo que su efecto cuenta dos veces;
 - **(B)** recuperar del descarte una Resonancia que usaste en otro combate y jugarla.
 
-Queda como `BLOCKED_CANONICAL_DECISION` (PARTIAL con motivo) hasta la decisión del propietario.
+**Decisión del propietario: lectura A.** Implementado en F48.9 (`f48_9_k24_test`): una vez por partida, el humano decide antes del combate (Bestia, PvP o Aeterna) y la IA lo usa en cuanto puede; el Poder de la Resonancia cuenta doble. K-24 → **FULLY** (global 41 · 128 · 36).
 
 ## Contratos
 EQ-02, EQ-04, EQ-08, EQ-09, EQ-34, R-07 y R-37 pasan a **FULLY**.

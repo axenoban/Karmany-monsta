@@ -5,14 +5,14 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Familia | FULLY | PARTIAL | DATA_ONLY | Jugables no FULLY |
 |---|---:|---:|---:|---:|
 | Losetas | 0 | 21 | 20 | 21 |
-| Karmany | 14 | 14 | 0 | 2 |
+| Karmany | 15 | 13 | 0 | 1 |
 | Bestias | 6 | 18 | 0 | 0 |
 | Equipos | 9 | 27 | 0 | 0 |
 | Resonancias | 11 | 29 | 0 | 2 |
 | Objetivos | 0 | 8 | 4 | 8 |
 | Misiones | 0 | 9 | 7 | 9 |
 | Entrenadores | 0 | 3 | 5 | 8 |
-| **Total** | **40** | **129** | **36** | **50** |
+| **Total** | **41** | **128** | **36** | **49** |
 
 ## Losetas
 
@@ -87,7 +87,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | K-09 | Verdan | directo | FULLY | sí | passive_none |  | 4 | Derrota Defensa 9 |
 | K-10 | Brumak | directo | FULLY | sí | beast_combat_n2 |  | 9 | Paga 3 EK o derrota Defensa 12 |
 | K-11 | Rauk Colmillo | directo | FULLY | sí | beast_combat_risk |  | 6 | Derrota Defensa 14 |
-| K-24 | Aeterna Draconis | directo | PARTIAL | sí | combat_resonance_replay | BLOQUEO CANÓNICO pendiente de decisión: «repetir una carta de Resonancia usada en combate» admite dos lecturas (volver a jugar en este combate la carta recién usada, o recuperar una ya usada en otro combate) | 6 | Solo en Santuario de Aeterna. Requiere Libro III, 1 FA disponible para intento, ronda 6 o 7 en mapa base / 8 o 9 en mapa 41 y Karmany activo. |
+| K-24 | Aeterna Draconis | directo | FULLY | sí | combat_resonance_replay |  | 8 | Solo en Santuario de Aeterna. Requiere Libro III, 1 FA disponible para intento, ronda 6 o 7 en mapa base / 8 o 9 en mapa 41 y Karmany activo. |
 | K-25 | Zephyr | directo | FULLY | sí | after_explore |  | 4 | Karmany inicial. |
 | K-26 | Umbrio | directo | PARTIAL | sí | forced_discard | F48.2: ventana de pago en el descarte forzado por Bestia; ningún contenido jugable obliga hoy a un rival a hacerte descartar (sin fuente para esa cláusula) | 5 | Karmany inicial |
 | K-27 | Gemmir | directo | FULLY | sí | collect_conversion |  | 4 | Karmany inicial. |
@@ -194,7 +194,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | R-38 | Reserva Oculta | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; regla aun no promovida a runtime directo | 1 | Despues de descartar recursos basicos por una derrota, roba 1 Resonancia y descarta 1. |
 | R-39 | Destino Cambiante | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; regla aun no promovida a runtime directo | 1 | Despues de lanzar Dado de Riesgo 2.0, repite el dado, convierte un resultado 1 en 3, o cancela el descarte de la cara 2. Si repites, debes quedarte con el nuevo resultado. No puede combinarse con Anillo del Eco en el mismo combate. |
 | R-40 | Ultimo Aliento | canonical_pending | PARTIAL | no | canonical_pending | Resource aislado en canonical_pending; regla aun no promovida a runtime directo | 1 | Si estas perdiendo un combate por 4 o menos, juega esta carta para sumar +4 Poder. Alternativamente, puedes lanzar Dado de Riesgo 2.0 aunque tu Karmany no sea Salvaje; ese dado no puede repetirse ni modificarse por otro efecto. |
-| R-01 | Impulso Luminico | directo | FULLY | sí | combat_power_win_ek |  | 9 | Combate: +4 Poder. Si ganas, recupera 2 EK. |
+| R-01 | Impulso Luminico | directo | FULLY | sí | combat_power_win_ek |  | 10 | Combate: +4 Poder. Si ganas, recupera 2 EK. |
 | R-02 | Golpe Salvaje | directo | FULLY | sí | risk_authorization_discard |  | 5 | Despues del combate, descarta 1 carta de tu mano. Si tu Karmany no usa Dado de Riesgo, puedes lanzar el Dado de Riesgo 2.0; aplica resultados 1-6 completos. Ese dado no puede repetirse ni modificarse por otro efecto. |
 | R-03 | Corte de Bruma | directo | FULLY | sí | tile_recent_draw_filter |  | 7 | Combate: +4 Poder. Si estas en una loseta revelada o explorada este turno, roba 2 Resonancias y descarta 1. |
 | R-04 | Embate de Raiz | directo | FULLY | sí | beast_bonus_power |  | 4 | Combate: +3 Poder. Si combates contra Bestia, gana +2 Poder adicional. |

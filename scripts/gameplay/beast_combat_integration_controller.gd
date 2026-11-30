@@ -104,6 +104,8 @@ static func fight_with_existing_systems(
 		if not play_result.is_success():
 			return KarmanyBeastCombatResult.new()
 		played_card = play_result.card
+		if context.repeat_resonance:
+			context.combat_modifiers.resonance_power *= 2   # F48.9: K-24 la repite en este combate
 		if played_card != null and played_card.tags.has("risk_authorization"):
 			context.risk_authorized = true
 

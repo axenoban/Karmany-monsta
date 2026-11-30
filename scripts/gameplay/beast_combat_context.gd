@@ -21,6 +21,7 @@ var risk_modify_locked: bool = false
 # F48.4: etiquetas de situación que la sesión conoce (loseta explorada este
 # turno, Libro II+) para las condiciones de las Resonancias jugadas.
 var extra_context_tags: PackedStringArray = PackedStringArray()
+var repeat_resonance: bool = false   # F48.9: K-24 repite la Resonancia de este combate
 
 # F44.2B: scope explicito para limites por ronda de consecuencias post-combate.
 # El IntegrationController los completa desde el TurnManager real.

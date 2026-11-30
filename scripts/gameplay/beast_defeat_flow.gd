@@ -278,6 +278,23 @@ static func r07_exact_draw(player: KarmanyPlayerState, card: KarmanyResonanceDat
 	return deck.draw_to_hand(player.resonance_hand, 1) == 1
 
 
+# --- F48.9 · K-24 Aeterna Draconis (decisión del propietario: lectura A) ------
+# «Una vez por partida, puedes repetir una carta de Resonancia usada en
+# combate»: la Resonancia jugada en ese combate se repite y su aporte de Poder
+# cuenta dos veces.
+
+static func k24_usage_key(player: KarmanyPlayerState, scope: int) -> String:
+	return KarmanyAbilityRuntimeService.round_usage_key(scope, player.player_id, &"K-24", 0, "repeat_resonance_once_per_match")
+
+
+static func k24_available(player: KarmanyPlayerState, resonance_id: StringName, scope: int) -> bool:
+	return resonance_id != &"" and active_karmany_id(player) == &"K-24" and KarmanyAbilityRuntimeService.is_round_usage_free(k24_usage_key(player, scope))
+
+
+static func resonance_key_for(candidate: KarmanyAiActionCandidate) -> String:
+	return "attacker_resonance_id" if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP else "resonance_id"
+
+
 # --- Política IA determinista ------------------------------------------------
 
 # Reducir la pérdida conserva recursos; si no hay pérdida, evitar el retroceso.

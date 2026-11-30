@@ -38,7 +38,7 @@ const CONTRACTS: Dictionary = {
 	&"K-21": {"status": STATUS_PARTIAL, "hook": &"combat_loss", "reason": "la mitigacion contra Bestia y el consumo de la primera derrota PvP estan integrados; faltan Aeterna y combate contra Karmany sin vincular"},
 	&"K-22": {"status": STATUS_FULLY, "hook": &"high_tier_combat", "reason": ""},
 	&"K-23": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_zero", "reason": "falta adaptador de Resonancia +0 a +4 una vez por combate"},
-	&"K-24": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_replay", "reason": "BLOQUEO CANÓNICO pendiente de decisión: «repetir una carta de Resonancia usada en combate» admite dos lecturas (volver a jugar en este combate la carta recién usada, o recuperar una ya usada en otro combate)"},
+	&"K-24": {"status": STATUS_FULLY, "hook": &"combat_resonance_replay", "reason": ""},
 	&"K-25": {"status": STATUS_FULLY, "hook": &"after_explore", "reason": ""},
 	&"K-26": {"status": STATUS_PARTIAL, "hook": &"forced_discard", "reason": "F48.2: ventana de pago en el descarte forzado por Bestia; ningún contenido jugable obliga hoy a un rival a hacerte descartar (sin fuente para esa cláusula)"},
 	&"K-27": {"status": STATUS_FULLY, "hook": &"collect_conversion", "reason": ""},
