@@ -79,6 +79,7 @@ static func fight_with_existing_systems(
 	])
 	if beast_state.beast_data.tier == KarmanyBeastData.Tier.COMPLEX:
 		combat_tags.append("complex")
+	combat_tags.append_array(context.extra_context_tags)
 
 	if resonance_id != &"":
 		played_card = player.resonance_hand.get_card_by_id(resonance_id)

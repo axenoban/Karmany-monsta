@@ -20,6 +20,12 @@ var _beast_defeat_stage: int = Stage.NONE
 var _explicit_human_beast_in_progress: bool = false
 var _risk_candidate: KarmanyAiActionCandidate = null
 var _risk_player_id: StringName = &""
+# F48.4: acciones antes de combatir (EQ-05 / K-04) previas a elegir Resonancia.
+enum PreStage { NONE, EQ05_KEEP, K04_OFFER, K04_DISCARD, K04_PICK }
+var _pre_candidate: KarmanyAiActionCandidate = null
+var _pre_player_id: StringName = &""
+var _pre_stage: int = PreStage.NONE
+var _pre_drawn: Array[StringName] = []
 
 
 func build_human_action_choice_request() -> KarmanyChoiceRequest:
@@ -61,11 +67,138 @@ func _complete_explicit_human_action(player: KarmanyPlayerState, candidate: Karm
 	return success
 
 
+# F48.4: antes de abrir la elección de Resonancia de un combate contra Bestia,
+# EQ-05 (roba 2 y conserva 1, obligatorio una vez por ronda) y K-04 (opcional:
+# descarta 1, roba 2 y juega 1 de las robadas en este combate).
+func _begin_human_combat_decision(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> bool:
+	if candidate == null or candidate.action_type != KarmanyAiActionCandidate.ActionType.FIGHT_BEAST or bool(candidate.payload.get("pre_combat_done", false)):
+		return super._begin_human_combat_decision(player, candidate)
+	_pre_candidate = candidate
+	_pre_player_id = player.player_id
+	_pre_stage = PreStage.NONE
+	return _advance_pre_combat(player)
+
+
+func _advance_pre_combat(player: KarmanyPlayerState) -> bool:
+	var manager := runtime.local_session.turn_manager
+	var deck := runtime.coordinator.resonance_deck
+	if _pre_stage == PreStage.NONE and KarmanyBeastDefeatFlow.eq05_available(player, manager.current_round, manager.get_instance_id()):
+		KarmanyBeastDefeatFlow.mark_eq05(player, manager.current_round, manager.get_instance_id())
+		_pre_drawn = KarmanyBeastDefeatFlow.draw_tracked(player, deck, 2)
+		if _pre_drawn.size() == 2:
+			_pre_stage = PreStage.EQ05_KEEP
+			return true
+	if _pre_stage in [PreStage.NONE, PreStage.EQ05_KEEP] and KarmanyBeastDefeatFlow.active_karmany_id(player) == KarmanyBeastDefeatFlow.K04_ID and not player.get_resonance_hand().is_empty():
+		_pre_stage = PreStage.K04_OFFER
+		return true
+	return _finish_pre_combat(player, &"")
+
+
+func _finish_pre_combat(player: KarmanyPlayerState, chosen_resonance: StringName) -> bool:
+	var candidate := _pre_candidate
+	_pre_candidate = null
+	_pre_player_id = &""
+	_pre_stage = PreStage.NONE
+	_pre_drawn.clear()
+	candidate.payload["pre_combat_done"] = true
+	if chosen_resonance != &"":
+		# K-04: la elegida es la Resonancia de este combate. Se sigue el flujo
+		# normal (Instinto primero) y la elección de Resonancia solo la ofrece a ella.
+		candidate.payload["k04_resonance_id"] = chosen_resonance
+	return _begin_human_combat_decision(player, candidate)
+
+
+func _get_selectable_human_combat_resonances(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> Array[KarmanyResonanceData]:
+	var forced := StringName(candidate.payload.get("k04_resonance_id", "")) if candidate != null else &""
+	if forced == &"":
+		return super._get_selectable_human_combat_resonances(player, candidate)
+	var result: Array[KarmanyResonanceData] = []
+	var card := player.resonance_hand.get_card_by_id(forced)
+	if card != null:
+		result.append(card)
+	return result
+
+
+func _pre_combat_choice(player: KarmanyPlayerState) -> Dictionary:
+	match _pre_stage:
+		PreStage.EQ05_KEEP:
+			return _choice("Núcleo Lumínico: robaste 2 Resonancias; elige la que conservas", 1, _ids_options(player, _pre_drawn, "eq05"))
+		PreStage.K04_OFFER:
+			return _choice("Lumirra: ¿descartas 1 Resonancia para robar 2 y elegir 1 para este combate?", 1, [
+				{"option_id": &"k04:use", "label": "Usar Lumirra", "detail": "Descartas 1, robas 2, juegas 1 en este combate y descartas la otra."},
+				{"option_id": &"k04:skip", "label": "No usar", "detail": ""},
+			])
+		PreStage.K04_DISCARD:
+			return _choice("Lumirra: elige la Resonancia que descartas", 1, _card_options(player, "k04d"))
+		PreStage.K04_PICK:
+			return _choice("Lumirra: elige la Resonancia para este combate (la otra se descarta)", 1, _ids_options(player, _pre_drawn, "k04p"))
+	return {}
+
+
+func _resolve_pre_combat(player: KarmanyPlayerState, option_ids: Array[StringName]) -> bool:
+	if option_ids.size() != 1:
+		return false
+	var value := String(option_ids[0])
+	var deck := runtime.coordinator.resonance_deck
+	match _pre_stage:
+		PreStage.EQ05_KEEP:
+			if not value.begins_with("eq05:") or not _pre_drawn.has(StringName(value.substr(5))):
+				return false
+			for resonance_id in _pre_drawn:
+				if resonance_id != StringName(value.substr(5)):
+					KarmanyBeastDefeatFlow.discard_card(player, resonance_id, deck)
+			_log("FILTRO HUMANO | %s | EQ-05 conserva %s" % [String(player.player_id), value.substr(5)])
+			_pre_drawn.clear()
+			return _advance_pre_combat(player)
+		PreStage.K04_OFFER:
+			if value == "k04:skip":
+				return _finish_pre_combat(player, &"")
+			if value != "k04:use":
+				return false
+			_pre_stage = PreStage.K04_DISCARD
+			return true
+		PreStage.K04_DISCARD:
+			if not value.begins_with("k04d:") or not KarmanyBeastDefeatFlow.discard_card(player, StringName(value.substr(5)), deck):
+				return false
+			_pre_drawn = KarmanyBeastDefeatFlow.draw_tracked(player, deck, 2)
+			if _pre_drawn.is_empty():
+				return _finish_pre_combat(player, &"")
+			_pre_stage = PreStage.K04_PICK
+			return true
+		PreStage.K04_PICK:
+			var pick := StringName(value.substr(5))
+			if not value.begins_with("k04p:") or not _pre_drawn.has(pick):
+				return false
+			for resonance_id in _pre_drawn:
+				if resonance_id != pick:
+					KarmanyBeastDefeatFlow.discard_card(player, resonance_id, deck)
+			_log("FILTRO HUMANO | %s | K-04 juega %s" % [String(player.player_id), String(pick)])
+			var card := player.resonance_hand.get_card_by_id(pick)
+			return _finish_pre_combat(player, pick if card != null and card.can_use_in(KarmanyResonanceUseContext.WINDOW_COMBAT) else &"")
+	return false
+
+
+func _ids_options(player: KarmanyPlayerState, ids: Array[StringName], prefix: String) -> Array[Dictionary]:
+	var options: Array[Dictionary] = []
+	for resonance_id in ids:
+		var card := player.resonance_hand.get_card_by_id(resonance_id)
+		if card != null:
+			options.append({"option_id": StringName("%s:%s" % [prefix, String(resonance_id)]), "label": card.display_name, "detail": card.rules_text, "resonance_id": String(resonance_id)})
+	return options
+
+
 # La decisión humana ya se tomó (o no aplica): no se lanza automáticamente.
 func _prepare_beast_risk(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
 	if _explicit_human_beast_in_progress:
 		return
 	super._prepare_beast_risk(player, candidate)
+
+
+# En la acción humana los filtros previos ya se decidieron explícitamente.
+func _prepare_beast_filters(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	if _explicit_human_beast_in_progress:
+		return
+	super._prepare_beast_filters(player, candidate)
 
 
 func _resolve_beast_after_combat(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:
@@ -97,6 +230,9 @@ func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastComba
 
 # Presentación para el router (formato de get_pending_choice). Vacío si no hay.
 func get_pending_human_beast_defeat_choice() -> Dictionary:
+	if _pre_candidate != null:
+		var pre_player := runtime.local_session.turn_manager.get_active_player()
+		return _pre_combat_choice(pre_player) if pre_player != null and pre_player.player_id == _pre_player_id else {}
 	if _risk_candidate != null:
 		return _choice("Dado de Riesgo 2.0 disponible: ¿lo lanzas en este combate?", 1, [
 			{"option_id": &"risk:roll", "label": "Lanzar el Dado de Riesgo", "detail": "1: −3 Poder · 2: descarta 1 carta · 3: sin efecto · 4: roba 1 y descarta 1 · 5: +7 · 6: +10 y premio si ganas."},
@@ -149,6 +285,11 @@ func get_pending_human_beast_defeat_choice() -> Dictionary:
 func resolve_human_beast_defeat_choice(option_ids: Array[StringName]) -> bool:
 	if option_ids.is_empty():
 		return false
+	if _pre_candidate != null:
+		var pre_player := runtime.local_session.turn_manager.get_active_player()
+		if pre_player == null or pre_player.player_id != _pre_player_id:
+			return false
+		return _resolve_pre_combat(pre_player, option_ids)
 	if _risk_candidate != null:
 		return _resolve_risk_decision(String(option_ids[0]), option_ids.size())
 	var player := _beast_defeat_player()
@@ -325,7 +466,7 @@ func _choice(prompt: String, required: int, options: Array[Dictionary]) -> Dicti
 
 
 func _has_pending_human_beast_defeat() -> bool:
-	return _beast_defeat_result != null or _risk_candidate != null
+	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null
 
 
 func _beast_defeat_player() -> KarmanyPlayerState:

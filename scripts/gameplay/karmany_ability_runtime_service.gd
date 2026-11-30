@@ -18,7 +18,7 @@ const CONTRACTS: Dictionary = {
 	&"K-01": {"status": STATUS_FULLY, "hook": &"beast_combat", "reason": ""},
 	&"K-02": {"status": STATUS_FULLY, "hook": &"beast_defeat_choice", "reason": ""},
 	&"K-03": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "F48.3: decisión y tabla 2.0 completas contra Bestias; falta el Dado de Riesgo en PvP"},
-	&"K-04": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_filter", "reason": "falta flujo de descartar/robar/elegir Resonancia en combate"},
+	&"K-04": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_filter", "reason": "F48.4: descarta 1, roba 2 y juega 1 contra Bestias (humano e IA); falta en PvP"},
 	&"K-05": {"status": STATUS_PARTIAL, "hook": &"collect_mn", "reason": "efecto estructurado existe; falta evento central de recoleccion Karmany"},
 	&"K-06": {"status": STATUS_PARTIAL, "hook": &"after_explore_n1", "reason": "falta selector privado de loseta oculta adyacente"},
 	&"K-07": {"status": STATUS_PARTIAL, "hook": &"defeat_resource_loss", "reason": "mitigacion estructurada contra derrota de Bestia cubierta; falta extender el trigger generico a otras derrotas"},

@@ -56,6 +56,7 @@ var _turn_start_coord_by_player: Dictionary = {}
 var _entry_bonus_coords_by_player: Dictionary = {}
 var _entry_bonus_count_by_player: Dictionary = {}
 var _explored_this_turn_by_player: Dictionary = {}
+var _explored_coords_this_turn: Dictionary = {}   # F48.4: player_id -> [Vector2i] exploradas este turno
 
 
 func get_alpha_log() -> PackedStringArray:
@@ -113,6 +114,7 @@ func _initialize_turn_rule_trackers() -> void:
 	_entry_bonus_coords_by_player.clear()
 	_entry_bonus_count_by_player.clear()
 	_explored_this_turn_by_player.clear()
+	_explored_coords_this_turn.clear()
 	if runtime == null or runtime.local_session == null:
 		return
 	for player in runtime.local_session.players:
@@ -126,6 +128,7 @@ func _reset_turn_rule_trackers(player: KarmanyPlayerState) -> void:
 	_entry_bonus_coords_by_player[player.player_id] = {}
 	_entry_bonus_count_by_player[player.player_id] = 0
 	_explored_this_turn_by_player[player.player_id] = false
+	_explored_coords_this_turn[player.player_id] = []
 
 
 func _derive_seed(base_value: int, salt: int) -> int:

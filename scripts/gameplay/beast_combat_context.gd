@@ -18,6 +18,9 @@ var book_level: int = 1
 var beast_defense_bonus: int = 0
 var risk_repeat_locked: bool = false
 var risk_modify_locked: bool = false
+# F48.4: etiquetas de situación que la sesión conoce (loseta explorada este
+# turno, Libro II+) para las condiciones de las Resonancias jugadas.
+var extra_context_tags: PackedStringArray = PackedStringArray()
 
 # F44.2B: scope explicito para limites por ronda de consecuencias post-combate.
 # El IntegrationController los completa desde el TurnManager real.

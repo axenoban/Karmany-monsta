@@ -13,10 +13,10 @@ const STATUS_PENDING: StringName = &"PENDING"
 const CONTRACTS: Dictionary = {
 	&"R-01": {"status": STATUS_FULLY, "hook": &"combat_power_win_ek", "excluded": false, "reason": ""},
 	&"R-02": {"status": STATUS_PARTIAL, "hook": &"risk_authorization_discard", "excluded": false, "reason": "F48.3: autorización del dado y descarte posterior inmediato contra Bestias; falta en PvP"},
-	&"R-03": {"status": STATUS_PARTIAL, "hook": &"tile_recent_draw_filter", "excluded": false, "reason": "Poder y robo/descarte estan estructurados; falta propagar de forma universal el estado de loseta revelada/explorada este turno"},
+	&"R-03": {"status": STATUS_PARTIAL, "hook": &"tile_recent_draw_filter", "excluded": false, "reason": "F48.4: condición de loseta explorada este turno propagada en combates contra Bestia; falta en PvP"},
 	&"R-04": {"status": STATUS_FULLY, "hook": &"beast_bonus_power", "excluded": false, "reason": ""},
 	&"R-05": {"status": STATUS_PARTIAL, "hook": &"pvp_risk_authorization", "excluded": false, "reason": "Restriccion PvP y descarte estan estructurados; falta cerrar autorizacion y exclusividad del Dado de Riesgo en el flujo PvP"},
-	&"R-06": {"status": STATUS_PARTIAL, "hook": &"book_draw_filter", "excluded": false, "reason": "Poder base ejecutable; robo 2/descarta 1 con Libro II-III aun no esta estructurado en el Resource"},
+	&"R-06": {"status": STATUS_PARTIAL, "hook": &"book_draw_filter", "excluded": false, "reason": "F48.4: robo 2/descarta 1 con Libro II+ estructurado y propagado contra Bestias; falta en PvP"},
 	&"R-07": {"status": STATUS_PARTIAL, "hook": &"exact_defense_draw", "excluded": false, "reason": "Poder base ejecutable; falta comprobar causalmente que esta carta produjo la igualdad exacta para habilitar el robo"},
 	&"R-08": {"status": STATUS_FULLY, "hook": &"stable_karmany_power", "excluded": false, "reason": ""},
 	&"R-09": {"status": STATUS_FULLY, "hook": &"beast_win_mr", "excluded": false, "reason": ""},

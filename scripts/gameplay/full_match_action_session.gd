@@ -28,11 +28,15 @@ func _execute_candidate(
 		if spawn_result == null or not spawn_result.is_spawned():
 			return false
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.FIGHT_BEAST:
+		_prepare_beast_filters(player, candidate)
+		_prepare_beast_context_tags(player, candidate)
 		_prepare_beast_risk(player, candidate)
 	var execution := KarmanyAiActionExecutor.execute(runtime.coordinator, player, candidate)
 	var success: bool = execution != null and execution.was_executed()
 	if not success:
 		return false
+	if candidate.action_type == KarmanyAiActionCandidate.ActionType.EXPLORE:
+		_record_exploration(player)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.BOND_PAYMENT:
 		statistics["karmany_links"] = int(statistics.get("karmany_links", 0)) + 1
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.FIGHT_BEAST:
@@ -119,6 +123,59 @@ func _execute_bond_combat(player: KarmanyPlayerState, candidate: KarmanyAiAction
 # F48.2: consecuencias de derrota contra Bestia. Esta versión decide por la IA
 # (y por cualquier controlador automático); la sesión humana la sustituye por
 # peticiones explícitas en el mismo orden: K-02, recursos, K-26/carta, retroceso.
+# F48.4: loseta explorada (revelada) este turno, para R-03.
+func _record_exploration(player: KarmanyPlayerState) -> void:
+	_explored_this_turn_by_player[player.player_id] = true
+	var coords: Array = _explored_coords_this_turn.get(player.player_id, [])
+	coords.append(player.current_coord)
+	_explored_coords_this_turn[player.player_id] = coords
+
+
+func _prepare_beast_context_tags(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	var context: Variant = candidate.payload.get("combat_context", null)
+	if not (context is KarmanyBeastCombatContext):
+		return
+	var tags := PackedStringArray()
+	if (_explored_coords_this_turn.get(player.player_id, []) as Array).has(player.current_coord):
+		tags.append("tile_revealed_or_explored_this_turn")
+	var book := runtime.coordinator.get_book_state(player.player_id)
+	if book != null and book.level >= 2:
+		tags.append("book_level_2_plus")
+	(context as KarmanyBeastCombatContext).extra_context_tags = tags
+
+
+# F48.4: efectos de «robar y quedarse con» antes de combatir, decididos por la IA.
+# EQ-05 (una vez por ronda): roba 2, conserva la de más poder. K-04 (una vez por
+# combate): si no lleva Resonancia elegida, descarta la de menor poder, roba 2
+# y juega la de más poder de las robadas; descarta la otra.
+func _prepare_beast_filters(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	var manager := runtime.local_session.turn_manager
+	if KarmanyBeastDefeatFlow.eq05_available(player, manager.current_round, manager.get_instance_id()):
+		var drawn := KarmanyBeastDefeatFlow.draw_tracked(player, runtime.coordinator.resonance_deck, 2)
+		KarmanyBeastDefeatFlow.mark_eq05(player, manager.current_round, manager.get_instance_id())
+		if drawn.size() == 2:
+			var keep := KarmanyBeastDefeatFlow.higher_power(player, drawn)
+			for resonance_id in drawn:
+				if resonance_id != keep:
+					KarmanyBeastDefeatFlow.discard_card(player, resonance_id, runtime.coordinator.resonance_deck)
+			_log("FILTRO | %s | EQ-05 conserva %s" % [String(player.player_id), String(keep)])
+	if KarmanyBeastDefeatFlow.active_karmany_id(player) == KarmanyBeastDefeatFlow.K04_ID and StringName(candidate.payload.get("resonance_id", "")) == &"" and not player.get_resonance_hand().is_empty():
+		var hand: Array[KarmanyResonanceData] = []
+		for card in player.get_resonance_hand():
+			if card != null:
+				hand.append(card)
+		_sort_resonances_low_power_first(hand)
+		KarmanyBeastDefeatFlow.discard_card(player, hand[0].resonance_id, runtime.coordinator.resonance_deck)
+		var drawn_k04 := KarmanyBeastDefeatFlow.draw_tracked(player, runtime.coordinator.resonance_deck, 2)
+		var pick := KarmanyBeastDefeatFlow.higher_power(player, drawn_k04, true)
+		for resonance_id in drawn_k04:
+			if resonance_id != pick:
+				KarmanyBeastDefeatFlow.discard_card(player, resonance_id, runtime.coordinator.resonance_deck)
+		if pick != &"" and player.resonance_hand.get_card_by_id(pick).can_use_in(KarmanyResonanceUseContext.WINDOW_COMBAT):
+			candidate.payload["resonance_id"] = pick
+		_log("FILTRO | %s | K-04 juega %s" % [String(player.player_id), String(pick)])
+
+
 # F48.3: decisión de lanzar el Dado de Riesgo antes del combate. La IA lanza
 # siempre que está autorizada (valor esperado +2,3 de Poder en la tabla 2.0).
 # La sesión humana la sustituye por una decisión explícita.

@@ -168,6 +168,53 @@ static func ai_scarcest_resource(player: KarmanyPlayerState) -> int:
 	return best
 
 
+# --- F48.4 · Robar y elegir antes del combate (EQ-05, K-04) -------------------
+
+const K04_ID: StringName = &"K-04"
+const EQ05_ID: StringName = &"EQ-05"
+
+
+static func eq05_usage_key(player: KarmanyPlayerState, round_number: int, scope: int) -> String:
+	return KarmanyAbilityRuntimeService.round_usage_key(scope, player.player_id, EQ05_ID, round_number, "draw_2_keep_1_before_combat")
+
+
+static func eq05_available(player: KarmanyPlayerState, round_number: int, scope: int) -> bool:
+	return player != null and player.equipment_inventory.has_equipment_id(EQ05_ID) and KarmanyAbilityRuntimeService.is_round_usage_free(eq05_usage_key(player, round_number, scope))
+
+
+static func mark_eq05(player: KarmanyPlayerState, round_number: int, scope: int) -> void:
+	KarmanyAbilityRuntimeService.mark_round_usage(eq05_usage_key(player, round_number, scope))
+
+
+# Roba y devuelve los IDs que entraron en la mano (para elegir entre ellos).
+static func draw_tracked(player: KarmanyPlayerState, deck: KarmanyResonanceDeck, amount: int) -> Array[StringName]:
+	var before: Dictionary = {}
+	for card in player.get_resonance_hand():
+		if card != null:
+			before[card.resonance_id] = true
+	deck.draw_to_hand(player.resonance_hand, amount)
+	var drawn: Array[StringName] = []
+	for card in player.get_resonance_hand():
+		if card != null and not before.has(card.resonance_id):
+			drawn.append(card.resonance_id)
+	return drawn
+
+
+static func higher_power(player: KarmanyPlayerState, ids: Array[StringName], combat_only: bool = false) -> StringName:
+	var best: StringName = &""
+	var best_power := -999
+	for resonance_id in ids:
+		var card := player.resonance_hand.get_card_by_id(resonance_id)
+		if card == null or (combat_only and not card.can_use_in(KarmanyResonanceUseContext.WINDOW_COMBAT)):
+			continue
+		if card.printed_power > best_power:
+			best = resonance_id
+			best_power = card.printed_power
+	if best == &"" and not ids.is_empty():
+		best = ids[0]
+	return best
+
+
 # --- Política IA determinista ------------------------------------------------
 
 # Reducir la pérdida conserva recursos; si no hay pérdida, evitar el retroceso.

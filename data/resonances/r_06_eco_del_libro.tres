@@ -1,6 +1,28 @@
 [gd_resource type="Resource" script_class="KarmanyResonanceData" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/resonance_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/data/resonance_effect_block_data.gd" id="2_block"]
+[ext_resource type="Script" path="res://scripts/data/karmany_effect_data.gd" id="3_effect"]
+
+[sub_resource type="Resource" id="R06Draw"]
+script = ExtResource("3_effect")
+effect_type = 3
+amount = 2
+card_source_id = &"resonance"
+description = "Roba 2 Resonancias."
+
+[sub_resource type="Resource" id="R06Discard"]
+script = ExtResource("3_effect")
+effect_type = 7
+amount = 1
+card_source_id = &"resonance"
+description = "Descarta 1 Resonancia de tu eleccion."
+
+[sub_resource type="Resource" id="R06OnPlay"]
+script = ExtResource("2_block")
+required_context_tags = PackedStringArray("book_level_2_plus")
+effects = Array[ExtResource("3_effect")]([SubResource("R06Draw"), SubResource("R06Discard")])
+description = "F48.4: con Libro II o III, roba 2 y descarta 1."
 
 [resource]
 script = ExtResource("1_data")
@@ -9,5 +31,6 @@ display_name = "Chispa del Libro"
 resonance_type = 0
 printed_power = 3
 use_windows = PackedStringArray("combat")
+effect_blocks = Array[ExtResource("2_block")]([SubResource("R06OnPlay")])
 rules_text = "Si tienes Libro II o III, roba 2 Resonancias y descarta 1."
 tags = PackedStringArray("ataque", "combate", "libro", "canonical_v074")

@@ -16,7 +16,7 @@ const CONTRACTS: Dictionary = {
 	&"EQ-02": {"status": STATUS_PARTIAL, "hook": &"first_zero_resonance_round", "excluded": false, "reason": "modificador estructurado; falta seguimiento de primera Resonancia +0 por ronda"},
 	&"EQ-03": {"status": STATUS_PARTIAL, "hook": &"after_explore_next_combat", "excluded": false, "reason": "modificador estructurado; falta ciclo de vida del trigger despues de Explorar"},
 	&"EQ-04": {"status": STATUS_PARTIAL, "hook": &"after_pvp_draw_resonance", "excluded": false, "reason": "regla canonica directa; falta hook posterior a PvP para robar Resonancia"},
-	&"EQ-05": {"status": STATUS_PARTIAL, "hook": &"before_combat_resonance_filter", "excluded": false, "reason": "regla canonica directa; falta selector roba 2/conserva 1 con limite por ronda"},
+	&"EQ-05": {"status": STATUS_PARTIAL, "hook": &"before_combat_resonance_filter", "excluded": false, "reason": "F48.4: roba 2 y conserva 1 una vez por ronda antes de combatir Bestias; falta antes de PvP"},
 	&"EQ-06": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"EQ-07": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"EQ-08": {"status": STATUS_PARTIAL, "hook": &"resonance_played_power", "excluded": false, "reason": "modificador estructurado; falta propagar de forma canonica el trigger resonance_played al combate"},
