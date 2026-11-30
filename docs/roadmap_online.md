@@ -24,11 +24,17 @@ Las reglas no se reescriben: el mismo GDScript corre en el servidor. El cliente 
 | **M3 · Cuentas y lobby** | Supabase Auth, perfiles, salas por código y públicas, «listo», relleno con IA | Cuenta → sala → invitación → inicio | **Integrado en dev** («prueba correcta» 2026-11-29: partida real de 2 jugadores) |
 | **M4 · Partida en línea completa** | Temporizador, abandono/reconexión, resultados e historial | 4 personas reales en equipos distintos terminan | **Integrado en dev** (`1bcc82b`, «prueba correcta» 2026-11-29) |
 | **M5 · Seguridad y operación** | Límites, logs, copias, monitorización, privacidad, moderación de nombres | Revisión de seguridad aprobada | **Integrado en dev** (`868eae2`, «prueba correcta» 2026-11-29) |
-| **UX-1 · Interacción directa con componentes** | Ver abajo | Toda acción disponible desde su componente | **Listo para validar** (`feature/ux1-component-interaction`, `docs/handoff.md` §6) |
-| **F48 · Cobertura canónica** | Cerrar o justificar los componentes `PARTIAL`/`DATA_ONLY` (hoy 14 FULLY · 155 PARTIAL · 36 DATA_ONLY) | Ningún componente sin disposición aceptada | — |
+| **UX-1 · Interacción directa con componentes** | Ver abajo | Toda acción disponible desde su componente | **Integrado en dev** (`a4b0076`, «prueba correcta» 2026-11-30) |
+| **F48 · Cobertura canónica** | Cerrar o justificar los componentes `PARTIAL`/`DATA_ONLY` (hoy 14 FULLY · 155 PARTIAL · 36 DATA_ONLY) | Ningún componente sin disposición aceptada | F48.1 re-auditoría **lista para validar** (`docs/f48_1_reaudit.md`) |
 | **M6 · Beta cerrada** | Pruebas con jugadores reales | Lista de correcciones priorizada | — |
 
 Después: F49 (paridad y modos), F50 (arte), F51–F55 según `roadmap_to_1_0.md`.
+
+## Observaciones del propietario tras UX-1 (2026-11-30) · pendiente UX-2
+
+- Las acciones de la IA se ven instantáneas: falta un ritmo visible (pausa o animación por acción de la IA) para que los humanos sigan la partida.
+- El modo sin conexión aún no tiene la interacción directa sobre el mapa de UX-1: falta llevarla al tablero local.
+- El diseño visual del multijugador en línea es provisional y no convence: se rehará con la fase de arte y UX (F50/F51).
 
 ## UX-1 · Interacción directa con componentes (pedido del propietario, 2026-11-29)
 
