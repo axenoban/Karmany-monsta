@@ -23,6 +23,18 @@ const APPROVED_TILE_PENDING_PARTIAL_IDS = [
 	"N2-11",
 ]
 
+# F48.10: componentes de familias sin servicio de contratos (Objetivos,
+# Misiones, Losetas) certificados FULLY por una prueba de comportamiento.
+const CERTIFIED_FULLY_IDS: Dictionary = {
+	"objectives": ["OP-A03", "OP-C01", "OP-C03", "OP-D01", "OP-D02", "OP-D03", "OP-E01", "OP-E02"],
+	"missions": ["ME-A1", "ME-A2", "ME-D1", "ME-D2", "ME-K1", "ME-L1", "ME-L2", "ME-N1", "ME-O1"],
+	"tiles": [],
+}
+const CERTIFICATION_TESTS: Dictionary = {
+	"objectives": "res://tests/f48_10_objectives_missions_test.tscn",
+	"missions": "res://tests/f48_10_objectives_missions_test.tscn",
+}
+
 const FAMILY_ORDER = [
 	"tiles",
 	"karmany",
@@ -51,15 +63,15 @@ const EXPECTED_BY_FAMILY: Dictionary = {
 	"beasts": {"total": 24, "fully": 6, "partial": 18, "data_only": 0, "pending": 0},
 	"equipment": {"total": 36, "fully": 9, "partial": 27, "data_only": 0, "pending": 0},
 	"resonances": {"total": 40, "fully": 11, "partial": 29, "data_only": 0, "pending": 0},
-	"objectives": {"total": 12, "fully": 0, "partial": 8, "data_only": 4, "pending": 0},
-	"missions": {"total": 16, "fully": 0, "partial": 9, "data_only": 7, "pending": 0},
+	"objectives": {"total": 12, "fully": 8, "partial": 0, "data_only": 4, "pending": 0},
+	"missions": {"total": 16, "fully": 9, "partial": 0, "data_only": 7, "pending": 0},
 	"trainers": {"total": 8, "fully": 0, "partial": 3, "data_only": 5, "pending": 0},
 }
 
 const EXPECTED_GLOBAL: Dictionary = {
 	"total": 205,
-	"fully": 41,
-	"partial": 128,
+	"fully": 58,
+	"partial": 111,
 	"data_only": 36,
 	"pending": 0,
 }
@@ -67,7 +79,7 @@ const EXPECTED_GLOBAL: Dictionary = {
 
 static func build_report() -> Dictionary:
 	var families: Dictionary = {}
-	families["tiles"] = _build_directory_family_report("res://data/tiles")
+	families["tiles"] = _build_directory_family_report("res://data/tiles", "tiles")
 	families["karmany"] = _build_service_family_report(
 		KarmanyAbilityRuntimeService.CONTRACTS.size(),
 		KarmanyAbilityRuntimeService.get_contract_counts()
@@ -84,8 +96,8 @@ static func build_report() -> Dictionary:
 		KarmanyResonanceAbilityRuntimeService.CONTRACTS.size(),
 		KarmanyResonanceAbilityRuntimeService.get_contract_counts()
 	)
-	families["objectives"] = _build_directory_family_report("res://data/objectives")
-	families["missions"] = _build_directory_family_report("res://data/missions")
+	families["objectives"] = _build_directory_family_report("res://data/objectives", "objectives")
+	families["missions"] = _build_directory_family_report("res://data/missions", "missions")
 	families["trainers"] = _build_service_family_report(
 		KarmanyTrainerAbilityRuntimeService.CONTRACTS.size(),
 		KarmanyTrainerAbilityRuntimeService.get_contract_counts()
@@ -193,18 +205,34 @@ static func _build_service_family_report(total: int, counts: Dictionary) -> Dict
 	}
 
 
-static func _build_directory_family_report(root_path: String) -> Dictionary:
+static func _build_directory_family_report(root_path: String, family_id: String = "") -> Dictionary:
 	var row := _empty_counts()
 	var tile_family: bool = root_path == "res://data/tiles"
-	_count_tres_recursive(root_path, false, row, tile_family)
+	_count_tres_recursive(root_path, false, row, tile_family, family_id)
 	return row
+
+
+static func is_certified_fully(family_id: String, component_id: String) -> bool:
+	return (CERTIFIED_FULLY_IDS.get(family_id, []) as Array).has(component_id)
+
+
+static func _component_id(resource_path: String) -> String:
+	var data: Resource = load(resource_path) as Resource
+	if data == null:
+		return ""
+	for key in ["tile_id", "objective_id", "mission_id"]:
+		var value: Variant = data.get(key)
+		if value != null and String(value) != "":
+			return String(value)
+	return ""
 
 
 static func _count_tres_recursive(
 	path: String,
 	inside_canonical_pending: bool,
 	row: Dictionary,
-	tile_family: bool
+	tile_family: bool,
+	family_id: String = ""
 ) -> void:
 	var dir := DirAccess.open(path)
 	if dir == null:
@@ -216,11 +244,13 @@ static func _count_tres_recursive(
 		if not entry.begins_with("."):
 			if dir.current_is_dir():
 				var child_pending := inside_canonical_pending or entry == "canonical_pending"
-				_count_tres_recursive(path.path_join(entry), child_pending, row, tile_family)
+				_count_tres_recursive(path.path_join(entry), child_pending, row, tile_family, family_id)
 			elif entry.ends_with(".tres"):
 				row["total"] = int(row.get("total", 0)) + 1
 				var resource_path := path.path_join(entry)
-				if inside_canonical_pending:
+				if not inside_canonical_pending and is_certified_fully(family_id, _component_id(resource_path)):
+					row["fully"] = int(row.get("fully", 0)) + 1
+				elif inside_canonical_pending:
 					if tile_family and _is_approved_tile_pending_partial(resource_path):
 						row["partial"] = int(row.get("partial", 0)) + 1
 					else:

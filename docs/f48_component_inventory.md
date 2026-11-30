@@ -9,10 +9,10 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Bestias | 6 | 18 | 0 | 0 |
 | Equipos | 9 | 27 | 0 | 0 |
 | Resonancias | 11 | 29 | 0 | 2 |
-| Objetivos | 0 | 8 | 4 | 8 |
-| Misiones | 0 | 9 | 7 | 9 |
+| Objetivos | 8 | 0 | 4 | 0 |
+| Misiones | 9 | 0 | 7 | 0 |
 | Entrenadores | 0 | 3 | 5 | 8 |
-| **Total** | **41** | **128** | **36** | **49** |
+| **Total** | **58** | **111** | **36** | **32** |
 
 ## Losetas
 
@@ -51,11 +51,11 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | I-03 | Puesto Rocoso | directo | PARTIAL | sí |  |  | 5 | No otorga recurso automatico al comenzar. La ventaja de crafteo se aplica mediante Uso posterior. / Entrada: Obten 1 MR. / Recolectar 2 MR. |
 | I-04 | Sendero del Primer Vinculo | directo | PARTIAL | sí |  |  | 2 | No otorga recurso automatico al comenzar. / Entrada: Obten 1 MN o 1 EK. / Recolectar 2 MN o 2 EK. |
 | L-01 | Santuario de Aeterna | directo | PARTIAL | sí |  |  | 4 | Si no cumples requisitos, roba 2 Resonancias y descarta 1. Si cumples, puedes enfrentar a Aeterna Draconis pagando 1 FA o prepararte robando 3 Resonancias y descartando 1. / Si ya usaste Sintonia del Santuario, roba 1 Resonancia y descarta 1; si no, Sintonia reemplaza esta bonificacion. / Intentar Legendario si cumples requisitos; Sintonizar con Aeterna una vez por partida; o, si Aeterna ya fue derrotada, recolectar 2 EK una vez por ronda. / Requiere Libro III, 1 FA disponible, ronda habilitada y Karmany activo. Aeterna solo puede derrotarse una vez por partida. |
-| N1-01 | Bosque de Raíces | directo | PARTIAL | sí |  |  | 2 | Elige: recolecta 2 MN; o roba 2 Resonancias y descarta 1. / Obtén 1 MN. / Recolectar 2 MN. / Sin límite especial. |
-| N1-02 | Mina Pequena | directo | PARTIAL | sí |  |  | 3 | Elige: recolecta 2 MR; o mira 2 cartas de Equipo, deja 1 visible y devuelve la otra abajo. / Entrada: Obten 1 MR. / Recolectar 2 MR. |
+| N1-01 | Bosque de Raíces | directo | PARTIAL | sí |  |  | 3 | Elige: recolecta 2 MN; o roba 2 Resonancias y descarta 1. / Obtén 1 MN. / Recolectar 2 MN. / Sin límite especial. |
+| N1-02 | Mina Pequena | directo | PARTIAL | sí |  |  | 4 | Elige: recolecta 2 MR; o mira 2 cartas de Equipo, deja 1 visible y devuelve la otra abajo. / Entrada: Obten 1 MR. / Recolectar 2 MR. |
 | N1-03 | Arroyo Karmico | directo | PARTIAL | sí |  |  | 1 | Elige: recolecta 2 EK; o roba 2 Resonancias y descarta 1. / Entrada: Obten 1 EK. / Recolectar 2 EK. |
 | N1-04 | Campamento Antiguo | directo | PARTIAL | sí |  |  | 1 | Elige: craftea 1 Equipo basico pagando su costo normal; o recolecta 2 MN. / Entrada: Mira 1 carta de Equipo del mazo; dejala arriba o abajo. / Craftear 1 Equipo basico o recolectar 2 MN. / No permite craftear Equipo avanzado o ancestral. |
-| N2-01 | Nido de Bruma | directo | PARTIAL | sí |  |  | 3 | Elige: revela 1 Bestia Media y combatela; o recolecta 2 EK. / Entrada: +1 Poder contra tu proxima Bestia Media o superior este turno. / Enfrentar 1 Bestia Media o recolectar 2 EK. / Si la Bestia no es derrotada, permanece bloqueando la loseta. |
+| N2-01 | Nido de Bruma | directo | PARTIAL | sí |  |  | 4 | Elige: revela 1 Bestia Media y combatela; o recolecta 2 EK. / Entrada: +1 Poder contra tu proxima Bestia Media o superior este turno. / Enfrentar 1 Bestia Media o recolectar 2 EK. / Si la Bestia no es derrotada, permanece bloqueando la loseta. |
 | N2-05 | Paso de Cristal | directo | PARTIAL | sí |  |  | 1 | Elige: recolecta 2 MR y mira 1 carta del mercado; o craftea 1 Equipo Basico pagando su costo. / Entrada: Mira 1 carta de Equipo del mazo; dejala arriba o abajo. / Recolectar 2 MR o craftear 1 Equipo Basico/Avanzado si puedes pagar. / Maximo 1 crafteo por turno desde esta loseta. |
 | N3-02 | Forja Antigua | directo | PARTIAL | sí |  |  | 2 | Elige una preparacion de Forja segun v0.74. / Entrada: preparacion de Forja. / Craftear Equipo Avanzado/Ancestral; mejorar Libro si puedes pagar; o convertir 2 recursos comunes en 1 FA una vez por jugador. / Conversion a FA maximo una vez por jugador por partida. |
 | N3-03 | Cueva de Cristal Ancestral | directo | PARTIAL | sí |  |  | 1 | Elige: revela 1 Bestia Compleja y combatela; si la derrotas obtienes +1 FA; o recolecta 1 FA; o recolecta 2 MR y roba 2 Resonancias y descarta 1. / Entrada: +1 Poder contra tu proxima Bestia Compleja, Jefe o Legendaria este turno. / Enfrentar 1 Bestia Compleja, recolectar 2 MR o recolectar 1 FA. / Maximo 1 FA por jugador por ronda desde esta loseta. |
@@ -83,7 +83,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | K-02 | Aquaris | directo | FULLY | sí | beast_defeat_choice |  | 6 | Karmany inicial. |
 | K-03 | Pyrox | directo | FULLY | sí | beast_combat_risk |  | 6 | Karmany inicial |
 | K-04 | Lumirra | directo | FULLY | sí | combat_resonance_filter |  | 6 | Karmany inicial |
-| K-05 | Floravia | directo | FULLY | sí | collect_mn |  | 9 | Paga 2 MN + 1 EK o derrota Defensa 8 |
+| K-05 | Floravia | directo | FULLY | sí | collect_mn |  | 10 | Paga 2 MN + 1 EK o derrota Defensa 8 |
 | K-09 | Verdan | directo | FULLY | sí | passive_none |  | 4 | Derrota Defensa 9 |
 | K-10 | Brumak | directo | FULLY | sí | beast_combat_n2 |  | 9 | Paga 3 EK o derrota Defensa 12 |
 | K-11 | Rauk Colmillo | directo | FULLY | sí | beast_combat_risk |  | 6 | Derrota Defensa 14 |
@@ -216,14 +216,14 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | OP-A02 | Rumbo al Santuario | canonical_pending | DATA_ONLY | no |  |  | 2 | Ser el primer jugador en llegar al Santuario con Libro II o superior. |
 | OP-C02 | Mano Resonante | canonical_pending | DATA_ONLY | no |  |  | 2 | Ser el primer jugador en jugar 3 Resonancias en combates distintos. |
 | OP-E03 | Caminante de Vael | canonical_pending | DATA_ONLY | no |  |  | 2 | Ser el primer jugador en entrar mediante Mover en 3 losetas reveladas distintas. |
-| OP-A03 | Preparacion Final | directo | PARTIAL | sí |  |  | 3 | Ser el primer jugador en terminar su turno con Libro II o superior, 2 Equipos y 1 FA. |
-| OP-C01 | Cazador de Bruma | directo | PARTIAL | sí |  |  | 2 | Ser el primer jugador en derrotar 3 Bestias. |
-| OP-C03 | Duelista del Eco | directo | PARTIAL | sí |  |  | 3 | Ser el primer jugador en ganar 1 PvP desde ronda 2 o posterior. |
-| OP-D01 | Primer Vinculo | directo | PARTIAL | sí |  |  | 2 | Ser el primer jugador en vincular 1 Karmany no inicial. |
-| OP-D02 | Forja Consistente | directo | PARTIAL | sí |  |  | 3 | Ser el primer jugador con 3 Equipos equipados. |
-| OP-D03 | Libro Despierto | directo | PARTIAL | sí |  |  | 2 | Ser el primer jugador en mejorar a Libro II y tener 1 Karmany en reserva. |
-| OP-E01 | Cartografo Experto | directo | PARTIAL | sí |  |  | 6 | Ser el primer jugador en visitar 5 losetas distintas. |
-| OP-E02 | Explorador de Ruinas | directo | PARTIAL | sí |  |  | 2 | Ser el primer jugador en revelar 4 losetas durante la partida. |
+| OP-A03 | Preparacion Final | directo | FULLY | sí |  |  | 3 | Ser el primer jugador en terminar su turno con Libro II o superior, 2 Equipos y 1 FA. |
+| OP-C01 | Cazador de Bruma | directo | FULLY | sí |  |  | 2 | Ser el primer jugador en derrotar 3 Bestias. |
+| OP-C03 | Duelista del Eco | directo | FULLY | sí |  |  | 3 | Ser el primer jugador en ganar 1 PvP desde ronda 2 o posterior. |
+| OP-D01 | Primer Vinculo | directo | FULLY | sí |  |  | 2 | Ser el primer jugador en vincular 1 Karmany no inicial. |
+| OP-D02 | Forja Consistente | directo | FULLY | sí |  |  | 3 | Ser el primer jugador con 3 Equipos equipados. |
+| OP-D03 | Libro Despierto | directo | FULLY | sí |  |  | 2 | Ser el primer jugador en mejorar a Libro II y tener 1 Karmany en reserva. |
+| OP-E01 | Cartografo Experto | directo | FULLY | sí |  |  | 6 | Ser el primer jugador en visitar 5 losetas distintas. |
+| OP-E02 | Explorador de Ruinas | directo | FULLY | sí |  |  | 2 | Ser el primer jugador en revelar 4 losetas durante la partida. |
 
 ## Misiones
 
@@ -236,15 +236,15 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | ME-O2 | Riesgo Calculado | canonical_pending | DATA_ONLY | no |  |  | 2 | Lanza el Dado de Riesgo en 3 combates y mejora tu Libro a Nivel II. |
 | ME-S1 | Cartografia Viva | canonical_pending | DATA_ONLY | no |  |  | 2 | Visita 5 losetas distintas e incluye al menos una N2 y una N3. |
 | ME-S2 | Ruta al Centro | canonical_pending | DATA_ONLY | no |  |  | 2 | Explora 2 losetas y entra al Santuario de Aeterna. |
-| ME-A1 | Cartografo del Primer Eco | directo | PARTIAL | sí |  |  | 5 | Revela 3 losetas y entra al menos una vez en Nivel 2 o superior. |
-| ME-A2 | Mapa de Legado | directo | PARTIAL | sí |  |  | 2 | Revela 2 losetas y mejora tu Libro a Nivel II. |
-| ME-D1 | Rival de Vael | directo | PARTIAL | sí |  |  | 3 | Gana 1 PvP y derrota 1 Bestia en rondas distintas. |
-| ME-D2 | Duelo Preparado | directo | PARTIAL | sí |  |  | 2 | Gana 1 PvP y termina un turno con Libro II o superior. |
-| ME-K1 | Cazador del Umbral | directo | PARTIAL | sí |  |  | 4 | Derrota 2 Bestias; al menos una debe ser Media o superior. |
-| ME-L1 | Vinculos del Camino | directo | PARTIAL | sí |  |  | 2 | Vincula 2 Karmany no iniciales. |
-| ME-L2 | Guardian de Dos Ecos | directo | PARTIAL | sí |  |  | 2 | Vincula al menos 1 Karmany Nivel 2 y mejora tu Libro a Nivel II. |
-| ME-N1 | Forja Personal | directo | PARTIAL | sí |  |  | 3 | Termina tu turno con 2 Equipos equipados y Libro II o superior. |
-| ME-O1 | Apuesta Victoriosa | directo | PARTIAL | sí |  |  | 4 | Gana 2 combates en los que hayas lanzado el Dado de Riesgo. |
+| ME-A1 | Cartografo del Primer Eco | directo | FULLY | sí |  |  | 5 | Revela 3 losetas y entra al menos una vez en Nivel 2 o superior. |
+| ME-A2 | Mapa de Legado | directo | FULLY | sí |  |  | 2 | Revela 2 losetas y mejora tu Libro a Nivel II. |
+| ME-D1 | Rival de Vael | directo | FULLY | sí |  |  | 3 | Gana 1 PvP y derrota 1 Bestia en rondas distintas. |
+| ME-D2 | Duelo Preparado | directo | FULLY | sí |  |  | 2 | Gana 1 PvP y termina un turno con Libro II o superior. |
+| ME-K1 | Cazador del Umbral | directo | FULLY | sí |  |  | 4 | Derrota 2 Bestias; al menos una debe ser Media o superior. |
+| ME-L1 | Vinculos del Camino | directo | FULLY | sí |  |  | 2 | Vincula 2 Karmany no iniciales. |
+| ME-L2 | Guardian de Dos Ecos | directo | FULLY | sí |  |  | 2 | Vincula al menos 1 Karmany Nivel 2 y mejora tu Libro a Nivel II. |
+| ME-N1 | Forja Personal | directo | FULLY | sí |  |  | 3 | Termina tu turno con 2 Equipos equipados y Libro II o superior. |
+| ME-O1 | Apuesta Victoriosa | directo | FULLY | sí |  |  | 4 | Gana 2 combates en los que hayas lanzado el Dado de Riesgo. |
 
 ## Entrenadores
 

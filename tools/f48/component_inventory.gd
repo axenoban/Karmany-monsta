@@ -127,6 +127,8 @@ func _contract(family_id: String, id: String, data: Resource) -> Dictionary:
 # que la auditoría F44.8 (directo = PARTIAL; canonical_pending = DATA_ONLY,
 # salvo las 8 losetas promovidas por F44.1A).
 func _directory_status(family_id: String, id: String, pending: bool) -> String:
+	if not pending and KarmanyPhase44FinalRuntimeAudit.is_certified_fully(family_id, id):
+		return "FULLY_EXECUTABLE"
 	if not pending:
 		return "PARTIAL"
 	if family_id == "tiles" and KarmanyPhase44FinalRuntimeAudit.APPROVED_TILE_PENDING_PARTIAL_IDS.has(id):
