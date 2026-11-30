@@ -120,7 +120,9 @@ func _complete_explicit_human_action(
 	var manager := runtime.local_session.turn_manager
 	if manager == null or manager.get_active_player() != player:
 		return false
+	_explicit_human_action_depth += 1
 	var success: bool = _execute_candidate(player, candidate)
+	_explicit_human_action_depth -= 1
 	full_action_resolved.emit(player.player_id, candidate.debug_label, success)
 	if not success:
 		return false

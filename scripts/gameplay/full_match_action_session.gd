@@ -11,6 +11,7 @@ var _eq03_round: Dictionary = {}       # player_id -> ronda en la que exploró c
 var _combat_this_turn: Dictionary = {} # player_id -> combatió en su turno
 var _end_effects_round: Dictionary = {}# player_id -> ronda en la que ya aplicó efectos de fin de turno
 var _entry_beast_buff: Dictionary = {} # F48.12: player_id -> {min_tier, amount} (+Poder próxima Bestia este turno)
+var _tile_victory: Dictionary = {}     # F48.13: player_id -> {coord, victory} (premio si gana la Bestia revelada)
 
 
 func _execute_candidate(
@@ -48,9 +49,13 @@ func _execute_candidate(
 		_prepare_beast_filters(player, candidate)
 		_prepare_beast_context_tags(player, candidate)
 		_prepare_beast_risk(player, candidate)
+	var actions_before_execution := runtime.local_session.turn_manager.actions_remaining
 	var execution := KarmanyAiActionExecutor.execute(runtime.coordinator, player, candidate)
 	var success: bool = execution != null and execution.was_executed()
 	if not success:
+		# F48.13: la acción concedida para la Bestia revelada no sobrevive a un combate rechazado.
+		if bool(candidate.payload.get("tile_reveal", false)) and runtime.local_session.turn_manager.actions_remaining == actions_before_execution:
+			runtime.local_session.turn_manager.spend_action(1)
 		return false
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.EXPLORE:
 		_record_exploration(player)
@@ -74,6 +79,7 @@ func _execute_candidate(
 					_record_level_entry(player, origin_coord)
 					_resolve_entry_bonus_after_beast(player, candidate.target_coord)
 		if beast_result != null and beast_result.is_resolved():
+			_apply_tile_victory(player, candidate, beast_result)
 			_resolve_beast_after_combat(player, beast_result)
 	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		statistics["pvp_resolved"] = int(statistics.get("pvp_resolved", 0)) + 1
@@ -299,6 +305,7 @@ func _reset_turn_rule_trackers(player: KarmanyPlayerState) -> void:
 		_combat_this_turn[player.player_id] = false
 		_eq03_round.erase(player.player_id)   # EQ-03 solo vale en el turno en que exploró
 		_entry_beast_buff.erase(player.player_id)
+		_tile_victory.erase(player.player_id)
 
 
 func _apply_end_of_turn_effects(player: KarmanyPlayerState) -> void:
@@ -327,7 +334,7 @@ func _on_tile_explored(player: KarmanyPlayerState) -> void:
 	var tile := runtime.board_state.get_tile_data(player.current_coord)
 	if tile == null or not tile.on_explore_effects.is_empty():
 		return
-	var options := KarmanyTileClauseCatalog.legal_options(player, String(tile.tile_id), "explore")
+	var options := _legal_tile_options(player, String(tile.tile_id), "explore")
 	if options.is_empty():
 		return
 	_apply_tile_option(player, String(tile.tile_id), "explore", KarmanyTileClauseCatalog.ai_pick(player, options))
@@ -336,20 +343,184 @@ func _on_tile_explored(player: KarmanyPlayerState) -> void:
 func _on_tile_entered(player: KarmanyPlayerState, tile: KarmanyTileData) -> void:
 	if tile == null or not tile.entry_effects.is_empty():
 		return
-	var options := KarmanyTileClauseCatalog.legal_options(player, String(tile.tile_id), "entry")
+	var options := _legal_tile_options(player, String(tile.tile_id), "entry")
 	if options.is_empty():
 		return
 	_apply_tile_option(player, String(tile.tile_id), "entry", KarmanyTileClauseCatalog.ai_pick(player, options))
 
 
 func _apply_tile_option(player: KarmanyPlayerState, tile_id: String, clause: String, option: Dictionary) -> bool:
-	if option.is_empty() or not KarmanyTileClauseCatalog.apply(player, option, runtime.coordinator.resonance_deck):
+	if option.is_empty() or not _tile_option_legal(player, option):
+		return false
+	if not KarmanyTileClauseCatalog.apply(player, option, runtime.coordinator.resonance_deck):
 		return false
 	if option.has("buff"):
 		_entry_beast_buff[player.player_id] = (option.buff as Dictionary).duplicate()
+	if option.has("fa_tile"):
+		player.gain_resource(KarmanyEffectData.ResourceType.FA, 1)
+		var service: Variant = get("universal_tile_interactions")
+		if service != null:
+			service._mark_crystal_fa_used(player.player_id, runtime.local_session.turn_manager.current_round)
 	_log("LOSETA | %s | %s %s: %s" % [String(player.player_id), tile_id, "al explorar" if clause == "explore" else "entrada", String(option.get("label", ""))])
+	if option.has("sanctuary_entry"):
+		_apply_sanctuary_entry(player)
+	if option.has("reveal"):
+		_start_tile_reveal(player, option)
+		return true
+	var choices := _tile_special_choices(player, option)
+	if not choices.is_empty():
+		_resolve_tile_special(player, option, choices)
 	_resolve_post_action_discards(player)
 	return true
+
+
+# --- F48.13 · Opciones especiales: revelar Bestia, Equipo, crafteo, FA ------
+func _legal_tile_options(player: KarmanyPlayerState, tile_id: String, clause: String) -> Array:
+	var result: Array = []
+	for option in KarmanyTileClauseCatalog.options_for(tile_id, clause):
+		if _tile_option_legal(player, option):
+			result.append(option)
+	return result
+
+
+func _tile_option_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
+	if not KarmanyTileClauseCatalog.is_legal(player, option):
+		return false
+	if option.has("reveal"):
+		if not player.has_active_karmany() or runtime.board_state.has_beast(player.current_coord):
+			return false
+		var deck := runtime.get_beast_deck_for_tier(int(option.reveal))
+		return deck != null and not deck.is_empty()
+	if option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek"):
+		return not runtime.coordinator.equipment_market.peek_draw(1).is_empty()
+	if option.has("craft"):
+		return not _tile_craft_choices(player).is_empty()
+	if option.has("fa_tile"):
+		var service: Variant = get("universal_tile_interactions")
+		return service == null or not service._has_crystal_fa_used(player.player_id, runtime.local_session.turn_manager.current_round)
+	return true
+
+
+# Elecciones de seguimiento (privadas del jugador activo): {label, a, b}.
+func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Array[Dictionary]:
+	var choices: Array[Dictionary] = []
+	var market := runtime.coordinator.equipment_market
+	if option.has("equip_pick") or option.has("equip_swap"):
+		var looked := market.peek_draw(int(option.get("equip_pick", option.get("equip_swap", 1))))
+		var visible := market.get_visible()
+		for i in range(looked.size()):
+			for v in range(visible.size()):
+				choices.append({"label": "Dejar %s en lugar de %s" % [looked[i].display_name, visible[v].display_name], "a": i, "b": v})
+	elif option.has("equip_peek"):
+		var top := market.peek_draw(1)
+		if not top.is_empty():
+			choices.append({"label": "Dejar %s arriba del mazo" % top[0].display_name, "a": 0, "b": 0})
+			choices.append({"label": "Poner %s al fondo del mazo" % top[0].display_name, "a": 1, "b": 0})
+	elif option.has("craft"):
+		choices = _tile_craft_choices(player)
+	return choices
+
+
+func _tile_craft_choices(player: KarmanyPlayerState) -> Array[Dictionary]:
+	var choices: Array[Dictionary] = []
+	var market := runtime.coordinator.equipment_market
+	var inventory := player.equipment_inventory
+	var visible := market.get_visible()
+	for v in range(visible.size()):
+		var equipment := visible[v]
+		if equipment == null or equipment.rarity != KarmanyEquipmentData.Rarity.BASIC:
+			continue
+		if inventory.has_equipment_id(equipment.equipment_id) or not player.can_afford_resources(equipment.get_cost()):
+			continue
+		if inventory.is_full():
+			for owned in player.get_equipped_equipment():
+				choices.append({"label": "Craftear %s (descarta %s)" % [equipment.display_name, owned.display_name], "a": v, "b": String(owned.equipment_id)})
+		else:
+			choices.append({"label": "Craftear %s" % equipment.display_name, "a": v, "b": ""})
+	return choices
+
+
+# IA: primera elección (dejar arriba / primer Equipo legal).
+func _resolve_tile_special(player: KarmanyPlayerState, option: Dictionary, choices: Array[Dictionary]) -> void:
+	_apply_tile_special_choice(player, option, choices[0])
+
+
+func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, choice: Dictionary) -> bool:
+	var market := runtime.coordinator.equipment_market
+	if option.has("equip_pick") or option.has("equip_swap"):
+		if not market.replace_visible_with_drawn(int(choice.a), int(choice.b)):
+			return false
+		_log("LOSETA | %s | cambia 1 Equipo del mercado" % String(player.player_id))
+		return true
+	if option.has("equip_peek"):
+		if int(choice.a) == 1:
+			market.move_top_to_bottom()
+		_log("LOSETA | %s | mira 1 Equipo del mazo" % String(player.player_id))
+		return true
+	if option.has("craft"):
+		var context := KarmanyEquipmentCraftContext.new()
+		context.source_id = &"tile_clause_craft"
+		context.allow_basic = true
+		context.action_cost = 0
+		var result := runtime.coordinator.craft_from_market(player, int(choice.a), context, StringName(String(choice.b)))
+		return result != null and result.is_success()
+	return false
+
+
+func _apply_sanctuary_entry(player: KarmanyPlayerState) -> void:
+	var aeterna := runtime.coordinator.aeterna_state
+	var deck := runtime.coordinator.resonance_deck
+	if aeterna != null and not aeterna.defeated and not aeterna.has_used_aeterna_sync(player.player_id) and deck.get_draw_count() + deck.get_discard_count() >= 3:
+		var drawn := deck.draw_to_hand(player.resonance_hand, 3)
+		player.resonance_hand.request_discard(mini(2, drawn))
+		aeterna.mark_aeterna_sync_used(player.player_id)
+		_log("LOSETA | %s | Sintonizar con Aeterna (Entrada): roba 3 y conserva 1" % String(player.player_id))
+		return
+	var drawn_one := deck.draw_to_hand(player.resonance_hand, 1)
+	if drawn_one > 0:
+		player.resonance_hand.request_discard(1)
+	_log("LOSETA | %s | Santuario (Entrada): roba 1 y descarta 1" % String(player.player_id))
+
+
+func _start_tile_reveal(player: KarmanyPlayerState, option: Dictionary) -> void:
+	var deck := runtime.get_beast_deck_for_tier(int(option.reveal))
+	var spawn := runtime.coordinator.spawn_beast(player.current_coord, deck, true)
+	if spawn == null or not spawn.is_spawned():
+		return
+	if option.has("victory"):
+		_tile_victory[player.player_id] = {"coord": player.current_coord, "victory": (option.victory as Dictionary).duplicate(true)}
+	var manager := runtime.local_session.turn_manager
+	manager.grant_bonus_action()
+	var built: Array[KarmanyAiActionCandidate] = []
+	_append_existing_beast_combat_candidate(built, player, player.current_coord, int(option.reveal), false)
+	if built.is_empty():
+		manager.spend_action(1)
+		return
+	built[0].debug_label = "Combatir Bestia revelada"
+	built[0].payload["tile_reveal"] = true
+	_run_tile_reveal_combat(player, built[0])
+
+
+func _run_tile_reveal_combat(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	var manager := runtime.local_session.turn_manager
+	var before := manager.actions_remaining
+	if candidate.payload.get("resonance_id", &"") == &"":
+		var resonance_id := _choose_automated_combat_resonance(player)
+		if resonance_id != &"":
+			candidate.payload["resonance_id"] = resonance_id
+	_execute_candidate(player, candidate)
+
+
+func _apply_tile_victory(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate, result: KarmanyBeastCombatResult) -> void:
+	var pending: Dictionary = _tile_victory.get(player.player_id, {})
+	if pending.is_empty() or candidate.target_coord != pending.coord:
+		return
+	_tile_victory.erase(player.player_id)
+	if not result.is_victory():
+		return
+	var bonus: Dictionary = pending.victory
+	KarmanyTileClauseCatalog.apply(player, bonus, runtime.coordinator.resonance_deck)
+	_log("LOSETA | %s | premio por vencer a la Bestia revelada" % String(player.player_id))
 
 
 func _take_entry_beast_buff(player: KarmanyPlayerState, tier_value: int) -> int:

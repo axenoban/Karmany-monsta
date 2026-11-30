@@ -87,7 +87,8 @@ const EXECUTABLE_IDS: Dictionary = {
 	"trainers": [],
 	"tiles": ["I-03"],
 	"karmanys": ["K-09"],
-	"beasts": [],
+	# F48.13: B-07 Terranuk entra al mazo de Bestias Medias (decisión del propietario).
+	"beasts": ["B-07"],
 	"equipment": [],
 	"resonances": ["R-09"],
 	"objectives": ["OP-E02", "OP-D01", "OP-D03", "OP-C01"],

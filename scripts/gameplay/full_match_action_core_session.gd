@@ -4,6 +4,9 @@ extends KarmanyFullMatchSetupSession
 
 var _next_human_choice_request_id: int = 1
 var _pending_human_choice_request: KarmanyChoiceRequest = null
+# F48.13: >0 mientras se ejecuta una decisión explícita del humano (router). El
+# bucle automático (relevo, pruebas legadas) usa la política de la IA.
+var _explicit_human_action_depth: int = 0
 var _next_human_resonance_discard_request_id: int = 1
 var _pending_human_resonance_discard_request: KarmanyResonanceDiscardChoiceRequest = null
 
@@ -177,7 +180,9 @@ func resolve_human_action_choice(option_id: StringName) -> bool:
 	# Desde este punto la solicitud es one-shot incluso si el ejecutor rechaza
 	# la accion por una mutacion externa inesperada del estado.
 	_pending_human_choice_request = null
+	_explicit_human_action_depth += 1
 	var success: bool = _execute_candidate(player, candidate)
+	_explicit_human_action_depth -= 1
 	full_action_resolved.emit(player.player_id, candidate.debug_label, success)
 	if not success:
 		return false

@@ -123,6 +123,40 @@ func discard_visible(index: int) -> KarmanyEquipmentData:
 	return equipment
 
 
+# F48.13 · Losetas que miran el mazo de Equipo. Las cartas miradas son
+# información privada del jugador activo; el mazo sigue oculto al resto.
+func peek_draw(count: int) -> Array[KarmanyEquipmentData]:
+	if _draw_pile.size() < count:
+		_recycle_discard()
+	var result: Array[KarmanyEquipmentData] = []
+	for index in range(mini(count, _draw_pile.size())):
+		result.append(_draw_pile[index])
+	return result
+
+
+# La carta mirada en la posición draw_index sustituye a la visible de
+# visible_index; la que sale y las demás miradas se mezclan en el mazo.
+func replace_visible_with_drawn(draw_index: int, visible_index: int) -> bool:
+	if draw_index < 0 or draw_index >= _draw_pile.size():
+		return false
+	if visible_index < 0 or visible_index >= _visible.size():
+		return false
+	var drawn: KarmanyEquipmentData = _draw_pile[draw_index]
+	_draw_pile.remove_at(draw_index)
+	_draw_pile.append(_visible[visible_index])
+	_visible[visible_index] = drawn
+	_shuffle_array(_draw_pile)
+	market_changed.emit()
+	return true
+
+
+func move_top_to_bottom() -> bool:
+	if _draw_pile.size() < 2:
+		return not _draw_pile.is_empty()
+	_draw_pile.append(_draw_pile.pop_front())
+	return true
+
+
 func _refill_visible() -> void:
 	while _visible.size() < MARKET_SIZE:
 		var next_equipment := _draw_one()

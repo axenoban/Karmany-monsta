@@ -262,7 +262,7 @@ func _resolve_k27_choice(option: String, count: int) -> bool:
 # F48.12: el humano elige la opción de loseta si hay más de una; si solo hay
 # una, se aplica directamente. Los descartes resultantes se piden al momento.
 func _on_tile_explored(player: KarmanyPlayerState) -> void:
-	if not runtime.ai_match_controller.is_human_player(player.player_id):
+	if not _tile_interactive(player):
 		super._on_tile_explored(player)
 		return
 	var tile := runtime.board_state.get_tile_data(player.current_coord)
@@ -272,7 +272,7 @@ func _on_tile_explored(player: KarmanyPlayerState) -> void:
 
 
 func _on_tile_entered(player: KarmanyPlayerState, tile: KarmanyTileData) -> void:
-	if not runtime.ai_match_controller.is_human_player(player.player_id):
+	if not _tile_interactive(player):
 		super._on_tile_entered(player, tile)
 		return
 	if tile == null or not tile.entry_effects.is_empty():
@@ -280,8 +280,12 @@ func _on_tile_entered(player: KarmanyPlayerState, tile: KarmanyTileData) -> void
 	_offer_tile_options(player, String(tile.tile_id), "entry")
 
 
+func _tile_interactive(player: KarmanyPlayerState) -> bool:
+	return _explicit_human_action_depth > 0 and runtime.ai_match_controller.is_human_player(player.player_id)
+
+
 func _offer_tile_options(player: KarmanyPlayerState, tile_id: String, clause: String) -> void:
-	var options := KarmanyTileClauseCatalog.legal_options(player, tile_id, clause)
+	var options := _legal_tile_options(player, tile_id, clause)
 	if options.is_empty():
 		return
 	if options.size() == 1:
@@ -290,8 +294,27 @@ func _offer_tile_options(player: KarmanyPlayerState, tile_id: String, clause: St
 	_tile_choice = {"player_id": player.player_id, "tile_id": tile_id, "clause": clause, "options": options}
 
 
+func _resolve_tile_special(player: KarmanyPlayerState, option: Dictionary, choices: Array[Dictionary]) -> void:
+	if not _tile_interactive(player):
+		super._resolve_tile_special(player, option, choices)
+		return
+	_tile_choice = {"player_id": player.player_id, "option": option, "choices": choices}
+
+
+# El humano elige la Resonancia y demás ventanas del combate como en
+# «Combatir Bestia»; la acción concedida es la que paga ese combate.
+func _run_tile_reveal_combat(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	if not _tile_interactive(player):
+		super._run_tile_reveal_combat(player, candidate)
+		return
+	var manager := runtime.local_session.turn_manager
+	var before := manager.actions_remaining
+	if not _begin_human_combat_decision(player, candidate) and manager.actions_remaining == before:
+		manager.spend_action(1)
+
+
 func _resolve_post_action_discards(player: KarmanyPlayerState) -> void:
-	if not runtime.ai_match_controller.is_human_player(player.player_id):
+	if not _tile_interactive(player):
 		super._resolve_post_action_discards(player)
 		return
 	if player.resonance_hand.get_pending_discard_count() <= 0 or _beast_defeat_result != null:
@@ -377,6 +400,11 @@ func get_pending_human_beast_defeat_choice() -> Dictionary:
 			return {}
 		var tile_options: Array[Dictionary] = []
 		var index := 0
+		if _tile_choice.has("choices"):
+			for row in _tile_choice.choices:
+				tile_options.append({"option_id": StringName("tsub:%d" % index), "label": String(row.get("label", "")), "detail": String(_tile_choice.option.get("label", ""))})
+				index += 1
+			return _choice(String(_tile_choice.option.get("label", "Loseta")), 1, tile_options)
 		for option in _tile_choice.options:
 			tile_options.append({"option_id": StringName("tile:%d" % index), "label": String(option.get("label", "")), "detail": "Loseta %s" % String(_tile_choice.tile_id)})
 			index += 1
@@ -452,9 +480,36 @@ func resolve_human_beast_defeat_choice(option_ids: Array[StringName]) -> bool:
 	if option_ids.is_empty():
 		return false
 	if not _tile_choice.is_empty():
+		_explicit_human_action_depth += 1
+		var tile_handled := _resolve_tile_choice(option_ids)
+		_explicit_human_action_depth -= 1
+		return tile_handled
+	return _resolve_beast_defeat_choice_rest(option_ids)
+
+
+func _resolve_tile_choice(option_ids: Array[StringName]) -> bool:
+	if true:
 		var tile_player := runtime.local_session.turn_manager.get_active_player()
 		var tile_value := String(option_ids[0])
-		if option_ids.size() != 1 or tile_player == null or tile_player.player_id != StringName(_tile_choice.player_id) or not tile_value.begins_with("tile:"):
+		if option_ids.size() != 1 or tile_player == null or tile_player.player_id != StringName(_tile_choice.player_id):
+			return false
+		if _tile_choice.has("choices"):
+			if not tile_value.begins_with("tsub:"):
+				return false
+			var sub_index := int(tile_value.substr(5))
+			if sub_index < 0 or sub_index >= (_tile_choice.choices as Array).size():
+				return false
+			var special: Dictionary = _tile_choice.option
+			var picked: Dictionary = _tile_choice.choices[sub_index]
+			_tile_choice = {}
+			if not _apply_tile_special_choice(tile_player, special, picked):
+				return false
+			_resolve_post_action_discards(tile_player)
+			var sub_manager := runtime.local_session.turn_manager
+			if not _has_pending_human_beast_defeat() and sub_manager.get_active_player() == tile_player and sub_manager.actions_remaining == 0:
+				return _finish_explicit_human_turn_or_request_discard(tile_player)
+			return true
+		if not tile_value.begins_with("tile:"):
 			return false
 		var tile_index := int(tile_value.substr(5))
 		if tile_index < 0 or tile_index >= (_tile_choice.options as Array).size():
@@ -466,9 +521,13 @@ func resolve_human_beast_defeat_choice(option_ids: Array[StringName]) -> bool:
 		if not _apply_tile_option(tile_player, tile_id, clause, chosen):
 			return false
 		var tile_manager := runtime.local_session.turn_manager
-		if not _has_pending_human_beast_defeat() and tile_manager.get_active_player() == tile_player and tile_manager.actions_remaining == 0:
+		if not _has_pending_human_beast_defeat() and get_pending_human_combat_resonance_request() == null and tile_manager.get_active_player() == tile_player and tile_manager.actions_remaining == 0:
 			return _finish_explicit_human_turn_or_request_discard(tile_player)
 		return true
+	return false
+
+
+func _resolve_beast_defeat_choice_rest(option_ids: Array[StringName]) -> bool:
 	if _k24_candidate != null:
 		var k24_player := runtime.local_session.turn_manager.get_active_player()
 		var k24_option := String(option_ids[0])

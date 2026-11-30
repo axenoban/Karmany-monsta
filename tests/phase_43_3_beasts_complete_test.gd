@@ -68,7 +68,8 @@ func _test_pending_isolation() -> bool:
 	for data in runtime:
 		actual_ids.append(String(data.beast_id))
 	actual_ids.sort()
-	var expected_ids: Array[String] = ["B-01", "B-02", "B-04", "B-15", "B-22"]
+	# F48.13: B-07 Terranuk entra al mazo de Medias por decisión del propietario.
+	var expected_ids: Array[String] = ["B-01", "B-02", "B-04", "B-07", "B-15", "B-22"]
 	expected_ids.sort()
 	if actual_ids != expected_ids:
 		return _fail("El pool runtime seguro de Bestias cambio durante F43.3.")

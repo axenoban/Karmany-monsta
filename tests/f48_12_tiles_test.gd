@@ -146,7 +146,7 @@ func _entry(label: String, file: String, option: String, delta: Dictionary, hand
 	var authority: KarmanyMatchAuthority = started.authority
 	var player: KarmanyPlayerState = started.player
 	var home := player.current_coord
-	var plain := _tile("n1_04_campamento_antiguo")
+	var plain := _tile("canonical_pending/n1_05_sendero_verde")
 	for coord in _hidden_n1_coords(authority):
 		authority.runtime.content_session._hidden_content[coord] = plain
 	if not _pick_action(authority, KarmanyAiActionCandidate.ActionType.EXPLORE):
@@ -178,10 +178,11 @@ func _entry_buff() -> void:
 	var player: KarmanyPlayerState = started.player
 	var session = authority.session
 	for coord in _hidden_n1_coords(authority):
-		authority.runtime.content_session._hidden_content[coord] = _tile("n1_04_campamento_antiguo")
+		authority.runtime.content_session._hidden_content[coord] = _tile("canonical_pending/n1_05_sendero_verde")
 	if not _pick_action(authority, KarmanyAiActionCandidate.ActionType.EXPLORE):
 		return _fail(label, "no se pudo explorar")
 	_resolve_tile_stages(authority, label, "")
+	session._explicit_human_action_depth += 1
 	session._on_tile_entered(player, _tile("n2_01_nido_de_bruma"))
 	_expect(session._take_entry_beast_buff(player, KarmanyBeastData.Tier.BASIC) == 0, label, "se aplicó contra una Bestia Básica")
 	_expect(session._take_entry_beast_buff(player, KarmanyBeastData.Tier.MEDIUM) == 1, label, "no se aplicó contra una Bestia Media")
@@ -192,6 +193,7 @@ func _entry_buff() -> void:
 	_expect(session._take_entry_beast_buff(player, KarmanyBeastData.Tier.COMPLEX) == 1, "N3-03", "no se aplicó contra una Compleja")
 	# Camino real: combate contra una Bestia Media en la loseta.
 	session._on_tile_entered(player, _tile("canonical_pending/n2_07_garganta_del_aullido"))
+	session._explicit_human_action_depth -= 1
 	# B-15 Vermis (Compleja, con mazo real): cumple «Media o superior». Las
 	# Bestias Medias directas (B-07) no tienen mazo en el runtime actual.
 	var beast_data := (load("res://data/beasts/b_15_vermis_de_cristal.tres") as KarmanyBeastData).duplicate(true) as KarmanyBeastData
@@ -239,7 +241,7 @@ func _ai_policy() -> void:
 	_expect(ai_player.get_resource(MN) - mn_before == 2, "IA", "con mano suficiente debía recolectar 2 MN")
 	cell.tile_data = previous
 	_expect(not KarmanyTileClauseCatalog.is_legal(ai_player, {"spend": {MN: 999}}), "Catálogo", "una opción impagable se marcó legal")
-	_expect(KarmanyTileClauseCatalog.has_clause("N2-11", "entry") and not KarmanyTileClauseCatalog.has_clause("N2-11", "explore"), "Catálogo", "N2-11 debe tener solo Entrada en la tanda 1")
+	_expect(KarmanyTileClauseCatalog.has_clause("N2-11", "entry") and KarmanyTileClauseCatalog.has_clause("N2-11", "explore"), "Catálogo", "N2-11 debe tener Entrada (tanda 1) y revelar Bestia al explorar (tanda 2)")
 	print("F48.12 UNIDADES | política de la IA y catálogo comprobados")
 
 

@@ -206,6 +206,15 @@ func _spend_action_internal(
 	return true
 
 
+# F48.13: acción adicional concedida por un efecto («revela y combátela» al
+# explorar): el combate gasta esa acción, no una del turno.
+func grant_bonus_action() -> bool:
+	if not is_running:
+		return false
+	actions_remaining += 1
+	return true
+
+
 func can_end_turn() -> bool:
 	if not is_running:
 		return false

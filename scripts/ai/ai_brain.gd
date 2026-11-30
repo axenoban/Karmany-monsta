@@ -111,9 +111,12 @@ func get_recent_action_memory() -> Dictionary:
 
 
 func _candidate_signature(candidate: KarmanyAiActionCandidate) -> String:
+	# F48.13: alternar opciones de Interactuar en la misma loseta sigue siendo
+	# farming; la opción no rompe la racha de repetición.
+	var option_part: int = -1 if candidate.action_type == KarmanyAiActionCandidate.ActionType.INTERACT else candidate.option_index
 	return "%d|%d,%d|%d" % [
 		candidate.action_type,
 		candidate.target_coord.x,
 		candidate.target_coord.y,
-		candidate.option_index
+		option_part
 	]

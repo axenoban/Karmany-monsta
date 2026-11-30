@@ -76,13 +76,17 @@ func _play(seed_value: int) -> void:
 			_human_action(authority, seed_value, player, choice)
 		elif kind == KarmanyPhase46ChoiceRouter.ChoiceKind.BEAST_DEFEAT:
 			var first := String((choice.get("options", []) as Array)[0].option_id)
-			if first.get_slice(":", 0) in ["eq05", "k04", "k04d", "k04p", "k27", "tile"]:
+			if first.get_slice(":", 0) in ["eq05", "k04", "k04d", "k04p", "k27", "tile", "tsub"]:
 				# Robar y elegir antes del combate (F48.4): al azar entre las legales.
 				var pre_options: Array = choice.get("options", [])
 				_stats["etapa_previa_" + first.get_slice(":", 0)] = int(_stats.get("etapa_previa_" + first.get_slice(":", 0), 0)) + 1
 				if not authority.submit_choice(seat, kind, [StringName(pre_options[_rng.randi_range(0, pre_options.size() - 1)].option_id)]):
 					_fail(seed_value, "etapa previa rechazada %s" % first)
 					return
+				# F48.13: «revela y combátela» al explorar inicia un combate sin acción de combate.
+				var revealed := authority.runtime.board_state.get_beast(player.current_coord)
+				if _fight.is_empty() and revealed != null and revealed.beast_data != null and first.begins_with("tile:"):
+					_fight = {"beast_id": String(revealed.beast_data.beast_id), "target": player.current_coord, "total": KarmanyBeastDefeatFlow.total_basic(player)}
 				continue
 			if first.begins_with("risk:"):
 				# Decisión previa al combate (F48.3): al azar entre lanzar u omitir.
@@ -209,7 +213,11 @@ func _resolve_defeat(authority: KarmanyMatchAuthority, seed_value: int, player: 
 		if first.begins_with("res:"):
 			_expect(KarmanyBeastDefeatFlow.total_basic(player) == total_before - selected.size(), seed_value, "%s: los recursos no bajaron lo elegido" % beast_id)
 		elif first.begins_with("card:") or first.begins_with("rcard:"):
-			_expect(player.get_resonance_count() == hand_before - 1, seed_value, "%s: la carta no salió de la mano" % beast_id)
+			# Si sigue el filtro de Riesgo 4, ese paso ya robó 1 al abrirse.
+			var next_choice: Dictionary = authority.get_seat_view(&"player_1").get("pending_choice", {})
+			var next_options: Array = next_choice.get("options", [])
+			var filter_drew := 1 if not next_options.is_empty() and String(next_options[0].option_id).begins_with("rfilter:") else 0
+			_expect(player.get_resonance_count() == hand_before - 1 + filter_drew, seed_value, "%s: la carta no salió de la mano" % beast_id)
 		elif String(selected[0]).begins_with("k26:pay:"):
 			_expect(KarmanyBeastDefeatFlow.total_basic(player) == total_before - 1 and player.get_resonance_count() == hand_before, seed_value, "K-26: el pago no evitó el descarte")
 	if loss - reduced > 0 and not mitigated and not saw_resources:
@@ -218,6 +226,10 @@ func _resolve_defeat(authority: KarmanyMatchAuthority, seed_value: int, player: 
 
 
 func _on_log(seed_value: int, message: String) -> void:
+	if message.begins_with("LOSETA |"):
+		_stats["losetas"] = int(_stats.get("losetas", 0)) + 1
+	if message.contains("Combatir Bestia revelada"):
+		_stats["bestia_revelada"] = int(_stats.get("bestia_revelada", 0)) + 1
 	if message.begins_with("RIESGO |") and message.contains("Dado de Riesgo ="):
 		_stats["riesgo_lanzado_total"] = int(_stats.get("riesgo_lanzado_total", 0)) + 1
 	if not message.begins_with("BEAST DEFEAT |"):

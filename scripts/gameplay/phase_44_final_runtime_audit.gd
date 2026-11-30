@@ -29,12 +29,15 @@ const CERTIFIED_FULLY_IDS: Dictionary = {
 	"objectives": ["OP-A03", "OP-C01", "OP-C03", "OP-D01", "OP-D02", "OP-D03", "OP-E01", "OP-E02"],
 	"missions": ["ME-A1", "ME-A2", "ME-D1", "ME-D2", "ME-K1", "ME-L1", "ME-L2", "ME-N1", "ME-O1"],
 	# F48.12: Al explorar + Entrada (catálogo de cláusulas) + Uso posterior F39.
-	"tiles": ["I-01", "I-02", "I-03", "I-04", "N1-01", "N1-03", "N1-06", "N1-10", "N1-11", "N1-16", "N1-18"],
+	"tiles": ["I-01", "I-02", "I-03", "I-04", "N1-01", "N1-03", "N1-06", "N1-10", "N1-11", "N1-16", "N1-18",
+		# F48.13: revelar Bestia, Equipo del mercado, crafteo, FA de la Cueva y Santuario.
+		"N1-02", "N1-04", "N2-01", "N2-03", "N2-05", "N2-07", "N2-11", "N3-03", "L-01"],
 }
 const CERTIFICATION_TESTS: Dictionary = {
 	"objectives": "res://tests/f48_10_objectives_missions_test.tscn",
 	"missions": "res://tests/f48_10_objectives_missions_test.tscn",
 	"tiles": "res://tests/f48_12_tiles_test.tscn",
+	"tiles_special": "res://tests/f48_13_tiles_special_test.tscn",
 }
 
 const FAMILY_ORDER = [
@@ -60,7 +63,7 @@ const FAMILY_LABELS: Dictionary = {
 }
 
 const EXPECTED_BY_FAMILY: Dictionary = {
-	"tiles": {"total": 41, "fully": 11, "partial": 10, "data_only": 20, "pending": 0},
+	"tiles": {"total": 41, "fully": 20, "partial": 1, "data_only": 20, "pending": 0},
 	"karmany": {"total": 28, "fully": 15, "partial": 13, "data_only": 0, "pending": 0},
 	"beasts": {"total": 24, "fully": 6, "partial": 18, "data_only": 0, "pending": 0},
 	"equipment": {"total": 36, "fully": 9, "partial": 27, "data_only": 0, "pending": 0},
@@ -72,8 +75,8 @@ const EXPECTED_BY_FAMILY: Dictionary = {
 
 const EXPECTED_GLOBAL: Dictionary = {
 	"total": 205,
-	"fully": 70,
-	"partial": 99,
+	"fully": 79,
+	"partial": 90,
 	"data_only": 36,
 	"pending": 0,
 }

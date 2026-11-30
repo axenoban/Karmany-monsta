@@ -7,15 +7,32 @@ extends RefCounted
 # on_explore_effects), para no duplicar efectos. Cada opción:
 #   label · gain {tipo: n} · spend {tipo: n} · draw n · discard n
 #   buff {min_tier, amount} (+Poder en la próxima Bestia de ese nivel o más este turno)
-# Opciones con «special» (revelar Bestia, mirar Equipo, craftear) se añaden en
-# la tanda 2; mientras tanto esas losetas no se certifican.
+# F48.13 (tanda 2), opciones especiales que resuelve la sesión:
+#   reveal {tier} + victory {gain|draw|discard}: revela una Bestia y combátela
+#   equip_pick n: mira n cartas de Equipo; 1 sustituye a una visible (N1-02)
+#   equip_swap n: roba n y cámbiala por una visible (N2-05, decisión propietario)
+#   equip_peek n: mira la primera; arriba o abajo
+#   craft: craftea 1 Equipo básico pagando su costo (sin gastar acción)
+#   fa_tile: 1 FA con el límite de la Cueva (1 por jugador y ronda)
 
 const MN := KarmanyEffectData.ResourceType.MN
 const MR := KarmanyEffectData.ResourceType.MR
 const EK := KarmanyEffectData.ResourceType.EK
 const FA := KarmanyEffectData.ResourceType.FA
 
+const BASIC := 0
+const MEDIUM := 1
+const COMPLEX := 2
+
 const EXPLORE: Dictionary = {
+	"N1-02": [{"label": "Recolectar 2 MR", "gain": {MR: 2}}, {"label": "Mirar 2 Equipos y dejar 1 en el mercado", "equip_pick": 2}],
+	"N1-04": [{"label": "Craftear 1 Equipo básico", "craft": true}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
+	"N2-01": [{"label": "Revelar 1 Bestia Media y combatirla", "reveal": MEDIUM}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N2-03": [{"label": "Revelar 1 Bestia Media y combatirla (si ganas: roba 2 y conserva 1)", "reveal": MEDIUM, "victory": {"draw": 2, "discard": 1}}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
+	"N2-05": [{"label": "Recolectar 2 MR y cambiar 1 Equipo del mercado", "gain": {MR: 2}, "equip_swap": 1}, {"label": "Craftear 1 Equipo básico", "craft": true}],
+	"N2-07": [{"label": "Revelar 1 Bestia Media y combatirla", "reveal": MEDIUM}, {"label": "Robar 2 Resonancias y descartar 1", "draw": 2, "discard": 1}],
+	"N2-11": [{"label": "Revelar 1 Bestia Media y combatirla", "reveal": MEDIUM}, {"label": "Robar 2 Resonancias y descartar 1", "draw": 2, "discard": 1}],
+	"N3-03": [{"label": "Revelar 1 Bestia Compleja y combatirla (si ganas: +1 FA)", "reveal": COMPLEX, "victory": {"gain": {FA: 1}}}, {"label": "Recolectar 1 FA", "fa_tile": true}, {"label": "Recolectar 2 MR, robar 2 Resonancias y descartar 1", "gain": {MR: 2}, "draw": 2, "discard": 1}],
 	"N1-01": [{"label": "Recolectar 2 MN", "gain": {MN: 2}}, {"label": "Robar 2 Resonancias y descartar 1", "draw": 2, "discard": 1}],
 	"N1-03": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Robar 2 Resonancias y descartar 1", "draw": 2, "discard": 1}],
 	"N1-06": [{"label": "Robar 3 Resonancias y descartar 1", "draw": 3, "discard": 1}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
@@ -26,6 +43,10 @@ const EXPLORE: Dictionary = {
 }
 
 const ENTRY: Dictionary = {
+	# L-01: si no usaste Sintonizar, la Entrada la reemplaza (gratis); si no, roba 1 y descarta 1.
+	"L-01": [{"label": "Entrada del Santuario", "sanctuary_entry": true}],
+	"N1-04": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
+	"N2-05": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
 	"I-04": [{"label": "Obtener 1 MN", "gain": {MN: 1}}, {"label": "Obtener 1 EK", "gain": {EK: 1}}],
 	"N1-06": [{"label": "Robar 1 Resonancia y descartar 1", "draw": 1, "discard": 1}],
 	"N1-10": [{"label": "Robar 1 Resonancia y descartar 1", "draw": 1, "discard": 1}],
@@ -47,6 +68,10 @@ static func options_for(tile_id: String, clause: String) -> Array:
 
 static func has_clause(tile_id: String, clause: String) -> bool:
 	return not options_for(tile_id, clause).is_empty()
+
+
+static func is_special(option: Dictionary) -> bool:
+	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry")
 
 
 static func is_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
@@ -84,10 +109,14 @@ static func apply(player: KarmanyPlayerState, option: Dictionary, deck: KarmanyR
 	return true
 
 
-# IA: si tiene pocas Resonancias, prefiere robar; si no, el primer recurso.
+# IA: revela y combate si puede; si tiene pocas Resonancias, prefiere robar;
+# si no, la primera opción.
 static func ai_pick(player: KarmanyPlayerState, options: Array) -> Dictionary:
 	if options.is_empty():
 		return {}
+	for option in options:
+		if option.has("reveal"):
+			return option
 	if player.get_resonance_count() < 3:
 		for option in options:
 			if int(option.get("draw", 0)) > 0:
