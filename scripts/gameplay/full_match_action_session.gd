@@ -10,6 +10,7 @@ var _k25_round: Dictionary = {}        # player_id -> ronda en la que exploró c
 var _eq03_round: Dictionary = {}       # player_id -> ronda en la que exploró con EQ-03 (solo su turno)
 var _combat_this_turn: Dictionary = {} # player_id -> combatió en su turno
 var _end_effects_round: Dictionary = {}# player_id -> ronda en la que ya aplicó efectos de fin de turno
+var _entry_beast_buff: Dictionary = {} # F48.12: player_id -> {min_tier, amount} (+Poder próxima Bestia este turno)
 
 
 func _execute_candidate(
@@ -54,6 +55,7 @@ func _execute_candidate(
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.EXPLORE:
 		_record_exploration(player)
 		_record_explore_bonuses(player)
+		_on_tile_explored(player)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.INTERACT:
 		var gains := _basic_gains(player, basic_before)
 		if int(gains.get(KarmanyEffectData.ResourceType.MN, 0)) > 0 or int(gains.get(KarmanyEffectData.ResourceType.MR, 0)) > 0:
@@ -241,7 +243,7 @@ func _prepare_k24(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidat
 func _prepare_aeterna(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
 	_prepare_aeterna_choices(player, candidate)
 	candidate.payload["aeterna_tags"] = _situation_tags(player, true)
-	candidate.payload["power_bonus"] = _take_explore_power_bonus(player, true)
+	candidate.payload["power_bonus"] = _take_explore_power_bonus(player, true) + _take_entry_beast_buff(player, 4)
 
 
 func _prepare_aeterna_choices(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
@@ -296,6 +298,7 @@ func _reset_turn_rule_trackers(player: KarmanyPlayerState) -> void:
 	if player != null:
 		_combat_this_turn[player.player_id] = false
 		_eq03_round.erase(player.player_id)   # EQ-03 solo vale en el turno en que exploró
+		_entry_beast_buff.erase(player.player_id)
 
 
 func _apply_end_of_turn_effects(player: KarmanyPlayerState) -> void:
@@ -317,6 +320,51 @@ func _finish_explicit_human_turn_or_request_discard(player: KarmanyPlayerState) 
 	if player != null and runtime.local_session.turn_manager.actions_remaining == 0:
 		_apply_end_of_turn_effects(player)
 	return super._finish_explicit_human_turn_or_request_discard(player)
+
+
+# --- F48.12 · Cláusulas de loseta: «Al explorar» y «Entrada» -----------------
+func _on_tile_explored(player: KarmanyPlayerState) -> void:
+	var tile := runtime.board_state.get_tile_data(player.current_coord)
+	if tile == null or not tile.on_explore_effects.is_empty():
+		return
+	var options := KarmanyTileClauseCatalog.legal_options(player, String(tile.tile_id), "explore")
+	if options.is_empty():
+		return
+	_apply_tile_option(player, String(tile.tile_id), "explore", KarmanyTileClauseCatalog.ai_pick(player, options))
+
+
+func _on_tile_entered(player: KarmanyPlayerState, tile: KarmanyTileData) -> void:
+	if tile == null or not tile.entry_effects.is_empty():
+		return
+	var options := KarmanyTileClauseCatalog.legal_options(player, String(tile.tile_id), "entry")
+	if options.is_empty():
+		return
+	_apply_tile_option(player, String(tile.tile_id), "entry", KarmanyTileClauseCatalog.ai_pick(player, options))
+
+
+func _apply_tile_option(player: KarmanyPlayerState, tile_id: String, clause: String, option: Dictionary) -> bool:
+	if option.is_empty() or not KarmanyTileClauseCatalog.apply(player, option, runtime.coordinator.resonance_deck):
+		return false
+	if option.has("buff"):
+		_entry_beast_buff[player.player_id] = (option.buff as Dictionary).duplicate()
+	_log("LOSETA | %s | %s %s: %s" % [String(player.player_id), tile_id, "al explorar" if clause == "explore" else "entrada", String(option.get("label", ""))])
+	_resolve_post_action_discards(player)
+	return true
+
+
+func _take_entry_beast_buff(player: KarmanyPlayerState, tier_value: int) -> int:
+	var buff: Dictionary = _entry_beast_buff.get(player.player_id, {})
+	if buff.is_empty() or tier_value < int(buff.get("min_tier", 99)):
+		return 0
+	_entry_beast_buff.erase(player.player_id)
+	_log("LOSETA | %s | +%d Poder por Entrada" % [String(player.player_id), int(buff.get("amount", 0))])
+	return int(buff.get("amount", 0))
+
+
+# Descartes pendientes tras una acción de loseta: la IA los resuelve ya; la
+# sesión humana abre la elección inmediata.
+func _resolve_post_action_discards(player: KarmanyPlayerState) -> void:
+	_resolve_pending_hand_discard_ai(player)
 
 
 # --- F48.7 · Recolección (K-05, K-27, EQ-19) ----------------------------------
@@ -403,6 +451,9 @@ func _prepare_beast_context_tags(player: KarmanyPlayerState, candidate: KarmanyA
 	(context as KarmanyBeastCombatContext).extra_context_tags = tags
 	(context as KarmanyBeastCombatContext).repeat_resonance = bool(candidate.payload.get("k24_repeat", false))
 	(context as KarmanyBeastCombatContext).combat_modifiers.other_power += _take_explore_power_bonus(player, true)
+	var target_beast := runtime.board_state.get_beast(candidate.target_coord)
+	if target_beast != null and target_beast.beast_data != null:
+		(context as KarmanyBeastCombatContext).combat_modifiers.other_power += _take_entry_beast_buff(player, int(target_beast.beast_data.tier))
 
 
 # F48.4: efectos de «robar y quedarse con» antes de combatir, decididos por la IA.
@@ -652,6 +703,7 @@ func _resolve_entry_bonus_after_beast(player: KarmanyPlayerState, target_coord: 
 		_entry_bonus_count_by_player[player.player_id] = int(_entry_bonus_count_by_player.get(player.player_id, 0)) + 1
 		for effect in tile.entry_effects:
 			KarmanyEffectResolver.apply_effect(effect, player, runtime.coordinator.effect_context)
+		_on_tile_entered(player, tile)
 	elif status == &"text_only":
 		var tile := runtime.get_public_tile_data(target_coord)
 		if tile != null:

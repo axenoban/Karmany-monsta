@@ -121,7 +121,8 @@ func _append_beast_candidate(result: Array[KarmanyAiActionCandidate], player: Ka
 	if not (lower_later.contains("bestia") and (lower_later.contains("enfrent") or lower_later.contains("comb"))):
 		return
 	var deck := runtime.get_beast_deck_for_tier(tier_value)
-	if deck == null:
+	# Sin cartas en el mazo de ese nivel (todas en el tablero) no hay Bestia que revelar.
+	if deck == null or deck.is_empty():
 		return
 	var context := KarmanyBeastCombatContext.new()
 	context.turn_manager = runtime.local_session.turn_manager

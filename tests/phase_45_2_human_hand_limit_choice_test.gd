@@ -131,6 +131,17 @@ func _test_explicit_human_turn_waits_for_discard_choice() -> void:
 		session.resolve_human_action_choice(selected_action_id),
 		"SESSION: la ultima accion humana legal no pudo ejecutarse."
 	)
+	# F48.12: si la loseta explorada tiene «Al explorar: Elige…», esa elección
+	# va antes del descarte por límite; se elige una opción sin robo para no
+	# alterar el overflow preparado.
+	var tile_choice: Dictionary = session.get_pending_human_beast_defeat_choice() if session.has_method("get_pending_human_beast_defeat_choice") else {}
+	if not tile_choice.is_empty() and String(tile_choice.options[0].option_id).begins_with("tile:"):
+		var no_draw: Array[StringName] = []
+		for index in range(tile_choice.options.size()):
+			if not String(tile_choice.options[index].label).begins_with("Robar"):
+				no_draw = [StringName(tile_choice.options[index].option_id)]
+				break
+		_expect(not no_draw.is_empty() and session.resolve_human_beast_defeat_choice(no_draw), "SESSION: no se pudo resolver la elección de loseta previa.")
 	_expect(manager.actions_remaining == 0, "SESSION: la ultima accion no llevo el presupuesto a 0.")
 	_expect(
 		manager.get_active_player() != null and manager.get_active_player().player_id == original_player_id,

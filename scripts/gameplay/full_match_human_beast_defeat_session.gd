@@ -31,6 +31,8 @@ var _pre_drawn: Array[StringName] = []
 # F48.7: conversión opcional de K-27 tras la primera recolección de la ronda.
 var _k27_player_id: StringName = &""
 var _k27_types: Array[int] = []
+# F48.12: elección de opción de loseta («Al explorar» / «Entrada»).
+var _tile_choice: Dictionary = {}
 
 
 func build_human_action_choice_request() -> KarmanyChoiceRequest:
@@ -257,6 +259,54 @@ func _resolve_k27_choice(option: String, count: int) -> bool:
 	return true
 
 
+# F48.12: el humano elige la opción de loseta si hay más de una; si solo hay
+# una, se aplica directamente. Los descartes resultantes se piden al momento.
+func _on_tile_explored(player: KarmanyPlayerState) -> void:
+	if not runtime.ai_match_controller.is_human_player(player.player_id):
+		super._on_tile_explored(player)
+		return
+	var tile := runtime.board_state.get_tile_data(player.current_coord)
+	if tile == null or not tile.on_explore_effects.is_empty():
+		return
+	_offer_tile_options(player, String(tile.tile_id), "explore")
+
+
+func _on_tile_entered(player: KarmanyPlayerState, tile: KarmanyTileData) -> void:
+	if not runtime.ai_match_controller.is_human_player(player.player_id):
+		super._on_tile_entered(player, tile)
+		return
+	if tile == null or not tile.entry_effects.is_empty():
+		return
+	_offer_tile_options(player, String(tile.tile_id), "entry")
+
+
+func _offer_tile_options(player: KarmanyPlayerState, tile_id: String, clause: String) -> void:
+	var options := KarmanyTileClauseCatalog.legal_options(player, tile_id, clause)
+	if options.is_empty():
+		return
+	if options.size() == 1:
+		_apply_tile_option(player, tile_id, clause, options[0])
+		return
+	_tile_choice = {"player_id": player.player_id, "tile_id": tile_id, "clause": clause, "options": options}
+
+
+func _resolve_post_action_discards(player: KarmanyPlayerState) -> void:
+	if not runtime.ai_match_controller.is_human_player(player.player_id):
+		super._resolve_post_action_discards(player)
+		return
+	if player.resonance_hand.get_pending_discard_count() <= 0 or _beast_defeat_result != null:
+		return
+	var holder := KarmanyBeastCombatResult.new()
+	holder.status = KarmanyBeastCombatResult.Status.RESOLVED
+	holder.combat_result = KarmanyCombatResult.new()
+	holder.combat_result.status = KarmanyCombatResult.Status.RESOLVED
+	holder.from_pvp = true
+	_beast_defeat_player_id = player.player_id
+	_beast_defeat_result = holder
+	_beast_defeat_stage = Stage.NONE
+	_advance_beast_defeat(player)
+
+
 # La decisión humana ya se tomó (o no aplica): no se lanza automáticamente.
 func _prepare_beast_risk(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
 	if _explicit_human_beast_in_progress:
@@ -321,6 +371,16 @@ func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastComba
 
 # Presentación para el router (formato de get_pending_choice). Vacío si no hay.
 func get_pending_human_beast_defeat_choice() -> Dictionary:
+	if not _tile_choice.is_empty():
+		var tile_player := runtime.local_session.turn_manager.get_active_player()
+		if tile_player == null or tile_player.player_id != StringName(_tile_choice.player_id):
+			return {}
+		var tile_options: Array[Dictionary] = []
+		var index := 0
+		for option in _tile_choice.options:
+			tile_options.append({"option_id": StringName("tile:%d" % index), "label": String(option.get("label", "")), "detail": "Loseta %s" % String(_tile_choice.tile_id)})
+			index += 1
+		return _choice("%s: elige una opción" % ("Al explorar" if _tile_choice.clause == "explore" else "Entrada"), 1, tile_options)
 	if _k24_candidate != null:
 		return _choice("Aeterna Draconis (una vez por partida): ¿repites la Resonancia de este combate?", 1, [
 			{"option_id": &"k24:repeat", "label": "Repetir la Resonancia", "detail": "Su Poder cuenta dos veces en este combate."},
@@ -391,6 +451,24 @@ func get_pending_human_beast_defeat_choice() -> Dictionary:
 func resolve_human_beast_defeat_choice(option_ids: Array[StringName]) -> bool:
 	if option_ids.is_empty():
 		return false
+	if not _tile_choice.is_empty():
+		var tile_player := runtime.local_session.turn_manager.get_active_player()
+		var tile_value := String(option_ids[0])
+		if option_ids.size() != 1 or tile_player == null or tile_player.player_id != StringName(_tile_choice.player_id) or not tile_value.begins_with("tile:"):
+			return false
+		var tile_index := int(tile_value.substr(5))
+		if tile_index < 0 or tile_index >= (_tile_choice.options as Array).size():
+			return false
+		var chosen: Dictionary = _tile_choice.options[tile_index]
+		var tile_id := String(_tile_choice.tile_id)
+		var clause := String(_tile_choice.clause)
+		_tile_choice = {}
+		if not _apply_tile_option(tile_player, tile_id, clause, chosen):
+			return false
+		var tile_manager := runtime.local_session.turn_manager
+		if not _has_pending_human_beast_defeat() and tile_manager.get_active_player() == tile_player and tile_manager.actions_remaining == 0:
+			return _finish_explicit_human_turn_or_request_discard(tile_player)
+		return true
 	if _k24_candidate != null:
 		var k24_player := runtime.local_session.turn_manager.get_active_player()
 		var k24_option := String(option_ids[0])
@@ -591,7 +669,7 @@ func _choice(prompt: String, required: int, options: Array[Dictionary]) -> Dicti
 
 
 func _has_pending_human_beast_defeat() -> bool:
-	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null or _k27_player_id != &"" or _k24_candidate != null
+	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null or _k27_player_id != &"" or _k24_candidate != null or not _tile_choice.is_empty()
 
 
 func _beast_defeat_player() -> KarmanyPlayerState:

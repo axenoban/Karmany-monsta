@@ -419,6 +419,7 @@ func _full_move_executor(
 					player,
 					runtime.coordinator.effect_context
 				)
+			_on_tile_entered(player, tile)
 	elif entry_status == &"text_only":
 		_log(
 			"ENTRY AUTOMATION PENDING | %s | %s"
@@ -493,3 +494,8 @@ func _choose_automated_combat_resonance(
 	_player: KarmanyPlayerState
 ) -> StringName:
 	return &""
+
+
+# F48.12: cláusula «Entrada» del catálogo (la sesión de acciones la implementa).
+func _on_tile_entered(_player: KarmanyPlayerState, _tile: KarmanyTileData) -> void:
+	pass

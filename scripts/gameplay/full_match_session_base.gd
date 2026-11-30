@@ -102,7 +102,7 @@ func get_entry_bonus_status(
 	var tile := runtime.get_public_tile_data(target_coord) if runtime != null else null
 	if tile == null:
 		return &"no_public_tile"
-	if tile.entry_effects.is_empty():
+	if tile.entry_effects.is_empty() and not KarmanyTileClauseCatalog.has_clause(String(tile.tile_id), "entry"):
 		if not tile.entry_bonus_text.strip_edges().is_empty():
 			return &"text_only"
 		return &"no_bonus"

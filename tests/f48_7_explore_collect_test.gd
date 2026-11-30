@@ -71,7 +71,9 @@ func _drain(authority: KarmanyMatchAuthority, prefer: String = "") -> PackedStri
 				selected = [StringName(row.option_id)]
 				break
 		if selected.is_empty():
-			selected = [StringName(options[options.size() - 1].option_id)]
+			# Respeta la cantidad pedida (p. ej. descarte por límite de mano de 2).
+			for index in range(mini(int(choice.get("required_count", 1)), options.size())):
+				selected.append(StringName(options[options.size() - 1 - index].option_id))
 		if not authority.submit_choice(&"player_1", kind, selected):
 			_failures.append("F48.7: elección rechazada %s" % str(selected))
 			break

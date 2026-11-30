@@ -76,7 +76,7 @@ func _play(seed_value: int) -> void:
 			_human_action(authority, seed_value, player, choice)
 		elif kind == KarmanyPhase46ChoiceRouter.ChoiceKind.BEAST_DEFEAT:
 			var first := String((choice.get("options", []) as Array)[0].option_id)
-			if first.get_slice(":", 0) in ["eq05", "k04", "k04d", "k04p", "k27"]:
+			if first.get_slice(":", 0) in ["eq05", "k04", "k04d", "k04p", "k27", "tile"]:
 				# Robar y elegir antes del combate (F48.4): al azar entre las legales.
 				var pre_options: Array = choice.get("options", [])
 				_stats["etapa_previa_" + first.get_slice(":", 0)] = int(_stats.get("etapa_previa_" + first.get_slice(":", 0), 0)) + 1
