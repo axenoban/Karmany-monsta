@@ -13,6 +13,7 @@ var _end_effects_round: Dictionary = {}# player_id -> ronda en la que ya aplicó
 var _entry_beast_buff: Dictionary = {} # F48.12: player_id -> {min_tier, amount} (+Poder próxima Bestia este turno)
 var _tile_victory: Dictionary = {}     # F48.13: player_id -> {coord, victory} (premio si gana la Bestia revelada)
 var _tile_usage: Dictionary = {}       # F48.14: "id|player|ronda[|turno]" -> true (límites por ronda/turno)
+var _peeked_tiles: Dictionary = {}     # F48.14: player_id -> {coord: tile_id} (losetas ocultas miradas, privado)
 
 
 func _execute_candidate(
@@ -423,7 +424,38 @@ func _tile_option_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
 		return not cost.is_empty() and player.can_afford_resources(cost)
 	if option.has("equip_renew"):
 		return runtime.coordinator.equipment_market.get_visible_count() > 0
+	if option.has("move"):
+		return not _tile_move_targets(player).is_empty()
+	if option.has("peek"):
+		return not _tile_peek_targets(player, int(option.peek)).is_empty()
 	return true
+
+
+func _tile_move_targets(player: KarmanyPlayerState) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	var board := runtime.board_state
+	if board.is_blocked_by_beast(player.current_coord):
+		return result
+	var own_unit := runtime.local_session.get_unit_id_for_player(player.player_id)
+	for coord in board.get_existing_neighbors(player.current_coord):
+		if not board.is_revealed(coord) or board.is_blocked_by_beast(coord):
+			continue
+		var occupant := board.get_occupying_unit_id(coord)
+		if occupant != &"" and occupant != own_unit:
+			continue
+		result.append(coord)
+	return result
+
+
+func _tile_peek_targets(player: KarmanyPlayerState, level: int) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for coord in runtime.board_state.get_existing_neighbors(player.current_coord):
+		if runtime.board_state.is_revealed(coord):
+			continue
+		if level >= 0 and runtime.board_state.get_structural_level(coord) != level:
+			continue
+		result.append(coord)
+	return result
 
 
 # Cada jugador tiene un turno por ronda: «por turno» y «por ronda» comparten clave.
@@ -452,6 +484,13 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 		var shown := market.get_visible()
 		for v in range(shown.size()):
 			choices.append({"label": "Renovar %s" % shown[v].display_name, "a": v, "b": 0})
+	elif option.has("move"):
+		for coord in _tile_move_targets(player):
+			var tile := runtime.get_public_tile_data(coord)
+			choices.append({"label": "Moverte a %s %s" % [tile.display_name if tile != null else "", str(coord)], "a": coord.x, "b": coord.y})
+	elif option.has("peek"):
+		for coord in _tile_peek_targets(player, int(option.peek)):
+			choices.append({"label": "Mirar la loseta oculta %s" % str(coord), "a": coord.x, "b": coord.y})
 	return choices
 
 
@@ -490,6 +529,26 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 		if int(choice.a) == 1:
 			market.move_top_to_bottom()
 		_log("LOSETA | %s | mira 1 Equipo del mazo" % String(player.player_id))
+		return true
+	if option.has("move"):
+		var target := Vector2i(int(choice.a), int(choice.b))
+		var manager := runtime.local_session.turn_manager
+		manager.grant_bonus_action()
+		if not _full_move_executor(player, target):
+			manager.spend_action(1)
+			return false
+		_log("LOSETA | %s | se mueve a %s sin gastar acción" % [String(player.player_id), str(target)])
+		return true
+	if option.has("peek"):
+		var peek_coord := Vector2i(int(choice.a), int(choice.b))
+		var hidden: KarmanyTileData = runtime.content_session._hidden_content.get(peek_coord, null)
+		if hidden == null or runtime.board_state.is_revealed(peek_coord):
+			return false
+		var known: Dictionary = _peeked_tiles.get(player.player_id, {})
+		known[peek_coord] = String(hidden.tile_id)
+		_peeked_tiles[player.player_id] = known
+		_log("LOSETA | %s | mira 1 loseta oculta en %s" % [String(player.player_id), str(peek_coord)])
+		_after_tile_peek(player, peek_coord, hidden)
 		return true
 	if option.has("equip_renew"):
 		if market.discard_visible(int(choice.a)) == null:
@@ -586,6 +645,20 @@ func _apply_sanctuary_entry(player: KarmanyPlayerState) -> void:
 	if drawn_one > 0:
 		player.resonance_hand.request_discard(1)
 	_log("LOSETA | %s | Santuario (Entrada): roba 1 y descarta 1" % String(player.player_id))
+
+
+# La IA no usa la información; el humano la ve en una elección privada.
+func _after_tile_peek(_player: KarmanyPlayerState, _coord: Vector2i, _tile: KarmanyTileData) -> void:
+	pass
+
+
+func get_peeked_tiles(player_id: StringName) -> Dictionary:
+	var known: Dictionary = _peeked_tiles.get(player_id, {})
+	var result: Dictionary = {}
+	for coord in known.keys():
+		if not runtime.board_state.is_revealed(coord):
+			result[coord] = known[coord]
+	return result
 
 
 func _start_tile_reveal(player: KarmanyPlayerState, option: Dictionary) -> void:

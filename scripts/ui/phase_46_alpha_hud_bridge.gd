@@ -103,6 +103,7 @@ func get_seat_view(choice_router: KarmanyPhase46ChoiceRouter = null) -> Dictiona
 func _build_public_board_rows() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var runtime := full_session.runtime
+	var peeked: Dictionary = full_session.get_peeked_tiles(viewer_player_id) if full_session.has_method("get_peeked_tiles") else {}
 	for coord in runtime.board_state.get_coords():
 		var row := {
 			"coord": coord,
@@ -114,8 +115,21 @@ func _build_public_board_rows() -> Array[Dictionary]:
 		if tile != null:
 			row["tile_id"] = StringName(tile.tile_id)
 			row["display_name"] = tile.display_name
+		elif peeked.has(coord):
+			# F48.14: loseta oculta que solo este asiento ha mirado.
+			var known := load_peeked_tile(String(peeked[coord]))
+			if known != null:
+				row["peeked_tile_id"] = StringName(known.tile_id)
+				row["peeked_name"] = known.display_name
 		result.append(row)
 	return result
+
+
+func load_peeked_tile(tile_id: String) -> KarmanyTileData:
+	for tile in full_session.runtime.content_session._hidden_content.values():
+		if tile is KarmanyTileData and String((tile as KarmanyTileData).tile_id) == tile_id:
+			return tile as KarmanyTileData
+	return null
 
 
 func _build_public_participant_rows() -> Array[Dictionary]:

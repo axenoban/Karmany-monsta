@@ -27,6 +27,9 @@ func _ready() -> void:
 	_keep_two_of_three()
 	_fa_by_cards()
 	_entry_buff_any_beast()
+	_explore_move()
+	_entry_peek_private()
+	_later_move()
 	if _failures.is_empty():
 		print("F48.14 TILES 3A OK - Bestia Básica, Uso posterior del catálogo, Libro, mercado, conservar 2 de 3 y FA por cartas.")
 		get_tree().quit(0)
@@ -263,6 +266,81 @@ func _entry_buff_any_beast() -> void:
 	session._on_tile_entered(player, _tile("canonical_pending/n1_05_sendero_verde"))
 	session._explicit_human_action_depth -= 1
 	_expect(session._take_entry_beast_buff(player, KarmanyBeastData.Tier.BASIC) == 1, label, "no se aplicó contra una Básica")
+	print("F48.14 ESCENARIO | %s | ok" % label)
+
+
+func _explore_move() -> void:
+	var label := "N1-09 al explorar: muévete 1 loseta revelada sin gastar acción"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	var manager := authority.runtime.local_session.turn_manager
+	var home := player.current_coord
+	_explore_onto(authority, player, "canonical_pending/n1_09_pradera_de_luma")
+	var actions_before := manager.actions_remaining
+	if not _submit(authority, "tile:0"):
+		return _fail(label, "no se pudo elegir moverse")
+	var options: Array = _pending(authority).get("options", [])
+	var target := ""
+	for row in options:
+		if String(row.label).contains(str(home)):
+			target = String(row.option_id)
+	if target.is_empty() or not _submit(authority, target):
+		return _fail(label, "no se ofreció volver a %s" % str(home))
+	_drain(authority)
+	_expect(player.current_coord == home, label, "no se movió")
+	_expect(manager.actions_remaining == actions_before, label, "el movimiento gastó acción (%d→%d)" % [actions_before, manager.actions_remaining])
+	print("F48.14 ESCENARIO | %s | ok" % label)
+
+
+func _entry_peek_private() -> void:
+	var label := "N1-12 Entrada: mira 1 loseta oculta (privado)"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	var session = authority.session
+	session._explicit_human_action_depth += 1
+	session._on_tile_entered(player, _tile("canonical_pending/n1_12_sendero_partido"))
+	session._explicit_human_action_depth -= 1
+	if not _submit(authority, "tsub:0"):
+		return _fail(label, "no se ofreció elegir la loseta a mirar")
+	var info: Dictionary = _pending(authority)
+	_expect(String(_first_option(authority)) == "tinfo:ok" and String(info.get("prompt", info.get("title", ""))).contains("Has visto") or String((info.get("options", [{}]) as Array)[0].get("detail", "")).contains("Has visto"), label, "no se mostró la loseta vista")
+	_submit(authority, "tinfo:ok")
+	var known: Dictionary = session.get_peeked_tiles(&"player_1")
+	_expect(known.size() == 1, label, "no se registró la loseta mirada")
+	var marked := false
+	for row in authority.get_seat_view(&"player_1").get("board", []):
+		marked = marked or row.has("peeked_name")
+	_expect(marked, label, "el tablero del asiento no marca la loseta mirada")
+	var leaked := false
+	for seat in authority.runtime.local_session.players:
+		if seat.player_id == &"player_1":
+			continue
+		_expect(session.get_peeked_tiles(seat.player_id).is_empty(), label, "otro asiento conoce la loseta")
+	print("F48.14 ESCENARIO | %s | %s" % [label, str(known.values())])
+
+
+func _later_move() -> void:
+	var label := "N2-10 uso posterior: muévete 1 loseta revelada (gasta Interactuar)"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	var home := player.current_coord
+	_explore_onto(authority, player, "canonical_pending/n2_10_puente_de_atalaya")
+	# Solo se prueba el Uso posterior: se descarta la elección «Al explorar».
+	authority.session._tile_choice = {}
+	authority.session._pending_human_choice_request = null
+	if not _pick_interact(authority, "Moverte 1 loseta"):
+		return _fail(label, "no se ofreció moverse como uso posterior")
+	var target := ""
+	for row in _pending(authority).get("options", []):
+		if String(row.label).contains(str(home)):
+			target = String(row.option_id)
+	if target.is_empty() or not _submit(authority, target):
+		return _fail(label, "no se ofreció volver a %s" % str(home))
+	_drain(authority)
+	_expect(player.current_coord == home, label, "no se movió")
 	print("F48.14 ESCENARIO | %s | ok" % label)
 
 

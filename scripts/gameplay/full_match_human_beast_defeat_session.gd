@@ -294,6 +294,12 @@ func _offer_tile_options(player: KarmanyPlayerState, tile_id: String, clause: St
 	_tile_choice = {"player_id": player.player_id, "tile_id": tile_id, "clause": clause, "options": options}
 
 
+func _after_tile_peek(player: KarmanyPlayerState, coord: Vector2i, tile: KarmanyTileData) -> void:
+	if not _tile_interactive(player):
+		return
+	_tile_choice = {"player_id": player.player_id, "info": "Has visto en %s: %s (%s)" % [str(coord), tile.display_name, String(tile.tile_id)]}
+
+
 func _resolve_tile_special(player: KarmanyPlayerState, option: Dictionary, choices: Array[Dictionary]) -> void:
 	if not _tile_interactive(player):
 		super._resolve_tile_special(player, option, choices)
@@ -400,6 +406,8 @@ func get_pending_human_beast_defeat_choice() -> Dictionary:
 			return {}
 		var tile_options: Array[Dictionary] = []
 		var index := 0
+		if _tile_choice.has("info"):
+			return _choice(String(_tile_choice.info), 1, [{"option_id": &"tinfo:ok", "label": "Entendido", "detail": String(_tile_choice.info)}])
 		if _tile_choice.has("choices"):
 			for row in _tile_choice.choices:
 				tile_options.append({"option_id": StringName("tsub:%d" % index), "label": String(row.get("label", "")), "detail": String(_tile_choice.option.get("label", ""))})
@@ -493,6 +501,14 @@ func _resolve_tile_choice(option_ids: Array[StringName]) -> bool:
 		var tile_value := String(option_ids[0])
 		if option_ids.size() != 1 or tile_player == null or tile_player.player_id != StringName(_tile_choice.player_id):
 			return false
+		if _tile_choice.has("info"):
+			if tile_value != "tinfo:ok":
+				return false
+			_tile_choice = {}
+			var info_manager := runtime.local_session.turn_manager
+			if not _has_pending_human_beast_defeat() and info_manager.get_active_player() == tile_player and info_manager.actions_remaining == 0:
+				return _finish_explicit_human_turn_or_request_discard(tile_player)
+			return true
 		if _tile_choice.has("choices"):
 			if not tile_value.begins_with("tsub:"):
 				return false

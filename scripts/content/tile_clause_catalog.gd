@@ -19,6 +19,8 @@ extends RefCounted
 #   equip_renew: descarta 1 carta visible del mercado y repón
 #   min_hand n: requiere n Resonancias en mano (p. ej. FA descartando 2)
 #   round_limit id / turn_limit id: 1 vez por jugador y ronda / turno
+#   move: muévete 1 loseta revelada adyacente (sin gastar otra acción)
+#   peek nivel: mira 1 loseta oculta adyacente de ese nivel (-1: cualquiera); privado
 # LATER: «Uso posterior» de losetas sin later_use_effects (perfil clause).
 
 const MN := KarmanyEffectData.ResourceType.MN
@@ -29,13 +31,19 @@ const FA := KarmanyEffectData.ResourceType.FA
 const BASIC := 0
 const MEDIUM := 1
 const COMPLEX := 2
+const ANY_LEVEL := -1
+const N2_LEVEL := 2  # KarmanyTileData.TileLevel.N2
+const N3_LEVEL := 3  # KarmanyTileData.TileLevel.N3
 
 const EXPLORE: Dictionary = {
 	"N1-05": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
 	"N1-07": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}, {"label": "Recolectar 2 MR", "gain": {MR: 2}}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
 	"N1-14": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
 	"N1-15": [{"label": "Craftear 1 Equipo básico", "craft": true}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
-	"N1-17": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}],
+	"N1-17": [{"label": "Revelar 1 Bestia Básica y combatirla", "reveal": BASIC}, {"label": "Mirar 1 loseta Nivel 2 adyacente", "peek": N2_LEVEL}],
+	"N1-09": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta Nivel 2 adyacente", "peek": N2_LEVEL}],
+	"N1-12": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta Nivel 2 adyacente", "peek": N2_LEVEL}],
+	"N2-10": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta Nivel 3 adyacente", "peek": N3_LEVEL}],
 	"N2-09": [{"label": "Mirar 2 Equipos y dejar 1 en el mercado", "equip_pick": 2}, {"label": "Craftear 1 Equipo básico", "craft": true, "turn_limit": "N2-09"}],
 	"N2-12": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Mejorar tu Libro pagando su costo", "book": true}],
 	"N3-04": [{"label": "Robar 3 Resonancias, conservar 2 y descartar 1", "draw": 3, "discard": 1}],
@@ -62,6 +70,10 @@ const ENTRY: Dictionary = {
 	"N1-07": [{"label": "Obtener 1 MR", "gain": {MR: 1}}, {"label": "Obtener 1 EK", "gain": {EK: 1}}],
 	"N1-14": [{"label": "+1 Poder contra tu próxima Bestia este turno", "buff": {"min_tier": 0, "amount": 1}}],
 	"N1-15": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
+	"N1-17": [{"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
+	"N1-09": [{"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
+	"N1-12": [{"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
+	"N2-10": [{"label": "Mirar 1 loseta N3 oculta adyacente", "peek": N3_LEVEL}],
 	"N2-09": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
 	"N2-12": [{"label": "Obtener 1 EK", "gain": {EK: 1}}],
 	"N3-04": [{"label": "Robar 1 Resonancia y descartar 1", "draw": 1, "discard": 1}],
@@ -85,7 +97,10 @@ const ENTRY: Dictionary = {
 
 
 const LATER: Dictionary = {
-	"N1-05": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}],
+	"N1-05": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}, {"label": "Moverte 1 loseta revelada adyacente", "move": 1}],
+	"N1-09": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
+	"N1-12": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
+	"N2-10": [{"label": "Moverte 1 loseta revelada adyacente", "move": 1}, {"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
 	"N1-07": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}, {"label": "Recolectar 2 MR", "gain": {MR: 2}}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
 	"N1-14": [{"label": "Enfrentar 1 Bestia Básica", "reveal": BASIC}, {"label": "Robar 2 Resonancias y descartar 1", "draw": 2, "discard": 1}],
 	"N1-15": [{"label": "Craftear 1 Equipo básico", "craft": true}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
@@ -107,7 +122,7 @@ static func has_clause(tile_id: String, clause: String) -> bool:
 
 
 static func is_special(option: Dictionary) -> bool:
-	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew")
+	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew") or option.has("move") or option.has("peek")
 
 
 static func is_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
