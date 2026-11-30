@@ -122,12 +122,12 @@ func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastComba
 	if not k02.is_empty():
 		var option := KarmanyBeastDefeatFlow.ai_k02(k02)
 		KarmanyBeastDefeatFlow.apply_k02(result, option)
-		_log("BEAST DEFEAT | %s | K-02 %s" % [String(player.player_id), String(option)])
+		_log("BEAST DEFEAT | %s | %s | K-02 %s" % [String(player.player_id), _beast_label(result), String(option)])
 	KarmanyBeastDefeatFlow.clamp_loss_to_available(player, result)
 	if result.basic_resource_loss_pending > 0:
 		var picks := KarmanyBeastDefeatFlow.ai_resources(player, result.basic_resource_loss_pending)
 		if KarmanyCombatConsequenceResolver.resolve_beast_basic_resource_loss_choice(player, result, picks):
-			_log("BEAST DEFEAT | %s | recursos descartados=%s" % [String(player.player_id), str(picks)])
+			_log("BEAST DEFEAT | %s | %s | recursos descartados=%s" % [String(player.player_id), _beast_label(result), str(picks)])
 	if result.card_discard_pending > 0:
 		_resolve_beast_defeat_card_ai(player, result)
 	_finish_beast_defeat(player, result)
@@ -152,6 +152,12 @@ func _resolve_beast_defeat_card_ai(player: KarmanyPlayerState, result: KarmanyBe
 	_sort_resonances_low_power_first(hand)
 	if KarmanyBeastDefeatFlow.discard_card(player, hand[0].resonance_id, runtime.coordinator.resonance_deck):
 		_log("BEAST DEFEAT | %s | descarta %s" % [String(player.player_id), String(hand[0].resonance_id)])
+
+
+func _beast_label(result: KarmanyBeastCombatResult) -> String:
+	if result == null or result.beast_state == null or result.beast_state.beast_data == null:
+		return "Bestia"
+	return String(result.beast_state.beast_data.beast_id)
 
 
 func _finish_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> void:

@@ -44,6 +44,20 @@ B-23 queda fuera de este bloque: su derrota dice «pierdes» y su recompensa eli
   - K-26: pagar y no repetir en la misma ronda.
 - Suite completa sin fallos nuevos (solo los 5 preexistentes). Tests en línea en verde.
 
+## Validación interna de punta a punta (pedida por el propietario)
+- `f48_2_beast_defeat_e2e_test`: 80 partidas completas reales, 1 humano y 3 IA, por la autoridad de red.
+  - El humano busca combatir Bestias y responde las decisiones de derrota al azar entre las legales; cada etapa se valida contra el texto canónico.
+  - Resultado: 15 derrotas humanas y 14 de la IA, todas con sus consecuencias, y **80 registros restaurados con huella idéntica**.
+- `f48_2_beast_defeat_scenarios_test`: 10 derrotas forzadas por el camino real (autoridad → router → sesión → ejecutor → combate).
+  - Cada Bestia se coloca con defensa 99 para garantizar la derrota, conservando su consecuencia canónica.
+  - Casos cubiertos, con resultados exactos:
+    - B-01, B-07, B-15 y B-22 sin efectos especiales;
+    - Aquaris evitando el retroceso y Aquaris reduciendo la pérdida;
+    - Umbrio pagando y Umbrio declinando;
+    - Defensa Instintiva;
+    - derrota sin recursos suficientes.
+- **Hallazgo:** Terranuk (B-07, nivel medio) no está en ningún mazo de las partidas actuales (solo hay mazos básico, complejo y jefe), así que hoy no aparece en una partida normal. Su escenario crea el mazo solo dentro del test. La columna «Jugable» del inventario para Bestias sigue al contrato, no a los mazos reales; se corregirá al revisar los pools.
+
 ## Cómo probarlo
 Juega hasta perder contra una Bestia (Garravol, Terranuk, Vermis de Cristal o Custodio):
 1. Al perder, el juego te pide elegir qué recursos descartar.
