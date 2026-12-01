@@ -13,60 +13,60 @@ const STATUS_PENDING: StringName = &"PENDING"
 # puede parecer ejecutable por accidente.
 const CONTRACTS: Dictionary = {
 	&"alderion": {
-		"status": STATUS_DATA_ONLY,
-		"implemented": [],
+		"status": STATUS_FULLY,
+		"implemented": ["alderion_exploration_passive", "alderion_resonance_after_explore", "alderion_setup_peek"],
 		"partial": [],
-		"excluded": ["alderion_exploration_passive", "alderion_resonance_after_explore", "alderion_setup_peek"],
-		"reason": "Requiere mirar losetas ocultas y elecciones de recompensa/orden que el runtime humano aun no representa."
+		"excluded": [],
+		"reason": "F48.18: Pasiva: mira 1 loseta oculta al empezar cada turno (la primera ronda, por la preparación), recurso al revelar la mirada y elección en la primera N2+ de la ronda. Activa: tras explorar, roba 2 y descarta 1 (opcional). Preparación: mira 1 loseta N1 adyacente."
 	},
 	&"lyra": {
-		"status": STATUS_DATA_ONLY,
-		"implemented": [],
+		"status": STATUS_FULLY,
+		"implemented": ["lyra_bond_passive", "lyra_call_and_bond", "lyra_setup_karmany_peek"],
 		"partial": [],
-		"excluded": ["lyra_bond_passive", "lyra_call_and_bond", "lyra_setup_karmany_peek"],
-		"reason": "Requiere elegir descuento o carta extra, encadenar Vincular dentro de Llamar Karmany y manipular la cima del mazo."
+		"excluded": [],
+		"reason": "F48.18: Pasiva: primer intento de vínculo pagando de la ronda, -1 recurso común (adaptación: la alternativa «mirar 1 Karmany adicional» no se ofrece); primer vínculo de la partida roba 2 y descarta 1. Activa: tras Llamar, intentar vincular en la misma acción. Preparación: primera carta de Karmany N1 arriba o al fondo."
 	},
 	&"dorian": {
-		"status": STATUS_PARTIAL,
-		"implemented": ["dorian_setup_resonance"],
+		"status": STATUS_FULLY,
+		"implemented": ["dorian_pvp_win_draw", "dorian_catchup_pvp", "dorian_setup_resonance"],
 		"partial": [],
-		"excluded": ["dorian_pvp_win_draw", "dorian_catchup_pvp"],
-		"reason": "El setup roba exactamente 1 Resonancia; la pasiva requiere descarte elegido y la activa una autorizacion PvP propia con comparacion de PL."
+		"excluded": [],
+		"reason": "F48.18: Pasiva: al ganar un PvP roba 2 y descarta 1. Activa: desde la ronda 2, PvP contra un rival en tu loseta o adyacente con igual o más PL; +3 Poder en tu primer PvP de la ronda. Preparación: +1 Resonancia."
 	},
 	&"nara": {
-		"status": STATUS_DATA_ONLY,
-		"implemented": [],
+		"status": STATUS_FULLY,
+		"implemented": ["nara_craft_discount", "nara_remote_craft", "nara_setup_equipment_peek"],
 		"partial": [],
-		"excluded": ["nara_craft_discount", "nara_remote_craft", "nara_setup_equipment_peek"],
-		"reason": "Descuento y crafteo remoto necesitan seleccionar recurso/carta y ampliar legalidad; el setup requiere inspeccion privada del mazo."
+		"excluded": [],
+		"reason": "F48.18: Pasiva: primer crafteo de la ronda, -1 recurso común (nunca FA). Activa: 1 vez por ronda crea 1 Básico visible desde cualquier loseta revelada (Avanzado en N2/N3), por 1 acción. Preparación: primera carta de Equipo arriba o al fondo."
 	},
 	&"maelis": {
-		"status": STATUS_PARTIAL,
-		"implemented": [],
-		"partial": ["maelis_setup_filter"],
-		"excluded": ["maelis_zero_draw", "maelis_zero_to_four"],
-		"reason": "El setup Alpha roba y descarta 1, pero automatiza cual se descarta; las ventanas de Resonancia +0 aun no estan conectadas."
+		"status": STATUS_FULLY,
+		"implemented": ["maelis_zero_draw", "maelis_zero_to_four", "maelis_setup_filter"],
+		"partial": [],
+		"excluded": [],
+		"reason": "F48.18: Pasiva: la primera +0 jugada en la ronda roba 1. Activa: 1 vez por ronda una +0 en combate gana +4. Preparación: roba 1 y descarta 1 (el humano elige al empezar su primer turno)."
 	},
 	&"kael": {
-		"status": STATUS_DATA_ONLY,
-		"implemented": [],
+		"status": STATUS_FULLY,
+		"implemented": ["kael_beast_power", "kael_beast_reward_choice", "kael_setup_beast_peek"],
 		"partial": [],
-		"excluded": ["kael_beast_power", "kael_beast_reward_choice", "kael_setup_beast_peek"],
-		"reason": "La pasiva depende del historial PvP y categoria del primer combate; activa/setup requieren eleccion e inspeccion de Pila de Bestias."
+		"excluded": [],
+		"reason": "F48.18: Pasiva: primer combate contra Bestia de la ronda +2 (Media+) o +1 (Básica) si no iniciaste PvP. Activa: tras derrotar una Bestia, +2 del recurso de la recompensa o mirar la primera carta de su mazo. Preparación: primera Bestia Básica arriba o al fondo."
 	},
 	&"saira": {
-		"status": STATUS_DATA_ONLY,
-		"implemented": [],
+		"status": STATUS_FULLY,
+		"implemented": ["saira_new_tile_bonus", "saira_move_followup", "saira_setup_peek"],
 		"partial": [],
-		"excluded": ["saira_new_tile_bonus", "saira_move_followup", "saira_setup_peek"],
-		"reason": "Pasiva y activa contienen elecciones de recurso/Poder/mirada/movimiento; setup requiere informacion oculta."
+		"excluded": [],
+		"reason": "F48.18: Pasiva: primera loseta revelada nueva de la ronda (recurso o +1 Poder en el próximo combate) y primer nivel nuevo de la partida (roba 1 o recurso). Activa: tras moverte, mira una N2/N3 oculta o muévete 1 más. Preparación: mira 1 loseta N1 adyacente."
 	},
 	&"oryn": {
-		"status": STATUS_PARTIAL,
-		"implemented": ["oryn_setup_resonance"],
+		"status": STATUS_FULLY,
+		"implemented": ["oryn_risk_passive", "oryn_risk_authorization", "oryn_setup_resonance"],
 		"partial": [],
-		"excluded": ["oryn_risk_passive", "oryn_risk_authorization"],
-		"reason": "El setup roba exactamente 1 Resonancia; pasiva/activa necesitan una ventana canonica completa del Dado de Riesgo y su limite de PL."
+		"excluded": [],
+		"reason": "F48.18: Pasiva: primer Riesgo de la ronda, 3-4 roba 1; 5-6 y victoria +1 PL (máx. 2 por partida). Activa: 1 vez por ronda un Karmany no Salvaje lanza Riesgo contra Bestia o en PvP y el 1-2 cuenta como 3 (no aplica a Aeterna). Preparación: +1 Resonancia."
 	},
 }
 

@@ -203,6 +203,7 @@ func start_playing() -> bool:
 	])
 	_log("ROUND START | %d" % manager.current_round)
 	state_changed.emit(match_state)
+	_begin_trainer_setup(manager.get_active_player())
 	return true
 
 

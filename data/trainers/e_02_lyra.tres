@@ -17,4 +17,4 @@ balance_text = "Especialista de tempo: ahorra una accion al buscar y vincular. L
 passive_id = &"lyra_bond_passive"
 active_id = &"lyra_call_and_bond"
 setup_bonus_id = &"lyra_setup_karmany_peek"
-automation_status = 0
+automation_status = 2

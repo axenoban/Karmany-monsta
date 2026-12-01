@@ -17,4 +17,4 @@ balance_text = "Duelista de catch-up: encuentra enfrentamientos relevantes sin p
 passive_id = &"dorian_pvp_win_draw"
 active_id = &"dorian_catchup_pvp"
 setup_bonus_id = &"dorian_setup_resonance"
-automation_status = 1
+automation_status = 2

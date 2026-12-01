@@ -15,7 +15,7 @@ func _ready() -> void:
 	print("")
 	print("========================================")
 	if ok:
-		print("FASE 44.7 OK - 8/8 Entrenadores auditados: 3 PARTIAL, 5 DATA_ONLY, 0 PENDING; toda clausula implementada, parcial o explicitamente excluida.")
+		print("FASE 44.7 OK - 8/8 Entrenadores auditados: 8 FULLY (F48.18), 0 PENDING; toda clausula implementada, parcial o explicitamente excluida.")
 	else:
 		push_error("FASE 44.7 ERROR - revisar el primer fallo real.")
 	print("========================================")
@@ -46,15 +46,16 @@ func _test_contract_coverage() -> bool:
 				return _fail("%s deja sin clasificar la clausula %s." % [String(trainer.trainer_id), String(clause_id)])
 
 	var counts := KarmanyTrainerAbilityRuntimeService.get_contract_counts()
-	if int(counts.get(KarmanyTrainerAbilityRuntimeService.STATUS_PARTIAL, 0)) != 3:
-		return _fail("Se esperaban 3 PARTIAL: %s." % str(counts))
-	if int(counts.get(KarmanyTrainerAbilityRuntimeService.STATUS_DATA_ONLY, 0)) != 5:
-		return _fail("Se esperaban 5 DATA_ONLY: %s." % str(counts))
-	if int(counts.get(KarmanyTrainerAbilityRuntimeService.STATUS_FULLY, 0)) != 0:
-		return _fail("No existe Entrenador FULLY_EXECUTABLE certificado en F44.7.")
+	# F48.18: las 24 cláusulas quedan certificadas por tests/f48_18_trainers_test.
+	if int(counts.get(KarmanyTrainerAbilityRuntimeService.STATUS_PARTIAL, 0)) != 0:
+		return _fail("Se esperaban 0 PARTIAL: %s." % str(counts))
+	if int(counts.get(KarmanyTrainerAbilityRuntimeService.STATUS_DATA_ONLY, 0)) != 0:
+		return _fail("Se esperaban 0 DATA_ONLY: %s." % str(counts))
+	if int(counts.get(KarmanyTrainerAbilityRuntimeService.STATUS_FULLY, 0)) != 8:
+		return _fail("Se esperaban 8 FULLY_EXECUTABLE (F48.18): %s." % str(counts))
 	if int(counts.get(KarmanyTrainerAbilityRuntimeService.STATUS_PENDING, 0)) != 0:
 		return _fail("No debe quedar ningun Entrenador PENDING.")
-	print("F44.7 CONTRACTS | 8/8 | FULLY=0 PARTIAL=3 DATA_ONLY=5 PENDING=0")
+	print("F44.7 CONTRACTS | 8/8 | FULLY=8 PARTIAL=0 DATA_ONLY=0 PENDING=0")
 	return true
 
 
@@ -89,6 +90,9 @@ func _test_existing_setup_runtime() -> bool:
 	if player.get_resonance_count() != hand_before + 1:
 		return _fail("Oryn debe robar exactamente 1 Resonancia de setup.")
 
+	# F48.18: para un humano Maelis elige el descarte en su primer turno
+	# (tests/f48_18_trainers_test); aquí se valida el camino automático de la IA.
+	player = runtime.local_session.players[1]
 	session.trainer_by_player[player.player_id] = maelis
 	hand_before = player.get_resonance_count()
 	var draw_before: int = runtime.resonance_deck.get_draw_count()

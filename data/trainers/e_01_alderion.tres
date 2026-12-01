@@ -17,4 +17,4 @@ balance_text = "Reduce azar y convierte exploracion en progreso. Mejora su cierr
 passive_id = &"alderion_exploration_passive"
 active_id = &"alderion_resonance_after_explore"
 setup_bonus_id = &"alderion_setup_peek"
-automation_status = 0
+automation_status = 2

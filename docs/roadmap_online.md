@@ -25,7 +25,7 @@ Las reglas no se reescriben: el mismo GDScript corre en el servidor. El cliente 
 | **M4 · Partida en línea completa** | Temporizador, abandono/reconexión, resultados e historial | 4 personas reales en equipos distintos terminan | **Integrado en dev** (`1bcc82b`, «prueba correcta» 2026-11-29) |
 | **M5 · Seguridad y operación** | Límites, logs, copias, monitorización, privacidad, moderación de nombres | Revisión de seguridad aprobada | **Integrado en dev** (`868eae2`, «prueba correcta» 2026-11-29) |
 | **UX-1 · Interacción directa con componentes** | Ver abajo | Toda acción disponible desde su componente | **Integrado en dev** (`a4b0076`, «prueba correcta» 2026-11-30) |
-| **F48 · Cobertura canónica** | Cerrar o justificar los componentes `PARTIAL`/`DATA_ONLY` (hoy 14 FULLY · 155 PARTIAL · 36 DATA_ONLY) | Ningún componente sin disposición aceptada | F48.1 aprobada; F48.1–F48.4 integrados; F48.1–F48.7 integrados; F48.1–F48.10 integrados; Losetas tandas 1–2 integradas; tanda 3 y N3-02 validadas internamente (41/41 losetas): 100 FULLY · 89 PARTIAL · 16 DATA_ONLY |
+| **F48 · Cobertura canónica** | Cerrar o justificar los componentes `PARTIAL`/`DATA_ONLY` (hoy 14 FULLY · 155 PARTIAL · 36 DATA_ONLY) | Ningún componente sin disposición aceptada | F48.1 aprobada; F48.1–F48.4 integrados; F48.1–F48.7 integrados; F48.1–F48.10 integrados; Losetas tandas 1–2 integradas; 41/41 losetas y 8/8 Entrenadores validados internamente: 108 FULLY · 86 PARTIAL · 11 DATA_ONLY |
 | **M6 · Beta cerrada** | Pruebas con jugadores reales | Lista de correcciones priorizada | — |
 
 Después: F49 (paridad y modos), F50 (arte), F51–F55 según `roadmap_to_1_0.md`.

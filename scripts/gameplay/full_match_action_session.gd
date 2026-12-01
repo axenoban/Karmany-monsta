@@ -15,6 +15,14 @@ var _tile_victory: Dictionary = {}     # F48.13: player_id -> {coord, victory} (
 var _tile_usage: Dictionary = {}       # F48.14: "id|player|ronda[|turno]" -> true (límites por ronda/turno)
 var _peeked_tiles: Dictionary = {}     # F48.14: player_id -> {coord: tile_id} (losetas ocultas miradas, privado)
 var _pvp_entry_buff: Dictionary = {}   # F48.16: player_id -> +Poder en su próximo PvP este turno
+var _trainer_setup_done: Dictionary = {} # F48.18: player_id -> true (bono de preparación resuelto)
+var _stage_queue: Array = []             # F48.18: [{player_id, source, clause, option}] pendientes tras la etapa actual
+var _trainer_usage: Dictionary = {}      # F48.18: "hook|player|ronda" -> true (pasivas/activas 1 vez por ronda)
+var _next_combat_power: Dictionary = {}  # F48.18: player_id -> +Poder en su próximo combate esta ronda (Saira)
+var _visited_coords: Dictionary = {}     # F48.18: player_id -> {coord: true}
+var _visited_levels: Dictionary = {}     # F48.18: player_id -> {nivel: true}
+var _trainer_setup_deferred: Dictionary = {} # F48.18: player_id -> opción de preparación del humano (tras su primera acción)
+var _trainer_force_queue: bool = false   # F48.18: encolar (no abrir) las elecciones humanas durante la acción
 
 
 func _execute_candidate(
@@ -32,11 +40,23 @@ func _execute_candidate(
 		var call_success: bool = call_result != null and call_result.is_success()
 		if call_success:
 			statistics["karmany_calls"] = int(statistics.get("karmany_calls", 0)) + 1
+			var call_execution := KarmanyAiExecutionResult.new()
+			call_execution.success = true
+			_trainer_after_action(player, candidate, call_execution, player.get_linked_karmanys().size())
 		return call_success
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.BOND_COMBAT:
-		return _execute_bond_combat(player, candidate)
+		var linked_before_bond := player.get_linked_karmanys().size()
+		var bond_ok := _execute_bond_combat(player, candidate)
+		if bond_ok:
+			var bond_execution := KarmanyAiExecutionResult.new()
+			bond_execution.success = true
+			_trainer_after_action(player, candidate, bond_execution, linked_before_bond)
+		return bond_ok
 	if candidate.payload.has("tile_later"):
 		return _execute_tile_later(player, candidate)
+	var linked_before := player.get_linked_karmanys().size()
+	var lyra_discount := _apply_lyra_discount(player, candidate)
+	_apply_nara_discount(player, candidate)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.FIGHT_BEAST and bool(candidate.payload.get("spawn_if_missing", false)) and not runtime.board_state.has_beast(player.current_coord):
 		var spawn_result := runtime.spawn_beast_from_current_tile(player, false)
 		if spawn_result == null or not spawn_result.is_spawned():
@@ -57,6 +77,14 @@ func _execute_candidate(
 	var actions_before_execution := runtime.local_session.turn_manager.actions_remaining
 	var execution := KarmanyAiActionExecutor.execute(runtime.coordinator, player, candidate)
 	var success: bool = execution != null and execution.was_executed()
+	if lyra_discount >= 0 and not success:
+		player.add_resource(lyra_discount, -1)   # el descuento de Lyra no sobrevive a un intento rechazado
+	if success:
+		# F48.18: las elecciones de Entrenador del humano se encolan aquí y se
+		# abren tras las del combate (o al final de la acción).
+		_trainer_force_queue = true
+		_trainer_after_action(player, candidate, execution, linked_before)
+		_trainer_force_queue = false
 	if not success:
 		# F48.13: la acción concedida para la Bestia revelada no sobrevive a un combate rechazado.
 		if bool(candidate.payload.get("tile_reveal", false)) and runtime.local_session.turn_manager.actions_remaining == actions_before_execution:
@@ -66,6 +94,7 @@ func _execute_candidate(
 		_record_exploration(player)
 		_record_explore_bonuses(player)
 		_on_tile_explored(player)
+		_trainer_after_explore(player)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.INTERACT:
 		var gains := _basic_gains(player, basic_before)
 		if int(gains.get(KarmanyEffectData.ResourceType.MN, 0)) > 0 or int(gains.get(KarmanyEffectData.ResourceType.MR, 0)) > 0:
@@ -100,6 +129,7 @@ func _execute_candidate(
 	if resonance_id != &"" and _execution_is_victory(execution, player.player_id):
 		runtime.objectives_missions.record_event(player, EVENT_COMBAT_WON_WITH_RESONANCE, {"resonance_id": String(resonance_id)}, manager.current_round)
 	_record_risk_victory_if_needed(player, candidate, execution)
+	_open_queued_stages_if_idle()
 	return true
 
 
@@ -174,7 +204,7 @@ func _prepare_pvp(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidat
 	_prepare_pvp_attacker(player, candidate)
 	_prepare_pvp_side_filters(defender as KarmanyPlayerState, candidate, "defender_resonance_id", false)
 	candidate.payload["attacker_tags"] = _situation_tags(player, true)
-	candidate.payload["attacker_trainer_power_bonus"] = int(candidate.payload.get("attacker_trainer_power_bonus", 0)) + _take_explore_power_bonus(player, true) + _take_pvp_entry_buff(player)
+	candidate.payload["attacker_trainer_power_bonus"] = int(candidate.payload.get("attacker_trainer_power_bonus", 0)) + _take_explore_power_bonus(player, true) + _take_pvp_entry_buff(player) + _trainer_combat_bonus(player, "pvp", -1, StringName(candidate.payload.get("attacker_resonance_id", "")))
 	candidate.payload["defender_power_bonus"] = _take_explore_power_bonus(defender as KarmanyPlayerState, false)
 	candidate.payload["defender_tags"] = _situation_tags(defender as KarmanyPlayerState, false)
 	if int(candidate.payload.get("defender_risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(defender as KarmanyPlayerState, StringName(candidate.payload.get("defender_resonance_id", ""))):
@@ -184,8 +214,8 @@ func _prepare_pvp(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidat
 
 func _prepare_pvp_attacker(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
 	_prepare_pvp_side_filters(player, candidate, "attacker_resonance_id", true)
-	if int(candidate.payload.get("attacker_risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(player, StringName(candidate.payload.get("attacker_resonance_id", ""))):
-		candidate.payload["attacker_risk_roll"] = _action_rng.randi_range(1, 6)
+	if int(candidate.payload.get("attacker_risk_roll", 0)) == 0 and _risk_allowed(player, StringName(candidate.payload.get("attacker_resonance_id", "")), true):
+		candidate.payload["attacker_risk_roll"] = _oryn_adjust_roll(player, StringName(candidate.payload.get("attacker_resonance_id", "")), _action_rng.randi_range(1, 6), true)
 		_log("RIESGO | %s | Dado de Riesgo = %d (atacante PvP)" % [String(player.player_id), int(candidate.payload["attacker_risk_roll"])])
 
 
@@ -216,6 +246,13 @@ func _resolve_pvp_after_combat(attacker: KarmanyPlayerState, candidate: KarmanyA
 	if not pvp.is_resolved():
 		return
 	var defender := candidate.payload.get("defender") as KarmanyPlayerState
+	# F48.18 · Dorian (pasiva): cuando ganas un PvP, roba 2 y descarta 1.
+	for side_player in [attacker, defender]:
+		if pvp.winner_player_id == (side_player as KarmanyPlayerState).player_id and _trainer_id(side_player) == &"dorian":
+			var drawn := runtime.coordinator.resonance_deck.draw_to_hand((side_player as KarmanyPlayerState).resonance_hand, 2)
+			if drawn > 0:
+				(side_player as KarmanyPlayerState).resonance_hand.request_discard(1)
+			_log("ENTRENADOR | %s | Dorian gana el PvP: roba 2 y descarta 1" % String((side_player as KarmanyPlayerState).player_id))
 	var defender_side := KarmanyBeastDefeatFlow.pvp_side_result(pvp, defender.player_id, int(candidate.payload.get("defender_risk_roll", 0)), pvp.defender_pending_consequences)
 	_resolve_pvp_side(defender, defender_side, false)
 	# F48.8: EQ-04 «Después de un PvP, roba 1 Resonancia», para cada lado que lo lleve.
@@ -254,7 +291,7 @@ func _prepare_k24(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidat
 func _prepare_aeterna(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
 	_prepare_aeterna_choices(player, candidate)
 	candidate.payload["aeterna_tags"] = _situation_tags(player, true)
-	candidate.payload["power_bonus"] = _take_explore_power_bonus(player, true) + _take_entry_beast_buff(player, 4)
+	candidate.payload["power_bonus"] = _take_explore_power_bonus(player, true) + _take_entry_beast_buff(player, 4) + _trainer_combat_bonus(player, "aeterna", 4, StringName(candidate.payload.get("resonance_id", "")))
 
 
 func _prepare_aeterna_choices(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
@@ -312,6 +349,10 @@ func _reset_turn_rule_trackers(player: KarmanyPlayerState) -> void:
 		_entry_beast_buff.erase(player.player_id)
 		_tile_victory.erase(player.player_id)
 		_pvp_entry_buff.erase(player.player_id)
+		if match_state == MatchState.PLAYING:
+			var first_turn := not _trainer_setup_done.has(player.player_id)
+			_begin_trainer_setup(player)
+			_trainer_turn_start(player, first_turn)
 
 
 func _apply_end_of_turn_effects(player: KarmanyPlayerState) -> void:
@@ -367,7 +408,7 @@ func _apply_tile_option(player: KarmanyPlayerState, tile_id: String, clause: Str
 		var service: Variant = get("universal_tile_interactions")
 		if service != null:
 			service._mark_crystal_fa_used(player.player_id, runtime.local_session.turn_manager.current_round)
-	_log("LOSETA | %s | %s %s: %s" % [String(player.player_id), tile_id, {"explore": "al explorar", "entry": "entrada", "later": "uso posterior"}.get(clause, clause), String(option.get("label", ""))])
+	_log("LOSETA | %s | %s %s: %s" % [String(player.player_id), tile_id, {"explore": "al explorar", "entry": "entrada", "later": "uso posterior", "setup": "preparación"}.get(clause, clause), String(option.get("label", ""))])
 	if option.has("sanctuary_entry"):
 		_apply_sanctuary_entry(player)
 	if option.has("pvp_entry"):
@@ -440,7 +481,14 @@ func _tile_option_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
 	if option.has("karmany_pick"):
 		return _tile_karmany_rank(player) >= 0 and runtime.karmany_deck_top(_tile_karmany_rank(player), 2).size() == 2 and _tile_visible_encounter(player) == null and not runtime.board_state.is_blocked_by_beast(player.current_coord)
 	if option.has("karmany_peek"):
-		return _tile_karmany_rank(player) >= 0 and not runtime.karmany_deck_top(_tile_karmany_rank(player), 1).is_empty()
+		return _option_rank(player, option) >= 0 and not runtime.karmany_deck_top(_option_rank(player, option), 1).is_empty()
+	if option.has("beast_peek"):
+		var peek_deck := runtime.get_beast_deck_for_tier(int(option.beast_peek))
+		return peek_deck != null and peek_deck.peek_top() != null
+	if option.has("use_or_skip"):
+		return _tile_option_legal(player, option.use_or_skip)
+	if option.has("saira_move"):
+		return not _tile_special_choices(player, option).is_empty()
 	if option.has("guided_bond"):
 		var book := runtime.coordinator.get_book_state(player.player_id)
 		if book == null or not book.can_hold_karmany_count(player.get_linked_karmanys().size() + 1):
@@ -504,6 +552,366 @@ func _take_pvp_entry_buff(player: KarmanyPlayerState) -> int:
 	_pvp_entry_buff.erase(player.player_id)
 	_log("LOSETA | %s | +%d Poder en PvP por Entrada" % [String(player.player_id), amount])
 	return amount
+
+
+const RESOURCE_NAMES := {0: "MN", 1: "MR", 2: "EK", 3: "FA"}
+
+
+# F48.18: ofrece una opción de loseta/Entrenador; si ya hay una etapa humana
+# abierta, espera en cola y se abre al resolverse la actual.
+func _offer_option(player: KarmanyPlayerState, source: String, clause: String, option: Dictionary) -> void:
+	if _human_stage_open() or (_trainer_force_queue and runtime.ai_match_controller.is_human_player(player.player_id)):
+		_stage_queue.append({"player_id": player.player_id, "source": source, "clause": clause, "option": option})
+		return
+	_apply_tile_option(player, source, clause, option)
+
+
+func _human_stage_open() -> bool:
+	return false
+
+
+func _open_queued_stages_if_idle() -> void:
+	pass
+
+
+func _trainer_round_free(player: KarmanyPlayerState, hook: String) -> bool:
+	return not _trainer_usage.has("%s|%s|%d" % [hook, String(player.player_id), runtime.local_session.turn_manager.current_round])
+
+
+func _mark_trainer_round(player: KarmanyPlayerState, hook: String) -> void:
+	_trainer_usage["%s|%s|%d" % [hook, String(player.player_id), runtime.local_session.turn_manager.current_round]] = true
+
+
+func _option_rank(player: KarmanyPlayerState, option: Dictionary) -> int:
+	return int(option.get("rank", _tile_karmany_rank(player)))
+
+
+# --- F48.18 · Preparación de Entrenadores (al empezar su primer turno) -------
+const TRAINER_SETUP_OPTIONS: Dictionary = {
+	&"alderion": {"label": "Preparación de Alderion: mirar 1 loseta Nivel 1 adyacente", "peek": 1},
+	&"saira": {"label": "Preparación de Saira: mirar 1 loseta Nivel 1 adyacente", "peek": 1},
+	&"lyra": {"label": "Preparación de Lyra: mirar la primera carta de Karmany N1", "karmany_peek": 1, "rank": 1},
+	&"nara": {"label": "Preparación de Nara: mirar la primera carta de Equipo", "equip_peek": 1},
+	&"kael": {"label": "Preparación de Kael: mirar la primera Bestia Básica", "beast_peek": 0},
+}
+
+
+func _trainer_id(player: KarmanyPlayerState) -> StringName:
+	var trainer: KarmanyTrainerData = trainer_by_player.get(player.player_id, null) as KarmanyTrainerData
+	return trainer.trainer_id if trainer != null else &""
+
+
+func _begin_trainer_setup(player: KarmanyPlayerState) -> void:
+	if player == null or _trainer_setup_done.has(player.player_id):
+		return
+	_trainer_setup_done[player.player_id] = true
+	var trainer_id := _trainer_id(player)
+	var option: Dictionary = (TRAINER_SETUP_OPTIONS.get(trainer_id, {}) as Dictionary).duplicate(true)
+	var human := runtime.ai_match_controller.is_human_player(player.player_id)
+	if trainer_id == &"maelis" and human:
+		option = {"label": "Preparación de Maelis: roba 1 Resonancia y descarta 1", "draw": 1, "discard": 1}
+	if option.is_empty() or not _tile_option_legal(player, option):
+		return
+	# El humano la resuelve tras su primera acción: así la partida empieza
+	# siempre con su decisión de acción (router, relevo online, pruebas).
+	if human:
+		_trainer_setup_deferred[player.player_id] = option
+		return
+	_apply_tile_option(player, String(trainer_id), "setup", option)
+
+
+func _after_explicit_human_action(player: KarmanyPlayerState) -> void:
+	if player == null or not _trainer_setup_deferred.has(player.player_id):
+		return
+	var option: Dictionary = _trainer_setup_deferred[player.player_id]
+	_trainer_setup_deferred.erase(player.player_id)
+	if _tile_option_legal(player, option):
+		_explicit_human_action_depth += 1
+		_offer_option(player, String(_trainer_id(player)), "setup", option)
+		_explicit_human_action_depth -= 1
+
+
+# --- F48.18 · Pasivas y activas de Entrenadores (reglamento v0.74, 16.1) ------
+func _trainer_turn_start(player: KarmanyPlayerState, first_turn: bool) -> void:
+	# Alderion (pasiva): antes de su primera exploración de la ronda mira 1 loseta
+	# oculta adyacente (en su primer turno ya lo hace la preparación).
+	if _trainer_id(player) == &"alderion" and not first_turn and _tile_option_legal(player, {"peek": -1}):
+		var alderion_option := {"label": "Alderion: mirar 1 loseta oculta adyacente", "peek": -1}
+		if runtime.ai_match_controller.is_human_player(player.player_id):
+			_trainer_setup_deferred[player.player_id] = alderion_option   # tras su primera acción
+		else:
+			_offer_trainer(player, alderion_option)
+
+
+func _offer_trainer(player: KarmanyPlayerState, option: Dictionary) -> void:
+	var human := runtime.ai_match_controller.is_human_player(player.player_id)
+	if human:
+		_explicit_human_action_depth += 1
+	_offer_option(player, String(_trainer_id(player)), "trainer", option)
+	if human:
+		_explicit_human_action_depth -= 1
+
+
+func _trainer_after_explore(player: KarmanyPlayerState) -> void:
+	_mark_visited(player, player.current_coord)
+	if _trainer_id(player) != &"alderion":
+		return
+	var coord := player.current_coord
+	if (_peeked_tiles.get(player.player_id, {}) as Dictionary).has(coord):
+		_offer_trainer(player, {"label": "Alderion: revelaste una loseta que miraste", "pick_basic": 1})
+	if runtime.board_state.get_structural_level(coord) >= KarmanyTileData.TileLevel.N2 and _trainer_round_free(player, "alderion_n2"):
+		_mark_trainer_round(player, "alderion_n2")
+		_offer_trainer(player, {"label": "Alderion: primera loseta Nivel 2+ de la ronda", "pick_basic": 1, "or_draw": 1})
+	if _trainer_round_free(player, "alderion_active"):
+		_mark_trainer_round(player, "alderion_active")
+		_offer_trainer(player, {"label": "Alderion (activa)", "source": "alderion", "use_or_skip": {"label": "Robar 2 Resonancias y descartar 1", "draw": 2, "discard": 1}})
+
+
+func _mark_visited(player: KarmanyPlayerState, coord: Vector2i) -> Array:
+	var coords: Dictionary = _visited_coords.get(player.player_id, {})
+	var levels: Dictionary = _visited_levels.get(player.player_id, {})
+	var start: Variant = _turn_start_coord_by_player.get(player.player_id, null)
+	if coords.is_empty() and start is Vector2i:
+		coords[start] = true
+		levels[runtime.board_state.get_structural_level(start)] = true
+	var new_tile := not coords.has(coord)
+	var level := runtime.board_state.get_structural_level(coord)
+	var new_level := not levels.has(level)
+	coords[coord] = true
+	levels[level] = true
+	_visited_coords[player.player_id] = coords
+	_visited_levels[player.player_id] = levels
+	return [new_tile, new_level]
+
+
+func _after_player_moved(player: KarmanyPlayerState, _from: Vector2i, to: Vector2i) -> void:
+	var novelty := _mark_visited(player, to)
+	if _trainer_id(player) != &"saira":
+		return
+	if bool(novelty[0]) and _trainer_round_free(player, "saira_new_tile"):
+		_mark_trainer_round(player, "saira_new_tile")
+		_offer_trainer(player, {"label": "Saira: loseta nueva para ti", "pick_basic": 1, "or_power": 1})
+	if bool(novelty[1]):
+		_offer_trainer(player, {"label": "Saira: primer nivel nuevo de la partida", "pick_basic": 1, "or_draw": 1})
+	if _trainer_round_free(player, "saira_active") and _tile_option_legal(player, {"saira_move": true}):
+		_offer_trainer(player, {"label": "Saira (activa): mirar N2/N3 oculta o moverte 1 más", "saira_move": true})
+
+
+# Poder de Entrenador para un combate. kind: beast / aeterna / pvp.
+func _trainer_combat_bonus(player: KarmanyPlayerState, kind: String, tier: int, resonance_id: StringName) -> int:
+	var bonus := int(_next_combat_power.get(player.player_id, 0))
+	_next_combat_power.erase(player.player_id)
+	var trainer := _trainer_id(player)
+	if trainer == &"kael" and kind != "pvp" and _trainer_round_free(player, "kael_passive"):
+		_mark_trainer_round(player, "kael_passive")
+		if _trainer_round_free(player, "pvp_initiated"):
+			bonus += 1 if tier == KarmanyBeastData.Tier.BASIC else 2
+	if trainer == &"dorian" and kind == "pvp" and runtime.local_session.turn_manager.current_round >= 2 and _trainer_round_free(player, "dorian_first_pvp"):
+		_mark_trainer_round(player, "dorian_first_pvp")
+		bonus += KarmanyDorianPvpController.FIRST_PVP_POWER_BONUS
+	if trainer == &"maelis" and resonance_id != &"" and _trainer_round_free(player, "maelis_active"):
+		var card := player.resonance_hand.get_card_by_id(resonance_id)
+		if card != null and card.printed_power == 0:
+			_mark_trainer_round(player, "maelis_active")
+			bonus += 4
+	if bonus > 0:
+		_log("ENTRENADOR | %s | +%d Poder de Entrenador" % [String(player.player_id), bonus])
+	return bonus
+
+
+func _trainer_after_action(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate, execution: KarmanyAiExecutionResult, linked_before: int) -> void:
+	var trainer := _trainer_id(player)
+	if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
+		_mark_trainer_round(player, "pvp_initiated")
+		if bool(candidate.payload.get("dorian_active", false)):
+			_mark_trainer_round(player, "dorian_active")
+	# Maelis (pasiva): la primera Resonancia +0 jugada en la ronda roba 1.
+	var played := StringName(candidate.payload.get("attacker_resonance_id" if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP else "resonance_id", ""))
+	if trainer == &"maelis" and played != &"" and _trainer_round_free(player, "maelis_passive"):
+		var played_card: KarmanyResonanceData = runtime.coordinator._resonance_data_by_id(played)
+		if played_card != null and played_card.printed_power == 0 and not player.resonance_hand.has_card_id(played):
+			_mark_trainer_round(player, "maelis_passive")
+			runtime.coordinator.resonance_deck.draw_to_hand(player.resonance_hand, 1)
+			_log("ENTRENADOR | %s | Maelis roba 1 por jugar una +0" % String(player.player_id))
+	# Oryn (pasiva): primer Dado de Riesgo de la ronda.
+	var roll := 0
+	var won := false
+	if execution.raw_result is KarmanyBeastCombatResult:
+		roll = KarmanyBeastDefeatFlow.risk_roll_of(execution.raw_result as KarmanyBeastCombatResult)
+		won = (execution.raw_result as KarmanyBeastCombatResult).is_victory()
+	elif execution.raw_result is KarmanyPvpCombatResult:
+		roll = int(candidate.payload.get("attacker_risk_roll", 0))
+		won = (execution.raw_result as KarmanyPvpCombatResult).winner_player_id == player.player_id
+	if trainer == &"oryn" and roll > 0 and _trainer_round_free(player, "oryn_passive"):
+		_mark_trainer_round(player, "oryn_passive")
+		if roll == 3 or roll == 4:
+			runtime.coordinator.resonance_deck.draw_to_hand(player.resonance_hand, 1)
+			_log("ENTRENADOR | %s | Oryn: Riesgo %d, roba 1" % [String(player.player_id), roll])
+		elif roll >= 5 and won and int(_trainer_usage.get("oryn_pl|%s" % String(player.player_id), 0)) < 2:
+			_trainer_usage["oryn_pl|%s" % String(player.player_id)] = int(_trainer_usage.get("oryn_pl|%s" % String(player.player_id), 0)) + 1
+			var manager := runtime.local_session.turn_manager
+			runtime.local_session.legacy_points.award_points(player.player_id, KarmanyLegacyPointsEntry.SourceType.CARD_EFFECT, &"E-08", 1, manager.current_round, StringName("oryn_pl:%s:%d" % [String(player.player_id), manager.current_round]), "Oryn: Riesgo 5-6 y victoria, +1 PL.")
+			_log("ENTRENADOR | %s | Oryn: Riesgo %d y victoria, +1 PL" % [String(player.player_id), roll])
+	# Kael (activa): tras derrotar una Bestia, +2 del recurso de la recompensa o mirar su mazo.
+	if trainer == &"kael" and execution.raw_result is KarmanyBeastCombatResult and (execution.raw_result as KarmanyBeastCombatResult).is_victory() and _trainer_round_free(player, "kael_active"):
+		var beast_data := _defeated_beast_data(execution.raw_result as KarmanyBeastCombatResult)
+		if beast_data != null:
+			_offer_trainer(player, {"label": "Kael (activa): tras derrotar a %s" % beast_data.display_name, "kael_reward": {"type": _reward_resource_type(beast_data), "tier": int(beast_data.tier)}})
+	# Lyra: primer vínculo de la partida (pasiva) y vincular tras Llamar (activa).
+	if trainer == &"lyra" and player.get_linked_karmanys().size() > linked_before and not _trainer_usage.has("lyra_first_bond|%s" % String(player.player_id)):
+		_trainer_usage["lyra_first_bond|%s" % String(player.player_id)] = true
+		if runtime.coordinator.resonance_deck.draw_to_hand(player.resonance_hand, 2) > 0:
+			player.resonance_hand.request_discard(1)
+		_log("ENTRENADOR | %s | Lyra: primer vínculo, roba 2 y descarta 1" % String(player.player_id))
+		_resolve_post_action_discards(player)
+	if trainer == &"lyra" and candidate.action_type == KarmanyAiActionCandidate.ActionType.CALL_KARMANY and _trainer_round_free(player, "lyra_active") and not _tile_bond_choices(player).is_empty():
+		_mark_trainer_round(player, "lyra_active")
+		_offer_trainer(player, {"label": "Lyra (activa): intentar vincular al llamado", "bond_attempt": true})
+	if candidate.action_type == KarmanyAiActionCandidate.ActionType.CRAFT_EQUIPMENT or bool(candidate.payload.get("nara_active", false)):
+		if bool(candidate.payload.get("nara_active", false)):
+			_mark_trainer_round(player, "nara_active")
+
+
+func _defeated_beast_data(result: KarmanyBeastCombatResult) -> KarmanyBeastData:
+	var value: Variant = result.get("beast_data")
+	if value is KarmanyBeastData:
+		return value
+	var state: Variant = result.get("beast_state")
+	if state != null and state.get("beast_data") is KarmanyBeastData:
+		return state.beast_data
+	return null
+
+
+func _reward_resource_type(beast: KarmanyBeastData) -> int:
+	for effect in beast.reward_effects:
+		if effect != null and effect.effect_type == KarmanyEffectData.EffectType.ADD_RESOURCE and effect.resource_type <= KarmanyEffectData.ResourceType.EK:
+			return int(effect.resource_type)
+	return KarmanyEffectData.ResourceType.MN
+
+
+# Oryn (activa): una vez por ronda, un Karmany no Salvaje puede lanzar Riesgo.
+func _risk_allowed(player: KarmanyPlayerState, resonance_id: StringName, pvp: bool = false) -> bool:
+	var normal := KarmanyBeastDefeatFlow.risk_available_pvp(player, resonance_id) if pvp else KarmanyBeastDefeatFlow.risk_available(player, resonance_id)
+	return normal or (_trainer_id(player) == &"oryn" and _trainer_round_free(player, "oryn_active"))
+
+
+# Si el lanzamiento usa la autorización de Oryn, un 1 o 2 cuenta como 3.
+func _oryn_adjust_roll(player: KarmanyPlayerState, resonance_id: StringName, roll: int, pvp: bool = false) -> int:
+	var normal := KarmanyBeastDefeatFlow.risk_available_pvp(player, resonance_id) if pvp else KarmanyBeastDefeatFlow.risk_available(player, resonance_id)
+	if normal or _trainer_id(player) != &"oryn" or not _trainer_round_free(player, "oryn_active"):
+		return roll
+	_mark_trainer_round(player, "oryn_active")
+	if roll <= 2:
+		_log("ENTRENADOR | %s | Oryn: el %d cuenta como 3" % [String(player.player_id), roll])
+		return 3
+	return roll
+
+
+# Nara (pasiva): primer crafteo de la ronda, -1 recurso común (nunca FA).
+func _nara_discount_for(player: KarmanyPlayerState, context: KarmanyEquipmentCraftContext, cost: Dictionary) -> void:
+	if _trainer_id(player) != &"nara" or not _trainer_round_free(player, "nara_passive") or context == null:
+		return
+	var best := -1
+	for t in [KarmanyEffectData.ResourceType.MN, KarmanyEffectData.ResourceType.MR, KarmanyEffectData.ResourceType.EK]:
+		if int(cost.get(t, 0)) > 0 and (best < 0 or int(cost.get(t, 0)) > int(cost.get(best, 0))):
+			best = t
+	if best >= 0:
+		context.resource_discounts[best] = int(context.resource_discounts.get(best, 0)) + 1
+		_mark_trainer_round(player, "nara_passive")
+		_log("ENTRENADOR | %s | Nara: -1 %s al craftear" % [String(player.player_id), RESOURCE_NAMES[best]])
+
+
+func _apply_nara_discount(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> void:
+	if candidate.action_type != KarmanyAiActionCandidate.ActionType.CRAFT_EQUIPMENT:
+		return
+	var context: Variant = candidate.payload.get("craft_context", null)
+	var equipment := runtime.coordinator.equipment_market.get_visible_at(int(candidate.payload.get("visible_index", -1)))
+	if context is KarmanyEquipmentCraftContext and equipment != null:
+		_nara_discount_for(player, context as KarmanyEquipmentCraftContext, equipment.get_cost())
+
+
+# Lyra (pasiva): primer intento de vínculo de la ronda pagando, -1 recurso común.
+# Devuelve el tipo adelantado (para revertir si el intento se rechaza) o -1.
+func _apply_lyra_discount(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> int:
+	if candidate.action_type != KarmanyAiActionCandidate.ActionType.BOND_PAYMENT or _trainer_id(player) != &"lyra" or not _trainer_round_free(player, "lyra_passive"):
+		return -1
+	var cost: Dictionary = candidate.payload.get("resource_cost", {})
+	for t in [KarmanyEffectData.ResourceType.MN, KarmanyEffectData.ResourceType.MR, KarmanyEffectData.ResourceType.EK]:
+		if int(cost.get(t, 0)) > 0:
+			_mark_trainer_round(player, "lyra_passive")
+			player.add_resource(t, 1)
+			_log("ENTRENADOR | %s | Lyra: -1 %s al vincular" % [String(player.player_id), RESOURCE_NAMES[t]])
+			return t
+	return -1
+
+
+# Activas que son acciones: Dorian (PvP propio) y Nara (crafteo remoto).
+func _trainer_action_candidates(player: KarmanyPlayerState) -> Array[KarmanyAiActionCandidate]:
+	var result: Array[KarmanyAiActionCandidate] = []
+	var manager := runtime.local_session.turn_manager
+	var trainer := _trainer_id(player)
+	if trainer == &"dorian" and manager.current_round >= 2 and player.has_active_karmany() and _trainer_round_free(player, "dorian_active"):
+		var legacy := runtime.local_session.legacy_points
+		for defender in _tile_duel_targets(player):
+			if legacy.get_total(defender.player_id) < legacy.get_total(player.player_id):
+				continue
+			var authorization := KarmanyPvpAuthorizationContext.new()
+			authorization.source_id = KarmanyDorianPvpController.SOURCE_ID
+			authorization.range_mode = KarmanyPvpAuthorizationContext.RangeMode.SAME_OR_ADJACENT
+			var candidate := KarmanyAiActionCandidate.new()
+			candidate.action_type = KarmanyAiActionCandidate.ActionType.PVP
+			candidate.target_coord = defender.current_coord
+			candidate.debug_label = "Dorian: PvP contra %s" % String(defender.player_id)
+			candidate.base_utility = 0.9
+			candidate.aggression_value = 3.0
+			candidate.risk_value = 1.5
+			candidate.payload["defender"] = defender
+			candidate.payload["authorization"] = authorization
+			candidate.payload["dorian_active"] = true
+			var attacker_resonance := _choose_automated_combat_resonance(player)
+			var defender_resonance := _choose_automated_combat_resonance(defender)
+			if attacker_resonance != &"":
+				candidate.payload["attacker_resonance_id"] = attacker_resonance
+			if defender_resonance != &"":
+				candidate.payload["defender_resonance_id"] = defender_resonance
+			result.append(candidate)
+	if trainer == &"nara" and _trainer_round_free(player, "nara_active") and runtime.board_state.is_revealed(player.current_coord) and player.get_equipment_count() < 3:
+		var advanced := runtime.board_state.get_structural_level(player.current_coord) >= KarmanyTileData.TileLevel.N2
+		var visible := runtime.coordinator.equipment_market.get_visible()
+		for index in range(visible.size()):
+			var equipment := visible[index]
+			var allowed := equipment.rarity == KarmanyEquipmentData.Rarity.BASIC or (advanced and equipment.rarity == KarmanyEquipmentData.Rarity.ADVANCED)
+			if not allowed or player.equipment_inventory.has_equipment_id(equipment.equipment_id):
+				continue
+			var context := KarmanyEquipmentCraftContext.new()
+			context.source_id = &"trainer:nara"
+			context.allow_basic = true
+			context.allow_advanced = advanced
+			context.action_cost = 1
+			var preview := KarmanyEquipmentCraftContext.new()
+			preview.source_id = &"trainer:nara"
+			preview.allow_basic = true
+			if _trainer_round_free(player, "nara_passive"):
+				for t in [KarmanyEffectData.ResourceType.MN, KarmanyEffectData.ResourceType.MR, KarmanyEffectData.ResourceType.EK]:
+					if int(equipment.get_cost().get(t, 0)) > 0:
+						preview.resource_discounts[t] = 1
+						break
+			if not player.can_afford_resources(preview.get_discounted_cost(equipment.get_cost())):
+				continue
+			var candidate := KarmanyAiActionCandidate.new()
+			candidate.action_type = KarmanyAiActionCandidate.ActionType.CRAFT_EQUIPMENT
+			candidate.target_coord = player.current_coord
+			candidate.debug_label = "Nara: crear %s" % equipment.display_name
+			candidate.base_utility = 1.25
+			candidate.economy_value = 2.0
+			candidate.progress_value = 2.0
+			candidate.payload["craft_context"] = context
+			candidate.payload["visible_index"] = index
+			candidate.payload["market_equipment_id"] = equipment.equipment_id
+			candidate.payload["resource_cost"] = equipment.get_cost()
+			candidate.payload["nara_active"] = true
+			result.append(candidate)
+	return result
 
 
 func _tile_karmany_rank(player: KarmanyPlayerState) -> int:
@@ -618,8 +1026,39 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 			choices.append({"label": "Dejar visible a %s" % looked[i].display_name, "a": i, "b": 0})
 	elif option.has("guided_bond") or option.has("bond_attempt"):
 		choices = _tile_bond_choices(player)
+	elif option.has("pick_basic"):
+		var amount := int(option.pick_basic)
+		for t in [KarmanyEffectData.ResourceType.MN, KarmanyEffectData.ResourceType.MR, KarmanyEffectData.ResourceType.EK]:
+			choices.append({"label": "Obtener %d %s" % [amount, RESOURCE_NAMES[t]], "a": t, "b": amount})
+		if int(option.get("or_draw", 0)) > 0:
+			choices.append({"label": "Robar %d Resonancia" % int(option.or_draw), "a": -1, "b": int(option.or_draw)})
+		if int(option.get("or_power", 0)) > 0:
+			choices.append({"label": "+%d Poder en tu próximo combate esta ronda" % int(option.or_power), "a": -2, "b": int(option.or_power)})
+	elif option.has("kael_reward"):
+		var reward: Dictionary = option.kael_reward
+		choices.append({"label": "Obtener 2 %s" % RESOURCE_NAMES[int(reward.type)], "a": 0, "b": int(reward.type)})
+		var kael_deck := runtime.get_beast_deck_for_tier(int(reward.tier))
+		if kael_deck != null and kael_deck.peek_top() != null:
+			choices.append({"label": "Mirar la primera carta del mazo de Bestias de ese nivel", "a": 1, "b": int(reward.tier)})
+		choices.append({"label": "No usar", "a": 2, "b": 0})
+	elif option.has("use_or_skip"):
+		choices.append({"label": "Usar: %s" % String((option.use_or_skip as Dictionary).get("label", "")), "a": 0, "b": 0})
+		choices.append({"label": "No usar", "a": 1, "b": 0})
+	elif option.has("saira_move"):
+		for coord in _tile_peek_targets(player, -1):
+			if runtime.board_state.get_structural_level(coord) >= KarmanyTileData.TileLevel.N2:
+				choices.append({"label": "Mirar la loseta oculta %s" % str(coord), "a": 0, "b": coord.x, "c": coord.y})
+		for coord in _tile_move_targets(player):
+			choices.append({"label": "Moverte a %s" % str(coord), "a": 1, "b": coord.x, "c": coord.y})
+		if not choices.is_empty():
+			choices.append({"label": "No usar", "a": 2, "b": 0})
+	elif option.has("beast_peek"):
+		var beast_top := runtime.get_beast_deck_for_tier(int(option.beast_peek)).peek_top()
+		if beast_top != null:
+			choices.append({"label": "Dejar a %s arriba del mazo de Bestias" % beast_top.display_name, "a": 0, "b": 0})
+			choices.append({"label": "Poner a %s al fondo del mazo de Bestias" % beast_top.display_name, "a": 1, "b": 0})
 	elif option.has("karmany_peek"):
-		var top := runtime.karmany_deck_top(_tile_karmany_rank(player), 1)
+		var top := runtime.karmany_deck_top(_option_rank(player, option), 1)
 		if not top.is_empty():
 			choices.append({"label": "Dejar a %s arriba del mazo" % top[0].display_name, "a": 0, "b": 0})
 			choices.append({"label": "Poner a %s al fondo del mazo" % top[0].display_name, "a": 1, "b": 0})
@@ -673,8 +1112,47 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 			market.move_top_to_bottom()
 		_log("LOSETA | %s | mira 1 Equipo del mazo" % String(player.player_id))
 		return true
+	if option.has("pick_basic"):
+		var kind := int(choice.a)
+		if kind == -1:
+			runtime.coordinator.resonance_deck.draw_to_hand(player.resonance_hand, int(choice.b))
+		elif kind == -2:
+			_next_combat_power[player.player_id] = int(_next_combat_power.get(player.player_id, 0)) + int(choice.b)
+		else:
+			player.gain_resource(kind, int(choice.b))
+		_log("ENTRENADOR | %s | %s" % [String(player.player_id), String(choice.label)])
+		return true
+	if option.has("kael_reward"):
+		if int(choice.a) == 2:
+			return true
+		_mark_trainer_round(player, "kael_active")
+		if int(choice.a) == 0:
+			player.gain_resource(int(choice.b), 2)
+			_log("ENTRENADOR | %s | Kael: +2 %s" % [String(player.player_id), RESOURCE_NAMES[int(choice.b)]])
+			return true
+		var peek_option := {"label": "Kael: mirar la primera Bestia", "beast_peek": int(choice.b)}
+		_resolve_tile_special(player, peek_option, _tile_special_choices(player, peek_option))
+		return true
+	if option.has("use_or_skip"):
+		if int(choice.a) == 0:
+			return _apply_tile_option(player, String(option.get("source", "")), String(option.get("clause", "trainer")), option.use_or_skip)
+		return true
+	if option.has("saira_move"):
+		var saira_coord := Vector2i(int(choice.b), int(choice.get("c", 0)))
+		if int(choice.a) != 2:
+			_mark_trainer_round(player, "saira_active")
+		if int(choice.a) == 0:
+			return _apply_tile_special_choice(player, {"peek": -1}, {"a": saira_coord.x, "b": saira_coord.y})
+		if int(choice.a) == 1:
+			return _apply_tile_special_choice(player, {"move": 1}, {"a": saira_coord.x, "b": saira_coord.y})
+		return true
+	if option.has("beast_peek"):
+		if int(choice.a) == 1:
+			runtime.get_beast_deck_for_tier(int(option.beast_peek)).move_top_to_bottom()
+		_log("ENTRENADOR | %s | mira la primera carta de Bestias" % String(player.player_id))
+		return true
 	if option.has("karmany_peek"):
-		var rank := _tile_karmany_rank(player)
+		var rank := _option_rank(player, option)
 		var top := runtime.karmany_deck_top(rank, 1)
 		if top.is_empty():
 			return false
@@ -735,6 +1213,9 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 		context.allow_advanced = str(option.craft) == "advanced"
 		context.allow_ancestral = str(option.craft) == "advanced"
 		context.action_cost = 0
+		var craft_equipment := market.get_visible_at(int(choice.a))
+		if craft_equipment != null:
+			_nara_discount_for(player, context, craft_equipment.get_cost())
 		var result := runtime.coordinator.craft_from_market(player, int(choice.a), context, StringName(String(choice.b)))
 		return result != null and result.is_success()
 	return false
@@ -745,6 +1226,9 @@ func build_full_legal_actions(player: KarmanyPlayerState) -> Array[KarmanyAiActi
 	var result := super(player)
 	for candidate in _tile_later_candidates(player):
 		result.append(candidate)
+	if player != null and match_state == MatchState.PLAYING and runtime.local_session.turn_manager.get_active_player() == player and runtime.local_session.turn_manager.can_spend_action(1):
+		for candidate in _trainer_action_candidates(player):
+			result.append(candidate)
 	return result
 
 
@@ -978,6 +1462,8 @@ func _prepare_beast_context_tags(player: KarmanyPlayerState, candidate: KarmanyA
 	(context as KarmanyBeastCombatContext).combat_modifiers.other_power += _take_explore_power_bonus(player, true)
 	var target_beast := runtime.board_state.get_beast(candidate.target_coord)
 	if target_beast != null and target_beast.beast_data != null:
+		(context as KarmanyBeastCombatContext).combat_modifiers.other_power += _trainer_combat_bonus(player, "beast", int(target_beast.beast_data.tier), StringName(candidate.payload.get("resonance_id", "")))
+	if target_beast != null and target_beast.beast_data != null:
 		(context as KarmanyBeastCombatContext).combat_modifiers.other_power += _take_entry_beast_buff(player, int(target_beast.beast_data.tier))
 
 
@@ -1038,13 +1524,13 @@ func _prepare_beast_risk(player: KarmanyPlayerState, candidate: KarmanyAiActionC
 	var context: Variant = candidate.payload.get("combat_context", null)
 	if not (context is KarmanyBeastCombatContext) or (context as KarmanyBeastCombatContext).risk_roll != 0:
 		return
-	if KarmanyBeastDefeatFlow.risk_available(player, StringName(candidate.payload.get("resonance_id", ""))):
-		_roll_beast_risk(player, context as KarmanyBeastCombatContext)
+	if _risk_allowed(player, StringName(candidate.payload.get("resonance_id", ""))):
+		_roll_beast_risk(player, context as KarmanyBeastCombatContext, StringName(candidate.payload.get("resonance_id", "")))
 
 
-func _roll_beast_risk(player: KarmanyPlayerState, context: KarmanyBeastCombatContext) -> void:
+func _roll_beast_risk(player: KarmanyPlayerState, context: KarmanyBeastCombatContext, resonance_id: StringName = &"") -> void:
 	context.risk_authorized = true
-	context.risk_roll = _action_rng.randi_range(1, 6)
+	context.risk_roll = _oryn_adjust_roll(player, resonance_id, _action_rng.randi_range(1, 6))
 	_log("RIESGO | %s | Dado de Riesgo = %d" % [String(player.player_id), context.risk_roll])
 
 

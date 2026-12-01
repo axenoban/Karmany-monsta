@@ -159,7 +159,7 @@ static func has_clause(tile_id: String, clause: String) -> bool:
 
 
 static func is_special(option: Dictionary) -> bool:
-	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew") or option.has("move") or option.has("peek") or option.has("karmany_pick") or option.has("karmany_peek") or option.has("guided_bond") or option.has("duel") or option.has("pvp_entry")
+	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew") or option.has("move") or option.has("peek") or option.has("karmany_pick") or option.has("karmany_peek") or option.has("guided_bond") or option.has("duel") or option.has("pvp_entry") or option.has("beast_peek") or option.has("pick_basic") or option.has("use_or_skip") or option.has("saira_move") or option.has("kael_reward") or option.has("bond_attempt")
 
 
 static func is_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:

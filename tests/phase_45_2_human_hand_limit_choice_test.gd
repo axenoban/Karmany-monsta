@@ -134,16 +134,21 @@ func _test_explicit_human_turn_waits_for_discard_choice() -> void:
 	# F48.12: si la loseta explorada tiene «Al explorar: Elige…», esa elección
 	# va antes del descarte por límite; se elige una opción sin robo para no
 	# alterar el overflow preparado.
-	var tile_choice: Dictionary = session.get_pending_human_beast_defeat_choice() if session.has_method("get_pending_human_beast_defeat_choice") else {}
-	if not tile_choice.is_empty() and String(tile_choice.options[0].option_id).begins_with("tile:"):
+	# F48.18: también pueden encadenarse elecciones de Entrenador; se resuelven
+	# con «No usar» o solo recursos para no alterar el overflow preparado.
+	for _stage in range(6):
+		var tile_choice: Dictionary = session.get_pending_human_beast_defeat_choice() if session.has_method("get_pending_human_beast_defeat_choice") else {}
+		if tile_choice.is_empty():
+			break
 		var no_draw: Array[StringName] = []
-		# Solo recursos: sin robo, combate, Duelo, movimiento ni elecciones extra.
 		for index in range(tile_choice.options.size()):
 			var tile_label := String(tile_choice.options[index].label)
-			if tile_label.begins_with("Recolectar") or tile_label.begins_with("Obtener"):
+			if tile_label == "No usar" or tile_label == "Entendido" or tile_label.begins_with("Recolectar") or tile_label.begins_with("Obtener") or tile_label.begins_with("Mirar la loseta") or tile_label.begins_with("Dejar"):
 				no_draw = [StringName(tile_choice.options[index].option_id)]
 				break
-		_expect(not no_draw.is_empty() and session.resolve_human_beast_defeat_choice(no_draw), "SESSION: no se pudo resolver la elección de loseta previa.")
+		_expect(not no_draw.is_empty() and session.resolve_human_beast_defeat_choice(no_draw), "SESSION: no se pudo resolver la elección de loseta/Entrenador previa (%s)." % str(tile_choice.options.map(func(o): return o.label)))
+		if no_draw.is_empty():
+			break
 	_expect(manager.actions_remaining == 0, "SESSION: la ultima accion no llevo el presupuesto a 0.")
 	_expect(
 		manager.get_active_player() != null and manager.get_active_player().player_id == original_player_id,

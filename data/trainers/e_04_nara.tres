@@ -17,4 +17,4 @@ balance_text = "Especialista de Equipo: 3 Equipos y un Ancestral son metas reale
 passive_id = &"nara_craft_discount"
 active_id = &"nara_remote_craft"
 setup_bonus_id = &"nara_setup_equipment_peek"
-automation_status = 0
+automation_status = 2

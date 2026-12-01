@@ -76,14 +76,14 @@ const EXPECTED_BY_FAMILY: Dictionary = {
 	"resonances": {"total": 40, "fully": 12, "partial": 28, "data_only": 0, "pending": 0},
 	"objectives": {"total": 12, "fully": 8, "partial": 0, "data_only": 4, "pending": 0},
 	"missions": {"total": 16, "fully": 9, "partial": 0, "data_only": 7, "pending": 0},
-	"trainers": {"total": 8, "fully": 0, "partial": 3, "data_only": 5, "pending": 0},
+	"trainers": {"total": 8, "fully": 8, "partial": 0, "data_only": 0, "pending": 0},
 }
 
 const EXPECTED_GLOBAL: Dictionary = {
 	"total": 205,
-	"fully": 100,
-	"partial": 89,
-	"data_only": 16,
+	"fully": 108,
+	"partial": 86,
+	"data_only": 11,
 	"pending": 0,
 }
 

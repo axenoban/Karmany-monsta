@@ -291,6 +291,7 @@ func run_automated_current_turn() -> bool:
 		and manager.get_active_player() == player
 		and manager.actions_remaining > 0
 	):
+		_auto_resolve_human_stages(player)
 		var legal_actions := build_full_legal_actions(player)
 		if legal_actions.is_empty():
 			_log("WATCHDOG | %s sin acciones legales; cede presupuesto inutilizable." % String(player.player_id))
@@ -430,7 +431,13 @@ func _full_move_executor(
 			"ENTRY AUTOMATION PENDING | %s | %s"
 			% [String(player.player_id), String(runtime.get_public_tile_data(target_coord).tile_id)]
 		)
+	_after_player_moved(player, previous_coord, target_coord)
 	return true
+
+
+# F48.18: tras un movimiento a una loseta revelada (Saira).
+func _after_player_moved(_player: KarmanyPlayerState, _from: Vector2i, _to: Vector2i) -> void:
+	pass
 
 
 func _finish_explicit_human_turn_or_request_discard(player: KarmanyPlayerState) -> bool:
@@ -503,6 +510,17 @@ func _choose_automated_combat_resonance(
 	_player: KarmanyPlayerState
 ) -> StringName:
 	return &""
+
+
+# F48.18: tras una acción explícita del humano (preparación aplazada).
+func _after_explicit_human_action(_player: KarmanyPlayerState) -> void:
+	pass
+
+
+# F48.18: el bucle automático resuelve con la política de la IA cualquier
+# elección de loseta/Entrenador que quedara abierta para un humano.
+func _auto_resolve_human_stages(_player: KarmanyPlayerState) -> void:
+	pass
 
 
 # F48.12: cláusula «Entrada» del catálogo (la sesión de acciones la implementa).

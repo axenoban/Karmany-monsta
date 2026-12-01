@@ -123,6 +123,8 @@ func _complete_explicit_human_action(
 	_explicit_human_action_depth += 1
 	var success: bool = _execute_candidate(player, candidate)
 	_explicit_human_action_depth -= 1
+	if success:
+		_after_explicit_human_action(player)
 	full_action_resolved.emit(player.player_id, candidate.debug_label, success)
 	if not success:
 		return false

@@ -17,4 +17,4 @@ balance_text = "Especialista PvE: conserva control temprano y obtiene ventaja re
 passive_id = &"kael_beast_power"
 active_id = &"kael_beast_reward_choice"
 setup_bonus_id = &"kael_setup_beast_peek"
-automation_status = 0
+automation_status = 2

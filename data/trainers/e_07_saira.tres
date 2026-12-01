@@ -17,4 +17,4 @@ balance_text = "Gran movilidad y lectura del mapa sin rutas. Convierte visitar n
 passive_id = &"saira_new_tile_bonus"
 active_id = &"saira_move_followup"
 setup_bonus_id = &"saira_setup_peek"
-automation_status = 0
+automation_status = 2

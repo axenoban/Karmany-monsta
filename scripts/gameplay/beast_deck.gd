@@ -42,6 +42,20 @@ func setup(
 	return true
 
 
+# F48.18 (Kael): mirar la primera carta y dejarla arriba o al fondo.
+func peek_top() -> KarmanyBeastData:
+	if _draw_pile.is_empty():
+		_recycle_discard()
+	return _draw_pile[0] if not _draw_pile.is_empty() else null
+
+
+func move_top_to_bottom() -> bool:
+	if _draw_pile.size() < 2:
+		return not _draw_pile.is_empty()
+	_draw_pile.append(_draw_pile.pop_front())
+	return true
+
+
 func draw_card() -> KarmanyBeastData:
 	if _draw_pile.is_empty():
 		_recycle_discard()

@@ -78,7 +78,7 @@ func _complete_explicit_human_action(player: KarmanyPlayerState, candidate: Karm
 		return aeterna_success
 	if candidate != null and candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		# F48.5: el atacante humano decide el Dado de Riesgo antes del PvP.
-		if not bool(candidate.payload.get("risk_decided", false)) and int(candidate.payload.get("attacker_risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(player, StringName(candidate.payload.get("attacker_resonance_id", ""))):
+		if not bool(candidate.payload.get("risk_decided", false)) and int(candidate.payload.get("attacker_risk_roll", 0)) == 0 and _risk_allowed(player, StringName(candidate.payload.get("attacker_resonance_id", "")), true):
 			_risk_candidate = candidate
 			_risk_player_id = player.player_id
 			return true
@@ -90,7 +90,7 @@ func _complete_explicit_human_action(player: KarmanyPlayerState, candidate: Karm
 		return super._complete_explicit_human_action(player, candidate)
 	# Riesgo autorizado y aún sin decidir: se pregunta antes de combatir.
 	var context: Variant = candidate.payload.get("combat_context", null)
-	if not bool(candidate.payload.get("risk_decided", false)) and context is KarmanyBeastCombatContext and (context as KarmanyBeastCombatContext).risk_roll == 0 and KarmanyBeastDefeatFlow.risk_available(player, StringName(candidate.payload.get("resonance_id", ""))):
+	if not bool(candidate.payload.get("risk_decided", false)) and context is KarmanyBeastCombatContext and (context as KarmanyBeastCombatContext).risk_roll == 0 and _risk_allowed(player, StringName(candidate.payload.get("resonance_id", ""))):
 		_risk_candidate = candidate
 		_risk_player_id = player.player_id
 		return true
@@ -294,6 +294,25 @@ func _offer_tile_options(player: KarmanyPlayerState, tile_id: String, clause: St
 	_tile_choice = {"player_id": player.player_id, "tile_id": tile_id, "clause": clause, "options": options}
 
 
+func _auto_resolve_human_stages(player: KarmanyPlayerState) -> void:
+	for _step in range(12):
+		if _tile_choice.is_empty() and _beast_defeat_result == null:
+			if _stage_queue.is_empty():
+				return
+			_drain_stage_queue()
+			if _tile_choice.is_empty() and _beast_defeat_result == null:
+				continue
+		var choice := get_pending_human_beast_defeat_choice()
+		var options: Array = choice.get("options", [])
+		if options.is_empty():
+			return
+		var ids: Array[StringName] = []
+		for index in range(mini(int(choice.get("required_count", 1)), options.size())):
+			ids.append(StringName(options[index].option_id))
+		if not resolve_human_beast_defeat_choice(ids):
+			return
+
+
 func _tile_combat_pending() -> bool:
 	return get_pending_human_combat_resonance_request() != null or _has_pending_human_beast_defeat()
 
@@ -491,12 +510,46 @@ func get_pending_human_beast_defeat_choice() -> Dictionary:
 func resolve_human_beast_defeat_choice(option_ids: Array[StringName]) -> bool:
 	if option_ids.is_empty():
 		return false
+	var handled := false
 	if not _tile_choice.is_empty():
 		_explicit_human_action_depth += 1
-		var tile_handled := _resolve_tile_choice(option_ids)
+		handled = _resolve_tile_choice(option_ids)
 		_explicit_human_action_depth -= 1
-		return tile_handled
-	return _resolve_beast_defeat_choice_rest(option_ids)
+	else:
+		handled = _resolve_beast_defeat_choice_rest(option_ids)
+	# Una elección rechazada no cambia nada (M1.5): la cola solo avanza si se aceptó.
+	if handled and not _stage_queue.is_empty():
+		_drain_stage_queue()
+	return handled
+
+
+# F48.18: abre la siguiente opción en cola cuando no queda ninguna etapa abierta
+# y, si el turno ya no tiene acciones, lo cierra como harían los handlers.
+func _drain_stage_queue() -> void:
+	var drained := false
+	while not _stage_queue.is_empty() and not _human_stage_open():
+		var next: Dictionary = _stage_queue.pop_front()
+		var queued_player := runtime.local_session.get_player_by_id(StringName(next.player_id))
+		if queued_player == null:
+			continue
+		drained = true
+		_explicit_human_action_depth += 1
+		_apply_tile_option(queued_player, String(next.source), String(next.clause), next.option)
+		_explicit_human_action_depth -= 1
+	if drained and not _has_pending_human_beast_defeat() and get_pending_human_combat_resonance_request() == null:
+		var manager := runtime.local_session.turn_manager
+		var active := manager.get_active_player()
+		if active != null and manager.actions_remaining == 0 and runtime.ai_match_controller.is_human_player(active.player_id):
+			_finish_explicit_human_turn_or_request_discard(active)
+
+
+func _open_queued_stages_if_idle() -> void:
+	if not _stage_queue.is_empty() and not _human_stage_open():
+		_drain_stage_queue()
+
+
+func _human_stage_open() -> bool:
+	return not _tile_choice.is_empty() or _beast_defeat_result != null or get_pending_human_combat_resonance_request() != null or _risk_candidate != null or _pre_candidate != null or _k24_candidate != null or _k27_player_id != &""
 
 
 func _resolve_tile_choice(option_ids: Array[StringName]) -> bool:
@@ -659,10 +712,10 @@ func _resolve_risk_decision(option: String, count: int) -> bool:
 			candidate.payload["risk_roll"] = _action_rng.randi_range(1, 6)
 			_log("RIESGO | %s | Dado de Riesgo = %d (Aeterna)" % [String(player.player_id), int(candidate.payload["risk_roll"])])
 		elif candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
-			candidate.payload["attacker_risk_roll"] = _action_rng.randi_range(1, 6)
+			candidate.payload["attacker_risk_roll"] = _oryn_adjust_roll(player, StringName(candidate.payload.get("attacker_resonance_id", "")), _action_rng.randi_range(1, 6), true)
 			_log("RIESGO | %s | Dado de Riesgo = %d (atacante PvP)" % [String(player.player_id), int(candidate.payload["attacker_risk_roll"])])
 		else:
-			_roll_beast_risk(player, candidate.payload["combat_context"] as KarmanyBeastCombatContext)
+			_roll_beast_risk(player, candidate.payload["combat_context"] as KarmanyBeastCombatContext, StringName(candidate.payload.get("resonance_id", "")))
 	return _complete_explicit_human_action(player, candidate)
 
 
@@ -718,8 +771,16 @@ func _finish_human_beast_defeat(player: KarmanyPlayerState) -> bool:
 	_beast_defeat_stage = Stage.NONE
 	if result.is_defeat():
 		_finish_beast_defeat(player, result)
+	# F48.18: las opciones que esperaban a que terminara este flujo se abren ya.
+	if not _stage_queue.is_empty():
+		_drain_stage_queue()
+		if _has_pending_human_beast_defeat():
+			return true
 	var manager := runtime.local_session.turn_manager
 	if manager != null and manager.get_active_player() == player and manager.actions_remaining == 0:
+		# Una elección de loseta/Entrenador abierta mantiene el turno.
+		if _has_pending_human_beast_defeat():
+			return true
 		return super._finish_explicit_human_turn_or_request_discard(player)
 	return true
 
@@ -748,7 +809,7 @@ func _choice(prompt: String, required: int, options: Array[Dictionary]) -> Dicti
 
 
 func _has_pending_human_beast_defeat() -> bool:
-	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null or _k27_player_id != &"" or _k24_candidate != null or not _tile_choice.is_empty()
+	return _beast_defeat_result != null or _risk_candidate != null or _pre_candidate != null or _k27_player_id != &"" or _k24_candidate != null or not _tile_choice.is_empty() or not _stage_queue.is_empty()
 
 
 func _beast_defeat_player() -> KarmanyPlayerState:

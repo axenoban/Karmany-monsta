@@ -22,10 +22,11 @@ const APPROVED_PENDING_PARTIAL_IDS = [
 	"N2-11",
 ]
 
+# F48.18: los 8 Entrenadores pasan a automation_status EXECUTABLE.
 const EXPECTED_STATUS_COUNTS: Dictionary = {
-	"FULLY_EXECUTABLE": 0,
-	"PARTIAL": 83,
-	"DATA_ONLY": 122,
+	"FULLY_EXECUTABLE": 8,
+	"PARTIAL": 80,
+	"DATA_ONLY": 117,
 	"PENDING": 0,
 }
 
@@ -431,7 +432,7 @@ func _specs() -> Array[Dictionary]:
 			"total": 8,
 			"direct": 8,
 			"pending_paths": 0,
-			"status": {STATUS_FULLY: 0, STATUS_PARTIAL: 3, STATUS_DATA_ONLY: 5, STATUS_PENDING: 0},
+			"status": {STATUS_FULLY: 8, STATUS_PARTIAL: 0, STATUS_DATA_ONLY: 0, STATUS_PENDING: 0},
 		},
 		{
 			"category": "Losetas",

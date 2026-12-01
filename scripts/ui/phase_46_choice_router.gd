@@ -142,7 +142,8 @@ func resolve_choice(
 		ChoiceKind.ACTION:
 			return selected_option_ids.size() == 1 and full_session.resolve_human_action_choice(selected_option_ids[0])
 		ChoiceKind.INSTINCT:
-			return selected_option_ids.size() == 1 and full_session.resolve_human_instinct_roll()
+			# Solo la opción real «roll_instinct»: un identificador inventado no lanza el dado.
+			return selected_option_ids.size() == 1 and selected_option_ids[0] == &"roll_instinct" and full_session.resolve_human_instinct_roll()
 		ChoiceKind.COMBAT_RESONANCE:
 			return selected_option_ids.size() == 1 and full_session.resolve_human_combat_resonance_choice(selected_option_ids[0])
 		ChoiceKind.HAND_DISCARD:

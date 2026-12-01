@@ -185,6 +185,9 @@ func _apply_trainer_resonance_setup_bonus(
 			return _fail("No se pudo aplicar Resonancia adicional de setup de %s." % trainer.display_name)
 		return true
 	if trainer.trainer_id == &"maelis":
+		# F48.18: el humano elige qué descarta; se resuelve al empezar su primer turno.
+		if runtime.ai_match_controller != null and runtime.ai_match_controller.is_human_player(player.player_id):
+			return true
 		if runtime.resonance_deck.draw_to_hand(player.resonance_hand, 1) != 1:
 			return _fail("No se pudo aplicar filtro inicial de Maelis.")
 		var ordered := player.get_resonance_hand()
