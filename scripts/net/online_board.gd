@@ -10,11 +10,15 @@ var legal_coords: Dictionary = {}
 var cells: Array = []
 var participants: Array = []
 var viewer: String = ""
+var peeked: Dictionary = {}  # F48.14: coord -> nombre de loseta oculta mirada (solo este asiento)
 
 
 func set_view(view: Dictionary, p_viewer: String) -> void:
 	cells = view.get("board", [])
 	participants = view.get("participants", [])
+	peeked.clear()
+	for row in view.get("peeked_tiles", []):
+		peeked[_coord(row.get("coord"))] = str(row.get("display_name", ""))
 	viewer = p_viewer
 	queue_redraw()
 
@@ -43,8 +47,8 @@ func _draw() -> void:
 		points.append(points[0])
 		draw_polyline(points, Color.AQUAMARINE if legal_coords.has(coord) else Color(0.78, 0.6, 0.33), 3.0 if legal_coords.has(coord) else 1.5)
 		var label: String = str(row.get("display_name", "")) if revealed else ("N%d" % level if level >= 1 and level <= 3 else ("S" if level == 4 else ""))
-		if not revealed and row.has("peeked_name"):
-			label = "👁 " + str(row.get("peeked_name", ""))
+		if not revealed and peeked.has(coord):
+			label = "👁 " + str(peeked[coord])
 		if label.length() > 12:
 			label = label.substr(0, 11) + "…"
 		draw_string(font, pos + Vector2(-radius * 0.85, radius * 0.1), label, HORIZONTAL_ALIGNMENT_CENTER, radius * 1.7, maxi(8, int(radius * 0.26)), Color(0.96, 0.92, 0.82))

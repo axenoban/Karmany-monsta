@@ -25,6 +25,11 @@ extends RefCounted
 #   aquí, el otro al fondo) · karmany_peek (primera carta: arriba o abajo) ·
 #   guided_bond (vínculo guiado: mira 2 y elige 1, o usa el visible, e intenta
 #   vincular de inmediato; 1 vez por turno)
+# F48.16: duel (Duelo contra un jugador en tu loseta o adyacente, sin gastar
+#   otra acción) · peek_optional (el robo vale aunque no haya loseta que mirar)
+#   · pvp_entry (+1 Poder en tu próximo PvP este turno; sin rival legal, roba 1
+#   y descarta 1). N3-01: el Duelo perdido aplica el retroceso normal (decisión:
+#   sin retroceso extra, para no castigar de más).
 # LATER: «Uso posterior» de losetas sin later_use_effects (perfil clause).
 
 const MN := KarmanyEffectData.ResourceType.MN
@@ -54,6 +59,8 @@ const EXPLORE: Dictionary = {
 	"N2-06": [{"label": "Mirar 2 Karmany N2 y dejar 1 visible aquí", "karmany_pick": 2}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
 	"N2-08": [{"label": "Mirar 2 Karmany N2 y dejar 1 visible aquí", "karmany_pick": 2}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
 	"N3-05": [{"label": "Mirar 2 Karmany N3 y dejar 1 visible aquí", "karmany_pick": 2}],
+	"N2-04": [{"label": "Robar 1 Resonancia y mirar 1 loseta N3 adyacente", "draw": 1, "peek": N3_LEVEL, "peek_optional": true}, {"label": "Iniciar Duelo contra un jugador en tu loseta o adyacente", "duel": true}],
+	"N3-01": [{"label": "Iniciar Duelo contra un jugador en tu loseta o adyacente", "duel": true}, {"label": "Robar 3 Resonancias, conservar 2 y descartar 1", "draw": 3, "discard": 1}],
 	"N2-09": [{"label": "Mirar 2 Equipos y dejar 1 en el mercado", "equip_pick": 2}, {"label": "Craftear 1 Equipo básico", "craft": true, "turn_limit": "N2-09"}],
 	"N2-12": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Mejorar tu Libro pagando su costo", "book": true}],
 	"N3-04": [{"label": "Robar 3 Resonancias, conservar 2 y descartar 1", "draw": 3, "discard": 1}],
@@ -85,6 +92,8 @@ const ENTRY: Dictionary = {
 	"N1-12": [{"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
 	"N2-10": [{"label": "Mirar 1 loseta N3 oculta adyacente", "peek": N3_LEVEL}],
 	"N2-09": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
+	"N2-04": [{"label": "+1 Poder en tu próximo PvP este turno (sin rival: roba 1 y descarta 1)", "pvp_entry": true}],
+	"N3-01": [{"label": "Robar 1 Resonancia y descartar 1", "draw": 1, "discard": 1}],
 	"N1-08": [{"label": "Mirar la primera carta de Karmany N1", "karmany_peek": 1}],
 	"N1-13": [{"label": "Mirar la primera carta de Karmany N1", "karmany_peek": 1}],
 	"N2-02": [{"label": "Mirar la primera carta de Karmany N2", "karmany_peek": 1}],
@@ -127,6 +136,8 @@ const LATER: Dictionary = {
 	"N2-06": [{"label": "Vínculo guiado N2", "guided_bond": true, "turn_limit": "guided"}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
 	"N2-08": [{"label": "Vínculo guiado N2", "guided_bond": true, "turn_limit": "guided"}, {"label": "Recolectar 2 EK", "gain": {EK: 2}}],
 	"N3-05": [{"label": "Vínculo guiado N3", "guided_bond": true, "turn_limit": "guided"}],
+	"N2-04": [{"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}, {"label": "Iniciar Duelo contra un jugador en tu loseta o adyacente", "duel": true}],
+	"N3-01": [{"label": "Iniciar Duelo contra un jugador en tu loseta o adyacente", "duel": true}, {"label": "Robar 2 Resonancias, conservar 1 y descartar 1", "draw": 2, "discard": 1}],
 	"N2-09": [{"label": "Craftear 1 Equipo básico", "craft": true, "turn_limit": "N2-09"}, {"label": "Renovar 1 carta del mercado de Equipo", "equip_renew": true}],
 	"N2-12": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Mejorar tu Libro pagando su costo", "book": true}],
 	"N3-04": [{"label": "Robar 2 Resonancias, conservar 1 y descartar 1", "draw": 2, "discard": 1}],
@@ -144,7 +155,7 @@ static func has_clause(tile_id: String, clause: String) -> bool:
 
 
 static func is_special(option: Dictionary) -> bool:
-	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew") or option.has("move") or option.has("peek") or option.has("karmany_pick") or option.has("karmany_peek") or option.has("guided_bond")
+	return option.has("reveal") or option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek") or option.has("craft") or option.has("fa_tile") or option.has("sanctuary_entry") or option.has("book") or option.has("equip_renew") or option.has("move") or option.has("peek") or option.has("karmany_pick") or option.has("karmany_peek") or option.has("guided_bond") or option.has("duel") or option.has("pvp_entry")
 
 
 static func is_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:

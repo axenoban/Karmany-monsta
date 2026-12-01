@@ -31,7 +31,11 @@ const CERTIFIED_FULLY_IDS: Dictionary = {
 	# F48.12: Al explorar + Entrada (catálogo de cláusulas) + Uso posterior F39.
 	"tiles": ["I-01", "I-02", "I-03", "I-04", "N1-01", "N1-03", "N1-06", "N1-10", "N1-11", "N1-16", "N1-18",
 		# F48.13: revelar Bestia, Equipo del mercado, crafteo, FA de la Cueva y Santuario.
-		"N1-02", "N1-04", "N2-01", "N2-03", "N2-05", "N2-07", "N2-11", "N3-03", "L-01"],
+		"N1-02", "N1-04", "N2-01", "N2-03", "N2-05", "N2-07", "N2-11", "N3-03", "L-01",
+		# F48.14-16 (tanda 3): las 20 losetas que faltaban, ya en el mapa.
+		"N1-05", "N1-07", "N1-08", "N1-09", "N1-12", "N1-13", "N1-14", "N1-15", "N1-17",
+		"N2-02", "N2-04", "N2-06", "N2-08", "N2-09", "N2-10", "N2-12",
+		"N3-01", "N3-04", "N3-05", "N3-06"],
 }
 const CERTIFICATION_TESTS: Dictionary = {
 	"objectives": "res://tests/f48_10_objectives_missions_test.tscn",
@@ -63,7 +67,7 @@ const FAMILY_LABELS: Dictionary = {
 }
 
 const EXPECTED_BY_FAMILY: Dictionary = {
-	"tiles": {"total": 41, "fully": 20, "partial": 1, "data_only": 20, "pending": 0},
+	"tiles": {"total": 41, "fully": 40, "partial": 1, "data_only": 0, "pending": 0},
 	"karmany": {"total": 28, "fully": 15, "partial": 13, "data_only": 0, "pending": 0},
 	"beasts": {"total": 24, "fully": 6, "partial": 18, "data_only": 0, "pending": 0},
 	"equipment": {"total": 36, "fully": 9, "partial": 27, "data_only": 0, "pending": 0},
@@ -75,9 +79,9 @@ const EXPECTED_BY_FAMILY: Dictionary = {
 
 const EXPECTED_GLOBAL: Dictionary = {
 	"total": 205,
-	"fully": 79,
+	"fully": 99,
 	"partial": 90,
-	"data_only": 36,
+	"data_only": 16,
 	"pending": 0,
 }
 
@@ -254,7 +258,7 @@ static func _count_tres_recursive(
 				row["total"] = int(row.get("total", 0)) + 1
 				var resource_path := path.path_join(entry)
 				var certified := is_certified_fully(family_id, _component_id(resource_path))
-				if certified and (not inside_canonical_pending or (tile_family and _is_approved_tile_pending_partial(resource_path))):
+				if certified and (not inside_canonical_pending or tile_family):
 					row["fully"] = int(row.get("fully", 0)) + 1
 				elif inside_canonical_pending:
 					if tile_family and _is_approved_tile_pending_partial(resource_path):

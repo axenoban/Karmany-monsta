@@ -14,6 +14,7 @@ var _entry_beast_buff: Dictionary = {} # F48.12: player_id -> {min_tier, amount}
 var _tile_victory: Dictionary = {}     # F48.13: player_id -> {coord, victory} (premio si gana la Bestia revelada)
 var _tile_usage: Dictionary = {}       # F48.14: "id|player|ronda[|turno]" -> true (límites por ronda/turno)
 var _peeked_tiles: Dictionary = {}     # F48.14: player_id -> {coord: tile_id} (losetas ocultas miradas, privado)
+var _pvp_entry_buff: Dictionary = {}   # F48.16: player_id -> +Poder en su próximo PvP este turno
 
 
 func _execute_candidate(
@@ -173,7 +174,7 @@ func _prepare_pvp(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidat
 	_prepare_pvp_attacker(player, candidate)
 	_prepare_pvp_side_filters(defender as KarmanyPlayerState, candidate, "defender_resonance_id", false)
 	candidate.payload["attacker_tags"] = _situation_tags(player, true)
-	candidate.payload["attacker_trainer_power_bonus"] = int(candidate.payload.get("attacker_trainer_power_bonus", 0)) + _take_explore_power_bonus(player, true)
+	candidate.payload["attacker_trainer_power_bonus"] = int(candidate.payload.get("attacker_trainer_power_bonus", 0)) + _take_explore_power_bonus(player, true) + _take_pvp_entry_buff(player)
 	candidate.payload["defender_power_bonus"] = _take_explore_power_bonus(defender as KarmanyPlayerState, false)
 	candidate.payload["defender_tags"] = _situation_tags(defender as KarmanyPlayerState, false)
 	if int(candidate.payload.get("defender_risk_roll", 0)) == 0 and KarmanyBeastDefeatFlow.risk_available_pvp(defender as KarmanyPlayerState, StringName(candidate.payload.get("defender_resonance_id", ""))):
@@ -310,6 +311,7 @@ func _reset_turn_rule_trackers(player: KarmanyPlayerState) -> void:
 		_eq03_round.erase(player.player_id)   # EQ-03 solo vale en el turno en que exploró
 		_entry_beast_buff.erase(player.player_id)
 		_tile_victory.erase(player.player_id)
+		_pvp_entry_buff.erase(player.player_id)
 
 
 func _apply_end_of_turn_effects(player: KarmanyPlayerState) -> void:
@@ -368,6 +370,13 @@ func _apply_tile_option(player: KarmanyPlayerState, tile_id: String, clause: Str
 	_log("LOSETA | %s | %s %s: %s" % [String(player.player_id), tile_id, {"explore": "al explorar", "entry": "entrada", "later": "uso posterior"}.get(clause, clause), String(option.get("label", ""))])
 	if option.has("sanctuary_entry"):
 		_apply_sanctuary_entry(player)
+	if option.has("pvp_entry"):
+		if _tile_duel_targets(player, true).is_empty():
+			if runtime.coordinator.resonance_deck.draw_to_hand(player.resonance_hand, 1) > 0:
+				player.resonance_hand.request_discard(1)
+			_log("LOSETA | %s | sin rival legal: roba 1 y descarta 1" % String(player.player_id))
+		else:
+			_pvp_entry_buff[player.player_id] = 1
 	if option.has("round_limit"):
 		_tile_usage[_tile_usage_key(player, String(option.round_limit), false)] = true
 	if option.has("turn_limit"):
@@ -437,9 +446,60 @@ func _tile_option_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
 		return _tile_karmany_rank(player) >= 0 and runtime.karmany_deck_top(_tile_karmany_rank(player), 2).size() == 2 and not runtime.board_state.is_blocked_by_beast(player.current_coord)
 	if option.has("move"):
 		return not _tile_move_targets(player).is_empty()
-	if option.has("peek"):
+	if option.has("duel"):
+		return not _tile_duel_targets(player).is_empty()
+	if option.has("peek") and not bool(option.get("peek_optional", false)):
 		return not _tile_peek_targets(player, int(option.peek)).is_empty()
 	return true
+
+
+# Rivales en tu loseta o adyacentes con Karmany activo (el PvP no se abre en la ronda 1).
+func _tile_duel_targets(player: KarmanyPlayerState, ignore_round: bool = false) -> Array[KarmanyPlayerState]:
+	var result: Array[KarmanyPlayerState] = []
+	if not player.has_active_karmany() or (not ignore_round and runtime.local_session.turn_manager.current_round <= 1):
+		return result
+	var authorization := KarmanyPvpAuthorizationContext.new()
+	authorization.source_id = &"tile:duel"
+	authorization.range_mode = KarmanyPvpAuthorizationContext.RangeMode.SAME_OR_ADJACENT
+	for defender in runtime.local_session.players:
+		if defender == player or not defender.has_active_karmany():
+			continue
+		if authorization.is_target_in_range(runtime.board_state, player.current_coord, defender.current_coord):
+			result.append(defender)
+	return result
+
+
+func _start_tile_duel(player: KarmanyPlayerState, defender: KarmanyPlayerState) -> bool:
+	if defender == null or not _tile_duel_targets(player).has(defender):
+		return false
+	var authorization := KarmanyPvpAuthorizationContext.new()
+	authorization.source_id = StringName("tile:%s" % String(runtime.get_public_tile_data(player.current_coord).tile_id))
+	authorization.range_mode = KarmanyPvpAuthorizationContext.RangeMode.SAME_OR_ADJACENT
+	var candidate := KarmanyAiActionCandidate.new()
+	candidate.action_type = KarmanyAiActionCandidate.ActionType.PVP
+	candidate.target_coord = defender.current_coord
+	candidate.debug_label = "Duelo desde loseta contra %s" % String(defender.player_id)
+	candidate.payload["defender"] = defender
+	candidate.payload["authorization"] = authorization
+	candidate.payload["tile_reveal"] = true
+	var attacker_resonance := _choose_automated_combat_resonance(player)
+	var defender_resonance := _choose_automated_combat_resonance(defender)
+	if attacker_resonance != &"":
+		candidate.payload["attacker_resonance_id"] = attacker_resonance
+	if defender_resonance != &"":
+		candidate.payload["defender_resonance_id"] = defender_resonance
+	runtime.local_session.turn_manager.grant_bonus_action()
+	_run_tile_reveal_combat(player, candidate)
+	return true
+
+
+func _take_pvp_entry_buff(player: KarmanyPlayerState) -> int:
+	if not _pvp_entry_buff.has(player.player_id):
+		return 0
+	var amount := int(_pvp_entry_buff[player.player_id])
+	_pvp_entry_buff.erase(player.player_id)
+	_log("LOSETA | %s | +%d Poder en PvP por Entrada" % [String(player.player_id), amount])
+	return amount
 
 
 func _tile_karmany_rank(player: KarmanyPlayerState) -> int:
@@ -559,6 +619,9 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 		if not top.is_empty():
 			choices.append({"label": "Dejar a %s arriba del mazo" % top[0].display_name, "a": 0, "b": 0})
 			choices.append({"label": "Poner a %s al fondo del mazo" % top[0].display_name, "a": 1, "b": 0})
+	elif option.has("duel"):
+		for defender in _tile_duel_targets(player):
+			choices.append({"label": "Duelo contra %s" % String(defender.player_id), "a": runtime.local_session.players.find(defender), "b": 0})
 	elif option.has("move"):
 		for coord in _tile_move_targets(player):
 			var tile := runtime.get_public_tile_data(coord)
@@ -633,6 +696,8 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 			if not bond_choices.is_empty():
 				_resolve_tile_special(player, {"label": "Intentar vincular ahora", "bond_attempt": true}, bond_choices)
 		return true
+	if option.has("duel"):
+		return _start_tile_duel(player, runtime.local_session.players[int(choice.a)])
 	if option.has("move"):
 		var target := Vector2i(int(choice.a), int(choice.b))
 		var manager := runtime.local_session.turn_manager
@@ -942,11 +1007,19 @@ func _auto_beast_filters(player: KarmanyPlayerState, candidate: KarmanyAiActionC
 		_sort_resonances_low_power_first(hand)
 		KarmanyBeastDefeatFlow.discard_card(player, hand[0].resonance_id, runtime.coordinator.resonance_deck)
 		var drawn_k04 := KarmanyBeastDefeatFlow.draw_tracked(player, runtime.coordinator.resonance_deck, 2)
-		var pick := KarmanyBeastDefeatFlow.higher_power(player, drawn_k04, true)
+		# Solo cartas que la IA puede jugar en este combate (automatizadas, de
+		# combate y no «solo PvP» fuera de PvP); si ninguna vale, se conserva la
+		# de más Poder sin jugarla.
+		var playable_k04: Array[StringName] = []
+		for resonance_id in drawn_k04:
+			var drawn_card := player.resonance_hand.get_card_by_id(resonance_id)
+			if drawn_card != null and KarmanyV074CanonicalRuntimeCatalog.is_resonance_automated(resonance_id) and drawn_card.can_use_in(KarmanyResonanceUseContext.WINDOW_COMBAT) and (candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP or not drawn_card.tags.has("pvp_only")):
+				playable_k04.append(resonance_id)
+		var pick := KarmanyBeastDefeatFlow.higher_power(player, playable_k04 if not playable_k04.is_empty() else drawn_k04, true)
 		for resonance_id in drawn_k04:
 			if resonance_id != pick:
 				KarmanyBeastDefeatFlow.discard_card(player, resonance_id, runtime.coordinator.resonance_deck)
-		if pick != &"" and player.resonance_hand.get_card_by_id(pick).can_use_in(KarmanyResonanceUseContext.WINDOW_COMBAT):
+		if pick != &"" and playable_k04.has(pick):
 			candidate.payload["resonance_id"] = pick
 		_log("FILTRO | %s | K-04 juega %s" % [String(player.player_id), String(pick)])
 

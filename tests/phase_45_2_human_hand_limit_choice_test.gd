@@ -137,8 +137,10 @@ func _test_explicit_human_turn_waits_for_discard_choice() -> void:
 	var tile_choice: Dictionary = session.get_pending_human_beast_defeat_choice() if session.has_method("get_pending_human_beast_defeat_choice") else {}
 	if not tile_choice.is_empty() and String(tile_choice.options[0].option_id).begins_with("tile:"):
 		var no_draw: Array[StringName] = []
+		# Solo recursos: sin robo, combate, Duelo, movimiento ni elecciones extra.
 		for index in range(tile_choice.options.size()):
-			if not String(tile_choice.options[index].label).begins_with("Robar"):
+			var tile_label := String(tile_choice.options[index].label)
+			if tile_label.begins_with("Recolectar") or tile_label.begins_with("Obtener"):
 				no_draw = [StringName(tile_choice.options[index].option_id)]
 				break
 		_expect(not no_draw.is_empty() and session.resolve_human_beast_defeat_choice(no_draw), "SESSION: no se pudo resolver la elección de loseta previa.")

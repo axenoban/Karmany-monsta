@@ -33,6 +33,8 @@ func _ready() -> void:
 	_karmany_pick()
 	_karmany_entry_peek()
 	_guided_bond_payment()
+	_tile_duel()
+	_pvp_entry()
 	if _failures.is_empty():
 		print("F48.14 TILES 3A OK - Bestia Básica, Uso posterior del catálogo, Libro, mercado, conservar 2 de 3 y FA por cartas.")
 		get_tree().quit(0)
@@ -119,7 +121,7 @@ func _pick_interact(authority: KarmanyMatchAuthority, label_part: String) -> boo
 	var labels := []
 	for row in _pending(authority).get("options", []):
 		labels.append(String(row.get("label", "")))
-	print("F48.14 DEBUG opciones=", labels)
+	print("F48.14 DEBUG opciones=", labels, " kind=", _pending(authority).get("kind"), " prompt=", _pending(authority).get("prompt", ""), " req=", _pending(authority).get("required_count"))
 	return false
 
 
@@ -312,10 +314,8 @@ func _entry_peek_private() -> void:
 	_submit(authority, "tinfo:ok")
 	var known: Dictionary = session.get_peeked_tiles(&"player_1")
 	_expect(known.size() == 1, label, "no se registró la loseta mirada")
-	var marked := false
-	for row in authority.get_seat_view(&"player_1").get("board", []):
-		marked = marked or row.has("peeked_name")
-	_expect(marked, label, "el tablero del asiento no marca la loseta mirada")
+	_expect((authority.get_seat_view(&"player_1").get("peeked_tiles", []) as Array).size() == 1, label, "la vista del asiento no lista la loseta mirada")
+	_expect((authority.get_seat_view(&"player_2").get("peeked_tiles", []) as Array).is_empty(), label, "otro asiento ve la loseta mirada")
 	var leaked := false
 	for seat in authority.runtime.local_session.players:
 		if seat.player_id == &"player_1":
@@ -419,6 +419,64 @@ func _guided_bond_payment() -> void:
 	# El turno ya pasó (2 acciones gastadas): se comprueba la marca de esa ronda.
 	_expect(authority.session._tile_usage.has("guided|player_1|1"), label, "no se marcó el vínculo guiado de la ronda")
 	print("F48.14 ESCENARIO | %s | Karmany %d→%d" % [label, linked_before, player.get_linked_karmanys().size()])
+
+
+# Coloca un rival IA adyacente al jugador (fixture) y pasa a la ronda 2,
+# porque el PvP no se abre en la ronda 1.
+func _rival_adjacent(authority: KarmanyMatchAuthority, player: KarmanyPlayerState) -> KarmanyPlayerState:
+	var runtime := authority.runtime
+	var rival: KarmanyPlayerState = null
+	for p in runtime.local_session.players:
+		if runtime.ai_match_controller.is_ai_player(p.player_id):
+			rival = p
+			break
+	for coord in runtime.board_state.get_existing_neighbors(player.current_coord):
+		if runtime.board_state.is_revealed(coord) and runtime.board_state.get_occupying_unit_id(coord) == &"":
+			if runtime._relocate_player(rival, coord):
+				break
+	runtime.local_session.turn_manager.current_round = 2
+	return rival
+
+
+func _tile_duel() -> void:
+	var label := "N3-01 uso posterior: Duelo contra un rival adyacente"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	_explore_onto(authority, player, "canonical_pending/n3_01_arena_de_ruinas")
+	_drain(authority)
+	var rival := _rival_adjacent(authority, player)
+	authority.session._pending_human_choice_request = null
+	if not _pick_interact(authority, "Iniciar Duelo"):
+		return _fail(label, "no se ofreció el Duelo")
+	if not _submit(authority, "tsub:0"):
+		return _fail(label, "no se pudo elegir al rival")
+	var stages := _drain(authority)
+	_expect("\n".join(_logs).contains("Duelo desde loseta contra %s" % String(rival.player_id)), label, "no hubo Duelo")
+	print("F48.14 ESCENARIO | %s | etapas=%s" % [label, str(stages)])
+
+
+func _pvp_entry() -> void:
+	var label := "N2-04 Entrada: +1 en el próximo PvP o, sin rival, roba 1 y descarta 1"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	var session = authority.session
+	var tile := _tile("canonical_pending/n2_04_atalaya_exterior")
+	_explore_onto(authority, player, "canonical_pending/n1_15_taller_improvisado")
+	authority.session._tile_choice = {}
+	var hand_before := player.get_resonance_count()
+	session._explicit_human_action_depth += 1
+	session._on_tile_entered(player, tile)
+	session._explicit_human_action_depth -= 1
+	_drain(authority)
+	_expect(player.get_resonance_count() == hand_before and "\n".join(_logs).contains("sin rival legal"), label, "sin rival debía robar 1 y descartar 1")
+	_rival_adjacent(authority, player)
+	session._explicit_human_action_depth += 1
+	session._on_tile_entered(player, tile)
+	session._explicit_human_action_depth -= 1
+	_expect(session._take_pvp_entry_buff(player) == 1, label, "con rival no se guardó el +1 de PvP")
+	print("F48.14 ESCENARIO | %s | ok" % label)
 
 
 func _expect(condition: bool, label: String, message: String) -> void:

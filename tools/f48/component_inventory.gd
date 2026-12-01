@@ -88,7 +88,8 @@ func _row(family: Dictionary, path: String) -> Dictionary:
 	# elegibles en la preparación, así que cuentan como jugables.
 	var excluded_value: Variant = contract.get("excluded", pending)
 	var excluded: bool = excluded_value == true if excluded_value is bool else (pending if String(family.id) != "trainers" else false)
-	if String(family.id) == "tiles" and KarmanyPhase44FinalRuntimeAudit.APPROVED_TILE_PENDING_PARTIAL_IDS.has(id):
+	# F48.16: las 41 losetas entran al mapa.
+	if String(family.id) == "tiles":
 		excluded = false
 	# Familias con pool de partida explícito: «Jugable» = está en ese pool
 	# (el flag del contrato no basta: p. ej. no hay mazo de Bestias medias).
@@ -127,7 +128,7 @@ func _contract(family_id: String, id: String, data: Resource) -> Dictionary:
 # que la auditoría F44.8 (directo = PARTIAL; canonical_pending = DATA_ONLY,
 # salvo las 8 losetas promovidas por F44.1A).
 func _directory_status(family_id: String, id: String, pending: bool) -> String:
-	var approved_tile := family_id == "tiles" and KarmanyPhase44FinalRuntimeAudit.APPROVED_TILE_PENDING_PARTIAL_IDS.has(id)
+	var approved_tile := family_id == "tiles"
 	if (not pending or approved_tile) and KarmanyPhase44FinalRuntimeAudit.is_certified_fully(family_id, id):
 		return "FULLY_EXECUTABLE"
 	if not pending:

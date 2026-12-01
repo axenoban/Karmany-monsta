@@ -85,6 +85,7 @@ func get_seat_view(choice_router: KarmanyPhase46ChoiceRouter = null) -> Dictiona
 	view.erase("recent_events")
 	view["viewer_player_id"] = viewer_player_id
 	view["board"] = _build_public_board_rows()
+	view["peeked_tiles"] = _build_private_peeked_rows()
 	view["participants"] = _build_public_participant_rows()
 	var pending: Dictionary = {}
 	var runtime := full_session.runtime
@@ -103,7 +104,6 @@ func get_seat_view(choice_router: KarmanyPhase46ChoiceRouter = null) -> Dictiona
 func _build_public_board_rows() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	var runtime := full_session.runtime
-	var peeked: Dictionary = full_session.get_peeked_tiles(viewer_player_id) if full_session.has_method("get_peeked_tiles") else {}
 	for coord in runtime.board_state.get_coords():
 		var row := {
 			"coord": coord,
@@ -115,13 +115,21 @@ func _build_public_board_rows() -> Array[Dictionary]:
 		if tile != null:
 			row["tile_id"] = StringName(tile.tile_id)
 			row["display_name"] = tile.display_name
-		elif peeked.has(coord):
-			# F48.14: loseta oculta que solo este asiento ha mirado.
-			var known := load_peeked_tile(String(peeked[coord]))
-			if known != null:
-				row["peeked_tile_id"] = StringName(known.tile_id)
-				row["peeked_name"] = known.display_name
 		result.append(row)
+	return result
+
+
+# F48.14: losetas ocultas que solo este asiento ha mirado (privado; el
+# tablero público es idéntico para todos).
+func _build_private_peeked_rows() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not full_session.has_method("get_peeked_tiles"):
+		return result
+	var peeked: Dictionary = full_session.get_peeked_tiles(viewer_player_id)
+	for coord in peeked.keys():
+		var known := load_peeked_tile(String(peeked[coord]))
+		if known != null:
+			result.append({"coord": coord, "tile_id": StringName(known.tile_id), "display_name": known.display_name})
 	return result
 
 

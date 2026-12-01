@@ -155,10 +155,25 @@ func _test_ai() -> void:
 	candidate.action_type = KarmanyAiActionCandidate.ActionType.FIGHT_BEAST
 	candidate.payload["combat_context"] = KarmanyBeastCombatContext.new()
 	var hand_before := player.get_resonance_count()
+	var k04_logs: PackedStringArray = []
+	session.alpha_log_event.connect(func(m: String) -> void: k04_logs.append(m))
 	session._prepare_beast_filters(player, candidate)
 	# EQ-05: +2 −1 ; K-04: −1 +2 −1 → mano +1 respecto a antes (la de K-04 queda para jugar).
 	_expect(player.get_resonance_count() == hand_before + 1, "IA", "mano %d → %d" % [hand_before, player.get_resonance_count()])
-	_expect(StringName(candidate.payload.get("resonance_id", "")) != &"", "IA", "K-04 no fijó Resonancia para el combate")
+	# F48.16: K-04 solo fija una robada que la IA pueda jugar (automatizada, de
+	# combate y no «solo PvP»); si las robadas no lo son, no fija ninguna.
+	var fixed := StringName(candidate.payload.get("resonance_id", ""))
+	var k04_line := ""
+	for line in k04_logs:
+		if line.contains("K-04 juega"):
+			k04_line = line
+	_expect(not k04_line.is_empty(), "IA", "K-04 no se aplicó")
+	if fixed != &"":
+		_expect(KarmanyV074CanonicalRuntimeCatalog.is_resonance_automated(fixed) and k04_line.ends_with(String(fixed)), "IA", "K-04 fijó una Resonancia que no es la robada jugable (%s)" % String(fixed))
+	else:
+		var kept := StringName(k04_line.get_slice("K-04 juega ", 1))
+		var kept_card := player.resonance_hand.get_card_by_id(kept)
+		_expect(kept_card == null or not KarmanyV074CanonicalRuntimeCatalog.is_resonance_automated(kept) or kept_card.tags.has("pvp_only"), "IA", "K-04 no fijó Resonancia habiendo robado una jugable (%s)" % String(kept))
 	var hand_after := player.get_resonance_count()
 	session._prepare_beast_filters(player, candidate)
 	_expect(player.get_resonance_count() == hand_after, "IA", "EQ-05 o K-04 se repitieron (ronda / Resonancia ya elegida)")

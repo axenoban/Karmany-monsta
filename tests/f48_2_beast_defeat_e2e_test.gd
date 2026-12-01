@@ -76,7 +76,7 @@ func _play(seed_value: int) -> void:
 			_human_action(authority, seed_value, player, choice)
 		elif kind == KarmanyPhase46ChoiceRouter.ChoiceKind.BEAST_DEFEAT:
 			var first := String((choice.get("options", []) as Array)[0].option_id)
-			if first.get_slice(":", 0) in ["eq05", "k04", "k04d", "k04p", "k27", "tile", "tsub"]:
+			if first.get_slice(":", 0) in ["eq05", "k04", "k04d", "k04p", "k27", "tile", "tsub", "tinfo"]:
 				# Robar y elegir antes del combate (F48.4): al azar entre las legales.
 				var pre_options: Array = choice.get("options", [])
 				_stats["etapa_previa_" + first.get_slice(":", 0)] = int(_stats.get("etapa_previa_" + first.get_slice(":", 0), 0)) + 1
@@ -96,6 +96,11 @@ func _play(seed_value: int) -> void:
 					_fail(seed_value, "decisión de Riesgo rechazada")
 					return
 				continue
+			# F48.14: una Bestia revelada por «Interactuar · Enfrentar…» no pasa
+			# por la acción de combate: se identifica por la loseta del jugador.
+			var here := authority.runtime.board_state.get_beast(player.current_coord)
+			if _fight.is_empty() and here != null and here.beast_data != null:
+				_fight = {"beast_id": String(here.beast_data.beast_id), "target": player.current_coord, "total": KarmanyBeastDefeatFlow.total_basic(player)}
 			var beast_id := String(_fight.get("beast_id", "?"))
 			var defeated := not _fight.is_empty() and authority.runtime.board_state.get_beast(_fight.target) != null
 			if defeated:

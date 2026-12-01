@@ -26,8 +26,8 @@ func load_from_project() -> bool:
 	for file_name in file_names:
 		if file_name.ends_with(".tres"):
 			paths.append("%s/%s" % [TILE_DIRECTORY, file_name])
-	# F48.13: las losetas aprobadas bajo canonical_pending (F44.1A) también
-	# entran al mapa; las demás siguen fuera hasta su promoción.
+	# F48.13/F48.16: las losetas de canonical_pending entran al mapa (decisión
+	# del propietario: las 41 en juego). Con 18/12/6 no hay repeticiones.
 	var pending_names: PackedStringArray = ResourceLoader.list_directory(PENDING_DIRECTORY)
 	pending_names.sort()
 	for file_name in pending_names:
@@ -36,8 +36,6 @@ func load_from_project() -> bool:
 	for path in paths:
 		var tile := ResourceLoader.load(path) as KarmanyTileData
 		if tile == null:
-			continue
-		if path.begins_with(PENDING_DIRECTORY) and not KarmanyPhase44FinalRuntimeAudit.APPROVED_TILE_PENDING_PARTIAL_IDS.has(String(tile.tile_id)):
 			continue
 		if not _pools.has(tile.level):
 			continue

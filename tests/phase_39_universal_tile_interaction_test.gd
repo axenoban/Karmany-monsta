@@ -63,10 +63,10 @@ func _test_content_definitions() -> bool:
 			if not _validate_tile_definition(tile, service, audited):
 				return false
 
-	# F48.13: las 8 losetas aprobadas de canonical_pending (F44.1A) entran al mapa: 13 + 8.
-	if audited.size() != 21:
+	# F48.16: las 41 losetas (36 de N1-N3 sin repetir + 4 iniciales + Santuario).
+	if audited.size() != 41:
 		return _fail(
-			"Se esperaban 21 identidades materializadas en los pools actuales; se auditaron %d."
+			"Se esperaban 41 identidades materializadas en los pools actuales; se auditaron %d."
 			% audited.size()
 		)
 	return true

@@ -13,6 +13,6 @@ on_explore_text = "Elige: inicia Duelo contra un jugador en la misma loseta o ad
 entry_bonus_text = "Entrada: Roba 1 Resonancia y descarta 1."
 later_use_text = "Iniciar Duelo contra jugador en la misma loseta o adyacente; o robar 2 Resonancias, conservar 1 y descartar 1."
 limit_text = "Si pierdes un Duelo iniciado desde esta loseta, el ganador puede elegir recompensa PvP normal y ademas hacerte retroceder 1 loseta."
-interaction_profile_id = &"pending_f44"
+interaction_profile_id = &"clause"
 starts_revealed = false
 can_rotate_visual = true

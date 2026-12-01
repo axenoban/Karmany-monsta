@@ -455,10 +455,14 @@ func _finish_explicit_human_turn_or_request_discard(player: KarmanyPlayerState) 
 func _end_turn_with_hand_limit(player: KarmanyPlayerState) -> bool:
 	if player == null or runtime == null or runtime.coordinator == null:
 		return false
-	var pending: int = player.resonance_hand.get_pending_discard_count()
-	if pending <= 0:
-		pending = player.request_end_turn_resonance_discard()
-	if pending > 0:
+	# F48.16: un descarte pendiente de un efecto y el límite de mano pueden
+	# coincidir; se resuelven ambos (como mucho dos pasadas) antes de cerrar.
+	for _pass in range(2):
+		var pending: int = player.resonance_hand.get_pending_discard_count()
+		if pending <= 0:
+			pending = player.request_end_turn_resonance_discard()
+		if pending <= 0:
+			break
 		var hand := player.get_resonance_hand()
 		if hand.size() < pending:
 			return false

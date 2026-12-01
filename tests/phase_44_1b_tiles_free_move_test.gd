@@ -50,8 +50,11 @@ func _test_definitions() -> bool:
 			return _fail("No se pudo cargar %s." % String(spec["id"]))
 		if tile.tile_id != String(spec["id"]):
 			return _fail("%s cargo con tile_id inesperado." % String(spec["id"]))
-		if tile.interaction_profile_id != KarmanyUniversalTileInteractionService.PROFILE_FREE_MOVE:
-			return _fail("%s no usa el perfil free_move de F44.1B." % tile.tile_id)
+		# F48.14: con todas sus cláusulas, el Uso posterior pasa al perfil clause
+		# del catálogo, que conserva «moverte 1 loseta revelada» como opción.
+		var moves_by_clause: bool = tile.interaction_profile_id == KarmanyUniversalTileInteractionService.PROFILE_CLAUSE and KarmanyTileClauseCatalog.options_for(String(tile.tile_id), "later").any(func(o): return o.has("move"))
+		if tile.interaction_profile_id != KarmanyUniversalTileInteractionService.PROFILE_FREE_MOVE and not moves_by_clause:
+			return _fail("%s no usa el perfil free_move de F44.1B ni una opción de movimiento del catálogo." % tile.tile_id)
 		if not tile.resource_path.contains("/canonical_pending/"):
 			return _fail("%s fue promovida fisicamente antes de completar sus otras clausulas." % tile.tile_id)
 		if not tile.has_universal_interaction_definition():
