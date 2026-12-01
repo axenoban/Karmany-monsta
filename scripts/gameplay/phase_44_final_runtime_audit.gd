@@ -35,7 +35,9 @@ const CERTIFIED_FULLY_IDS: Dictionary = {
 		# F48.14-16 (tanda 3): las 20 losetas que faltaban, ya en el mapa.
 		"N1-05", "N1-07", "N1-08", "N1-09", "N1-12", "N1-13", "N1-14", "N1-15", "N1-17",
 		"N2-02", "N2-04", "N2-06", "N2-08", "N2-09", "N2-10", "N2-12",
-		"N3-01", "N3-04", "N3-05", "N3-06"],
+		"N3-01", "N3-04", "N3-05", "N3-06",
+		# N3-02 Forja Antigua: cláusulas del reglamento v0.74 (Uso posterior F39 forge).
+		"N3-02"],
 }
 const CERTIFICATION_TESTS: Dictionary = {
 	"objectives": "res://tests/f48_10_objectives_missions_test.tscn",
@@ -67,7 +69,7 @@ const FAMILY_LABELS: Dictionary = {
 }
 
 const EXPECTED_BY_FAMILY: Dictionary = {
-	"tiles": {"total": 41, "fully": 40, "partial": 1, "data_only": 0, "pending": 0},
+	"tiles": {"total": 41, "fully": 41, "partial": 0, "data_only": 0, "pending": 0},
 	"karmany": {"total": 28, "fully": 15, "partial": 13, "data_only": 0, "pending": 0},
 	"beasts": {"total": 24, "fully": 6, "partial": 18, "data_only": 0, "pending": 0},
 	"equipment": {"total": 36, "fully": 9, "partial": 27, "data_only": 0, "pending": 0},
@@ -79,8 +81,8 @@ const EXPECTED_BY_FAMILY: Dictionary = {
 
 const EXPECTED_GLOBAL: Dictionary = {
 	"total": 205,
-	"fully": 99,
-	"partial": 90,
+	"fully": 100,
+	"partial": 89,
 	"data_only": 16,
 	"pending": 0,
 }

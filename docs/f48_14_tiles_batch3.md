@@ -38,8 +38,14 @@ N1-05, N1-07, N1-08, N1-09, N1-12, N1-13, N1-14, N1-15, N1-17, N2-02, N2-04, N2-
 
 Cobertura global: **99 FULLY · 90 PARTIAL · 16 DATA_ONLY**. Losetas: 40 · 1 · 0.
 
+## N3-02 Forja Antigua (reglamento v0.74, aportado por el propietario)
+- **Al explorar:** craftea 1 Equipo Avanzado o Ancestral pagando su costo (1 crafteo por turno), o roba 3 cartas de Equipo y elige 1 para el mercado. Esta segunda opción se resuelve como N1-02: la elegida sustituye a una visible y el resto se mezcla en el mazo.
+- **Entrada:** mira 1 Equipo del mazo y déjalo arriba o abajo.
+- **Uso posterior:** el perfil F39 `forge` ya existente.
+- Regla general de Entradas (v0.74): si piden mirar una loseta oculta adyacente y no queda ninguna, roba 1 Resonancia y descarta 1.
+- **Resultado:** las 41 losetas quedan FULLY. Global: **100 FULLY · 89 PARTIAL · 16 DATA_ONLY**.
+
 ## Pendiente
-- **N3-02 Forja:** «preparación de Forja según v0.74» necesita definición del propietario.
 - **N2-08 «no reduce FA»:** se tomó como una nota sin efecto adicional.
 
 ## Pruebas

@@ -64,6 +64,9 @@ const EXPLORE: Dictionary = {
 	"N2-09": [{"label": "Mirar 2 Equipos y dejar 1 en el mercado", "equip_pick": 2}, {"label": "Craftear 1 Equipo básico", "craft": true, "turn_limit": "N2-09"}],
 	"N2-12": [{"label": "Recolectar 2 EK", "gain": {EK: 2}}, {"label": "Mejorar tu Libro pagando su costo", "book": true}],
 	"N3-04": [{"label": "Robar 3 Resonancias, conservar 2 y descartar 1", "draw": 3, "discard": 1}],
+	# N3-02 Forja Antigua (reglamento v0.74): «roba 3 cartas de Equipo y elige 1
+	# para mercado» usa la misma resolución que N1-02 (sustituye a una visible).
+	"N3-02": [{"label": "Craftear 1 Equipo Avanzado o Ancestral", "craft": "advanced", "turn_limit": "N3-02"}, {"label": "Mirar 3 Equipos y dejar 1 en el mercado", "equip_pick": 3}],
 	"N3-06": [{"label": "Revelar 1 Bestia Compleja y combatirla", "reveal": COMPLEX}, {"label": "Recolectar 1 FA descartando 2 cartas", "min_hand": 2, "discard": 2, "gain": {FA: 1}, "round_limit": "N3-06"}],
 	"N1-02": [{"label": "Recolectar 2 MR", "gain": {MR: 2}}, {"label": "Mirar 2 Equipos y dejar 1 en el mercado", "equip_pick": 2}],
 	"N1-04": [{"label": "Craftear 1 Equipo básico", "craft": true}, {"label": "Recolectar 2 MN", "gain": {MN: 2}}],
@@ -92,6 +95,7 @@ const ENTRY: Dictionary = {
 	"N1-12": [{"label": "Mirar 1 loseta oculta adyacente", "peek": ANY_LEVEL}],
 	"N2-10": [{"label": "Mirar 1 loseta N3 oculta adyacente", "peek": N3_LEVEL}],
 	"N2-09": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
+	"N3-02": [{"label": "Mirar 1 Equipo del mazo", "equip_peek": 1}],
 	"N2-04": [{"label": "+1 Poder en tu próximo PvP este turno (sin rival: roba 1 y descarta 1)", "pvp_entry": true}],
 	"N3-01": [{"label": "Robar 1 Resonancia y descartar 1", "draw": 1, "discard": 1}],
 	"N1-08": [{"label": "Mirar la primera carta de Karmany N1", "karmany_peek": 1}],

@@ -4,7 +4,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 
 | Familia | FULLY | PARTIAL | DATA_ONLY | Jugables no FULLY |
 |---|---:|---:|---:|---:|
-| Losetas | 40 | 1 | 0 | 1 |
+| Losetas | 41 | 0 | 0 | 0 |
 | Karmany | 15 | 13 | 0 | 1 |
 | Bestias | 6 | 18 | 0 | 0 |
 | Equipos | 9 | 27 | 0 | 0 |
@@ -12,7 +12,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Objetivos | 8 | 0 | 4 | 0 |
 | Misiones | 9 | 0 | 7 | 0 |
 | Entrenadores | 0 | 3 | 5 | 8 |
-| **Total** | **99** | **90** | **16** | **11** |
+| **Total** | **100** | **89** | **16** | **10** |
 
 ## Losetas
 
@@ -57,7 +57,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | N1-04 | Campamento Antiguo | directo | FULLY | sí |  |  | 2 | Elige: craftea 1 Equipo basico pagando su costo normal; o recolecta 2 MN. / Entrada: Mira 1 carta de Equipo del mazo; dejala arriba o abajo. / Craftear 1 Equipo basico o recolectar 2 MN. / No permite craftear Equipo avanzado o ancestral. |
 | N2-01 | Nido de Bruma | directo | FULLY | sí |  |  | 6 | Elige: revela 1 Bestia Media y combatela; o recolecta 2 EK. / Entrada: +1 Poder contra tu proxima Bestia Media o superior este turno. / Enfrentar 1 Bestia Media o recolectar 2 EK. / Si la Bestia no es derrotada, permanece bloqueando la loseta. |
 | N2-05 | Paso de Cristal | directo | FULLY | sí |  |  | 2 | Elige: recolecta 2 MR y mira 1 carta del mercado; o craftea 1 Equipo Basico pagando su costo. / Entrada: Mira 1 carta de Equipo del mazo; dejala arriba o abajo. / Recolectar 2 MR o craftear 1 Equipo Basico/Avanzado si puedes pagar. / Maximo 1 crafteo por turno desde esta loseta. |
-| N3-02 | Forja Antigua | directo | PARTIAL | sí |  |  | 2 | Elige una preparacion de Forja segun v0.74. / Entrada: preparacion de Forja. / Craftear Equipo Avanzado/Ancestral; mejorar Libro si puedes pagar; o convertir 2 recursos comunes en 1 FA una vez por jugador. / Conversion a FA maximo una vez por jugador por partida. |
+| N3-02 | Forja Antigua | directo | FULLY | sí |  |  | 3 | Elige una preparacion de Forja segun v0.74. / Entrada: preparacion de Forja. / Craftear Equipo Avanzado/Ancestral; mejorar Libro si puedes pagar; o convertir 2 recursos comunes en 1 FA una vez por jugador. / Conversion a FA maximo una vez por jugador por partida. |
 | N3-03 | Cueva de Cristal Ancestral | directo | FULLY | sí |  |  | 3 | Elige: revela 1 Bestia Compleja y combatela; si la derrotas obtienes +1 FA; o recolecta 1 FA; o recolecta 2 MR y roba 2 Resonancias y descarta 1. / Entrada: +1 Poder contra tu proxima Bestia Compleja, Jefe o Legendaria este turno. / Enfrentar 1 Bestia Compleja, recolectar 2 MR o recolectar 1 FA. / Maximo 1 FA por jugador por ronda desde esta loseta. |
 
 ## Karmany

@@ -35,6 +35,8 @@ func _ready() -> void:
 	_guided_bond_payment()
 	_tile_duel()
 	_pvp_entry()
+	_forge_explore()
+	_entry_peek_fallback()
 	if _failures.is_empty():
 		print("F48.14 TILES 3A OK - Bestia Básica, Uso posterior del catálogo, Libro, mercado, conservar 2 de 3 y FA por cartas.")
 		get_tree().quit(0)
@@ -476,6 +478,45 @@ func _pvp_entry() -> void:
 	session._on_tile_entered(player, tile)
 	session._explicit_human_action_depth -= 1
 	_expect(session._take_pvp_entry_buff(player) == 1, label, "con rival no se guardó el +1 de PvP")
+	print("F48.14 ESCENARIO | %s | ok" % label)
+
+
+func _forge_explore() -> void:
+	var label := "N3-02 al explorar: mira 3 Equipos y deja 1; craftea solo Avanzado/Ancestral"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	_explore_onto(authority, player, "n3_02_forja_antigua")
+	var options: Array = _pending(authority).get("options", [])
+	var pick := ""
+	for row in options:
+		if String(row.label).begins_with("Mirar 3 Equipos"):
+			pick = String(row.option_id)
+	# Sin Avanzado pagable, mirar 3 Equipos es la única opción y se aplica directa.
+	if not _first_option(authority).begins_with("tsub:") and (pick.is_empty() or not _submit(authority, pick)):
+		return _fail(label, "no se ofreció mirar 3 Equipos")
+	var forge_opts: Array = _pending(authority).get("options", [])
+	var expected_choices: int = authority.runtime.coordinator.equipment_market.peek_draw(3).size() * authority.runtime.coordinator.equipment_market.get_visible_count()
+	_expect(forge_opts.size() == expected_choices and expected_choices > 0, label, "se esperaban %d elecciones (hasta 3 cartas x huecos): %s" % [expected_choices, ""] + "%s" % str(forge_opts.map(func(o): return String(o.option_id) + " " + String(o.label))))
+	_submit(authority, "tsub:0")
+	for choice in authority.session._tile_craft_choices(player, true):
+		_expect(not String(choice.label).is_empty(), label, "elección vacía")
+	for v in authority.runtime.coordinator.equipment_market.get_visible():
+		if v.rarity == KarmanyEquipmentData.Rarity.BASIC:
+			for choice in authority.session._tile_craft_choices(player, true):
+				_expect(not String(choice.label).contains(v.display_name), label, "la Forja ofreció craftear un Básico")
+	print("F48.14 ESCENARIO | %s | ok" % label)
+
+
+func _entry_peek_fallback() -> void:
+	var label := "Entrada que mira loseta oculta sin ninguna adyacente: roba 1 y descarta 1"
+	var started := _start()
+	var authority: KarmanyMatchAuthority = started.authority
+	var player: KarmanyPlayerState = started.player
+	for coord in authority.runtime.board_state.get_existing_neighbors(player.current_coord):
+		authority.runtime.board_state.set_revealed(coord, true)
+	var options: Array = authority.session._legal_tile_options(player, "N1-12", "entry")
+	_expect(options.size() == 1 and int(options[0].get("draw", 0)) == 1 and int(options[0].get("discard", 0)) == 1, label, "no se sustituyó por robar 1 y descartar 1: %s" % str(options))
 	print("F48.14 ESCENARIO | %s | ok" % label)
 
 

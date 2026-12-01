@@ -403,6 +403,10 @@ func _legal_tile_options(player: KarmanyPlayerState, tile_id: String, clause: St
 	for option in KarmanyTileClauseCatalog.options_for(tile_id, clause):
 		if _tile_option_legal(player, option):
 			result.append(option)
+		elif clause == "entry" and option.has("peek") and _tile_peek_targets(player, int(option.peek)).is_empty():
+			# v0.74: si la Entrada pide mirar una loseta oculta adyacente y ya no
+			# queda ninguna, roba 1 Resonancia y descarta 1.
+			result.append({"label": "Robar 1 Resonancia y descartar 1 (no quedan losetas ocultas adyacentes)", "draw": 1, "discard": 1})
 	return result
 
 
@@ -421,7 +425,7 @@ func _tile_option_legal(player: KarmanyPlayerState, option: Dictionary) -> bool:
 	if option.has("equip_pick") or option.has("equip_swap") or option.has("equip_peek"):
 		return not runtime.coordinator.equipment_market.peek_draw(1).is_empty()
 	if option.has("craft"):
-		return not _tile_craft_choices(player).is_empty()
+		return not _tile_craft_choices(player, str(option.craft) == "advanced").is_empty()
 	if option.has("fa_tile"):
 		var service: Variant = get("universal_tile_interactions")
 		return service == null or not service._has_crystal_fa_used(player.player_id, runtime.local_session.turn_manager.current_round)
@@ -603,7 +607,7 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 			choices.append({"label": "Dejar %s arriba del mazo" % top[0].display_name, "a": 0, "b": 0})
 			choices.append({"label": "Poner %s al fondo del mazo" % top[0].display_name, "a": 1, "b": 0})
 	elif option.has("craft"):
-		choices = _tile_craft_choices(player)
+		choices = _tile_craft_choices(player, str(option.craft) == "advanced")
 	elif option.has("equip_renew"):
 		var shown := market.get_visible()
 		for v in range(shown.size()):
@@ -632,14 +636,15 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 	return choices
 
 
-func _tile_craft_choices(player: KarmanyPlayerState) -> Array[Dictionary]:
+# advanced=true: Avanzado o Ancestral (Forja Antigua); si no, solo Básico.
+func _tile_craft_choices(player: KarmanyPlayerState, advanced: bool = false) -> Array[Dictionary]:
 	var choices: Array[Dictionary] = []
 	var market := runtime.coordinator.equipment_market
 	var inventory := player.equipment_inventory
 	var visible := market.get_visible()
 	for v in range(visible.size()):
 		var equipment := visible[v]
-		if equipment == null or equipment.rarity != KarmanyEquipmentData.Rarity.BASIC:
+		if equipment == null or (equipment.rarity == KarmanyEquipmentData.Rarity.BASIC) == advanced:
 			continue
 		if inventory.has_equipment_id(equipment.equipment_id) or not player.can_afford_resources(equipment.get_cost()):
 			continue
@@ -726,7 +731,9 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 	if option.has("craft"):
 		var context := KarmanyEquipmentCraftContext.new()
 		context.source_id = &"tile_clause_craft"
-		context.allow_basic = true
+		context.allow_basic = str(option.craft) != "advanced"
+		context.allow_advanced = str(option.craft) == "advanced"
+		context.allow_ancestral = str(option.craft) == "advanced"
 		context.action_cost = 0
 		var result := runtime.coordinator.craft_from_market(player, int(choice.a), context, StringName(String(choice.b)))
 		return result != null and result.is_success()
