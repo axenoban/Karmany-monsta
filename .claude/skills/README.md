@@ -1,6 +1,6 @@
-# Skills de Godot (fuente: skills-hub.ai/sources/godot-skills)
+# Skills del proyecto
 
-Guías genéricas de Godot 4.x. **Las reglas del proyecto mandan** (`AGENTS.md`):
+Guías de Godot 4.x procedentes de skills-hub.ai/sources/godot-skills. **Las reglas del proyecto mandan** (`AGENTS.md`):
 
 - GDScript con avisos tratados como error: no inferir tipos desde Variant
   (`var x: Variant = ...` o tipo explícito), `as` tiene precedencia sobre `==`,
@@ -11,3 +11,7 @@ Guías genéricas de Godot 4.x. **Las reglas del proyecto mandan** (`AGENTS.md`)
   plugin godot-ai-bridge y sus herramientas MCP: **solo sesiones locales**.
   En la nube se trabaja con Godot headless (tests y capturas con xvfb).
 - `godot-shader`: reservado para la fase de arte (F50).
+
+## Efectos pixel art
+
+Para crear, revisar o exportar VFX pixelados, usar [PixelFX](pixelfx/SKILL.md). Claude Code también permite invocarla con `/pixelfx`. Las propuestas se preparan en un taller externo. La incorporación al juego sigue el alcance aprobado de F50 o de la tarea visual autorizada.
