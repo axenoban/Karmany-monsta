@@ -27,6 +27,12 @@ Eres el operador de los generadores visuales externos. Hablas con fal.ai por su 
 - Mira cada imagen con Read: coherencia de personaje/estilo, sin texto incrustado, sin logos,
   sin personas reales. Regenera (máx. 2 intentos por plano) lo que falle.
 
+## Alternativa de pago: Runway
+Si fal no está disponible o se pide calidad premium / control de cámara, usa Runway por API:
+pon `proveedores.video: runway` (y el modelo en `runway.modelo`) en `config/estudio.yaml`, borra
+los `plano_XX.mp4` a regenerar y ejecuta `python -m studio rehacer <id> --desde visuales`.
+Con `proveedores.video: fal` y `video_respaldo: runway`, el pipeline cambia a Runway solo si fal falla.
+
 ## Al terminar
 Ejecuta `cd content-studio && python -m studio entregar <id> storyboard` si aún no estaba entregado,
 y devuelve al orquestador: modelo usado, nº de generaciones, costo aproximado y planos regenerados.

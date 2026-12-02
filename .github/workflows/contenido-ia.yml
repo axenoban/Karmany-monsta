@@ -2,7 +2,7 @@
 #
 # Configuración (una sola vez):
 #   1. Settings → Secrets and variables → Actions: ANTHROPIC_API_KEY, ELEVENLABS_API_KEY,
-#      FAL_KEY, AYRSHARE_API_KEY (y SCENARIO_API_KEY si usas Scenario).
+#      FAL_KEY, AYRSHARE_API_KEY (y RUNWAYML_API_SECRET / SCENARIO_API_KEY si los usas).
 #   2. Settings → Environments → New environment "publicacion" → Required reviewers: tú.
 #      Así nada se publica hasta que revises los vídeos (artefacto) y pulses "Approve".
 name: Contenido IA
@@ -38,6 +38,7 @@ env:
   ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
   SCENARIO_API_KEY: ${{ secrets.SCENARIO_API_KEY }}
   FAL_KEY: ${{ secrets.FAL_KEY }}
+  RUNWAYML_API_SECRET: ${{ secrets.RUNWAYML_API_SECRET }}
   AYRSHARE_API_KEY: ${{ secrets.AYRSHARE_API_KEY }}
 
 jobs:

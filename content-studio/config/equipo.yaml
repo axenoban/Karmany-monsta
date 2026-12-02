@@ -43,11 +43,20 @@ roles:
     entrega: "escenas/plano_XX.png"
 
   generador_video:
+    # DECISIÓN: principal fal.ai (control total por MCP + API, pago por uso, el más barato y flexible)
+    #           alternativa de pago Runway API (premium, proveedor independiente, respaldo automático)
     ejecutor: {tipo: mcp, nombre: fal}
     modelos_sugeridos: ["Kling", "Veo", "Wan", "Hailuo/MiniMax", "Seedance"]   # buscar ID exacto con search_models
     agente_operador: generador-visual-ia
     en_cron: {tipo: api, proveedor: fal}
-    alternativas:
+    alternativa_de_pago:
+      ejecutor: {tipo: api, proveedor: runway, endpoint: "https://api.dev.runwayml.com/v1"}
+      modelos: ["gen4_turbo (barato)", "gen4.5 (calidad)", "veo3.1_fast", "veo3.1 (con audio)", "Kling, Seedance, Wan"]
+      cuando: "si fal falla (automático vía proveedores.video_respaldo), o si se pide control de cámara/personaje premium"
+    descartados:
+      - "Open Higgsfield / Open Generative AI: sin API ni MCP; la generación de vídeo es de pago (Muapi)"
+      - "Higgsfield oficial: sus mismos modelos están en fal o Runway sin suscripción"
+    otras_opciones:
       - "Open Higgsfield AI (github.com/Anil-matcha/Open-Higgsfield-AI): estudio web autoalojable;
          el software es gratis pero genera con una clave de pago de Muapi.ai. Úsalo como estudio
          creativo manual: deja los .mp4 en escenas/plano_XX.mp4 y el montador los usa."

@@ -86,6 +86,8 @@ def _fal_imagen(prompt: str, negativo: str, destino) -> None:
 def _fal_video(prompt: str, imagen, destino) -> None:
     """Anima la imagen ya generada (image-to-video) para que el estilo sea coherente."""
     ajustes = config.estudio()["fal"]
+    if not ajustes.get("modelo_video"):
+        raise RuntimeError("Configura fal.modelo_video en config/estudio.yaml")
     datos = "data:image/png;base64," + base64.b64encode(imagen.read_bytes()).decode()
     entrada = {"prompt": prompt, "image_url": datos, **ajustes.get("parametros_video", {})}
     res = _fal(ajustes["modelo_video"], entrada, max_espera_s=1800)
@@ -107,14 +109,54 @@ def _marcador(numero: int, descripcion: str, destino) -> None:
     txt.unlink()
 
 
+RUNWAY = "https://api.dev.runwayml.com/v1"
+
+
+def _runway_video(prompt: str, imagen, destino) -> None:
+    """Runway API (image-to-video). Con la misma clave: Gen-4.5, Gen-4 Turbo, Veo 3.1, Kling..."""
+    ajustes = config.estudio()["runway"]
+    h = {"Authorization": f"Bearer {config.secreto('RUNWAYML_API_SECRET')}",
+         "X-Runway-Version": "2024-11-06"}
+    # JPEG para respetar el límite de 5 MB de los data URI
+    jpg = imagen.with_suffix(".runway.jpg")
+    medios.ejecutar(["-i", str(imagen), "-q:v", "3", str(jpg)])
+    datos = "data:image/jpeg;base64," + base64.b64encode(jpg.read_bytes()).decode()
+    jpg.unlink()
+    cuerpo = {"model": ajustes["modelo"], "promptImage": datos, "promptText": prompt[:1000],
+              "ratio": ajustes.get("ratio", "720:1280"), "duration": ajustes.get("duracion", 5)}
+    r = requests.post(f"{RUNWAY}/image_to_video", headers=h, json=cuerpo, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Runway rechazó la petición ({r.status_code}): {r.text[:500]}")
+    tarea = r.json()["id"]
+    for _ in range(360):  # hasta ~30 min; la doc pide no consultar más de 1 vez cada 5 s
+        time.sleep(5)
+        t = requests.get(f"{RUNWAY}/tasks/{tarea}", headers=h, timeout=30).json()
+        if t["status"] == "SUCCEEDED":
+            destino.write_bytes(requests.get(t["output"][0], timeout=300).content)
+            return
+        if t["status"] in ("FAILED", "CANCELLED"):
+            raise RuntimeError(f"Runway falló ({t.get('failureCode')}): {t.get('failure')}")
+    raise TimeoutError(f"Runway no terminó la tarea {tarea}")
+
+
+def _video(proveedor: str, prompt: str, imagen, destino) -> None:
+    if proveedor == "fal":
+        _fal_video(prompt, imagen, destino)
+    elif proveedor == "runway":
+        _runway_video(prompt, imagen, destino)
+    else:
+        raise ValueError(f"Proveedor de vídeo desconocido: {proveedor}")
+
+
 def generar(p: Proyecto) -> None:
     sb = p.cargar("storyboard.json", Storyboard)
-    proveedor = config.estudio()["proveedores"]["visuales"]
-    tarifa = config.estudio()["presupuesto"]["costos_estimados_usd"]["imagen"]
+    est = config.estudio()
+    proveedor = est["proveedores"]["visuales"]
+    video_prov = est["proveedores"].get("video") or ""
+    respaldo = est["proveedores"].get("video_respaldo") or ""
+    costos = est["presupuesto"]["costos_estimados_usd"]
+    tarifa = costos["imagen"]
     escenas = {e["numero"]: e for e in p.cargar_dict("guion.json")["escenas"]}
-    fal_cfg = config.estudio().get("fal", {})
-    animar = proveedor == "fal" and fal_cfg.get("animar_con_video") and fal_cfg.get("modelo_video")
-    tarifa_video = config.estudio()["presupuesto"]["costos_estimados_usd"].get("video_por_plano", 0.0)
     costo = 0.0
     for plano in sb.planos:
         destino = p.ruta("escenas", f"plano_{plano.numero:02d}.png")
@@ -129,7 +171,15 @@ def generar(p: Proyecto) -> None:
             else:
                 _marcador(plano.numero, escenas.get(plano.numero, {}).get("descripcion_visual", plano.prompt), destino)
         clip = destino.with_suffix(".mp4")
-        if animar and not clip.exists():
-            _fal_video(plano.prompt, destino, clip)
-            costo += tarifa_video
-    p.registrar("visuales", f"{len(sb.planos)} planos ({proveedor}{' + vídeo' if animar else ''})", costo=costo)
+        if video_prov and not clip.exists():
+            try:
+                _video(video_prov, plano.prompt, destino, clip)
+                costo += costos["video_por_plano"].get(video_prov, 0.0)
+            except Exception as e:
+                if not respaldo or respaldo == video_prov:
+                    raise
+                print(f"  ! {video_prov} falló en el plano {plano.numero} ({e}); uso {respaldo}")
+                _video(respaldo, plano.prompt, destino, clip)
+                costo += costos["video_por_plano"].get(respaldo, 0.0)
+    extra = f" + vídeo {video_prov}" if video_prov else ""
+    p.registrar("visuales", f"{len(sb.planos)} planos ({proveedor}{extra})", costo=costo)

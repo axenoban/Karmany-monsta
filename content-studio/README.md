@@ -24,7 +24,7 @@ completa, editable, está en [`config/equipo.yaml`](config/equipo.yaml).
 | Guionista | Claude (`guionista`) | Agente | — |
 | Director visual | Claude (`director-visual`) | Agente | — |
 | Generador de imagen | **fal.ai** (Flux, Imagen, Ideogram…) | **MCP** (`.mcp.json`) · API en cron | Scenario (tu estilo entrenado), GPT Image |
-| Generador de vídeo | **fal.ai** (Kling, Veo, Wan, Hailuo…) | **MCP** · API en cron | Open Higgsfield AI, Higgsfield, Wan/LTX local (gratis con GPU) |
+| Generador de vídeo | **fal.ai** (Kling, Veo, Wan, Hailuo…) | **MCP** · API en cron | **Runway API** (de pago, premium y respaldo automático) · Wan/LTX local (gratis con GPU) |
 | Operador visual | Claude (`generador-visual-ia`) | Agente que usa el MCP de fal | — |
 | Locutor | **ElevenLabs** | API | TTS de fal |
 | Montador | ffmpeg (código) operado por Claude (`productor-audiovisual`) | Pipeline | Canva (conector MCP) para portadas |
@@ -84,6 +84,7 @@ o `--desde visuales` para regenerar solo las imágenes.
 | [Anthropic](https://console.anthropic.com) | Estrategia, guion, storyboard, copys, revisión, análisis | `ANTHROPIC_API_KEY` |
 | [ElevenLabs](https://elevenlabs.io) | Voz en off (o clona tu propia voz) | `ELEVENLABS_API_KEY` |
 | [fal.ai](https://fal.ai) | Imágenes y vídeo IA. En Claude Code: MCP con inicio de sesión (`/mcp`), sin clave | `FAL_KEY` (solo para el cron) |
+| [Runway](https://dev.runwayml.com) | Opcional: vídeo premium y respaldo de fal (Gen-4, Veo 3.1, Kling) | `RUNWAYML_API_SECRET` |
 | [Scenario](https://www.scenario.com) | Opcional: imágenes con un modelo entrenado en tu estilo | `SCENARIO_API_KEY` (`key:secret`) |
 | [Ayrshare](https://www.ayrshare.com) | Publicar, programar y métricas en todas las redes | `AYRSHARE_API_KEY` |
 

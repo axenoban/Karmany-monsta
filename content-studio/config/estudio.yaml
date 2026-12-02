@@ -7,21 +7,29 @@ modelos:
 
 proveedores:
   voz: "elevenlabs"        # elevenlabs | silencio (sin voz, para pruebas)
-  visuales: "fal"          # fal | scenario | marcador (placeholders locales, gratis)
+  visuales: "fal"          # imágenes: fal | scenario | marcador (placeholders locales, gratis)
+  video: ""                # clips IA por plano: "" (anima las imágenes con ffmpeg, gratis) | fal | runway
+  video_respaldo: "runway" # se usa automáticamente si el proveedor de vídeo principal falla
   publicacion: "ayrshare"  # ayrshare (una API para todas las redes)
 
 elevenlabs:
   voice_id: "21m00Tcm4TlvDq8ikWAM"   # cámbialo por tu voz (o tu voz clonada con permiso)
   modelo: "eleven_multilingual_v2"
 
-fal:                       # fal.ai: cientos de modelos de imagen y vídeo con una sola clave
+# ── PRINCIPAL: fal.ai ─ imagen + vídeo + audio, cientos de modelos, pago por uso, MCP + API
+fal:
   modelo_imagen: "fal-ai/flux/dev"
   tamano_imagen: "portrait_16_9"
   usa_prompt_negativo: false
-  animar_con_video: false            # true = cada plano se convierte en clip con IA (más caro)
-  modelo_video: ""                   # ID de un modelo image-to-video de fal (Kling, Veo, Wan...).
+  modelo_video: ""                   # ID image-to-video de fal (Kling, Wan, Seedance, Veo...).
                                      # Pídele al orquestador: "busca en fal el mejor image-to-video"
   parametros_video: {}               # p. ej. {duration: "5"} según el esquema del modelo
+
+# ── ALTERNATIVA DE PAGO (premium): Runway API ─ mejor control de cámara y personaje
+runway:
+  modelo: "gen4_turbo"               # gen4_turbo (5 créd/s) | gen4.5 (12) | veo3.1_fast (10-15) | veo3.1 (20-40)
+  ratio: "720:1280"                  # vertical 9:16
+  duracion: 5                        # segundos (gen4: 2-10; veo3.1: 4, 6 u 8)
 
 scenario:
   model_id: ""             # ID del modelo de Scenario entrenado con tu estilo
@@ -39,5 +47,7 @@ presupuesto:
   costos_estimados_usd:              # ajusta a tus planes reales
     guion: 0.15
     imagen: 0.04
-    video_por_plano: 0.35
+    video_por_plano:                 # 1 crédito de Runway = 0,01 USD
+      fal: 0.35                      # depende del modelo: consúltalo con get_pricing
+      runway: 0.25                   # gen4_turbo, 5 s × 5 créditos
     voz_por_1000_caracteres: 0.30
