@@ -43,6 +43,9 @@ def fecha_programada(p: Proyecto) -> datetime:
 
 
 def programar(p: Proyecto, simulacro: bool = False) -> dict:
+    if config.proveedor("publicacion")[1] and not simulacro:
+        print("  ! Sin AYRSHARE_API_KEY: solo simulacro (modo borrador)")
+        simulacro = True
     copys = {c.plataforma.lower(): c for c in p.cargar("copys.json", Copys).copys}
     cuando = fecha_programada(p)
     urls: dict[str, str] = {}

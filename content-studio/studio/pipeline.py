@@ -18,18 +18,28 @@ ETAPAS = [
 ]
 
 
+# Etapas que necesitan a Claude. Sin API key las hace el agente de Claude Code indicado.
+AGENTE_SI_NO_HAY_API = {
+    "guion": ("guionista", "guion.json"),
+    "storyboard": ("director-visual", "storyboard.json"),
+    "copys": ("copywriter-social", "copys.json"),
+    "revisado": ("revisor-calidad", "revision.json"),
+}
+
+
 def _control_presupuesto(p: Proyecto) -> None:
     pres = config.estudio()["presupuesto"]
     costos = pres["costos_estimados_usd"]
-    proveedores = config.estudio()["proveedores"]
     estimado = p.meta.get("costo_usd", 0.0)
     if (p.dir / "guion.json").exists():
         guion = p.cargar("guion.json", Guion)
-        if not p.ya_paso("visuales") and proveedores["visuales"] != "marcador":
+        video = config.proveedor("video")[0] or config.proveedor("video_respaldo")[0] \
+            if config.estudio()["proveedores"].get("video") else ""
+        if not p.ya_paso("visuales") and config.proveedor("visuales")[0] != "marcador":
             estimado += costos["imagen"] * len(guion.escenas)
-            if proveedores.get("video"):
-                estimado += costos["video_por_plano"].get(proveedores["video"], 0.0) * len(guion.escenas)
-        if not p.ya_paso("voz") and proveedores["voz"] != "silencio":
+        if not p.ya_paso("visuales") and video:
+            estimado += costos["video_por_plano"].get(video, 0.0) * len(guion.escenas)
+        if not p.ya_paso("voz") and config.proveedor("voz")[0] != "silencio":
             estimado += sum(len(e.narracion) for e in guion.escenas) / 1000 * costos["voz_por_1000_caracteres"]
     if estimado > pres["max_usd_por_video"]:
         raise RuntimeError(f"{p.id}: costo estimado ${estimado:.2f} supera el máximo "
@@ -48,7 +58,15 @@ def producir(p: Proyecto) -> Proyecto:
         if estado == "copys" and (p.dir / "copys.json").exists():
             p.registrar("copys", "Copys entregados previamente")  # escritos por un agente/humano
             continue
+        if estado in AGENTE_SI_NO_HAY_API and not config.llm_disponible():
+            agente, archivo = AGENTE_SI_NO_HAY_API[estado]
+            p.meta["esperando"] = f"{agente} → {archivo} + `entregar {p.id} {archivo.split('.')[0]}`"
+            p.guardar_meta()
+            print(f"  ⏸ {p.id}: esperando al agente {agente} ({archivo})")
+            return p
         etapa(p)
+        p.meta.pop("esperando", None)
+        p.guardar_meta()
         if estado == "revisado" and not p.ya_paso("revisado"):
             rev = p.cargar("revision.json", Revision)
             print(f"  ✗ Bloqueado por el revisor:\n    - " + "\n    - ".join(rev.problemas))

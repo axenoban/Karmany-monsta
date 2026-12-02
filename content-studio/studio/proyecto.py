@@ -84,6 +84,7 @@ class Proyecto:
 
     def registrar(self, estado: str, nota: str, costo: float = 0.0) -> None:
         self.meta["estado"] = estado
+        self.meta.pop("esperando", None)  # cualquier avance resuelve la espera anterior
         self.meta["costo_usd"] = round(self.meta.get("costo_usd", 0.0) + costo, 4)
         self.meta.setdefault("historial", []).append(
             {"fecha": datetime.now().isoformat(timespec="seconds"), "estado": estado, "nota": nota}

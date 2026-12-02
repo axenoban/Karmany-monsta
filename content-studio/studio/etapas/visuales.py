@@ -151,9 +151,15 @@ def _video(proveedor: str, prompt: str, imagen, destino) -> None:
 def generar(p: Proyecto) -> None:
     sb = p.cargar("storyboard.json", Storyboard)
     est = config.estudio()
-    proveedor = est["proveedores"]["visuales"]
-    video_prov = est["proveedores"].get("video") or ""
-    respaldo = est["proveedores"].get("video_respaldo") or ""
+    proveedor, deg = config.proveedor("visuales")
+    video_prov, deg_v = config.proveedor("video")
+    respaldo, _ = config.proveedor("video_respaldo")
+    if deg:
+        print("  ! Sin clave del generador de imágenes: placeholders (modo borrador)")
+    if deg_v and not video_prov and respaldo:  # el principal no tiene clave pero el respaldo sí
+        video_prov = respaldo
+    if deg_v and not video_prov:
+        print("  ! Sin clave de vídeo IA: se animarán las imágenes con ffmpeg")
     costos = est["presupuesto"]["costos_estimados_usd"]
     tarifa = costos["imagen"]
     escenas = {e["numero"]: e for e in p.cargar_dict("guion.json")["escenas"]}

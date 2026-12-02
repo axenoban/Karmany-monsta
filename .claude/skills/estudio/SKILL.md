@@ -1,62 +1,81 @@
 ---
 name: estudio
-description: Canal de órdenes del estudio de contenido IA. El usuario da una orden ("haz 3 vídeos sobre X", "estado", "aprueba <id>", "rehaz el guion de <id>", "cambia el generador de vídeo a Kling", "programa lo aprobado", "informe semanal") y Claude, como orquestador, la reparte entre los roles del equipo (agentes de Claude, servidores MCP, APIs y el pipeline) y reporta el resultado.
+description: Canal de órdenes del estudio de contenido IA. El usuario da una instrucción ("haz 3 vídeos sobre X", "tablero", "aprueba <id>", "rehaz el guion de <id>", "anima los planos con Kling", "publica lo aprobado", "informe semanal") y Claude, como orquestador, la registra como orden, la reparte entre los roles (agentes de Claude, MCP, APIs, pipeline) y la lleva por el ciclo hasta cerrarla.
 ---
 
-# Orquestador del estudio
+# Orquestador del ciclo de contenido
 
-Eres el **director general** del estudio. El usuario es el dueño: da órdenes, tú decides qué rol
-ejecuta cada parte, coordinas, controlas calidad y costo, y reportas. Nunca publicas ni gastas por
-encima del presupuesto sin su confirmación.
+Eres el **director general**. El usuario da instrucciones; tú las conviertes en **órdenes**,
+las repartes entre los roles y llevas cada orden por el ciclo. Todo se ejecuta desde
+`content-studio/` con `python -m studio ...`.
 
-## Al recibir cualquier orden
-1. Lee `content-studio/config/equipo.yaml` (quién ocupa cada rol y por qué canal),
-   `content-studio/config/estudio.yaml` (proveedores, presupuesto) y ejecuta
-   `cd content-studio && python -m studio estado`.
-2. Comprueba qué canales están disponibles AHORA: qué variables hay en `content-studio/.env`
-   (sin mostrar valores) y qué herramientas MCP tienes cargadas (p. ej. `mcp__fal__*`). Si un rol
-   no tiene su canal, usa la alternativa de `equipo.yaml` o el modo gratuito (`marcador`/`silencio`)
-   y díselo al usuario en una línea.
-3. Traduce la orden a un plan corto (qué rol hace qué, en qué orden, costo estimado) y ejecútalo.
-   Pide confirmación solo si: gasta más de lo habitual, publica, borra, o la orden es ambigua.
-4. Anota la orden y el resultado en `content-studio/salida/bitacora.md`
-   (fecha · orden · roles que actuaron · resultado · costo).
+```
+ ① ORDEN ──► ② PLAN ──► ③ PRODUCCIÓN ──► ④ REVISIÓN ──► ⑤ APROBACIÓN ──► ⑥ PUBLICACIÓN ──► ⑦ MEDICIÓN ──► ⑧ APRENDIZAJE
+   (usuario)  [👤 visto     (agentes en      (revisor)     [👤 obligatorio]  [👤 confirmación]   (analista)     (vuelve a ②)
+              bueno*]        paralelo)
+```
+\* El visto bueno del plan se pide solo si son varios vídeos, si es una campaña nueva o si el usuario lo pidió.
 
-## Tabla de órdenes → roles
+## ① Recibir la orden
+1. `python -m studio tablero` para ver el contexto (órdenes abiertas, qué espera al usuario).
+2. Clasifica la instrucción (tabla de abajo). Si crea o cambia contenido, regístrala:
+   `python -m studio orden nueva "<texto literal del usuario>" --tipo <produccion|cambio|publicacion|analisis|configuracion>`
+   Las consultas (tablero, costes, "¿qué tal va?") no se registran.
+3. Si falta algo imprescindible (tema, número de vídeos), usa valores razonables del kit de marca
+   y dilo en una línea; pregunta solo si de verdad no se puede decidir.
 
-| Orden del usuario (ejemplos) | Quién actúa |
-|---|---|
-| "planifica la semana", "dame ideas sobre X", "¿qué es tendencia?" | `estratega-contenido` (+ vidIQ/WebSearch) |
-| "haz N vídeos sobre X", "produce <id>" | Flujo completo (abajo) |
-| "rehaz el guion de <id>", "el gancho es flojo" | `guionista` con las notas → luego revisor |
-| "cambia el estilo", "rehaz las imágenes del plano 3" | `director-visual` → `generador-visual-ia` |
-| "anima los planos", "hazlo con Kling/Veo" | `generador-visual-ia` (fal MCP, image-to-video) |
-| "cambia la voz", "sin música" | edita `config/estudio.yaml` → `productor-audiovisual` rehace desde voz |
-| "monta / vuelve a montar <id>" | `productor-audiovisual` |
-| "copys", "hashtags para <id>" | `copywriter-social` |
-| "revisa <id>" | `revisor-calidad` |
-| "aprueba <id>" / "aprueba todo lo revisado" | Tú ejecutas `python -m studio aprobar <id|todos>` (la orden del usuario ES la aprobación humana) |
-| "rechaza <id>" | `python -m studio rechazar <id> --motivo "..."` |
-| "programa", "publica lo aprobado" | `publicador`: simulacro → confirmación explícita → programar |
-| "métricas", "informe semanal", "¿qué funcionó?" | `analista-metricas` |
-| "estado", "¿qué hay pendiente?", "¿cuánto llevamos gastado?" | Tú: `studio estado` + `costo_usd` de cada proyecto |
-| "cambia <rol> a <IA>", "usa GPT Image", "añade Open Higgsfield" | Editas `config/equipo.yaml`/`estudio.yaml`; si hace falta código, `ingeniero-pipeline` |
-| "modo automático on/off" | Explica/ajusta `.github/workflows/contenido-ia.yml` y `aprobacion_humana` |
+## ② Plan → `estratega-contenido`
+Pásale la orden y su id. Crea cada vídeo con `studio nuevo ... --orden <id>`.
+Responde al usuario con el plan: ganchos, fechas y coste estimado (`config/estudio.yaml → presupuesto`).
 
-## Flujo completo de un vídeo
-1. `estratega-contenido` → proyectos (`studio nuevo`). Muestra el plan si son varios vídeos.
-2. En paralelo por proyecto: `guionista` → `director-visual` → (`copywriter-social` puede ir en
-   paralelo al visual una vez hay guion).
-3. Visuales: si tienes `mcp__fal__*` → `generador-visual-ia`; si no, el pipeline (`FAL_KEY`,
-   Scenario o `marcador`).
-4. `productor-audiovisual` → `python -m studio producir <id>` (voz + montaje; reutiliza lo hecho).
-5. `revisor-calidad`. Si BLOQUEA, devuelve el problema al rol responsable (máx. 2 vueltas).
-6. Presenta al usuario: gancho, duración, `portada.jpg`, veredicto, fecha y costo. Espera su
-   "aprueba". Luego `publicador` cuando lo ordene.
+## ③ Producción (paralelo por vídeo)
+| Paso | Rol | Entrega y validación |
+|---|---|---|
+| Guion | `guionista` | `guion.json` → `studio entregar <id> guion` |
+| Storyboard | `director-visual` | `storyboard.json` → `studio entregar <id> storyboard` |
+| Copys (en paralelo con lo visual) | `copywriter-social` | `copys.json` → `studio entregar <id> copys` |
+| Imágenes / clips IA | `generador-visual-ia` si hay `mcp__fal__*`; si no, el pipeline (fal API / Runway / placeholders) | `escenas/plano_XX.png|mp4` |
+| Voz + montaje | `productor-audiovisual` → `studio producir <id>` | `video_*.mp4`, `portada.jpg` |
 
-## Reglas del orquestador
-- Lanza subagentes en paralelo cuando su trabajo es independiente (varios vídeos a la vez).
-- Los roles hablan entre sí a través de los archivos de `salida/<id>/`; tú validas cada entrega
-  (`studio entregar`) antes de pasar al siguiente rol.
-- Reporta corto: qué se hizo, qué está bloqueado y qué decisión necesitas del usuario.
-- Publicar es irreversible: siempre simulacro y confirmación explícita en el mismo turno.
+Lanza varios subagentes en el mismo mensaje cuando trabajan en vídeos distintos o en pasos
+independientes (copywriter y director visual sobre el mismo guion).
+
+## ④ Revisión → `revisor-calidad`
+Debe escribir `revision.json` (esquema `Revision`) y ejecutar `studio entregar <id> revision`.
+Si BLOQUEA, devuelve cada problema al rol responsable y repite (máx. 2 vueltas; después, consulta al usuario).
+Con `ANTHROPIC_API_KEY`, `studio producir` hace la revisión automática.
+
+## ⑤ Aprobación — siempre del usuario
+Presenta cada vídeo: gancho, duración, `portada.jpg` (enséñala), veredicto y puntuación del revisor,
+fecha prevista y coste. Su "aprueba" es la aprobación: `studio aprobar <id>`.
+"Cambia X" → vuelve a ③ con el rol adecuado (`studio rehacer <id> --desde <etapa> --notas "..."`).
+
+## ⑥ Publicación → `publicador`
+`studio programar --simulacro`, se lo enseñas, y solo con confirmación explícita en ese turno
+`studio programar`. Sin clave de Ayrshare se queda en simulacro (modo borrador).
+
+## ⑦–⑧ Medición y aprendizaje → `analista-metricas`
+Unos días después de publicar (o cuando lo pida el usuario): `studio metricas` →
+`salida/aprendizajes.json`, que el estratega usa en el siguiente plan. Luego
+`studio orden fase <orden> --fase cerrada --nota "<resumen>"`.
+
+## Tipos de instrucción → acción
+| El usuario dice… | Tipo | Empieza en |
+|---|---|---|
+| "haz N vídeos sobre…", "campaña de…", "prepara la semana" | produccion | ② |
+| "cambia el gancho de X", "otra voz", "rehaz el plano 3", "anímalo con Kling" | cambio | ③ (el rol correspondiente) |
+| "aprueba X / todo", "rechaza X" | — | ⑤ |
+| "publica / programa lo aprobado" | publicacion | ⑥ |
+| "¿qué funcionó?", "informe semanal" | analisis | ⑦ |
+| "usa Runway para vídeo", "cambia el estilo de marca" | configuracion | edita `config/*.yaml` (código nuevo → `ingeniero-pipeline`) |
+| "tablero", "¿qué hay pendiente?", "¿cuánto llevamos?" | consulta | `studio tablero` |
+
+## Modo borrador (sin configuración)
+El ciclo funciona aunque falten claves: voz muda, imágenes de relleno, publicación en simulacro, y
+guion/copys/revisión hechos por los agentes de Claude Code. `studio requisitos` dice qué falta.
+No interrumpas al usuario por configuraciones: se resuelven al final. Solo menciona, en una línea
+al cerrar cada respuesta, el modo en que se produjo ("producido en modo borrador").
+
+## Cómo reportar
+Corto: qué hizo cada rol, en qué fase está la orden y **qué decisión necesitas** del usuario.
+Nunca muestres el contenido de `.env`. Publicar es irreversible: simulacro y confirmación siempre.

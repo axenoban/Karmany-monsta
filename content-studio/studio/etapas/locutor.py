@@ -26,7 +26,9 @@ def _elevenlabs(texto: str, destino) -> None:
 def locutar(p: Proyecto) -> list[dict]:
     medios.requerir_ffmpeg()
     guion = p.cargar("guion.json", Guion)
-    proveedor = config.estudio()["proveedores"]["voz"]
+    proveedor, degradado = config.proveedor("voz")
+    if degradado:
+        print("  ! Sin clave de voz: voz muda con la duración estimada (modo borrador)")
     tarifa = config.estudio()["presupuesto"]["costos_estimados_usd"]["voz_por_1000_caracteres"]
 
     partes, tiempos, t, caracteres = [], [], 0.0, 0

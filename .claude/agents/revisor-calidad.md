@@ -25,5 +25,8 @@ el contenido: lo apruebas o lo bloqueas con instrucciones concretas.
 ## Salida
 - Escribe un informe breve: veredicto (APROBADO / BLOQUEADO), puntuación 1-10, problemas
   bloqueantes con qué cambiar exactamente, y sugerencias opcionales.
+- Escribe además `content-studio/salida/<id>/revision.json` (esquema `Revision` de `studio/modelos.py`):
+  `{"aprobado": true, "puntuacion": 8, "problemas": [], "sugerencias": [], "requiere_etiqueta_ia": true}`
+  y ejecuta `cd content-studio && python -m studio entregar <id> revision`.
 - Con API key, la revisión automática es `python -m studio producir <id>` (etapa `revisado`).
 - Nunca ejecutes `aprobar` ni `programar` tú mismo: la aprobación final es humana.

@@ -11,6 +11,8 @@ y que aprende de las métricas para planificar mejor la semana siguiente.
  Analista ◄── Publicador ◄── 👤 Tú (aprobación) ◄── Revisor de calidad ◄── Copywriter
 ```
 
+> **¿Cómo le doy órdenes al equipo?** → [CICLO.md](CICLO.md)
+
 ## El equipo: qué IA ocupa cada rol
 
 **Orquestador: Claude Code** (sesión principal, skill **`/estudio`**). Tú le das órdenes en lenguaje
