@@ -1,0 +1,21 @@
+{
+  "aprobado": true,
+  "puntuacion": 8,
+  "problemas": [],
+  "sugerencias": [
+    "VOZ (riesgo de duración): el vídeo dura 66,1 s (tiempos.json 66,6 s), con solo ~5 s de margen sobre el mínimo de 61 s de TikTok. Al cambiar Chris por David el ritmo cambiará: si David habla un 8-10 % más rápido, el vídeo bajará de 61 s. Después de regenerar la voz, comprobar con ffprobe que la duración sea > 61 s; si no llega, alargar la escena 12 o la 13 (por ejemplo, una frase de reacción del director o de Mariana) en lugar de meter pausas.",
+    "VOZ (pronunciación): al regenerar con David, escuchar 'chamba', 'chongo', 'ahorita', 'Rodrigo' y 'treinta por ciento' (ya está escrito con letra, bien hecho). Comprobar que los subtítulos sigan alineados porque se generan a partir de los nuevos tiempos.",
+    "PROMPTS (consistencia): los 13 planos describen a Mariana, Rodrigo y don Ernesto solo con texto. Sin imagen de referencia ni semilla fija, la cara va a cambiar de un plano a otro. Generar primero una hoja de personaje por protagonista y usarla como referencia (Scenario o la referencia de imagen de fal) en todos los planos.",
+    "PROMPTS (riesgo técnico): los planos 2 y 4 son primeros planos de manos con celular o trackpad, y es fácil que salgan dedos deformes; revisarlos uno por uno al generarlos. El plano 13 (reflejo distinto en el ventanal) es difícil para el modelo: si sale mal, pasar a dos planos seguidos (levanta la mano / baja la mirada) en vez de usar pantalla dividida.",
+    "PROMPTS: está bien que el Cerro de la Silla se describa como 'saddle-shaped mountain' y que las pantallas y el celular vayan sin texto legible (el negativo excluye texto y números). Mantenerlo así: el '30%' y la hora del correo ya salen en el titular.",
+    "TÍTULO DE YOUTUBE: 'Mi jefe robó mi proyecto…' está en primera persona y da a entender que es un testimonio real, mientras que la historia está narrada en tercera persona sobre Mariana. Para cumplir el límite de no presentar ficción como algo real, mejor 'Su jefe le robó el proyecto frente al director (y el karma llegó en la misma junta)' o algo similar en tercera persona.",
+    "COPYS META: 'Etiqueta a alguien que necesita ver esto' (Instagram) y 'Comparte con alguien que necesita ver esto' (Facebook) son cebo de interacción, y Meta les quita alcance. Conviene cambiarlos por una pregunta abierta concreta (ej.: '¿Te han robado el crédito alguna vez? Cuéntamelo').",
+    "VARIEDAD (antiplantilla): el cierre '¿Tú qué hubieras hecho? Te leo en comentarios' y la estructura de 13-14 escenas con titular en casi cada plano son iguales que en el vídeo de las cubetas (2026-12-06). La historia, el escenario y el desenlace sí cambian, así que no bloquea, pero en el siguiente vídeo hay que variar la CTA final y el formato de los titulares.",
+    "ORTOTIPOGRAFÍA (RAE): el punto va fuera de las comillas latinas. Cambiar 'Aquí hablamos los que saben.»' por '…los que saben».' y 'Jueves, tres de la mañana.»' por '…de la mañana».' en el guion y en los subtítulos.",
+    "PORTADA: ahora es el primer fotograma del vídeo, sin texto. Cuando lleguen las ilustraciones, hacer una portada con Rodrigo presentando y Mariana indignada al fondo, y un titular grande tipo '¿SE ROBÓ SU PROYECTO?', dentro de la zona segura central.",
+    "SUBTÍTULOS: la posición (MarginV 422, ~y 1420-1500) y el tamaño se leen bien y respetan la zona inferior de la interfaz de TikTok. Con los fondos claros de relleno el contraste depende solo del borde negro: cuando lleguen las ilustraciones, comprobar que el tercio inferior quede oscuro como piden los prompts.",
+    "MÚSICA: el vídeo solo lleva voz, así que no hay problema de licencias. Si se quiere fondo musical, añadirlo al publicar con la biblioteca de sonidos de cada red.",
+    "ETIQUETA IA: además del texto '🤖 Creado con ayuda de IA', activar al publicar el interruptor nativo de cada red (TikTok 'Contenido generado por IA', Meta 'Información de IA', YouTube 'Contenido alterado o sintético')."
+  ],
+  "requiere_etiqueta_ia": true
+}

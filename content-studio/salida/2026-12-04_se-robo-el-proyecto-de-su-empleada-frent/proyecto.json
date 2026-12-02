@@ -1,6 +1,6 @@
 {
   "id": "2026-12-04_se-robo-el-proyecto-de-su-empleada-frent",
-  "estado": "copys",
+  "estado": "revisado",
   "idea": {
     "titulo": "Se robó el proyecto de su empleada frente al director",
     "pilar": "Karma instantáneo",
@@ -49,6 +49,11 @@
       "fecha": "2026-12-02T15:42:21",
       "estado": "copys",
       "nota": "Copys entregados previamente"
+    },
+    {
+      "fecha": "2026-12-02T15:44:01",
+      "estado": "revisado",
+      "nota": "Aprobado por el revisor (8/10)"
     }
   ],
   "costo_usd": 0.2096,
@@ -67,6 +72,5 @@
     11,
     12,
     13
-  ],
-  "esperando": "revisor-calidad → revision.json + `entregar 2026-12-04_se-robo-el-proyecto-de-su-empleada-frent revision`"
+  ]
 }
