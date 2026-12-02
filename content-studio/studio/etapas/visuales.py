@@ -152,6 +152,10 @@ def _video(proveedor: str, prompt: str, imagen, destino) -> None:
         raise ValueError(f"Proveedor de vídeo desconocido: {proveedor}")
 
 
+class _UsarRelleno(Exception):
+    pass
+
+
 def _planos_con_clip(numeros: list[int], maximo) -> set[int]:
     """Estilo mixto: clip IA en el gancho (plano 1) y en planos repartidos; el resto, imagen animada."""
     if maximo is None or maximo >= len(numeros):
@@ -180,20 +184,40 @@ def generar(p: Proyecto) -> None:
     tarifa = costos["imagen"]
     escenas = {e["numero"]: e for e in p.cargar_dict("guion.json")["escenas"]}
     con_clip = _planos_con_clip([pl.numero for pl in sb.planos], est.get("clips_ia_por_video"))
+    rellenos: set[int] = set(p.meta.get("planos_relleno", []))
+    sin_saldo = False
     costo = 0.0
     for plano in sb.planos:
         destino = p.ruta("escenas", f"plano_{plano.numero:02d}.png")
         prompt = f"{plano.prompt}, {sb.estilo_global}"
-        if not destino.exists():  # permite reanudar sin pagar dos veces
-            if proveedor == "scenario":
-                _scenario(prompt, plano.prompt_negativo, destino)
-                costo += tarifa
-            elif proveedor == "fal":
-                _fal_imagen(prompt, plano.prompt_negativo, destino)
-                costo += tarifa
-            else:
-                _marcador(plano.numero, escenas.get(plano.numero, {}).get("descripcion_visual", plano.prompt), destino)
+        descripcion = escenas.get(plano.numero, {}).get("descripcion_visual", plano.prompt)
+        es_relleno = plano.numero in rellenos
+        # se genera si no existe, o si era un relleno y ahora hay proveedor real con saldo
+        if not destino.exists() or (es_relleno and proveedor != "marcador" and not sin_saldo):
+            try:
+                if proveedor == "scenario":
+                    _scenario(prompt, plano.prompt_negativo, destino)
+                    costo += tarifa
+                elif proveedor == "fal":
+                    _fal_imagen(prompt, plano.prompt_negativo, destino)
+                    costo += tarifa
+                else:
+                    raise _UsarRelleno()
+                rellenos.discard(plano.numero)
+            except (_UsarRelleno, RuntimeError) as e:
+                if isinstance(e, RuntimeError):
+                    if "balance" not in str(e) and "saldo" not in str(e):
+                        raise
+                    if not sin_saldo:
+                        print(f"  ! {e}\n  ! Uso imágenes de relleno; se reemplazarán al recargar saldo.")
+                    sin_saldo = True
+                if not destino.exists() or not es_relleno:
+                    _marcador(plano.numero, descripcion, destino)
+                if proveedor != "marcador":
+                    rellenos.add(plano.numero)
         clip = destino.with_suffix(".mp4")
+        if plano.numero in rellenos or sin_saldo:
+            continue  # no se anima un relleno ni se gasta en vídeo sin saldo
         if video_prov and plano.numero in con_clip and not clip.exists():
             try:
                 _video(video_prov, plano.prompt, destino, clip)
@@ -204,5 +228,7 @@ def generar(p: Proyecto) -> None:
                 print(f"  ! {video_prov} falló en el plano {plano.numero} ({e}); uso {respaldo}")
                 _video(respaldo, plano.prompt, destino, clip)
                 costo += costos["video_por_plano"].get(respaldo, 0.0)
+    p.meta["planos_relleno"] = sorted(rellenos)
     extra = f" + vídeo {video_prov}" if video_prov else ""
-    p.registrar("visuales", f"{len(sb.planos)} planos ({proveedor}{extra})", costo=costo)
+    nota = f" — {len(rellenos)} de relleno (sin saldo)" if rellenos else ""
+    p.registrar("visuales", f"{len(sb.planos)} planos ({proveedor}{extra}){nota}", costo=costo)

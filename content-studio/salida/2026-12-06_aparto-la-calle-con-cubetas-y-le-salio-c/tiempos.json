@@ -1,0 +1,103 @@
+{
+  "duracion_total": 59.298,
+  "escenas": [
+    {
+      "numero": 1,
+      "inicio": 0.0,
+      "fin": 4.325,
+      "narracion": "Don Ramiro apartó media calle con cubetas… y él solito llamó a la grúa.",
+      "texto_en_pantalla": "HISTORIA DRAMATIZADA"
+    },
+    {
+      "numero": 2,
+      "inicio": 4.325,
+      "fin": 8.415,
+      "narracion": "Imagínate una calle de Iztapalapa donde estacionarse es deporte extremo.",
+      "texto_en_pantalla": "Iztapalapa, CDMX"
+    },
+    {
+      "numero": 3,
+      "inicio": 8.415,
+      "fin": 13.863,
+      "narracion": "Ahí vive don Ramiro. Su regla: frente a su casa, nadie se estaciona.",
+      "texto_en_pantalla": "Zona VIP de don Ramiro"
+    },
+    {
+      "numero": 4,
+      "inicio": 13.863,
+      "fin": 17.118,
+      "narracion": "Pone cubetas, botes de pintura y hasta una silla rota.",
+      "texto_en_pantalla": ""
+    },
+    {
+      "numero": 5,
+      "inicio": 17.118,
+      "fin": 20.842,
+      "narracion": "Aparta tres lugares… y su propio coche lo deja en doble fila.",
+      "texto_en_pantalla": "Tres lugares… y doble fila"
+    },
+    {
+      "numero": 6,
+      "inicio": 20.842,
+      "fin": 24.749,
+      "narracion": "Un martes, doña Lupita llega cansada, quita una cubeta y se estaciona.",
+      "texto_en_pantalla": ""
+    },
+    {
+      "numero": 7,
+      "inicio": 24.749,
+      "fin": 27.637,
+      "narracion": "Don Ramiro sale gritando que la calle es suya.",
+      "texto_en_pantalla": "\"¡Esta calle es mía!\""
+    },
+    {
+      "numero": 8,
+      "inicio": 27.637,
+      "fin": 31.127,
+      "narracion": "Ella, bien tranquila: la calle es de todos, don Ramiro.",
+      "texto_en_pantalla": "Ni se despeinó"
+    },
+    {
+      "numero": 9,
+      "inicio": 31.127,
+      "fin": 35.164,
+      "narracion": "Y él saca el celular. Ahorita le hablo a Tránsito, para que aprenda.",
+      "texto_en_pantalla": "Plan: darle una lección"
+    },
+    {
+      "numero": 10,
+      "inicio": 35.164,
+      "fin": 39.307,
+      "narracion": "Toda la cuadra se asoma por las ventanas. Ya hasta están grabando.",
+      "texto_en_pantalla": "Ya hay público"
+    },
+    {
+      "numero": 11,
+      "inicio": 39.307,
+      "fin": 44.232,
+      "narracion": "Llega la grúa. El agente revisa el coche de Lupita: bien estacionado.",
+      "texto_en_pantalla": ""
+    },
+    {
+      "numero": 12,
+      "inicio": 44.232,
+      "fin": 49.393,
+      "narracion": "Luego voltea… y ve un coche en doble fila tapando una cochera. Adivina de quién.",
+      "texto_en_pantalla": "Doble fila. Cochera tapada."
+    },
+    {
+      "numero": 13,
+      "inicio": 49.393,
+      "fin": 53.954,
+      "narracion": "Se llevaron el de don Ramiro, mientras él corría detrás con su cubeta.",
+      "texto_en_pantalla": "Karma con grúa"
+    },
+    {
+      "numero": 14,
+      "inicio": 53.954,
+      "fin": 59.298,
+      "narracion": "Neta, ¿es válido apartar lugar con cubetas? ¿Tú qué hubieras hecho? Te leo en comentarios.",
+      "texto_en_pantalla": "¿Cubetas sí o no?"
+    }
+  ]
+}

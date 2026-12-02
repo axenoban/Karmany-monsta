@@ -1,6 +1,6 @@
 {
   "id": "2026-12-04_se-robo-el-proyecto-de-su-empleada-frent",
-  "estado": "idea",
+  "estado": "copys",
   "idea": {
     "titulo": "Se robó el proyecto de su empleada frente al director",
     "pilar": "Karma instantáneo",
@@ -14,8 +14,59 @@
       "fecha": "2026-12-02T15:37:21",
       "estado": "idea",
       "nota": "Proyecto creado"
+    },
+    {
+      "fecha": "2026-12-02T15:38:35",
+      "estado": "guion",
+      "nota": "Entregado manualmente (guion.json)"
+    },
+    {
+      "fecha": "2026-12-02T15:38:44",
+      "estado": "guion",
+      "nota": "Entregado manualmente (guion.json)"
+    },
+    {
+      "fecha": "2026-12-02T15:39:35",
+      "estado": "storyboard",
+      "nota": "Entregado manualmente (storyboard.json)"
+    },
+    {
+      "fecha": "2026-12-02T15:41:30",
+      "estado": "voz",
+      "nota": "Voz (elevenlabs) de 66.6s"
+    },
+    {
+      "fecha": "2026-12-02T15:41:33",
+      "estado": "visuales",
+      "nota": "13 planos (fal + vídeo fal) — 13 de relleno (sin saldo)"
+    },
+    {
+      "fecha": "2026-12-02T15:42:21",
+      "estado": "montaje",
+      "nota": "Vídeos: video_vertical.mp4"
+    },
+    {
+      "fecha": "2026-12-02T15:42:21",
+      "estado": "copys",
+      "nota": "Copys entregados previamente"
     }
   ],
-  "costo_usd": 0.0,
-  "orden": "20261202-1536-haz-2-videos-de-karma-instanta"
+  "costo_usd": 0.2096,
+  "orden": "20261202-1536-haz-2-videos-de-karma-instanta",
+  "planos_relleno": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "esperando": "revisor-calidad → revision.json + `entregar 2026-12-04_se-robo-el-proyecto-de-su-empleada-frent revision`"
 }

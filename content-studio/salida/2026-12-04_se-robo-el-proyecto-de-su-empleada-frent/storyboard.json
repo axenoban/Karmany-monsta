@@ -1,0 +1,83 @@
+{
+  "estilo_global": "cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+  "planos": [
+    {
+      "numero": 1,
+      "prompt": "Rodrigo, a fictional 45-year-old Mexican man with slicked-back dark hair, gray suit, red tie, gold wristwatch stands beside a glowing presentation screen with abstract blurred charts, smugly turning toward the room and sweeping his hand across the screen as he presents; in the blurred background Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse slowly rises from her chair, mouth open in outrage; high-rise boardroom in Monterrey with a large window showing a saddle-shaped mountain silhouette at the horizon; medium close-up, warm amber window light against deep shadows; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "zoom_in"
+    },
+    {
+      "numero": 2,
+      "prompt": "extreme close-up of the hands of Don Ernesto, a fictional 60-year-old Mexican man with short white beard and gray hair, navy blue suit resting on a dark polished boardroom table, fingers holding a smartphone face down, navy suit cuff visible; hard side light carving deep shadows, suspenseful mood; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "estatico"
+    },
+    {
+      "numero": 3,
+      "prompt": "Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse alone at her desk in a dark Monterrey office at night, face lit only by the cold glow of her laptop, tired eyes with dark circles, empty coffee mug beside her, blurred city lights through the window behind; medium shot, amber desk lamp off, deep charcoal shadows; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "paneo_derecha"
+    },
+    {
+      "numero": 4,
+      "prompt": "over-the-shoulder close-up of Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse with her finger pressing a laptop trackpad, laptop screen glowing with an abstract email interface without readable text, her face showing exhaustion and hope; night office, warm screen glow; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "zoom_in"
+    },
+    {
+      "numero": 5,
+      "prompt": "wide shot of a high-rise boardroom in Monterrey with a large window showing a saddle-shaped mountain silhouette at the horizon: eight fictional office workers around a long table, Don Ernesto, a fictional 60-year-old Mexican man with short white beard and gray hair, navy blue suit seated at the head of the table, Rodrigo, a fictional 45-year-old Mexican man with slicked-back dark hair, gray suit, red tie, gold wristwatch standing and confidently pointing at a glowing screen with abstract charts, Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse frozen in her chair, shocked; dramatic warm backlight from the window; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "paneo_izquierda"
+    },
+    {
+      "numero": 6,
+      "prompt": "Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse with her hand half-raised to speak, while Rodrigo, a fictional 45-year-old Mexican man with slicked-back dark hair, gray suit, red tie, gold wristwatch cuts her off with an outstretched open palm toward her, mocking smirk, glancing at the rest of the table; high-rise boardroom in Monterrey with a large window showing a saddle-shaped mountain silhouette at the horizon; medium two-shot, harsh crimson and amber light; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "zoom_in"
+    },
+    {
+      "numero": 7,
+      "prompt": "close-up of Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse slowly lowering her gaze, cheeks flushing red, her hand tightening around a pen until her knuckles whiten; blurred coworkers in the background covering their mouths awkwardly; high-rise boardroom in Monterrey with a large window showing a saddle-shaped mountain silhouette at the horizon; warm side light, deep shadows on her face; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "zoom_in"
+    },
+    {
+      "numero": 8,
+      "prompt": "close-up of Don Ernesto, a fictional 60-year-old Mexican man with short white beard and gray hair, navy blue suit, serious, fingers interlaced, staring intently at Rodrigo, a fictional 45-year-old Mexican man with slicked-back dark hair, gray suit, red tie, gold wristwatch who stands blurred in the foreground; behind them a glowing screen with an abstract bar chart without readable text; high-rise boardroom in Monterrey with a large window showing a saddle-shaped mountain silhouette at the horizon; cold hard light; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "estatico"
+    },
+    {
+      "numero": 9,
+      "prompt": "Rodrigo, a fictional 45-year-old Mexican man with slicked-back dark hair, gray suit, red tie, gold wristwatch nervously flipping through papers, a bead of sweat on his forehead, loosening his red tie; fictional coworkers around the table watching him in silence; high-rise boardroom in Monterrey with a large window showing a saddle-shaped mountain silhouette at the horizon; medium shot, oppressive crimson shadows; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "zoom_out"
+    },
+    {
+      "numero": 10,
+      "prompt": "Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse standing confidently beside a glowing presentation screen with abstract charts, pointing at the charts with her free hand; surprised fictional coworkers at the table; Don Ernesto, a fictional 60-year-old Mexican man with short white beard and gray hair, navy blue suit nodding slowly at the head of the table; high-rise boardroom in Monterrey with a large window showing a saddle-shaped mountain silhouette at the horizon; warm golden light on Mariana; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "paneo_derecha"
+    },
+    {
+      "numero": 11,
+      "prompt": "Don Ernesto, a fictional 60-year-old Mexican man with short white beard and gray hair, navy blue suit turning his smartphone toward the table, the screen glowing without readable text; Rodrigo, a fictional 45-year-old Mexican man with slicked-back dark hair, gray suit, red tie, gold wristwatch turning pale with wide eyes; Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse with a faint smile; high-rise boardroom in Monterrey with a large window showing a saddle-shaped mountain silhouette at the horizon; dramatic three-character composition, amber highlight on the phone; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "zoom_in"
+    },
+    {
+      "numero": 12,
+      "prompt": "Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse standing in a private glass-walled office, looking out of a window at a saddle-shaped mountain silhouette over Monterrey at golden hour; Rodrigo, a fictional 45-year-old Mexican man with slicked-back dark hair, gray suit, red tie, gold wristwatch entering behind her with a folder, head down, to hand her a report; medium-wide shot, warm amber light, long shadows; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "paneo_izquierda"
+    },
+    {
+      "numero": 13,
+      "prompt": "Mariana, a fictional 28-year-old Mexican woman with brown hair in a tight bun, black-framed glasses, mustard-yellow blouse seated at a boardroom table slowly raising her hand with determination, while her reflection in the dark window behind her shows her with head bowed and silent; warm light on her face, deep charcoal background; medium close-up, centered; vertical 9:16 composition, subject centered in the middle third, lower third kept clear and dark for subtitles; cinematic semi-realistic graphic novel illustration, bold ink outlines, painterly shading, dramatic chiaroscuro lighting, warm color palette of crimson red #C0392B, amber orange #F39C12, deep charcoal black #1C1C1C shadows and cream #F5F0E6 highlights, strongly expressive faces, fictional characters",
+      "prompt_negativo": "text, letters, numbers, captions, signage, watermark, logos, brand names, real people, celebrity likeness, deformed hands, extra fingers, distorted faces, gore, blood, blurry, low quality, split screen",
+      "movimiento": "estatico"
+    }
+  ]
+}
