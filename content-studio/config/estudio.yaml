@@ -1,0 +1,33 @@
+# Configuración operativa del estudio: qué proveedor usa cada etapa,
+# cuánto producir y cuánto gastar como máximo.
+
+modelos:
+  principal: "claude-opus-5-5"       # guion, dirección, revisión
+  esfuerzo: "high"                   # low | medium | high | xhigh | max
+
+proveedores:
+  voz: "elevenlabs"        # elevenlabs | silencio (sin voz, para pruebas)
+  visuales: "scenario"     # scenario | marcador (placeholders locales, gratis)
+  publicacion: "ayrshare"  # ayrshare (una API para todas las redes)
+
+elevenlabs:
+  voice_id: "21m00Tcm4TlvDq8ikWAM"   # cámbialo por tu voz (o tu voz clonada con permiso)
+  modelo: "eleven_multilingual_v2"
+
+scenario:
+  model_id: ""             # ID del modelo de Scenario entrenado con tu estilo
+  num_inference_steps: 30
+
+produccion:
+  videos_por_semana: 5
+  duracion_objetivo_s: 35            # duración típica de un short
+  musica_fondo: ""                   # ruta a una pista CON LICENCIA (vacío = sin música)
+  volumen_musica: 0.12
+  aprobacion_humana: true            # true = nada se publica sin `aprobar`
+
+presupuesto:
+  max_usd_por_video: 3.00            # el pipeline se detiene si la estimación lo supera
+  costos_estimados_usd:              # ajusta a tus planes reales
+    guion: 0.15
+    imagen: 0.04
+    voz_por_1000_caracteres: 0.30

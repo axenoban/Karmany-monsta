@@ -1,0 +1,9 @@
+.env
+__pycache__/
+# Se versiona solo el estado (JSON) de cada vídeo; los medios pesados no.
+salida/**/*.mp4
+salida/**/*.mp3
+salida/**/*.png
+salida/**/*.jpg
+salida/**/*.ass
+salida/**/tmp/

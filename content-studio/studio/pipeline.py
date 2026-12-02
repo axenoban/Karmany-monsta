@@ -1,0 +1,75 @@
+"""Orquestador: lleva cada proyecto por las etapas, reanudando donde se quedó."""
+from __future__ import annotations
+
+from . import config
+from .etapas import copywriter, director, guionista, locutor, montador, revisor, visuales
+from .modelos import Guion, Revision
+from .proyecto import ESTADOS, Proyecto
+
+# (estado que deja la etapa, función)
+ETAPAS = [
+    ("guion", guionista.escribir),
+    ("storyboard", director.dirigir),
+    ("voz", locutor.locutar),
+    ("visuales", visuales.generar),
+    ("montaje", montador.montar),
+    ("copys", copywriter.escribir),
+    ("revisado", revisor.revisar),
+]
+
+
+def _control_presupuesto(p: Proyecto) -> None:
+    pres = config.estudio()["presupuesto"]
+    costos = pres["costos_estimados_usd"]
+    proveedores = config.estudio()["proveedores"]
+    estimado = p.meta.get("costo_usd", 0.0)
+    if (p.dir / "guion.json").exists():
+        guion = p.cargar("guion.json", Guion)
+        if not p.ya_paso("visuales") and proveedores["visuales"] != "marcador":
+            estimado += costos["imagen"] * len(guion.escenas)
+        if not p.ya_paso("voz") and proveedores["voz"] != "silencio":
+            estimado += sum(len(e.narracion) for e in guion.escenas) / 1000 * costos["voz_por_1000_caracteres"]
+    if estimado > pres["max_usd_por_video"]:
+        raise RuntimeError(f"{p.id}: costo estimado ${estimado:.2f} supera el máximo "
+                           f"${pres['max_usd_por_video']:.2f} (config/estudio.yaml)")
+
+
+def producir(p: Proyecto) -> Proyecto:
+    if p.estado == "rechazado":
+        print(f"· {p.id}: rechazado, se omite (usa `rehacer`).")
+        return p
+    for estado, etapa in ETAPAS:
+        if p.ya_paso(estado):
+            continue
+        _control_presupuesto(p)
+        print(f"· {p.id}: {estado}…", flush=True)
+        if estado == "copys" and (p.dir / "copys.json").exists():
+            p.registrar("copys", "Copys entregados previamente")  # escritos por un agente/humano
+            continue
+        etapa(p)
+        if estado == "revisado" and not p.ya_paso("revisado"):
+            rev = p.cargar("revision.json", Revision)
+            print(f"  ✗ Bloqueado por el revisor:\n    - " + "\n    - ".join(rev.problemas))
+            return p
+    if not config.estudio()["produccion"]["aprobacion_humana"] and p.estado == "revisado":
+        p.registrar("aprobado", "Aprobación automática (aprobacion_humana: false)")
+    print(f"  ✓ {p.id}: {p.estado} (≈ ${p.meta.get('costo_usd', 0):.2f})")
+    return p
+
+
+def rehacer(p: Proyecto, desde: str = "guion", notas: str = "") -> Proyecto:
+    """Vuelve atrás a una etapa. Por defecto reescribe el guion con las notas del revisor."""
+    if desde not in [e for e, _ in ETAPAS]:
+        raise ValueError(f"Etapa desconocida: {desde}")
+    if not notas and (p.dir / "revision.json").exists():
+        rev = p.cargar("revision.json", Revision)
+        notas = "; ".join(rev.problemas + rev.sugerencias)
+    anterior = ESTADOS[ESTADOS.index(desde) - 1]
+    p.registrar(anterior, f"Rehacer desde {desde}")
+    # borra artefactos derivados para regenerarlos
+    if ESTADOS.index(desde) <= ESTADOS.index("visuales"):
+        for f in (p.dir / "escenas").glob("plano_*"):
+            f.unlink()
+    if desde == "guion":
+        guionista.escribir(p, notas=notas)
+    return producir(p)
