@@ -1,6 +1,6 @@
 {
   "id": "2026-12-06_aparto-la-calle-con-cubetas-y-le-salio-c",
-  "estado": "copys",
+  "estado": "revisado",
   "idea": {
     "titulo": "Apartó la calle con cubetas y le salió carísimo",
     "pilar": "Karma instantáneo",
@@ -49,9 +49,64 @@
       "fecha": "2026-12-02T15:43:27",
       "estado": "copys",
       "nota": "Copys entregados previamente"
+    },
+    {
+      "fecha": "2026-12-02T15:44:56",
+      "estado": "copys",
+      "nota": "Bloqueado por el revisor: tiktok: dura 59s; para monetizar necesita al menos 61s; DURACIÓN INSUFICIENTE PARA TIKTOK: video_vertical.mp4 dura 58,8 s (ffprobe) y tiempos.json 59,3 s; marca.yaml (monetizacion) y plataformas.yaml (tiktok.duracion_min_s: 61) exigen >=61 s. La estimación del guion (68,1 s) no se cumplió. El guionista debe alargar la narración unos 6-8 s para llegar a 65-67 s con margen, porque la voz de producción (David) puede ir a otro ritmo. Propuesta concreta sin relleno: (a) escena 6, añadir motivo: 'Un martes, doña Lupita llega de un turno de doce horas, quita una cubeta y se estaciona.'; (b) nueva escena entre la 8 y la 9 con la réplica de él: '¿Ah, sí? Pues ahorita vas a ver quién manda en esta cuadra.'; (c) escena 13, rematar: '...mientras él corría detrás con su cubeta, gritando que esa grúa era para la otra.'; (d) dejar 1-1,5 s de cola visual tras 'comentarios' (ahora el vídeo corta 0,6 s después de la última palabra). Después hay que volver a generar la voz, tiempos, montaje y portada, y comprobar con ffprobe que pasa de 61 s."
+    },
+    {
+      "fecha": "2026-12-02T15:46:13",
+      "estado": "guion",
+      "nota": "Entregado manualmente (guion.json)"
+    },
+    {
+      "fecha": "2026-12-02T15:46:14",
+      "estado": "storyboard",
+      "nota": "Entregado manualmente (storyboard.json)"
+    },
+    {
+      "fecha": "2026-12-02T15:47:00",
+      "estado": "voz",
+      "nota": "Voz (elevenlabs) de 72.1s"
+    },
+    {
+      "fecha": "2026-12-02T15:47:00",
+      "estado": "visuales",
+      "nota": "14 planos (fal + vídeo fal) — 14 de relleno (sin saldo)"
+    },
+    {
+      "fecha": "2026-12-02T15:47:45",
+      "estado": "montaje",
+      "nota": "Vídeos: video_vertical.mp4"
+    },
+    {
+      "fecha": "2026-12-02T15:47:45",
+      "estado": "copys",
+      "nota": "Copys entregados previamente"
+    },
+    {
+      "fecha": "2026-12-02T15:47:56",
+      "estado": "visuales",
+      "nota": "Rehacer desde montaje"
+    },
+    {
+      "fecha": "2026-12-02T15:48:43",
+      "estado": "montaje",
+      "nota": "Vídeos: video_vertical.mp4"
+    },
+    {
+      "fecha": "2026-12-02T15:48:43",
+      "estado": "copys",
+      "nota": "Copys entregados previamente"
+    },
+    {
+      "fecha": "2026-12-02T15:49:56",
+      "estado": "revisado",
+      "nota": "Aprobado por el revisor (8/10)"
     }
   ],
-  "costo_usd": 0.188,
+  "costo_usd": 0.4116,
   "orden": "20261202-1536-haz-2-videos-de-karma-instanta",
   "planos_relleno": [
     1,
@@ -68,6 +123,5 @@
     12,
     13,
     14
-  ],
-  "esperando": "revisor-calidad → revision.json + `entregar 2026-12-06_aparto-la-calle-con-cubetas-y-le-salio-c revision`"
+  ]
 }

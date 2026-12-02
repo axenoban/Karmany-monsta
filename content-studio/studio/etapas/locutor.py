@@ -9,6 +9,7 @@ from ..proyecto import Proyecto
 
 PALABRAS_POR_SEGUNDO = 2.6
 PAUSA_ENTRE_ESCENAS = 0.25
+PAUSA_FINAL = 1.2
 
 
 def _elevenlabs(texto: str, destino) -> None:
@@ -41,10 +42,12 @@ def locutar(p: Proyecto) -> list[dict]:
             caracteres += len(esc.narracion)
         else:  # "silencio": duración estimada, útil para probar el montaje gratis
             medios.silencio(mp3, max(len(esc.narracion.split()) / PALABRAS_POR_SEGUNDO, 1.5))
+        ultima = esc.numero == guion.escenas[-1].numero
+        silencio_tras = PAUSA_FINAL if ultima else PAUSA_ENTRE_ESCENAS  # respiro final antes del corte
         pausa = p.ruta("audio", f"pausa_{esc.numero:02d}.mp3")
-        medios.silencio(pausa, PAUSA_ENTRE_ESCENAS)
+        medios.silencio(pausa, silencio_tras)
 
-        dur = medios.duracion(mp3) + PAUSA_ENTRE_ESCENAS
+        dur = medios.duracion(mp3) + silencio_tras
         tiempos.append({"numero": esc.numero, "inicio": round(t, 3), "fin": round(t + dur, 3),
                         "narracion": esc.narracion, "texto_en_pantalla": esc.texto_en_pantalla})
         t += dur

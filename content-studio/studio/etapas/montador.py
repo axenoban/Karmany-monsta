@@ -6,6 +6,7 @@ from pathlib import Path
 from .. import config, medios
 from ..modelos import Storyboard
 from ..proyecto import Proyecto
+from .locutor import PAUSA_ENTRE_ESCENAS, PAUSA_FINAL
 
 FPS = 30
 
@@ -79,15 +80,17 @@ def _subtitulos(tiempos: dict, w: int, h: int, destino: Path) -> None:
         f"Style: Titular,{fuente},{int(base * 0.065)},&H0041A5F2,{borde},&H64000000,1,1,{int(base * 0.007)},2,8,60,60,{int(h * 0.10)}",
         "", "[Events]", "Format: Layer, Start, End, Style, Text",
     ]
+    ultima = tiempos["escenas"][-1]["numero"] if tiempos["escenas"] else None
     for esc in tiempos["escenas"]:
         ini, fin = esc["inicio"], esc["fin"]
+        silencio = PAUSA_FINAL if esc["numero"] == ultima else PAUSA_ENTRE_ESCENAS
         if esc.get("texto_en_pantalla"):
             lineas.append(f"Dialogue: 1,{_ass_t(ini)},{_ass_t(fin)},Titular,{_limpiar(esc['texto_en_pantalla']).upper()}")
         # trozos de ~3 palabras, repartidos según su longitud (lectura cómoda en móvil)
         palabras = esc["narracion"].split()
         trozos = [" ".join(palabras[i:i + 3]) for i in range(0, len(palabras), 3)] or [""]
         total = sum(len(t) for t in trozos) or 1
-        util = max(fin - ini - 0.25, 0.1)  # la pausa final de la escena queda sin texto
+        util = max(fin - ini - silencio, 0.1)  # la pausa final de la escena queda sin texto
         t = ini
         for trozo in trozos:
             d = util * len(trozo) / total

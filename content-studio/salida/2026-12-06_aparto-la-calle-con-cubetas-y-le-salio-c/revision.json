@@ -1,0 +1,17 @@
+{
+  "aprobado": true,
+  "puntuacion": 8,
+  "problemas": [],
+  "sugerencias": [
+    "Duración resuelta: video_vertical.mp4 dura 71,6 s (ffprobe; vídeo 71,60 s y audio 71,60 s), por encima de los 61 s de TikTok con unos 10 s de margen. Si la voz de producción (David) va más rápida que Chris, vuelve a comprobarlo con ffprobe: el margen debería bastar.",
+    "Sincronía: cada escena arranca alineada con la voz (los silencios terminan en el inicio de cada escena, a menos de 0,05 s). Dentro de cada escena los subtítulos se reparten por proporción, así que el último bloque se queda entre 0,4 y 0,9 s después de que acaba la voz (por ejemplo, escena 12: la voz termina en 57,49 s y 'era.' se ve de 58,02 a 58,29 s; escena 13: la voz termina en 64,62 s y 'para la otra.' llega hasta 65,48 s). Se puede ver, pero no molesta. Lo ideal sería usar los timestamps por carácter de ElevenLabs para la alineación.",
+    "Cola final: la voz acaba en 70,05 s y el vídeo en 71,60 s, o sea 1,55 s de cola. Pero el subtítulo 'no? Te leo.' sigue en pantalla hasta 70,93 s, así que el tramo realmente sin subtítulos dura unos 0,7 s y no los 1,2 s previstos. tiempos.json declara 72,13 s y el titular '¿CUBETAS SÍ O NO?' termina en 72,13 s, después del final del vídeo. No afecta a lo que se ve, pero conviene igualar tiempos.json a la duración real.",
+    "Bloques de subtítulo muy cortos: 'era.' (0,27 s) y 'rota.' (0,29 s). Únelos al bloque anterior ('Adivina de quién era.' y 'hasta una silla rota.').",
+    "Copys: siguen cuadrando con el guion nuevo (Tránsito, grúa, vecina cansada tras el trabajo, debate sobre las cubetas), pero no se tocaron tras el cambio de cierre. Para que no parezcan de plantilla frente al vídeo del 2026-12-04: (a) quita 'nadie se lo esperaba', que se repite en los 4 copys y también en el otro vídeo; por ejemplo 'Lo que llegó después fue puro karma con grúa.'; (b) en YouTube cambia 'Cuéntame en comentarios qué hubieras hecho tú' por 'Neta, ¿cubetas sí o no? Te leo en comentarios.', para que repita el cierre del vídeo y no la fórmula del otro proyecto.",
+    "Marca: el texto nuevo cumple 'limites' y 'monetizacion'. Hay historia completa con punto de vista, 'Historia dramatizada' en pantalla al inicio y en todos los copys, nada de gore y ninguna persona, marca o personaje real. El humor sobre don Ramiro se apoya en su conducta (territorial, doble fila, llama a Tránsito contra sí mismo), no en su edad. La réplica nueva '¿Ah, sí? Pues ahorita vas a ver quién manda en esta cuadra' es una bravata sin amenaza explícita, aceptable. En el plano 13 (corre detrás de la grúa), que la ilustración real no muestre caídas ni torpeza física.",
+    "Sigue pendiente de la revisión anterior: añadir 'blank license plates, unbranded vehicles' y un chaleco genérico sin insignias en los prompts. La portada actual es un placeholder: al regenerarla con la ilustración real, poner a don Ramiro con las cubetas y la grúa, con titular grande.",
+    "Al publicar, activa las etiquetas nativas de IA (TikTok 'Contenido generado por IA', Meta 'Hecho con IA', YouTube 'contenido alterado o sintético'). No hay música; si se añade, que sea de la biblioteca de la propia red.",
+    "No se bloquea por las imágenes placeholder (fal sin saldo) ni por la voz de prueba (Chris), pero antes de la aprobación humana hay que volver a montar el vídeo con las ilustraciones reales y la voz David, y repasar el resultado."
+  ],
+  "requiere_etiqueta_ia": true
+}

@@ -3,7 +3,7 @@
   "creada": "2026-12-02T15:36:35",
   "texto": "Haz 2 vídeos de karma instantáneo",
   "tipo": "produccion",
-  "fase": "recibida",
+  "fase": "esperando_aprobacion",
   "proyectos": [
     "2026-12-04_se-robo-el-proyecto-de-su-empleada-frent",
     "2026-12-06_aparto-la-calle-con-cubetas-y-le-salio-c"
@@ -13,6 +13,11 @@
       "fecha": "2026-12-02T15:36:35",
       "fase": "recibida",
       "nota": "Orden recibida"
+    },
+    {
+      "fecha": "2026-12-02T15:50:21",
+      "fase": "esperando_aprobacion",
+      "nota": "Avance automático según el estado de los vídeos"
     }
   ]
 }
