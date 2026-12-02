@@ -61,6 +61,10 @@ def _fal(modelo: str, entrada: dict, max_espera_s: int = 900) -> dict:
     """Cola REST de fal.ai: enviar → consultar estado → leer resultado."""
     h = {"Authorization": f"Key {config.secreto('FAL_KEY')}"}
     r = requests.post(f"{FAL_QUEUE}/{modelo}", headers=h, json=entrada, timeout=60)
+    if r.status_code in (401, 403):
+        detalle = r.json().get("detail", r.text) if r.content else r.status_code
+        raise RuntimeError(f"fal rechazó la petición: {detalle}"
+                           + (" → recarga saldo en https://fal.ai/dashboard/billing" if "balance" in str(detalle) else ""))
     r.raise_for_status()
     envio = r.json()
     inicio = time.time()
