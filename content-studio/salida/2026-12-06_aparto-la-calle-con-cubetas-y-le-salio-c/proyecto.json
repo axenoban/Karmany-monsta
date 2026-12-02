@@ -1,6 +1,6 @@
 {
   "id": "2026-12-06_aparto-la-calle-con-cubetas-y-le-salio-c",
-  "estado": "visuales",
+  "estado": "copys",
   "idea": {
     "titulo": "Apartó la calle con cubetas y le salió carísimo",
     "pilar": "Karma instantáneo",
@@ -39,6 +39,16 @@
       "fecha": "2026-12-02T15:42:42",
       "estado": "visuales",
       "nota": "14 planos (fal + vídeo fal) — 14 de relleno (sin saldo)"
+    },
+    {
+      "fecha": "2026-12-02T15:43:27",
+      "estado": "montaje",
+      "nota": "Vídeos: video_vertical.mp4"
+    },
+    {
+      "fecha": "2026-12-02T15:43:27",
+      "estado": "copys",
+      "nota": "Copys entregados previamente"
     }
   ],
   "costo_usd": 0.188,
@@ -58,5 +68,6 @@
     12,
     13,
     14
-  ]
+  ],
+  "esperando": "revisor-calidad → revision.json + `entregar 2026-12-06_aparto-la-calle-con-cubetas-y-le-salio-c revision`"
 }
