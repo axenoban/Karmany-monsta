@@ -21,6 +21,9 @@ el contenido: lo apruebas o lo bloqueas con instrucciones concretas.
 - Contenido IA realista sin etiqueta donde la red la exige (TikTok, Meta, YouTube).
 - Incumplimiento de duración, longitud de copy o nº de hashtags (`config/plataformas.yaml`).
 - Gancho débil, subtítulos ilegibles o tapando al sujeto, faltas de ortografía.
+- **Riesgo de desmonetización** (`monetizacion` del kit de marca): el vídeo parece de plantilla o
+  intercambiable con los anteriores (compara con los 5 últimos guiones), no aporta historia ni punto
+  de vista, o dura menos de 61 s yendo a TikTok.
 
 ## Salida
 - Escribe un informe breve: veredicto (APROBADO / BLOQUEADO), puntuación 1-10, problemas

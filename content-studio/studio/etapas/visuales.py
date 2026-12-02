@@ -148,6 +148,18 @@ def _video(proveedor: str, prompt: str, imagen, destino) -> None:
         raise ValueError(f"Proveedor de vídeo desconocido: {proveedor}")
 
 
+def _planos_con_clip(numeros: list[int], maximo) -> set[int]:
+    """Estilo mixto: clip IA en el gancho (plano 1) y en planos repartidos; el resto, imagen animada."""
+    if maximo is None or maximo >= len(numeros):
+        return set(numeros)
+    if maximo <= 0:
+        return set()
+    if maximo == 1:
+        return {numeros[0]}
+    paso = (len(numeros) - 1) / (maximo - 1)
+    return {numeros[round(i * paso)] for i in range(maximo)}
+
+
 def generar(p: Proyecto) -> None:
     sb = p.cargar("storyboard.json", Storyboard)
     est = config.estudio()
@@ -163,6 +175,7 @@ def generar(p: Proyecto) -> None:
     costos = est["presupuesto"]["costos_estimados_usd"]
     tarifa = costos["imagen"]
     escenas = {e["numero"]: e for e in p.cargar_dict("guion.json")["escenas"]}
+    con_clip = _planos_con_clip([pl.numero for pl in sb.planos], est.get("clips_ia_por_video"))
     costo = 0.0
     for plano in sb.planos:
         destino = p.ruta("escenas", f"plano_{plano.numero:02d}.png")
@@ -177,7 +190,7 @@ def generar(p: Proyecto) -> None:
             else:
                 _marcador(plano.numero, escenas.get(plano.numero, {}).get("descripcion_visual", plano.prompt), destino)
         clip = destino.with_suffix(".mp4")
-        if video_prov and not clip.exists():
+        if video_prov and plano.numero in con_clip and not clip.exists():
             try:
                 _video(video_prov, plano.prompt, destino, clip)
                 costo += costos["video_por_plano"].get(video_prov, 0.0)

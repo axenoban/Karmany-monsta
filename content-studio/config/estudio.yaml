@@ -8,9 +8,14 @@ modelos:
 proveedores:
   voz: "elevenlabs"        # elevenlabs | silencio (sin voz, para pruebas)
   visuales: "fal"          # imágenes: fal | scenario | marcador (placeholders locales, gratis)
-  video: ""                # clips IA por plano: "" (anima las imágenes con ffmpeg, gratis) | fal | runway
-  video_respaldo: "runway" # se usa automáticamente si el proveedor de vídeo principal falla
-  publicacion: "ayrshare"  # ayrshare (una API para todas las redes)
+  video: "fal"             # clips IA: "" (solo imágenes animadas, gratis) | fal | runway
+  video_respaldo: ""       # equipo alternativo: "runway" (Gen-4 Turbo); vacío = si falla, imagen animada
+  publicacion: "manual"    # manual (kit + programadores nativos, GRATIS) | ayrshare
+                           # siguiente paso gratuito: Postiz autoalojado (ver config/equipo.yaml)
+
+# Estilo mixto: clips IA solo en el gancho y en N-1 planos repartidos; el resto, imagen animada.
+# null = todos los planos con clip (caro) · 0 = ninguno
+clips_ia_por_video: 3
 
 elevenlabs:
   voice_id: "21m00Tcm4TlvDq8ikWAM"   # cámbialo por tu voz (o tu voz clonada con permiso)
@@ -21,9 +26,9 @@ fal:
   modelo_imagen: "fal-ai/flux/dev"
   tamano_imagen: "portrait_16_9"
   usa_prompt_negativo: false
-  modelo_video: ""                   # ID image-to-video de fal (Kling, Wan, Seedance, Veo...).
-                                     # Pídele al orquestador: "busca en fal el mejor image-to-video"
-  parametros_video: {}               # p. ej. {duration: "5"} según el esquema del modelo
+  # Kling 2.5 Turbo Pro: muy buen movimiento por ~0,07 $/s. Alternativa barata: Wan (~0,05 $/s).
+  modelo_video: "fal-ai/kling-video/v2.5-turbo/pro/image-to-video"
+  parametros_video: {duration: "5"}  # confirmar con get_model_schema antes del primer uso
 
 # ── ALTERNATIVA DE PAGO (premium): Runway API ─ mejor control de cámara y personaje
 runway:
@@ -37,7 +42,7 @@ scenario:
 
 produccion:
   videos_por_semana: 5
-  duracion_objetivo_s: 35            # duración típica de un short
+  duracion_objetivo_s: 65            # >60 s: TikTok solo paga (Creator Rewards) vídeos de más de 1 minuto
   musica_fondo: ""                   # ruta a una pista CON LICENCIA (vacío = sin música)
   volumen_musica: 0.12
   aprobacion_humana: true            # true = nada se publica sin `aprobar`
@@ -48,6 +53,6 @@ presupuesto:
     guion: 0.35                      # Claude por API (plan+guion+storyboard+copys+revisión); 0 en Claude Code
     imagen: 0.025                    # fal Flux dev, ~1 MP por imagen
     video_por_plano:                 # 1 crédito de Runway = 0,01 USD
-      fal: 0.25                      # Wan ~0,05 $/s × 5 s; Kling ~0,35; consúltalo con get_pricing
+      fal: 0.35                      # Kling 2.5 Turbo Pro ~0,07 $/s × 5 s (Wan ~0,25)
       runway: 0.25                   # gen4_turbo, 5 s × 5 créditos
     voz_por_1000_caracteres: 0.20    # ElevenLabs Starter (~6 $ / 30.000 créditos)

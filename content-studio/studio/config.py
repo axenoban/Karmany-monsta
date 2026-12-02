@@ -64,7 +64,7 @@ REQUISITOS = {
     "visuales": {"claves": {"fal": "FAL_KEY", "scenario": "SCENARIO_API_KEY"}, "degradado": "marcador"},
     "video": {"claves": {"fal": "FAL_KEY", "runway": "RUNWAYML_API_SECRET"}, "degradado": ""},
     "video_respaldo": {"claves": {"fal": "FAL_KEY", "runway": "RUNWAYML_API_SECRET"}, "degradado": ""},
-    "publicacion": {"claves": {"ayrshare": "AYRSHARE_API_KEY"}, "degradado": "simulacro"},
+    "publicacion": {"claves": {"ayrshare": "AYRSHARE_API_KEY"}, "degradado": "simulacro"},  # "manual" no necesita clave
 }
 
 

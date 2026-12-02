@@ -42,7 +42,52 @@ def fecha_programada(p: Proyecto) -> datetime:
     return max(local, minimo).astimezone(timezone.utc)  # si la fecha ya pasó, lo antes posible
 
 
+CHECKLIST = {
+    "tiktok": ["Activa «Contenido generado por IA» en Más opciones",
+               "Añade un sonido en tendencia a volumen bajo (lo hace crecer en el algoritmo)",
+               "Programa desde TikTok Studio en la web (hasta 10 días antes)"],
+    "instagram": ["Activa la etiqueta «Hecho con IA»",
+                  "Programa desde Meta Business Suite (gratis) o la app (Opciones avanzadas → Programar)",
+                  "Elige la portada (portada.jpg) y comparte también en Facebook si lo tienes vinculado"],
+    "youtube": ["YouTube Studio → Subir → Detalles: marca «Contenido alterado o sintético» = Sí",
+                "Pega el título y la descripción; visibilidad «Programar» a la hora indicada",
+                "Shorts: el vídeo vertical de ≤3 min se clasifica como Short solo"],
+    "facebook": ["Meta Business Suite → Reel → etiqueta de IA → Programar"],
+    "x": ["Publica o programa desde x.com"],
+    "linkedin": ["Publica o programa desde LinkedIn (icono de reloj)"],
+}
+
+
+def kit_manual(p: Proyecto) -> dict:
+    """Publicación gratuita: deja todo listo para subir a mano con los programadores nativos."""
+    copys = {c.plataforma.lower(): c for c in p.cargar("copys.json", Copys).copys}
+    zona = ZoneInfo(config.plataformas()["zona_horaria"])
+    cuando = fecha_programada(p).astimezone(zona)
+    kit = p.ruta("publicar", "LEEME.md")
+    lineas = [f"# Kit de publicación — {p.meta['idea']['titulo']}",
+              f"\n**Publicar el {cuando:%d/%m/%Y a las %H:%M} ({zona.key})**\n"]
+    for nombre, reglas in config.plataformas_activas().items():
+        c = copys.get(nombre)
+        if not c:
+            continue
+        texto = c.texto + ("\n\n" + " ".join("#" + h.lstrip("#") for h in c.hashtags) if c.hashtags else "")
+        (p.ruta("publicar", f"{nombre}.txt")).write_text(
+            (f"TÍTULO: {c.titulo}\n\n" if c.titulo else "") + texto + "\n", "utf-8")
+        lineas += [f"## {nombre.capitalize()}", f"- Vídeo: `video_{reglas['formato']}.mp4` · Portada: `portada.jpg`",
+                   f"- Texto: `publicar/{nombre}.txt`", *[f"- [ ] {paso}" for paso in CHECKLIST.get(nombre, [])], ""]
+    lineas.append(f"Cuando esté subido: `python -m studio publicado {p.id}`")
+    kit.write_text("\n".join(lineas), "utf-8")
+    p.meta["publicacion_manual"] = True
+    p.registrar("programado", f"Kit de publicación manual listo para {cuando:%d/%m %H:%M}")
+    return {"programado_para_utc": cuando.astimezone(timezone.utc).isoformat(),
+            "publicaciones": {n: {"manual": str(kit)} for n in config.plataformas_activas()}}
+
+
 def programar(p: Proyecto, simulacro: bool = False) -> dict:
+    if config.estudio()["proveedores"].get("publicacion") == "manual":
+        return kit_manual(p) if not simulacro else {
+            "programado_para_utc": fecha_programada(p).isoformat(),
+            "publicaciones": {n: {"simulacro": "kit manual"} for n in config.plataformas_activas()}}
     if config.proveedor("publicacion")[1] and not simulacro:
         print("  ! Sin AYRSHARE_API_KEY: solo simulacro (modo borrador)")
         simulacro = True

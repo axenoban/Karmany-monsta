@@ -38,7 +38,9 @@ def _control_presupuesto(p: Proyecto) -> None:
         if not p.ya_paso("visuales") and config.proveedor("visuales")[0] != "marcador":
             estimado += costos["imagen"] * len(guion.escenas)
         if not p.ya_paso("visuales") and video:
-            estimado += costos["video_por_plano"].get(video, 0.0) * len(guion.escenas)
+            maximo = config.estudio().get("clips_ia_por_video")
+            n = len(guion.escenas) if maximo is None else min(maximo, len(guion.escenas))
+            estimado += costos["video_por_plano"].get(video, 0.0) * n
         if not p.ya_paso("voz") and config.proveedor("voz")[0] != "silencio":
             estimado += sum(len(e.narracion) for e in guion.escenas) / 1000 * costos["voz_por_1000_caracteres"]
     if estimado > pres["max_usd_por_video"]:

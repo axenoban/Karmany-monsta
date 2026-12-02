@@ -53,6 +53,17 @@ estilo_visual:
   color_subtitulos: "&H00FFFFFF"     # formato ASS (BGR): blanco
   borde_subtitulos: "&H00000000"
 
+monetizacion:                     # el guionista, el director y el revisor las aplican siempre
+  # YouTube (política de "contenido inauténtico") y TikTok/Meta (originalidad) NO castigan la IA:
+  # castigan lo genérico, repetitivo o producido en masa con plantillas.
+  - "Cada vídeo aporta algo propio: una historia, un dato, una opinión o un giro; nunca relleno."
+  - "Prohibido el formato plantilla: varía estructura, ritmo, tipo de gancho y final entre vídeos."
+  - "Las series están bien, pero cada episodio avanza la historia o cambia el desenlace."
+  - "Nada de pases de diapositivas con texto: debe haber narración con punto de vista."
+  - "Etiquetar siempre la IA en cada red (no afecta la monetización; ocultarla sí)."
+  - "Duración ≥61 s cuando el vídeo vaya a TikTok (Creator Rewards no paga los más cortos)."
+  - "Música: solo biblioteca con licencia o sonidos de la propia red añadidos al publicar."
+
 limites:                          # reglas duras que el revisor hace cumplir
   - "No usar la imagen ni la voz de personas reales sin permiso."
   - "No imitar marcas, personajes ni juegos existentes."

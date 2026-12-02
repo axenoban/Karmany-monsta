@@ -107,6 +107,17 @@ def cmd_programar(a):
               f"en {', '.join(r['publicaciones'])}")
 
 
+def cmd_publicado(a):
+    """Marca como publicado un vídeo subido a mano (o comprobado en la red)."""
+    p = Proyecto.abrir(a.id)
+    if p.estado not in ("aprobado", "programado"):
+        sys.exit(f"{p.id} está en '{p.estado}'.")
+    if a.enlace:
+        p.meta.setdefault("enlaces", []).extend(a.enlace)
+    p.registrar("publicado", "Publicado " + ("(" + ", ".join(a.enlace) + ")" if a.enlace else "manualmente"))
+    print(f"✓ {p.id} publicado")
+
+
 def cmd_metricas(_):
     from .etapas import analista
     ap = analista.analizar()
@@ -150,6 +161,13 @@ def cmd_entregar(a):
     if a.etapa == "revision":
         if not p.ya_paso("copys"):
             sys.exit(f"✗ {p.id} está en '{p.estado}': solo se revisa tras montaje y copys.")
+        from .etapas.revisor import _chequeos
+        from .modelos import Copys
+        automaticos = _chequeos(p, p.cargar("copys.json", Copys))
+        if automaticos:
+            obj.aprobado = False
+            obj.problemas = list(dict.fromkeys(automaticos + obj.problemas))
+            p.guardar("revision.json", obj)
         if obj.aprobado:
             p.registrar("revisado", f"Aprobado por el revisor ({obj.puntuacion}/10)")
             print(f"✓ {p.id}: revisado — listo para tu aprobación")
@@ -196,9 +214,11 @@ def cmd_tablero(a):
         print(f"\n■ {o.id}  [{o.fase}]  ${costo:.2f}\n  «{o.d['texto']}»")
         for p in ps:
             sig = p.meta.get("esperando") or SIGUIENTE.get(p.estado, "")
+            if p.estado == "programado" and not p.meta.get("publicacion_manual"):
+                sig = "programado en la API → métricas"
             print(f"   · {p.id:<45} {p.estado:<11} → {sig}")
-            if p.estado in ("revisado", "aprobado"):
-                tuyo.append(f"{p.id}: {SIGUIENTE[p.estado].replace('👤 TÚ: ', '')}")
+            if p.estado in ("revisado", "aprobado") or (p.estado == "programado" and p.meta.get("publicacion_manual")):
+                tuyo.append(f"{p.id}: {sig.replace('👤 TÚ: ', '')}")
     if sueltos:
         print("\n■ Vídeos sin orden")
         for p in sueltos:
@@ -261,6 +281,8 @@ def main():
     s = sub.add_parser("programar")
     s.add_argument("--simulacro", action="store_true", help="Muestra lo que se enviaría sin publicar")
     sub.add_parser("metricas")
+    s = sub.add_parser("publicado", help="Marca un vídeo como publicado (publicación manual)")
+    s.add_argument("id"); s.add_argument("--enlace", action="append", help="URL del post (repetible)")
     s = sub.add_parser("nuevo", help="Crea un proyecto a mano (sin estratega)")
     s.add_argument("--titulo", required=True); s.add_argument("--pilar", required=True)
     s.add_argument("--gancho"); s.add_argument("--angulo")

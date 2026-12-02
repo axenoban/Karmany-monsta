@@ -1,109 +1,87 @@
 # ─────────────────────────────────────────────────────────────────────────
-#  REGISTRO DEL EQUIPO: qué IA ocupa cada rol y por qué canal se le habla.
-#  El orquestador (Claude Code, sesión principal) lee este archivo para
-#  repartir el trabajo. Cambia aquí una asignación y el equipo la respeta.
+#  EQUIPO DEFINITIVO + EQUIPO ALTERNATIVO
+#  Criterios: control total por API/MCP, coste total 50-100 USD/mes,
+#  calidad suficiente para audiencia y viralidad, y contenido MONETIZABLE.
+#  El orquestador (Claude Code) lee este archivo para repartir el trabajo.
 #
-#  tipo de ejecutor:
-#    agente-claude  → subagente de Claude Code (.claude/agents/<nombre>.md)
-#    mcp            → servidor MCP que el orquestador o un agente llama directamente
-#    api            → servicio externo llamado por el pipeline Python (sirve también en cron)
-#    codigo         → trabajo determinista (ffmpeg) sin IA
-#    humano         → tú
+#  tipo: agente-claude | mcp | api | codigo | humano
 # ─────────────────────────────────────────────────────────────────────────
 
 orquestador:
   quien: "Claude Code (sesión principal)"
-  skill: "/estudio"            # tu canal de órdenes
-  bitacora: "salida/bitacora.md"
+  skill: "/estudio"
+  registro: "salida/ordenes/"
+  coste: "Plan Claude Pro, 20 USD/mes (incluye a todos los agentes)"
 
-roles:
-  estratega:
-    ejecutor: {tipo: agente-claude, nombre: estratega-contenido}
-    apoyo:
-      - {tipo: mcp, nombre: "vidIQ (conector de claude.ai)", para: "tendencias y outliers de YouTube/TikTok/Instagram"}
-      - {tipo: herramienta, nombre: WebSearch, para: "tendencias y competencia"}
-    entrega: "proyectos nuevos en salida/<id>/proyecto.json"
+definitivo:
+  estratega:        {tipo: agente-claude, nombre: estratega-contenido, apoyo: "WebSearch + vidIQ (gratis, opcional)"}
+  guionista:        {tipo: agente-claude, nombre: guionista}
+  director_visual:  {tipo: agente-claude, nombre: director-visual}
+  copywriter:       {tipo: agente-claude, nombre: copywriter-social}
+  revisor:          {tipo: agente-claude, nombre: revisor-calidad, extra: "controla riesgo de desmonetización"}
+  analista:         {tipo: agente-claude, nombre: analista-metricas, datos: "analíticas nativas de cada red"}
+  ingeniero:        {tipo: agente-claude, nombre: ingeniero-pipeline}
 
-  guionista:
-    ejecutor: {tipo: agente-claude, nombre: guionista}
-    entrega: "guion.json"
+  imagenes:
+    tipo: mcp+api
+    servicio: fal.ai
+    modelo: "fal-ai/flux/dev"
+    coste: "~0,025 USD/imagen, sin suscripción"
+    operador: generador-visual-ia
+  video:
+    tipo: mcp+api
+    servicio: fal.ai
+    modelo: "fal-ai/kling-video/v2.5-turbo/pro/image-to-video"
+    estilo: "mixto: clips IA en el gancho + 2 planos clave; el resto, imagen animada"
+    coste: "~0,07 USD/s → ~1,05 USD por vídeo (3 clips de 5 s)"
+  voz:
+    tipo: api
+    servicio: ElevenLabs
+    plan: "Starter (~5-6 USD/mes) — el plan gratis NO permite uso comercial"
+  musica:
+    tipo: humano
+    fuente: "Sonido en tendencia añadido al publicar (TikTok/Reels) o Biblioteca de audio de YouTube"
+  montaje:
+    tipo: codigo
+    nombre: "ffmpeg (studio/etapas/montador.py)"
+    operador: productor-audiovisual
+  publicacion:
+    tipo: humano+agente
+    modo: manual
+    como: "El agente publicador prepara el kit (vídeo, texto, hora, checklist). Tú lo subes con los
+           programadores nativos gratuitos: TikTok Studio, Meta Business Suite (Instagram + Facebook),
+           YouTube Studio."
+    coste: 0
+    por_que: "Gratis, sin auditorías de API y permite añadir sonidos en tendencia (clave para viralidad)."
+  aprobador: {tipo: humano, nombre: "tú"}
 
-  director_visual:
-    ejecutor: {tipo: agente-claude, nombre: director-visual}
-    entrega: "storyboard.json (prompts para el generador)"
+  presupuesto_mensual_estimado:   # 20 vídeos de ~65 s
+    claude_pro: 20
+    elevenlabs_starter: 6
+    fal: "~30 (imágenes ~7 + clips ~21)"
+    total_usd: "~56"
 
-  generador_imagen:
-    ejecutor: {tipo: mcp, nombre: fal, servidor: "https://mcp.fal.ai/mcp-relay"}
-    modelos_sugeridos: ["fal-ai/flux/dev", "fal-ai/flux/schnell", "OpenAI GPT Image (si está en fal)", "Ideogram", "Imagen"]
-    agente_operador: generador-visual-ia
-    en_cron: {tipo: api, proveedor: fal}              # mismo servicio, vía REST, sin MCP
-    alternativas:
-      - "Scenario (proveedor 'scenario'): modelos entrenados con TU estilo"
-      - "OpenAI GPT Image: solo API/MCP comunitario; el ingeniero puede añadirlo"
-    entrega: "escenas/plano_XX.png"
-
-  generador_video:
-    # DECISIÓN: principal fal.ai (control total por MCP + API, pago por uso, el más barato y flexible)
-    #           alternativa de pago Runway API (premium, proveedor independiente, respaldo automático)
-    ejecutor: {tipo: mcp, nombre: fal}
-    modelos_sugeridos: ["Kling", "Veo", "Wan", "Hailuo/MiniMax", "Seedance"]   # buscar ID exacto con search_models
-    agente_operador: generador-visual-ia
-    en_cron: {tipo: api, proveedor: fal}
-    alternativa_de_pago:
-      ejecutor: {tipo: api, proveedor: runway, endpoint: "https://api.dev.runwayml.com/v1"}
-      modelos: ["gen4_turbo (barato)", "gen4.5 (calidad)", "veo3.1_fast", "veo3.1 (con audio)", "Kling, Seedance, Wan"]
-      cuando: "si fal falla (automático vía proveedores.video_respaldo), o si se pide control de cámara/personaje premium"
-    descartados:
-      - "Open Higgsfield / Open Generative AI: sin API ni MCP; la generación de vídeo es de pago (Muapi)"
-      - "Higgsfield oficial: sus mismos modelos están en fal o Runway sin suscripción"
-    otras_opciones:
-      - "Open Higgsfield AI (github.com/Anil-matcha/Open-Higgsfield-AI): estudio web autoalojable;
-         el software es gratis pero genera con una clave de pago de Muapi.ai. Úsalo como estudio
-         creativo manual: deja los .mp4 en escenas/plano_XX.mp4 y el montador los usa."
-      - "Higgsfield oficial: API/CLI de pago"
-      - "100 % gratis: Wan / LTX-Video en tu propia GPU con ComfyUI (requiere GPU NVIDIA ≥12 GB)"
-    entrega: "escenas/plano_XX.mp4 (opcional; si no hay, se animan las imágenes)"
-
-  locutor:
-    ejecutor: {tipo: api, proveedor: elevenlabs}
-    apoyo:
-      - {tipo: mcp, nombre: "fal (modelos TTS)", para: "alternativa si no hay ElevenLabs"}
-    entrega: "voz.mp3 + tiempos.json"
-
-  montador:
-    ejecutor: {tipo: codigo, nombre: "ffmpeg (studio/etapas/montador.py)"}
-    agente_operador: productor-audiovisual
-    apoyo:
-      - {tipo: mcp, nombre: "Canva (conector de claude.ai)", para: "portadas y plantillas de marca"}
-    entrega: "video_<formato>.mp4 + portada.jpg"
-
-  copywriter:
-    ejecutor: {tipo: agente-claude, nombre: copywriter-social}
-    entrega: "copys.json"
-
-  revisor:
-    ejecutor: {tipo: agente-claude, nombre: revisor-calidad}
-    entrega: "informe APROBADO/BLOQUEADO (revision.json en modo automático)"
-
-  aprobador:
-    ejecutor: {tipo: humano, nombre: "tú"}
-    entrega: "python -m studio aprobar <id>  (o la orden 'aprueba <id>' al orquestador)"
-
-  publicador:
-    ejecutor: {tipo: api, proveedor: ayrshare}
-    agente_operador: publicador
-    alternativas:
-      - "Windsor.ai for Social Media (conector MCP de claude.ai): publicar y responder comentarios"
-      - "Zapier (conector MCP): si ya usas Zapier con tus redes"
-    entrega: "publicacion.json"
-
+alternativo:      # cambiar un rol: editar config/estudio.yaml → proveedores (o pedírselo al orquestador)
+  video:
+    opcion_barata: {servicio: fal.ai, modelo: "Wan (~0,05 USD/s)", cuando: "para recortar coste"}
+    opcion_proveedor_distinto: {servicio: "Runway API", modelo: "gen4_turbo (~0,05 USD/s)",
+                                cuando: "si fal falla o cambia precios", estado: "ya integrado (proveedores.video: runway)"}
+    descartado: "Runway Gen-4.5 y Veo 3.1: demasiado caros para el retorno esperado"
+  imagenes:
+    opcion: {servicio: Scenario, cuando: "si se necesita un modelo entrenado con el estilo exacto del juego"}
+  voz:
+    opcion: {servicio: "fal.ai (modelos TTS)", cuando: "para evitar la suscripción de ElevenLabs", estado: "por integrar"}
+  publicacion:
+    opcion_gratis: {servicio: "Postiz autoalojado (AGPL, tiene API y MCP)",
+                    requisitos: "servidor 24/7 (~5 USD/mes VPS o tu PC), apps de desarrollador propias y
+                                 auditorías: TikTok (privado hasta auditar), YouTube (privado hasta auditar),
+                                 Meta (revisión de app). Puede tardar semanas.",
+                    cuando: "cuando publicar a mano lleve más de ~2 h/semana"}
+    opcion_pago: {servicio: Ayrshare, coste: "~149 USD/mes", estado: "integrado pero descartado por coste"}
   analista:
-    ejecutor: {tipo: agente-claude, nombre: analista-metricas}
-    apoyo:
-      - {tipo: api, nombre: "Ayrshare analytics"}
-      - {tipo: mcp, nombre: "Windsor.ai / vidIQ (conectores de claude.ai)", para: "métricas de todas las redes"}
-    entrega: "salida/aprendizajes.json"
+    opcion: {servicio: "Windsor.ai / vidIQ (conectores MCP)", cuando: "para métricas automáticas de todas las redes"}
 
-  ingeniero:
-    ejecutor: {tipo: agente-claude, nombre: ingeniero-pipeline}
-    entrega: "cambios en studio/ (nuevos proveedores, arreglos)"
+descartados:
+  - "Open Higgsfield / Open Generative AI: sin API ni MCP; el vídeo se paga igual (Muapi)"
+  - "Higgsfield oficial: suscripción; sus modelos están en fal sin cuota fija"
+  - "Ayrshare: 149 USD/mes, más que todo el resto del equipo junto"

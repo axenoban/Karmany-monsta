@@ -26,6 +26,9 @@ def _chequeos(p: Proyecto, copys: Copys) -> list[str]:
     for nombre, reglas in activas.items():
         if tiempos["duracion_total"] > reglas["duracion_max_s"]:
             problemas.append(f"{nombre}: dura {tiempos['duracion_total']:.0f}s y el máximo es {reglas['duracion_max_s']}s")
+        if tiempos["duracion_total"] < reglas.get("duracion_min_s", 0):
+            problemas.append(f"{nombre}: dura {tiempos['duracion_total']:.0f}s; para monetizar necesita "
+                             f"al menos {reglas['duracion_min_s']}s")
         if not (p.dir / f"video_{reglas['formato']}.mp4").exists():
             problemas.append(f"{nombre}: falta video_{reglas['formato']}.mp4")
     por_red = {c.plataforma.lower(): c for c in copys.copys}

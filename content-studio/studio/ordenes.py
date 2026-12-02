@@ -27,7 +27,7 @@ SIGUIENTE = {
     "copys": "revisor-calidad revisa",
     "revisado": "👤 TÚ: aprobar o pedir cambios",
     "aprobado": "👤 TÚ: ordenar publicar (simulacro primero)",
-    "programado": "esperar publicación → métricas",
+    "programado": "👤 TÚ: subir con el kit (publicar/LEEME.md) → `publicado <id>`",
     "publicado": "analista: métricas y aprendizajes",
     "rechazado": "—",
 }
