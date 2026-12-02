@@ -22,13 +22,15 @@ antes de seguir si es la primera vez o si lo pidió.
 1. `guionista` → `guion.json` + `entregar <id> guion`
 2. `director-visual` → `storyboard.json` + `entregar <id> storyboard`
 3. `copywriter-social` → `copys.json` + `entregar <id> copys`
-4. `productor-audiovisual` → `python -m studio producir <id>` (voz, visuales, montaje) y control
+4. Si hay herramientas `mcp__fal__*`: `generador-visual-ia` genera los planos (y clips de vídeo si
+   se pidieron) en `escenas/`. Si no, el pipeline los genera con el proveedor de `config/estudio.yaml`.
+5. `productor-audiovisual` → `python -m studio producir <id>` (voz, visuales, montaje) y control
    de calidad visual con hoja de contacto.
-5. `revisor-calidad` → informe. Si BLOQUEA: vuelve al agente responsable con los problemas
+6. `revisor-calidad` → informe. Si BLOQUEA: vuelve al agente responsable con los problemas
    (guion → guionista, imagen → director-visual, copy → copywriter) y repite. Máximo 2 vueltas;
    después, pregunta al usuario.
 
-Si existe `ANTHROPIC_API_KEY`, los pasos 1-5 también pueden hacerse de una vez con
+Si existe `ANTHROPIC_API_KEY`, los pasos 1-6 también pueden hacerse de una vez con
 `python -m studio producir <id>` (incluye revisión automática con fotogramas).
 
 ## 3. Aprobación humana

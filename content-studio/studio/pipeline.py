@@ -27,6 +27,9 @@ def _control_presupuesto(p: Proyecto) -> None:
         guion = p.cargar("guion.json", Guion)
         if not p.ya_paso("visuales") and proveedores["visuales"] != "marcador":
             estimado += costos["imagen"] * len(guion.escenas)
+            fal_cfg = config.estudio().get("fal", {})
+            if proveedores["visuales"] == "fal" and fal_cfg.get("animar_con_video") and fal_cfg.get("modelo_video"):
+                estimado += costos.get("video_por_plano", 0.0) * len(guion.escenas)
         if not p.ya_paso("voz") and proveedores["voz"] != "silencio":
             estimado += sum(len(e.narracion) for e in guion.escenas) / 1000 * costos["voz_por_1000_caracteres"]
     if estimado > pres["max_usd_por_video"]:

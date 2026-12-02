@@ -1,0 +1,100 @@
+# ─────────────────────────────────────────────────────────────────────────
+#  REGISTRO DEL EQUIPO: qué IA ocupa cada rol y por qué canal se le habla.
+#  El orquestador (Claude Code, sesión principal) lee este archivo para
+#  repartir el trabajo. Cambia aquí una asignación y el equipo la respeta.
+#
+#  tipo de ejecutor:
+#    agente-claude  → subagente de Claude Code (.claude/agents/<nombre>.md)
+#    mcp            → servidor MCP que el orquestador o un agente llama directamente
+#    api            → servicio externo llamado por el pipeline Python (sirve también en cron)
+#    codigo         → trabajo determinista (ffmpeg) sin IA
+#    humano         → tú
+# ─────────────────────────────────────────────────────────────────────────
+
+orquestador:
+  quien: "Claude Code (sesión principal)"
+  skill: "/estudio"            # tu canal de órdenes
+  bitacora: "salida/bitacora.md"
+
+roles:
+  estratega:
+    ejecutor: {tipo: agente-claude, nombre: estratega-contenido}
+    apoyo:
+      - {tipo: mcp, nombre: "vidIQ (conector de claude.ai)", para: "tendencias y outliers de YouTube/TikTok/Instagram"}
+      - {tipo: herramienta, nombre: WebSearch, para: "tendencias y competencia"}
+    entrega: "proyectos nuevos en salida/<id>/proyecto.json"
+
+  guionista:
+    ejecutor: {tipo: agente-claude, nombre: guionista}
+    entrega: "guion.json"
+
+  director_visual:
+    ejecutor: {tipo: agente-claude, nombre: director-visual}
+    entrega: "storyboard.json (prompts para el generador)"
+
+  generador_imagen:
+    ejecutor: {tipo: mcp, nombre: fal, servidor: "https://mcp.fal.ai/mcp-relay"}
+    modelos_sugeridos: ["fal-ai/flux/dev", "fal-ai/flux/schnell", "OpenAI GPT Image (si está en fal)", "Ideogram", "Imagen"]
+    agente_operador: generador-visual-ia
+    en_cron: {tipo: api, proveedor: fal}              # mismo servicio, vía REST, sin MCP
+    alternativas:
+      - "Scenario (proveedor 'scenario'): modelos entrenados con TU estilo"
+      - "OpenAI GPT Image: solo API/MCP comunitario; el ingeniero puede añadirlo"
+    entrega: "escenas/plano_XX.png"
+
+  generador_video:
+    ejecutor: {tipo: mcp, nombre: fal}
+    modelos_sugeridos: ["Kling", "Veo", "Wan", "Hailuo/MiniMax", "Seedance"]   # buscar ID exacto con search_models
+    agente_operador: generador-visual-ia
+    en_cron: {tipo: api, proveedor: fal}
+    alternativas:
+      - "Open Higgsfield AI (github.com/Anil-matcha/Open-Higgsfield-AI): estudio web autoalojable;
+         el software es gratis pero genera con una clave de pago de Muapi.ai. Úsalo como estudio
+         creativo manual: deja los .mp4 en escenas/plano_XX.mp4 y el montador los usa."
+      - "Higgsfield oficial: API/CLI de pago"
+      - "100 % gratis: Wan / LTX-Video en tu propia GPU con ComfyUI (requiere GPU NVIDIA ≥12 GB)"
+    entrega: "escenas/plano_XX.mp4 (opcional; si no hay, se animan las imágenes)"
+
+  locutor:
+    ejecutor: {tipo: api, proveedor: elevenlabs}
+    apoyo:
+      - {tipo: mcp, nombre: "fal (modelos TTS)", para: "alternativa si no hay ElevenLabs"}
+    entrega: "voz.mp3 + tiempos.json"
+
+  montador:
+    ejecutor: {tipo: codigo, nombre: "ffmpeg (studio/etapas/montador.py)"}
+    agente_operador: productor-audiovisual
+    apoyo:
+      - {tipo: mcp, nombre: "Canva (conector de claude.ai)", para: "portadas y plantillas de marca"}
+    entrega: "video_<formato>.mp4 + portada.jpg"
+
+  copywriter:
+    ejecutor: {tipo: agente-claude, nombre: copywriter-social}
+    entrega: "copys.json"
+
+  revisor:
+    ejecutor: {tipo: agente-claude, nombre: revisor-calidad}
+    entrega: "informe APROBADO/BLOQUEADO (revision.json en modo automático)"
+
+  aprobador:
+    ejecutor: {tipo: humano, nombre: "tú"}
+    entrega: "python -m studio aprobar <id>  (o la orden 'aprueba <id>' al orquestador)"
+
+  publicador:
+    ejecutor: {tipo: api, proveedor: ayrshare}
+    agente_operador: publicador
+    alternativas:
+      - "Windsor.ai for Social Media (conector MCP de claude.ai): publicar y responder comentarios"
+      - "Zapier (conector MCP): si ya usas Zapier con tus redes"
+    entrega: "publicacion.json"
+
+  analista:
+    ejecutor: {tipo: agente-claude, nombre: analista-metricas}
+    apoyo:
+      - {tipo: api, nombre: "Ayrshare analytics"}
+      - {tipo: mcp, nombre: "Windsor.ai / vidIQ (conectores de claude.ai)", para: "métricas de todas las redes"}
+    entrega: "salida/aprendizajes.json"
+
+  ingeniero:
+    ejecutor: {tipo: agente-claude, nombre: ingeniero-pipeline}
+    entrega: "cambios en studio/ (nuevos proveedores, arreglos)"

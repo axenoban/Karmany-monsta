@@ -11,23 +11,38 @@ y que aprende de las métricas para planificar mejor la semana siguiente.
  Analista ◄── Publicador ◄── 👤 Tú (aprobación) ◄── Revisor de calidad ◄── Copywriter
 ```
 
-## El equipo
+## El equipo: qué IA ocupa cada rol
 
-| Rol | Agente de Claude Code | Módulo del pipeline | Qué hace |
+**Orquestador: Claude Code** (sesión principal, skill **`/estudio`**). Tú le das órdenes en lenguaje
+natural ("haz 3 vídeos sobre el lore", "aprueba X", "anima los planos con Kling", "informe
+semanal") y él reparte el trabajo, controla calidad y presupuesto, y te reporta. La asignación
+completa, editable, está en [`config/equipo.yaml`](config/equipo.yaml).
+
+| Rol | IA asignada | Canal | Alternativas |
 |---|---|---|---|
-| Estratega | `estratega-contenido` | `etapas/estratega.py` | Calendario semanal por pilares, ganchos, tendencias, horarios |
-| Guionista | `guionista` | `etapas/guionista.py` | Guion escena por escena optimizado para retención |
-| Director visual | `director-visual` | `etapas/director.py` | Storyboard, prompts de imagen/vídeo y movimientos de cámara |
-| Locutor | `productor-audiovisual` | `etapas/locutor.py` | Voz en off por escena (ElevenLabs) + mapa de tiempos |
-| Generador visual | `productor-audiovisual` | `etapas/visuales.py` | Imágenes con tu estilo (Scenario) o vídeo IA |
-| Montador | `productor-audiovisual` | `etapas/montador.py` | Movimiento, subtítulos, música, 9:16 / 1:1 / 16:9, portada |
-| Copywriter | `copywriter-social` | `etapas/copywriter.py` | Texto, título y hashtags por red, etiqueta de IA |
-| Revisor | `revisor-calidad` | `etapas/revisor.py` | Ve fotogramas reales; marca, copyright, normas, límites técnicos |
-| Publicador | `publicador` | `etapas/publicador.py` | Sube y programa vía Ayrshare (todas las redes con una API) |
-| Analista | `analista-metricas` | `etapas/analista.py` | Métricas → `aprendizajes.json` que usa el estratega |
-| Ingeniero | `ingeniero-pipeline` | — | Añade proveedores, arregla errores, optimiza costos |
+| Estratega | Claude (`estratega-contenido`) | Agente + WebSearch | vidIQ (conector MCP) para tendencias |
+| Guionista | Claude (`guionista`) | Agente | — |
+| Director visual | Claude (`director-visual`) | Agente | — |
+| Generador de imagen | **fal.ai** (Flux, Imagen, Ideogram…) | **MCP** (`.mcp.json`) · API en cron | Scenario (tu estilo entrenado), GPT Image |
+| Generador de vídeo | **fal.ai** (Kling, Veo, Wan, Hailuo…) | **MCP** · API en cron | Open Higgsfield AI, Higgsfield, Wan/LTX local (gratis con GPU) |
+| Operador visual | Claude (`generador-visual-ia`) | Agente que usa el MCP de fal | — |
+| Locutor | **ElevenLabs** | API | TTS de fal |
+| Montador | ffmpeg (código) operado por Claude (`productor-audiovisual`) | Pipeline | Canva (conector MCP) para portadas |
+| Copywriter | Claude (`copywriter-social`) | Agente | — |
+| Revisor | Claude con visión (`revisor-calidad`) | Agente | — |
+| Aprobador | **Tú** | Orden "aprueba <id>" | — |
+| Publicador | **Ayrshare** operado por Claude (`publicador`) | API | Windsor.ai Social o Zapier (conectores MCP) |
+| Analista | Claude (`analista-metricas`) + Ayrshare analytics | Agente + API | Windsor.ai / vidIQ (conectores MCP) |
+| Ingeniero | Claude (`ingeniero-pipeline`) | Agente | — |
 
-Y un orquestador: el skill **`/producir-video`** coordina a todos desde Claude Code.
+Los roles se coordinan a través de los archivos de `salida/<id>/`: cada uno entrega un JSON o
+medio validado (`studio entregar`) y el orquestador lo pasa al siguiente.
+
+**Sobre Open Higgsfield AI** ([repo](https://github.com/Anil-matcha/Open-Higgsfield-AI)): es un estudio
+web autoalojable y el software es gratuito, pero genera con una clave **de pago** de Muapi.ai y no
+expone MCP. Úsalo como estudio creativo manual y deja los clips en `salida/<id>/escenas/plano_XX.mp4`:
+el montador los usa automáticamente. Para un flujo 100 % gratuito hace falta una GPU propia
+(Wan o LTX-Video con ComfyUI).
 
 ## Tres formas de usarlo
 
@@ -68,7 +83,8 @@ o `--desde visuales` para regenerar solo las imágenes.
 |---|---|---|
 | [Anthropic](https://console.anthropic.com) | Estrategia, guion, storyboard, copys, revisión, análisis | `ANTHROPIC_API_KEY` |
 | [ElevenLabs](https://elevenlabs.io) | Voz en off (o clona tu propia voz) | `ELEVENLABS_API_KEY` |
-| [Scenario](https://www.scenario.com) | Imágenes con un modelo entrenado en tu estilo | `SCENARIO_API_KEY` (`key:secret`) |
+| [fal.ai](https://fal.ai) | Imágenes y vídeo IA. En Claude Code: MCP con inicio de sesión (`/mcp`), sin clave | `FAL_KEY` (solo para el cron) |
+| [Scenario](https://www.scenario.com) | Opcional: imágenes con un modelo entrenado en tu estilo | `SCENARIO_API_KEY` (`key:secret`) |
 | [Ayrshare](https://www.ayrshare.com) | Publicar, programar y métricas en todas las redes | `AYRSHARE_API_KEY` |
 
 4. **Presupuesto** — `config/estudio.yaml → presupuesto.max_usd_por_video`. El pipeline se detiene

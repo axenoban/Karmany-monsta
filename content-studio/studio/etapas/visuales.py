@@ -54,6 +54,44 @@ def _scenario(prompt: str, negativo: str, destino) -> None:
     raise TimeoutError(f"Scenario no terminó el job {job_id}")
 
 
+FAL_QUEUE = "https://queue.fal.run"
+
+
+def _fal(modelo: str, entrada: dict, max_espera_s: int = 900) -> dict:
+    """Cola REST de fal.ai: enviar → consultar estado → leer resultado."""
+    h = {"Authorization": f"Key {config.secreto('FAL_KEY')}"}
+    r = requests.post(f"{FAL_QUEUE}/{modelo}", headers=h, json=entrada, timeout=60)
+    r.raise_for_status()
+    envio = r.json()
+    inicio = time.time()
+    while time.time() - inicio < max_espera_s:
+        time.sleep(4)
+        estado = requests.get(envio["status_url"], headers=h, timeout=30).json()
+        if estado.get("status") == "COMPLETED":
+            if estado.get("error"):
+                raise RuntimeError(f"fal ({modelo}) falló: {estado['error']}")
+            return requests.get(envio["response_url"], headers=h, timeout=60).json()
+    raise TimeoutError(f"fal ({modelo}) no terminó en {max_espera_s}s")
+
+
+def _fal_imagen(prompt: str, negativo: str, destino) -> None:
+    ajustes = config.estudio()["fal"]
+    entrada = {"prompt": prompt, "image_size": ajustes.get("tamano_imagen", "portrait_16_9")}
+    if negativo and ajustes.get("usa_prompt_negativo", False):
+        entrada["negative_prompt"] = negativo
+    res = _fal(ajustes["modelo_imagen"], entrada)
+    destino.write_bytes(requests.get(res["images"][0]["url"], timeout=120).content)
+
+
+def _fal_video(prompt: str, imagen, destino) -> None:
+    """Anima la imagen ya generada (image-to-video) para que el estilo sea coherente."""
+    ajustes = config.estudio()["fal"]
+    datos = "data:image/png;base64," + base64.b64encode(imagen.read_bytes()).decode()
+    entrada = {"prompt": prompt, "image_url": datos, **ajustes.get("parametros_video", {})}
+    res = _fal(ajustes["modelo_video"], entrada, max_espera_s=1800)
+    destino.write_bytes(requests.get(res["video"]["url"], timeout=300).content)
+
+
 def _marcador(numero: int, descripcion: str, destino) -> None:
     paleta = config.marca()["estilo_visual"]["paleta"]
     c1, c2 = paleta[numero % len(paleta)], paleta[(numero + 1) % len(paleta)]
@@ -74,14 +112,24 @@ def generar(p: Proyecto) -> None:
     proveedor = config.estudio()["proveedores"]["visuales"]
     tarifa = config.estudio()["presupuesto"]["costos_estimados_usd"]["imagen"]
     escenas = {e["numero"]: e for e in p.cargar_dict("guion.json")["escenas"]}
+    fal_cfg = config.estudio().get("fal", {})
+    animar = proveedor == "fal" and fal_cfg.get("animar_con_video") and fal_cfg.get("modelo_video")
+    tarifa_video = config.estudio()["presupuesto"]["costos_estimados_usd"].get("video_por_plano", 0.0)
     costo = 0.0
     for plano in sb.planos:
         destino = p.ruta("escenas", f"plano_{plano.numero:02d}.png")
-        if destino.exists():
-            continue  # permite reanudar sin pagar dos veces
-        if proveedor == "scenario":
-            _scenario(f"{plano.prompt}, {sb.estilo_global}", plano.prompt_negativo, destino)
-            costo += tarifa
-        else:
-            _marcador(plano.numero, escenas.get(plano.numero, {}).get("descripcion_visual", plano.prompt), destino)
-    p.registrar("visuales", f"{len(sb.planos)} planos ({proveedor})", costo=costo)
+        prompt = f"{plano.prompt}, {sb.estilo_global}"
+        if not destino.exists():  # permite reanudar sin pagar dos veces
+            if proveedor == "scenario":
+                _scenario(prompt, plano.prompt_negativo, destino)
+                costo += tarifa
+            elif proveedor == "fal":
+                _fal_imagen(prompt, plano.prompt_negativo, destino)
+                costo += tarifa
+            else:
+                _marcador(plano.numero, escenas.get(plano.numero, {}).get("descripcion_visual", plano.prompt), destino)
+        clip = destino.with_suffix(".mp4")
+        if animar and not clip.exists():
+            _fal_video(plano.prompt, destino, clip)
+            costo += tarifa_video
+    p.registrar("visuales", f"{len(sb.planos)} planos ({proveedor}{' + vídeo' if animar else ''})", costo=costo)
