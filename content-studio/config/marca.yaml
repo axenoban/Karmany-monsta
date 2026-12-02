@@ -1,71 +1,89 @@
 # ─────────────────────────────────────────────────────────────
-#  KIT DE MARCA — todos los agentes leen este archivo.
-#  Edítalo antes de producir: es lo que hace que el contenido
-#  suene a ti y no a "IA genérica".
+#  KIT DE MARCA — canal de historias de injusticia y karma (México)
+#  Todos los agentes leen este archivo. (El kit del juego quedó en
+#  marca_karmany_monsta.yaml por si se retoma.)
 # ─────────────────────────────────────────────────────────────
-nombre: "Karmany Monsta"
-idioma: "es"                      # idioma principal del contenido
-mercado: "Latinoamérica y España"
+nombre: "Eso No Se Hace"          # nombre provisional; cámbialo cuando elijas el definitivo
+idioma: "es"
+variante: "español de México"     # vocabulario, expresiones y referencias mexicanas
+mercado: "México (secundario: EE. UU. hispano y Latinoamérica)"
 
 nicho: >
-  Desarrollo de un videojuego indie de estrategia por casillas hexagonales
-  con criaturas y karma (devlog, curiosidades de diseño, lore del mundo).
+  Historias cortas narradas sobre injusticias cotidianas que terminan en karma o justicia
+  poética, dilemas morales y casos reales que indignan. Contenido que despierta curiosidad,
+  indignación y ganas de comentar, sin mostrar violencia gráfica.
 
 audiencia:
-  descripcion: "Jugadores de 16-35 años, fans de juegos indie, estrategia y criaturas."
-  dolores:
-    - "Están cansados de juegos genéricos y quieren mundos con personalidad."
-    - "Les gusta ver cómo se hace un juego por dentro."
-  deseos:
-    - "Descubrir un juego antes que nadie y sentirse parte de la comunidad."
+  descripcion: "Mexicanos de 18-45 años que consumen historias en TikTok, Facebook y YouTube Shorts."
+  emociones_que_buscamos: ["indignación", "curiosidad", "satisfacción cuando llega el karma", "debate"]
+  que_les_hace_comentar:
+    - "Tomar partido: ¿quién tenía la razón?"
+    - "Contar si les pasó algo parecido"
+    - "Opinar qué habrían hecho ellos"
 
 voz:
-  tono: "Cercano, entusiasta, con humor ligero. Nunca corporativo."
-  persona: "Primera persona del plural (nosotros, el equipo)."
-  palabras_si: ["criaturas", "karma", "casillas", "comunidad", "devlog"]
-  palabras_no: ["revolucionario", "épico" , "el mejor juego de la historia"]
+  tono: "Narrador cercano y con suspenso, como un amigo que te cuenta un chisme muy bueno. Nada de tono de noticiero."
+  persona: "Tercera persona para las historias; segunda persona (tú) en el gancho y en la pregunta final."
+  palabras_si: ["neta", "imagínate", "y lo que pasó después…", "nadie se lo esperaba", "¿tú qué hubieras hecho?"]
+  palabras_no: ["insultos", "groserías fuertes", "lenguaje de odio hacia grupos", "detalles gráficos de violencia"]
 
-pilares_de_contenido:            # el estratega reparte el calendario entre estos
-  - nombre: "Devlog"
+pilares_de_contenido:
+  - nombre: "Karma instantáneo"
     peso: 3
-    descripcion: "Avances reales del desarrollo, antes/después, bugs graciosos."
-  - nombre: "Lore"
+    descripcion: "Alguien abusa de su poder (jefe, cliente, vecino, familiar) y la vida se lo regresa. Historia dramatizada."
+  - nombre: "Injusticias de todos los días"
+    peso: 3
+    descripcion: "Situaciones que indignan (trabajo, servicios, familia, escuela) que terminan con un giro y una pregunta a la audiencia."
+  - nombre: "Casos reales que indignan"
     peso: 2
-    descripcion: "Historias de las criaturas y lugares del mundo (p. ej. Refugio Valle Jade)."
-  - nombre: "Diseño de juego"
+    descripcion: >
+      Casos públicos y documentados en medios. Solo hechos verificables con fuente,
+      sin acusar más allá de lo publicado y sin datos de personas privadas.
+  - nombre: "Dilemas y curiosidades inquietantes"
     peso: 2
-    descripcion: "Por qué tomamos decisiones de diseño; mini-lecciones para devs."
-  - nombre: "Comunidad"
-    peso: 1
-    descripcion: "Encuestas, retos, preguntas a la audiencia, respuestas a comentarios."
+    descripcion: "¿Tú qué harías?, reglas absurdas, datos perturbadores pero no gráficos."
+
+estructura_narrativa:            # el guionista la varía, nunca la copia igual
+  - "Gancho (0-3 s): la injusticia o el giro en una frase que obligue a quedarse."
+  - "Contexto rápido: quién, dónde, qué estaba en juego."
+  - "Escalada: la situación empeora y la audiencia se indigna."
+  - "Giro: algo que nadie esperaba."
+  - "Desenlace: karma, justicia o un final abierto que genere debate."
+  - "Pregunta final para provocar comentarios (no siempre la misma)."
 
 llamadas_a_la_accion:
-  - "Síguenos para ver cómo nace el juego"
-  - "Comenta qué criatura quieres ver"
-  - "Añádelo a tu lista de deseos (enlace en el perfil)"
+  - "¿Tú qué hubieras hecho? Te leo en comentarios"
+  - "Sígueme para la parte 2"
+  - "Etiqueta a alguien que necesita ver esto"
 
 estilo_visual:
   descripcion: >
-    Ilustración estilizada low-poly, colores jade, ámbar y violeta,
-    iluminación cálida, criaturas expresivas. Nada fotorrealista con personas reales.
-  paleta: ["#1FA58A", "#F2A541", "#6B4EAD", "#0E1A24"]
-  fuente_subtitulos: "DejaVu Sans"   # debe existir en el sistema (fc-list)
-  color_subtitulos: "&H00FFFFFF"     # formato ASS (BGR): blanco
+    Ilustración cinematográfica estilo novela gráfica semirrealista, luz dramática, colores
+    cálidos con sombras profundas, expresiones faciales muy marcadas. Personajes ficticios
+    (nunca rostros reconocibles de personas reales). Escenarios mexicanos reconocibles:
+    oficinas, tiendas, colonias, transporte, fiestas familiares.
+  paleta: ["#C0392B", "#F39C12", "#1C1C1C", "#F5F0E6"]
+  fuente_subtitulos: "DejaVu Sans"
+  color_subtitulos: "&H00FFFFFF"
   borde_subtitulos: "&H00000000"
 
 monetizacion:                     # el guionista, el director y el revisor las aplican siempre
-  # YouTube (política de "contenido inauténtico") y TikTok/Meta (originalidad) NO castigan la IA:
-  # castigan lo genérico, repetitivo o producido en masa con plantillas.
-  - "Cada vídeo aporta algo propio: una historia, un dato, una opinión o un giro; nunca relleno."
-  - "Prohibido el formato plantilla: varía estructura, ritmo, tipo de gancho y final entre vídeos."
-  - "Las series están bien, pero cada episodio avanza la historia o cambia el desenlace."
-  - "Nada de pases de diapositivas con texto: debe haber narración con punto de vista."
+  # YouTube (enero 2026): los temas sensibles pueden tener anuncios completos si se tratan
+  # sin detalle gráfico. YouTube (julio 2026) y Meta desmonetizan lo genérico, repetitivo o
+  # hecho solo para impactar sin historia.
+  - "Morbo sí, gore no: insinuar, nunca describir con detalle violencia, heridas, abuso o muerte."
+  - "Cada vídeo tiene una historia completa con punto de vista; nada de clips de impacto sin narrativa."
+  - "Prohibido el formato plantilla: varía estructura, tipo de gancho, escenario, personajes y desenlace."
+  - "Las series están bien, pero cada episodio cambia la historia o el final."
+  - "Ficción: marcar «Historia dramatizada» en el texto y en pantalla al inicio."
   - "Etiquetar siempre la IA en cada red (no afecta la monetización; ocultarla sí)."
-  - "Duración ≥61 s cuando el vídeo vaya a TikTok (Creator Rewards no paga los más cortos)."
+  - "Duración ≥61 s cuando el vídeo vaya a TikTok."
   - "Música: solo biblioteca con licencia o sonidos de la propia red añadidos al publicar."
 
 limites:                          # reglas duras que el revisor hace cumplir
-  - "No usar la imagen ni la voz de personas reales sin permiso."
-  - "No imitar marcas, personajes ni juegos existentes."
-  - "No prometer fechas de lanzamiento no confirmadas."
-  - "Etiquetar siempre el contenido generado con IA donde la red lo exija."
+  - "Nunca presentar una historia inventada como noticia real."
+  - "Casos reales: solo hechos publicados por medios, con la fuente guardada en el guion; sin nombres de personas privadas ni menores."
+  - "Nada de menores en situaciones de daño, violencia sexual, autolesiones o suicidio."
+  - "Nada que ataque o ridiculice a grupos por origen, religión, género, orientación o discapacidad."
+  - "No usar la imagen ni la voz de personas reales, ni marcas o personajes de terceros."
+  - "No dar consejos médicos, legales ni financieros, ni inventar expertos."

@@ -1,0 +1,71 @@
+# ─────────────────────────────────────────────────────────────
+#  KIT DE MARCA — todos los agentes leen este archivo.
+#  Edítalo antes de producir: es lo que hace que el contenido
+#  suene a ti y no a "IA genérica".
+# ─────────────────────────────────────────────────────────────
+nombre: "Karmany Monsta"
+idioma: "es"                      # idioma principal del contenido
+mercado: "Latinoamérica y España"
+
+nicho: >
+  Desarrollo de un videojuego indie de estrategia por casillas hexagonales
+  con criaturas y karma (devlog, curiosidades de diseño, lore del mundo).
+
+audiencia:
+  descripcion: "Jugadores de 16-35 años, fans de juegos indie, estrategia y criaturas."
+  dolores:
+    - "Están cansados de juegos genéricos y quieren mundos con personalidad."
+    - "Les gusta ver cómo se hace un juego por dentro."
+  deseos:
+    - "Descubrir un juego antes que nadie y sentirse parte de la comunidad."
+
+voz:
+  tono: "Cercano, entusiasta, con humor ligero. Nunca corporativo."
+  persona: "Primera persona del plural (nosotros, el equipo)."
+  palabras_si: ["criaturas", "karma", "casillas", "comunidad", "devlog"]
+  palabras_no: ["revolucionario", "épico" , "el mejor juego de la historia"]
+
+pilares_de_contenido:            # el estratega reparte el calendario entre estos
+  - nombre: "Devlog"
+    peso: 3
+    descripcion: "Avances reales del desarrollo, antes/después, bugs graciosos."
+  - nombre: "Lore"
+    peso: 2
+    descripcion: "Historias de las criaturas y lugares del mundo (p. ej. Refugio Valle Jade)."
+  - nombre: "Diseño de juego"
+    peso: 2
+    descripcion: "Por qué tomamos decisiones de diseño; mini-lecciones para devs."
+  - nombre: "Comunidad"
+    peso: 1
+    descripcion: "Encuestas, retos, preguntas a la audiencia, respuestas a comentarios."
+
+llamadas_a_la_accion:
+  - "Síguenos para ver cómo nace el juego"
+  - "Comenta qué criatura quieres ver"
+  - "Añádelo a tu lista de deseos (enlace en el perfil)"
+
+estilo_visual:
+  descripcion: >
+    Ilustración estilizada low-poly, colores jade, ámbar y violeta,
+    iluminación cálida, criaturas expresivas. Nada fotorrealista con personas reales.
+  paleta: ["#1FA58A", "#F2A541", "#6B4EAD", "#0E1A24"]
+  fuente_subtitulos: "DejaVu Sans"   # debe existir en el sistema (fc-list)
+  color_subtitulos: "&H00FFFFFF"     # formato ASS (BGR): blanco
+  borde_subtitulos: "&H00000000"
+
+monetizacion:                     # el guionista, el director y el revisor las aplican siempre
+  # YouTube (política de "contenido inauténtico") y TikTok/Meta (originalidad) NO castigan la IA:
+  # castigan lo genérico, repetitivo o producido en masa con plantillas.
+  - "Cada vídeo aporta algo propio: una historia, un dato, una opinión o un giro; nunca relleno."
+  - "Prohibido el formato plantilla: varía estructura, ritmo, tipo de gancho y final entre vídeos."
+  - "Las series están bien, pero cada episodio avanza la historia o cambia el desenlace."
+  - "Nada de pases de diapositivas con texto: debe haber narración con punto de vista."
+  - "Etiquetar siempre la IA en cada red (no afecta la monetización; ocultarla sí)."
+  - "Duración ≥61 s cuando el vídeo vaya a TikTok (Creator Rewards no paga los más cortos)."
+  - "Música: solo biblioteca con licencia o sonidos de la propia red añadidos al publicar."
+
+limites:                          # reglas duras que el revisor hace cumplir
+  - "No usar la imagen ni la voz de personas reales sin permiso."
+  - "No imitar marcas, personajes ni juegos existentes."
+  - "No prometer fechas de lanzamiento no confirmadas."
+  - "Etiquetar siempre el contenido generado con IA donde la red lo exija."

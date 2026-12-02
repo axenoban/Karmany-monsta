@@ -15,16 +15,17 @@ def ejecutar() -> None:
     ajustes["proveedores"]["visuales"] = "marcador"
 
     manana = date.today() + timedelta(days=1)
-    p = Proyecto.crear(Idea(titulo="Demo del estudio", pilar="Devlog", gancho="¿Y si el karma moviera el tablero?",
-                            angulo="Prueba técnica", fecha=str(manana), hora="19:00"))
+    p = Proyecto.crear(Idea(titulo="Demo del estudio", pilar="Karma instantáneo",
+                            gancho="La corrieron por llegar dos minutos tarde…", angulo="Prueba técnica",
+                            fecha=str(manana), hora="19:00"))
     escenas = [
-        ("¿Y si el karma decidiera hacia dónde se mueve el tablero?", "¿KARMA?", "Tablero hexagonal flotando en la niebla"),
-        ("En Karmany Monsta cada casilla guarda un efecto distinto.", "CADA CASILLA CUENTA", "Casillas jade brillando una a una"),
-        ("Como el Refugio del Valle Jade, donde tus criaturas descansan.", "VALLE JADE", "Valle verde con un refugio de piedra"),
-        ("Pero si tu karma baja, el refugio te puede cerrar las puertas.", "", "Puertas del refugio cerrándose al anochecer"),
-        ("Comenta qué criatura quieres ver en el próximo devlog.", "COMENTA 👇", "Siluetas de criaturas misteriosas"),
+        ("La corrieron por llegar dos minutos tarde… y una semana después su jefe le pidió perdón.", "HISTORIA DRAMATIZADA", "Mujer joven frente a la puerta de una oficina, jefe señalando el reloj"),
+        ("Laura llevaba seis años en la empresa y nunca había faltado.", "6 AÑOS SIN FALTAR", "Oficina mexicana, escritorio lleno de reconocimientos"),
+        ("Ese día el metro se detuvo veinte minutos, pero a su jefe no le importó.", "", "Andén del metro lleno, gente esperando"),
+        ("Lo que él no sabía es que Laura era la única que conocía al cliente más importante.", "NADIE LO SABÍA", "Laura hablando por teléfono con un cliente"),
+        ("¿Tú qué hubieras hecho en su lugar? Te leo en comentarios.", "¿TÚ QUÉ HARÍAS? 👇", "Jefe sudando frente a una sala de juntas vacía"),
     ]
-    guion = Guion(titulo="Demo", gancho=escenas[0][0], cta=escenas[-1][0], duracion_estimada_s=15, escenas=[
+    guion = Guion(titulo="Demo", gancho=escenas[0][0], cta=escenas[-1][0], duracion_estimada_s=15, tipo="dramatizada", fuentes=[], escenas=[
         Escena(numero=i + 1, narracion=n, texto_en_pantalla=t, descripcion_visual=v, duracion_s=3)
         for i, (n, t, v) in enumerate(escenas)])
     movs = ["zoom_in", "paneo_derecha", "zoom_out", "paneo_izquierda", "zoom_in"]

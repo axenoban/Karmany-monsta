@@ -81,6 +81,17 @@ alternativo:      # cambiar un rol: editar config/estudio.yaml → proveedores (
   analista:
     opcion: {servicio: "Windsor.ai / vidIQ (conectores MCP)", cuando: "para métricas automáticas de todas las redes"}
 
+canal:
+  tematica: "Historias de injusticia y karma, casos que indignan y dilemas (config/marca.yaml)"
+  idioma: "español de México"
+  titular: "tú, desde Bolivia"
+  redes_y_rol:
+    youtube: "MONETIZACIÓN principal: Shorts para crecer + recopilaciones largas (10-15 min, horizontal) que pagan mucho más"
+    facebook: "Gran audiencia en México; Bolivia aparece en Ad Breaks y Stars; Content Monetization por invitación"
+    tiktok: "CRECIMIENTO: Creator Rewards no paga en Bolivia; solo si tu primo es el titular real en EE. UU."
+    instagram: "Crecimiento y alcance (Reels)"
+  cobro: "AdSense paga a cuenta bancaria según el país; comprobar en YouTube Studio → Ingresos al llegar a 100 USD"
+
 descartados:
   - "Open Higgsfield / Open Generative AI: sin API ni MCP; el vídeo se paga igual (Muapi)"
   - "Higgsfield oficial: suscripción; sus modelos están en fal sin cuota fija"

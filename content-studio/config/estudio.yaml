@@ -18,7 +18,8 @@ proveedores:
 clips_ia_por_video: 3
 
 elevenlabs:
-  voice_id: "21m00Tcm4TlvDq8ikWAM"   # cámbialo por tu voz (o tu voz clonada con permiso)
+  voice_id: ""                       # voz de narrador con acento mexicano de la Voice Library
+                                     # (filtro: Spanish → Mexican). El orquestador te propondrá 3.
   modelo: "eleven_multilingual_v2"
 
 # ── PRINCIPAL: fal.ai ─ imagen + vídeo + audio, cientos de modelos, pago por uso, MCP + API

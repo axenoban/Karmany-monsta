@@ -36,6 +36,9 @@ class Guion(BaseModel):
     escenas: list[Escena]
     cta: str = Field(description="Llamada a la acción final")
     duracion_estimada_s: float
+    tipo: Literal["dramatizada", "caso_real"] = Field(
+        description="dramatizada = ficción (se marca como tal); caso_real = hechos publicados con fuente")
+    fuentes: list[str] = Field(description="URLs de medios que respaldan un caso real; lista vacía si es dramatizada")
 
 
 # ── Director visual ──────────────────────────────────────────

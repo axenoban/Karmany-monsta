@@ -13,6 +13,8 @@ PAUSA_ENTRE_ESCENAS = 0.25
 
 def _elevenlabs(texto: str, destino) -> None:
     ajustes = config.estudio()["elevenlabs"]
+    if not ajustes.get("voice_id"):
+        raise RuntimeError("Elige una voz: elevenlabs.voice_id en config/estudio.yaml")
     r = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{ajustes['voice_id']}",
         headers={"xi-api-key": config.secreto("ELEVENLABS_API_KEY"), "accept": "audio/mpeg"},
