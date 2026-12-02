@@ -45,9 +45,9 @@ produccion:
 presupuesto:
   max_usd_por_video: 3.00            # el pipeline se detiene si la estimación lo supera
   costos_estimados_usd:              # ajusta a tus planes reales
-    guion: 0.15
-    imagen: 0.04
+    guion: 0.35                      # Claude por API (plan+guion+storyboard+copys+revisión); 0 en Claude Code
+    imagen: 0.025                    # fal Flux dev, ~1 MP por imagen
     video_por_plano:                 # 1 crédito de Runway = 0,01 USD
-      fal: 0.35                      # depende del modelo: consúltalo con get_pricing
+      fal: 0.25                      # Wan ~0,05 $/s × 5 s; Kling ~0,35; consúltalo con get_pricing
       runway: 0.25                   # gen4_turbo, 5 s × 5 créditos
-    voz_por_1000_caracteres: 0.30
+    voz_por_1000_caracteres: 0.20    # ElevenLabs Starter (~6 $ / 30.000 créditos)
