@@ -18,8 +18,14 @@ proveedores:
 clips_ia_por_video: 3
 
 elevenlabs:
-  voice_id: ""                       # voz de narrador con acento mexicano de la Voice Library
-                                     # (filtro: Spanish → Mexican). El orquestador te propondrá 3.
+  # PRUEBAS (plan gratis): solo voces predeterminadas por API → Chris hablando español.
+  voice_id: "iP95p4xoKVk53GoZ742B"
+  # PRODUCCIÓN (plan Starter): voces mexicanas de la biblioteca (el plan gratis no las permite por API)
+  candidatas_mexicanas:
+    enrique_mondragon: "iDEmt5MnqUotdwCIVplo"   # narrador elegante y dinámico, la más usada
+    david: "qRUgOhnxGASxirG4fKjv"               # joven, enérgico, voz grave
+    el_marino: "biVhKaGPFRZ0mT3FINbI"           # narrador maduro
+    marlene: "JYyJjNPfmNJdaby8LdZs"             # femenina, narrativa, muy usada
   modelo: "eleven_multilingual_v2"
 
 # ── PRINCIPAL: fal.ai ─ imagen + vídeo + audio, cientos de modelos, pago por uso, MCP + API
