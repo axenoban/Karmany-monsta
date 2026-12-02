@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-04_se-robo-el-proyecto-de-su-empleada-frent",
+  "estado": "idea",
+  "idea": {
+    "titulo": "Se robó el proyecto de su empleada frente al director",
+    "pilar": "Karma instantáneo",
+    "gancho": "Tu jefe presenta tu proyecto como suyo… y tú no puedes decir nada.",
+    "angulo": "Historia dramatizada: en una oficina de Monterrey, el gerente presenta ante el director general el proyecto que Mariana hizo de madrugada, y cuando ella intenta hablar la humilla frente a todos; el director le pide al gerente explicar un dato clave en vivo, él se traba, y Mariana responde sin ver notas: el director revela que ya tenía el correo original de ella con fecha y hora, le da el ascenso y el gerente acaba reportándole a ella. La gente comentaría porque a casi todos les han robado el crédito alguna vez: ¿tú hubieras hablado en la junta o te quedas callado por miedo a perder el trabajo?",
+    "fecha": "2026-12-04",
+    "hora": "19:00"
+  },
+  "historial": [
+    {
+      "fecha": "2026-12-02T15:37:21",
+      "estado": "idea",
+      "nota": "Proyecto creado"
+    }
+  ],
+  "costo_usd": 0.0,
+  "orden": "20261202-1536-haz-2-videos-de-karma-instanta"
+}

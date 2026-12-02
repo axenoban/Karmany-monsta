@@ -21,6 +21,7 @@ elevenlabs:
   # PRUEBAS (plan gratis): solo voces predeterminadas por API → Chris hablando español.
   voice_id: "iP95p4xoKVk53GoZ742B"
   # PRODUCCIÓN (plan Starter): voces mexicanas de la biblioteca (el plan gratis no las permite por API)
+  voz_produccion: "qRUgOhnxGASxirG4fKjv"      # ELEGIDA: David (se activa al pasar a Starter)
   candidatas_mexicanas:
     enrique_mondragon: "iDEmt5MnqUotdwCIVplo"   # narrador elegante y dinámico, la más usada
     david: "qRUgOhnxGASxirG4fKjv"               # joven, enérgico, voz grave

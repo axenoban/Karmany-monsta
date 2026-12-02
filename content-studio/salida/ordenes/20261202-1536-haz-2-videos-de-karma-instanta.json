@@ -1,0 +1,18 @@
+{
+  "id": "20261202-1536-haz-2-videos-de-karma-instanta",
+  "creada": "2026-12-02T15:36:35",
+  "texto": "Haz 2 vídeos de karma instantáneo",
+  "tipo": "produccion",
+  "fase": "recibida",
+  "proyectos": [
+    "2026-12-04_se-robo-el-proyecto-de-su-empleada-frent",
+    "2026-12-06_aparto-la-calle-con-cubetas-y-le-salio-c"
+  ],
+  "historial": [
+    {
+      "fecha": "2026-12-02T15:36:35",
+      "fase": "recibida",
+      "nota": "Orden recibida"
+    }
+  ]
+}
