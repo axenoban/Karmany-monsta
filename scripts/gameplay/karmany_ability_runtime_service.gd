@@ -40,7 +40,7 @@ const CONTRACTS: Dictionary = {
 	&"K-23": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_zero", "reason": "falta adaptador de Resonancia +0 a +4 una vez por combate"},
 	&"K-24": {"status": STATUS_FULLY, "hook": &"combat_resonance_replay", "reason": ""},
 	&"K-25": {"status": STATUS_FULLY, "hook": &"after_explore", "reason": ""},
-	&"K-26": {"status": STATUS_PARTIAL, "hook": &"forced_discard", "reason": "F48.2: ventana de pago en el descarte forzado por Bestia; ningún contenido jugable obliga hoy a un rival a hacerte descartar (sin fuente para esa cláusula)"},
+	&"K-26": {"status": STATUS_FULLY, "hook": &"forced_discard", "reason": ""},  # F48.2 Bestia + F48.19 gancho común de descarte forzado por rival
 	&"K-27": {"status": STATUS_FULLY, "hook": &"collect_conversion", "reason": ""},
 	&"K-28": {"status": STATUS_FULLY, "hook": &"beast_combat_risk", "reason": ""},
 }

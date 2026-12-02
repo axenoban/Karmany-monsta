@@ -292,7 +292,11 @@ func run_automated_current_turn() -> bool:
 		and manager.actions_remaining > 0
 	):
 		_auto_resolve_human_stages(player)
-		var legal_actions := build_full_legal_actions(player)
+		var legal_actions: Array[KarmanyAiActionCandidate] = []
+		# Las jugadas sin coste de acción (R-22 humana) solo se ofrecen por el router.
+		for legal in build_full_legal_actions(player):
+			if not bool(legal.payload.get("play_r22", false)):
+				legal_actions.append(legal)
 		if legal_actions.is_empty():
 			_log("WATCHDOG | %s sin acciones legales; cede presupuesto inutilizable." % String(player.player_id))
 			if not _relinquish_no_legal_budget(player):

@@ -5,14 +5,14 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Familia | FULLY | PARTIAL | DATA_ONLY | Jugables no FULLY |
 |---|---:|---:|---:|---:|
 | Losetas | 41 | 0 | 0 | 0 |
-| Karmany | 15 | 13 | 0 | 1 |
+| Karmany | 16 | 12 | 0 | 0 |
 | Bestias | 6 | 18 | 0 | 0 |
 | Equipos | 9 | 27 | 0 | 0 |
-| Resonancias | 12 | 28 | 0 | 1 |
+| Resonancias | 13 | 27 | 0 | 0 |
 | Objetivos | 8 | 0 | 4 | 0 |
 | Misiones | 9 | 0 | 7 | 0 |
 | Entrenadores | 8 | 0 | 0 | 0 |
-| **Total** | **108** | **86** | **11** | **2** |
+| **Total** | **110** | **84** | **11** | **0** |
 
 ## Losetas
 
@@ -89,7 +89,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | K-11 | Rauk Colmillo | directo | FULLY | sí | beast_combat_risk |  | 6 | Derrota Defensa 14 |
 | K-24 | Aeterna Draconis | directo | FULLY | sí | combat_resonance_replay |  | 8 | Solo en Santuario de Aeterna. Requiere Libro III, 1 FA disponible para intento, ronda 6 o 7 en mapa base / 8 o 9 en mapa 41 y Karmany activo. |
 | K-25 | Zephyr | directo | FULLY | sí | after_explore |  | 4 | Karmany inicial. |
-| K-26 | Umbrio | directo | PARTIAL | sí | forced_discard | F48.2: ventana de pago en el descarte forzado por Bestia; ningún contenido jugable obliga hoy a un rival a hacerte descartar (sin fuente para esa cláusula) | 5 | Karmany inicial |
+| K-26 | Umbrio | directo | FULLY | sí | forced_discard |  | 7 | Karmany inicial |
 | K-27 | Gemmir | directo | FULLY | sí | collect_conversion |  | 4 | Karmany inicial. |
 | K-28 | Vulkai | directo | FULLY | sí | beast_combat_risk |  | 5 | Karmany inicial |
 
@@ -205,7 +205,7 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | R-09 | Ruptura Runica | directo | FULLY | sí | beast_win_mr |  | 3 | Combate: +4 Poder. Si ganas contra Bestia, obten +2 MR. |
 | R-13 | Defensa Instintiva | directo | FULLY | sí | prevent_retreat_on_loss |  | 7 | Combate: +3 Poder. Si pierdes, no retrocedes. |
 | R-20 | Ultima Defensa | directo | FULLY | no | loss_draw_filter |  | 3 | Si pierdes de todos modos, roba 2 Resonancias y descarta 1. |
-| R-22 | Mirada del Sendero | directo | PARTIAL | sí | exploration_peek_filter | Robo/descarte y condicion de mirar estan estructurados; falta resolver la seleccion real de loseta y la segunda mirada condicional de Nivel 1 | 2 | Mira 1 loseta oculta adyacente antes de explorar. Si es Nivel 1, puedes mirar otra Nivel 1 adyacente. Despues roba 1 Resonancia y descarta 1. |
+| R-22 | Mirada del Sendero | directo | FULLY | sí | exploration_peek_filter |  | 4 | Mira 1 loseta oculta adyacente antes de explorar. Si es Nivel 1, puedes mirar otra Nivel 1 adyacente. Despues roba 1 Resonancia y descarta 1. |
 | R-37 | Instinto de Caza | directo | FULLY | sí | beast_only_power |  | 5 | En un combate contra Bestia, gana +2 Poder. |
 
 ## Objetivos

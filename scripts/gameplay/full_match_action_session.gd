@@ -35,6 +35,8 @@ func _execute_candidate(
 	if manager.get_active_player() != player:
 		return false
 	_log("ACTION | R%d | %s | %s" % [manager.current_round, String(player.player_id), candidate.debug_label])
+	if candidate.action_type == KarmanyAiActionCandidate.ActionType.EXPLORE and not runtime.ai_match_controller.is_human_player(player.player_id) and _r22_playable(player):
+		_play_r22(player)   # F48.19: la IA juega R-22 antes de explorar
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.CALL_KARMANY:
 		var call_result := runtime.call_random_karmany(player, 0)
 		var call_success: bool = call_result != null and call_result.is_success()
@@ -54,6 +56,8 @@ func _execute_candidate(
 		return bond_ok
 	if candidate.payload.has("tile_later"):
 		return _execute_tile_later(player, candidate)
+	if bool(candidate.payload.get("play_r22", false)):
+		return _play_r22(player)
 	var linked_before := player.get_linked_karmanys().size()
 	var lyra_discount := _apply_lyra_discount(player, candidate)
 	_apply_nara_discount(player, candidate)
@@ -914,6 +918,66 @@ func _trainer_action_candidates(player: KarmanyPlayerState) -> Array[KarmanyAiAc
 	return result
 
 
+# --- F48.19 · R-22 Mirada del Sendero y descarte forzado por rival (K-26) -----
+# R-22 se juega fuera de combate antes de explorar: no gasta acción.
+func _r22_playable(player: KarmanyPlayerState) -> bool:
+	if player == null or not player.resonance_hand.has_card_id(&"R-22"):
+		return false
+	if _tile_peek_targets(player, -1).is_empty():
+		return false
+	var manager := runtime.local_session.turn_manager
+	return manager.get_active_player() == player and manager.can_spend_action(1)
+
+
+func _r22_candidates(player: KarmanyPlayerState) -> Array[KarmanyAiActionCandidate]:
+	var result: Array[KarmanyAiActionCandidate] = []
+	if not runtime.ai_match_controller.is_human_player(player.player_id) or not _r22_playable(player):
+		return result
+	var candidate := KarmanyAiActionCandidate.new()
+	candidate.action_type = KarmanyAiActionCandidate.ActionType.INTERACT
+	candidate.target_coord = player.current_coord
+	candidate.option_index = 900
+	candidate.debug_label = "Jugar Mirada del Sendero (R-22) antes de explorar"
+	candidate.base_utility = 0.5
+	candidate.payload["play_r22"] = true
+	result.append(candidate)
+	return result
+
+
+func _play_r22(player: KarmanyPlayerState) -> bool:
+	if not _r22_playable(player):
+		return false
+	if not KarmanyBeastDefeatFlow.discard_card(player, &"R-22", runtime.coordinator.resonance_deck):
+		return false
+	_log("RESONANCIA | %s | juega R-22 Mirada del Sendero" % String(player.player_id))
+	_offer_option(player, "R-22", "resonance", {"label": "R-22: mirar 1 loseta oculta adyacente", "r22_peek": true})
+	return true
+
+
+# K-26 · Gancho común para cualquier descarte que un rival te obligue a hacer
+# (hoy ninguna carta ni regla del juego base lo provoca; la parte «Bestia» ya
+# está en el flujo de derrota). Devuelve true si el descarte quedó resuelto o
+# pendiente de la elección del jugador.
+func _rival_forced_discard(victim: KarmanyPlayerState, count: int, source: String) -> bool:
+	if victim == null or count <= 0 or victim.get_resonance_count() == 0:
+		return false
+	var manager := runtime.local_session.turn_manager
+	if KarmanyBeastDefeatFlow.k26_available(victim, manager.current_round, manager.get_instance_id()):
+		var human := runtime.ai_match_controller.is_human_player(victim.player_id)
+		if human:
+			_explicit_human_action_depth += 1
+			_offer_option(victim, "K-26", "reaction", {"label": "%s te obliga a descartar %d" % [source, count], "k26_window": count})
+			_explicit_human_action_depth -= 1
+			return true
+		var pay := KarmanyBeastDefeatFlow.ai_k26_payment(victim)
+		if pay >= 0 and KarmanyBeastDefeatFlow.pay_k26(victim, pay, manager.current_round, manager.get_instance_id()):
+			_log("K-26 | %s | paga 1 %s y evita el descarte de %s" % [String(victim.player_id), RESOURCE_NAMES[pay], source])
+			return true
+	victim.resonance_hand.request_discard(mini(count, victim.get_resonance_count()))
+	_resolve_pending_hand_discard_ai(victim)
+	return true
+
+
 func _tile_karmany_rank(player: KarmanyPlayerState) -> int:
 	return _rank_from_tile_level(runtime.get_public_level(player.current_coord))
 
@@ -1034,6 +1098,14 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 			choices.append({"label": "Robar %d Resonancia" % int(option.or_draw), "a": -1, "b": int(option.or_draw)})
 		if int(option.get("or_power", 0)) > 0:
 			choices.append({"label": "+%d Poder en tu próximo combate esta ronda" % int(option.or_power), "a": -2, "b": int(option.or_power)})
+	elif option.has("r22_peek"):
+		for coord in _tile_peek_targets(player, -1):
+			choices.append({"label": "Mirar la loseta oculta %s" % str(coord), "a": coord.x, "b": coord.y})
+	elif option.has("k26_window"):
+		for t in [KarmanyEffectData.ResourceType.MN, KarmanyEffectData.ResourceType.MR, KarmanyEffectData.ResourceType.EK]:
+			if player.get_resource(t) > 0:
+				choices.append({"label": "K-26: pagar 1 %s para evitar el descarte" % RESOURCE_NAMES[t], "a": t, "b": 0})
+		choices.append({"label": "Descartar", "a": -1, "b": 0})
 	elif option.has("kael_reward"):
 		var reward: Dictionary = option.kael_reward
 		choices.append({"label": "Obtener 2 %s" % RESOURCE_NAMES[int(reward.type)], "a": 0, "b": int(reward.type)})
@@ -1121,6 +1193,27 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 		else:
 			player.gain_resource(kind, int(choice.b))
 		_log("ENTRENADOR | %s | %s" % [String(player.player_id), String(choice.label)])
+		return true
+	if option.has("r22_peek"):
+		var first := Vector2i(int(choice.a), int(choice.b))
+		if not _apply_tile_special_choice(player, {"peek": -1}, {"a": first.x, "b": first.y}):
+			return false
+		# Si era Nivel 1, puede mirar otra N1 adyacente; después roba 1 y descarta 1.
+		if runtime.board_state.get_structural_level(first) == KarmanyTileData.TileLevel.N1:
+			var second := {"peek": KarmanyTileData.TileLevel.N1}
+			if _tile_option_legal(player, second):
+				_offer_option(player, "R-22", "resonance", {"label": "R-22: mirar otra loseta Nivel 1", "source": "R-22", "use_or_skip": {"label": "Mirar otra loseta Nivel 1 adyacente", "peek": KarmanyTileData.TileLevel.N1}})
+		_offer_option(player, "R-22", "resonance", {"label": "R-22: roba 1 y descarta 1", "draw": 1, "discard": 1})
+		return true
+	if option.has("k26_window"):
+		var manager := runtime.local_session.turn_manager
+		if int(choice.a) >= 0 and KarmanyBeastDefeatFlow.pay_k26(player, int(choice.a), manager.current_round, manager.get_instance_id()):
+			_log("K-26 | %s | paga 1 %s y evita el descarte" % [String(player.player_id), RESOURCE_NAMES[int(choice.a)]])
+			return true
+		var forced := mini(int(option.k26_window), player.get_resonance_count())
+		if forced > 0:
+			player.resonance_hand.request_discard(forced)
+			_resolve_post_action_discards(player)
 		return true
 	if option.has("kael_reward"):
 		if int(choice.a) == 2:
@@ -1228,6 +1321,8 @@ func build_full_legal_actions(player: KarmanyPlayerState) -> Array[KarmanyAiActi
 		result.append(candidate)
 	if player != null and match_state == MatchState.PLAYING and runtime.local_session.turn_manager.get_active_player() == player and runtime.local_session.turn_manager.can_spend_action(1):
 		for candidate in _trainer_action_candidates(player):
+			result.append(candidate)
+		for candidate in _r22_candidates(player):
 			result.append(candidate)
 	return result
 

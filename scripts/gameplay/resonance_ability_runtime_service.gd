@@ -32,7 +32,7 @@ const CONTRACTS: Dictionary = {
 	&"R-19": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"R-20": {"status": STATUS_FULLY, "hook": &"loss_draw_filter", "excluded": false, "reason": ""},
 	&"R-21": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
-	&"R-22": {"status": STATUS_PARTIAL, "hook": &"exploration_peek_filter", "excluded": false, "reason": "Robo/descarte y condicion de mirar estan estructurados; falta resolver la seleccion real de loseta y la segunda mirada condicional de Nivel 1"},
+	&"R-22": {"status": STATUS_FULLY, "hook": &"exploration_peek_filter", "excluded": false, "reason": ""},  # F48.19: se juega antes de explorar (humano por el router, IA automática)
 	&"R-23": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"R-24": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
 	&"R-25": {"status": STATUS_PARTIAL, "hook": &"canonical_pending", "excluded": true, "reason": "Resource aislado en canonical_pending; regla aun no promovida a runtime directo"},
