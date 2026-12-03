@@ -114,7 +114,15 @@ static func get_starting_karmanys() -> Array[KarmanyData]:
 
 static func get_runtime_karmanys() -> Array[KarmanyData]:
 	var result: Array[KarmanyData] = []
-	for resource_value in load_category(&"karmanys"):
+	var resources := load_category(&"karmanys")
+	# F48.20: los 15 Karmany de canonical_pending (K-06..K-08, K-12..K-23) ya
+	# tienen sus reglas en runtime y entran a los mazos por nivel.
+	for file_name in ResourceLoader.list_directory("res://data/karmanys/canonical_pending"):
+		if file_name.ends_with(".tres"):
+			var pending_value := ResourceLoader.load("res://data/karmanys/canonical_pending/" + file_name)
+			if pending_value is KarmanyData:
+				resources.append(pending_value)
+	for resource_value in resources:
 		var data := resource_value as KarmanyData
 		if data == null or data.is_starting_karmany:
 			continue

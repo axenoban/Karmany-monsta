@@ -5,14 +5,14 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 | Familia | FULLY | PARTIAL | DATA_ONLY | Jugables no FULLY |
 |---|---:|---:|---:|---:|
 | Losetas | 41 | 0 | 0 | 0 |
-| Karmany | 16 | 12 | 0 | 0 |
+| Karmany | 28 | 0 | 0 | 0 |
 | Bestias | 6 | 18 | 0 | 0 |
 | Equipos | 9 | 27 | 0 | 0 |
 | Resonancias | 13 | 27 | 0 | 0 |
 | Objetivos | 8 | 0 | 4 | 0 |
 | Misiones | 9 | 0 | 7 | 0 |
 | Entrenadores | 8 | 0 | 0 | 0 |
-| **Total** | **110** | **84** | **11** | **0** |
+| **Total** | **122** | **72** | **11** | **0** |
 
 ## Losetas
 
@@ -64,21 +64,21 @@ Generado por `tools/f48/component_inventory.gd` (no editar a mano). Estado y mot
 
 | ID | Nombre | Ruta | Estado | Jugable | Hook | Hueco declarado | Tests | Texto canónico |
 |---|---|---|---|---|---|---|---:|---|
-| K-06 | Brisu | canonical_pending | PARTIAL | no | after_explore_n1 | falta selector privado de loseta oculta adyacente | 2 | Paga 2 EK o derrota Defensa 8 |
-| K-07 | Rocerno | canonical_pending | PARTIAL | no | defeat_resource_loss | mitigacion estructurada contra derrota de Bestia cubierta; falta extender el trigger generico a otras derrotas | 4 | Paga 2 MR + 1 MN o derrota Defensa 9 |
-| K-08 | Mistolin | canonical_pending | PARTIAL | no | resonance_draw | falta evento central robar+descartar Resonancia | 2 | Paga 2 EK |
-| K-12 | Nimbara | canonical_pending | PARTIAL | no | defeat_beast_resource_loss | mitigacion para consecuencias estructuradas cubierta; faltan Bestias canonical_pending sin consequence IDs ejecutables | 4 | Paga 1 EK + 2 MR o derrota Defensa 12 |
-| K-13 | Ferrak | canonical_pending | FULLY | no | beast_combat_medium |  | 3 | Paga 2 MR + 2 MN o derrota Defensa 14 |
-| K-14 | Selenix | canonical_pending | PARTIAL | no | combat_won | falta evento post-combate para robo de Resonancia | 2 | Paga 1 MN + 2 EK |
-| K-15 | Lignar | canonical_pending | PARTIAL | no | tile_collect_conversion | requiere eleccion de recurso obtenido y destino | 2 | Paga 2 MN + 1 EK o derrota Defensa 12 |
-| K-16 | Volcrin | canonical_pending | PARTIAL | no | beast_combat_risk | autoriza Riesgo; falta descarte adicional de Resonancia en cara 1 | 2 | Derrota Defensa 14 |
-| K-17 | Orial | canonical_pending | FULLY | no | pvp_defense |  | 4 | Paga 3 EK o derrota Defensa 12 |
-| K-18 | Torkal | canonical_pending | PARTIAL | no | beast_defeat_choice | requiere elegir descarte de Resonancia en lugar de recursos | 2 | Paga 3 MR o derrota Defensa 14 |
-| K-19 | Velkar | canonical_pending | PARTIAL | no | pvp_resonance_order | falta ventana PvP secuencial de declaracion | 2 | Derrota Defensa 16 |
-| K-20 | Dravok | canonical_pending | PARTIAL | no | beast_combat_risk | autoriza Riesgo; falta eleccion/aplicacion de 2 recursos al ganar con 6 | 2 | Derrota Defensa 18 |
-| K-21 | Celestia | canonical_pending | PARTIAL | no | combat_loss | la mitigacion contra Bestia y el consumo de la primera derrota PvP estan integrados; faltan Aeterna y combate contra Karmany sin vincular | 6 | Paga 1 FA + 2 EK o derrota Defensa 16 |
-| K-22 | Runakar | canonical_pending | FULLY | no | high_tier_combat |  | 4 | Derrota Defensa 20 o paga 1 FA + 3 MR |
-| K-23 | Eryndra | canonical_pending | PARTIAL | no | combat_resonance_zero | falta adaptador de Resonancia +0 a +4 una vez por combate | 2 | Derrota Defensa 16 o paga 1 FA + 2 EK |
+| K-06 | Brisu | canonical_pending | FULLY | sí | after_explore_n1 |  | 2 | Paga 2 EK o derrota Defensa 8 |
+| K-07 | Rocerno | canonical_pending | FULLY | sí | defeat_resource_loss |  | 5 | Paga 2 MR + 1 MN o derrota Defensa 9 |
+| K-08 | Mistolin | canonical_pending | FULLY | sí | resonance_draw |  | 3 | Paga 2 EK |
+| K-12 | Nimbara | canonical_pending | FULLY | sí | defeat_beast_resource_loss |  | 4 | Paga 1 EK + 2 MR o derrota Defensa 12 |
+| K-13 | Ferrak | canonical_pending | FULLY | sí | beast_combat_medium |  | 3 | Paga 2 MR + 2 MN o derrota Defensa 14 |
+| K-14 | Selenix | canonical_pending | FULLY | sí | combat_won |  | 3 | Paga 1 MN + 2 EK |
+| K-15 | Lignar | canonical_pending | FULLY | sí | tile_collect_conversion |  | 2 | Paga 2 MN + 1 EK o derrota Defensa 12 |
+| K-16 | Volcrin | canonical_pending | FULLY | sí | beast_combat_risk |  | 2 | Derrota Defensa 14 |
+| K-17 | Orial | canonical_pending | FULLY | sí | pvp_defense |  | 4 | Paga 3 EK o derrota Defensa 12 |
+| K-18 | Torkal | canonical_pending | FULLY | sí | beast_defeat_choice |  | 4 | Paga 3 MR o derrota Defensa 14 |
+| K-19 | Velkar | canonical_pending | FULLY | sí | pvp_resonance_order |  | 3 | Derrota Defensa 16 |
+| K-20 | Dravok | canonical_pending | FULLY | sí | beast_combat_risk |  | 3 | Derrota Defensa 18 |
+| K-21 | Celestia | canonical_pending | FULLY | sí | combat_loss |  | 7 | Paga 1 FA + 2 EK o derrota Defensa 16 |
+| K-22 | Runakar | canonical_pending | FULLY | sí | high_tier_combat |  | 4 | Derrota Defensa 20 o paga 1 FA + 3 MR |
+| K-23 | Eryndra | canonical_pending | FULLY | sí | combat_resonance_zero |  | 3 | Derrota Defensa 16 o paga 1 FA + 2 EK |
 | K-01 | Terrakor | directo | FULLY | sí | beast_combat |  | 14 | Karmany inicial |
 | K-02 | Aquaris | directo | FULLY | sí | beast_defeat_choice |  | 6 | Karmany inicial. |
 | K-03 | Pyrox | directo | FULLY | sí | beast_combat_risk |  | 6 | Karmany inicial |

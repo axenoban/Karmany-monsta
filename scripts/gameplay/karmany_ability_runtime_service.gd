@@ -20,24 +20,24 @@ const CONTRACTS: Dictionary = {
 	&"K-03": {"status": STATUS_FULLY, "hook": &"beast_combat_risk", "reason": ""},
 	&"K-04": {"status": STATUS_FULLY, "hook": &"combat_resonance_filter", "reason": ""},
 	&"K-05": {"status": STATUS_FULLY, "hook": &"collect_mn", "reason": ""},
-	&"K-06": {"status": STATUS_PARTIAL, "hook": &"after_explore_n1", "reason": "falta selector privado de loseta oculta adyacente"},
-	&"K-07": {"status": STATUS_PARTIAL, "hook": &"defeat_resource_loss", "reason": "mitigacion estructurada contra derrota de Bestia cubierta; falta extender el trigger generico a otras derrotas"},
-	&"K-08": {"status": STATUS_PARTIAL, "hook": &"resonance_draw", "reason": "falta evento central robar+descartar Resonancia"},
+	&"K-06": {"status": STATUS_FULLY, "hook": &"after_explore_n1", "reason": ""},  # F48.20
+	&"K-07": {"status": STATUS_FULLY, "hook": &"defeat_resource_loss", "reason": ""},  # F48.20
+	&"K-08": {"status": STATUS_FULLY, "hook": &"resonance_draw", "reason": ""},  # F48.20
 	&"K-09": {"status": STATUS_FULLY, "hook": &"passive_none", "reason": ""},
 	&"K-10": {"status": STATUS_FULLY, "hook": &"beast_combat_n2", "reason": ""},
 	&"K-11": {"status": STATUS_FULLY, "hook": &"beast_combat_risk", "reason": ""},
-	&"K-12": {"status": STATUS_PARTIAL, "hook": &"defeat_beast_resource_loss", "reason": "mitigacion para consecuencias estructuradas cubierta; faltan Bestias canonical_pending sin consequence IDs ejecutables"},
+	&"K-12": {"status": STATUS_FULLY, "hook": &"defeat_beast_resource_loss", "reason": ""},  # F48.20
 	&"K-13": {"status": STATUS_FULLY, "hook": &"beast_combat_medium", "reason": ""},
-	&"K-14": {"status": STATUS_PARTIAL, "hook": &"combat_won", "reason": "falta evento post-combate para robo de Resonancia"},
-	&"K-15": {"status": STATUS_PARTIAL, "hook": &"tile_collect_conversion", "reason": "requiere eleccion de recurso obtenido y destino"},
-	&"K-16": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "autoriza Riesgo; falta descarte adicional de Resonancia en cara 1"},
+	&"K-14": {"status": STATUS_FULLY, "hook": &"combat_won", "reason": ""},  # F48.20
+	&"K-15": {"status": STATUS_FULLY, "hook": &"tile_collect_conversion", "reason": ""},  # F48.20
+	&"K-16": {"status": STATUS_FULLY, "hook": &"beast_combat_risk", "reason": ""},  # F48.20
 	&"K-17": {"status": STATUS_FULLY, "hook": &"pvp_defense", "reason": ""},
-	&"K-18": {"status": STATUS_PARTIAL, "hook": &"beast_defeat_choice", "reason": "requiere elegir descarte de Resonancia en lugar de recursos"},
-	&"K-19": {"status": STATUS_PARTIAL, "hook": &"pvp_resonance_order", "reason": "falta ventana PvP secuencial de declaracion"},
-	&"K-20": {"status": STATUS_PARTIAL, "hook": &"beast_combat_risk", "reason": "autoriza Riesgo; falta eleccion/aplicacion de 2 recursos al ganar con 6"},
-	&"K-21": {"status": STATUS_PARTIAL, "hook": &"combat_loss", "reason": "la mitigacion contra Bestia y el consumo de la primera derrota PvP estan integrados; faltan Aeterna y combate contra Karmany sin vincular"},
+	&"K-18": {"status": STATUS_FULLY, "hook": &"beast_defeat_choice", "reason": ""},  # F48.20
+	&"K-19": {"status": STATUS_FULLY, "hook": &"pvp_resonance_order", "reason": ""},  # F48.20
+	&"K-20": {"status": STATUS_FULLY, "hook": &"beast_combat_risk", "reason": ""},  # F48.20
+	&"K-21": {"status": STATUS_FULLY, "hook": &"combat_loss", "reason": ""},  # F48.20
 	&"K-22": {"status": STATUS_FULLY, "hook": &"high_tier_combat", "reason": ""},
-	&"K-23": {"status": STATUS_PARTIAL, "hook": &"combat_resonance_zero", "reason": "falta adaptador de Resonancia +0 a +4 una vez por combate"},
+	&"K-23": {"status": STATUS_FULLY, "hook": &"combat_resonance_zero", "reason": ""},  # F48.20
 	&"K-24": {"status": STATUS_FULLY, "hook": &"combat_resonance_replay", "reason": ""},
 	&"K-25": {"status": STATUS_FULLY, "hook": &"after_explore", "reason": ""},
 	&"K-26": {"status": STATUS_FULLY, "hook": &"forced_discard", "reason": ""},  # F48.2 Bestia + F48.19 gancho común de descarte forzado por rival
@@ -177,7 +177,8 @@ static func commit_combat_loss(
 ) -> bool:
 	if not combat_defeat_resolved or karmany_data == null:
 		return false
-	if player_id == &"" or round_number <= 0 or match_scope_id <= 0:
+	# F48.20: el id de instancia de Godot puede ser negativo; solo 0 es inválido.
+	if player_id == &"" or round_number <= 0 or match_scope_id == 0:
 		return false
 	if karmany_data.karmany_id != &"K-21":
 		return false

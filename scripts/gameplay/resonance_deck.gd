@@ -76,6 +76,9 @@ func draw_one() -> KarmanyResonanceData:
 	return card
 
 
+var draw_listener: Callable = Callable()
+
+
 func draw_to_hand(
 	hand: KarmanyResonanceHand,
 	amount: int
@@ -93,6 +96,9 @@ func draw_to_hand(
 			break
 		drawn += 1
 
+	# F48.20: avisa a la sesión (K-08 Mistolin) tras robar.
+	if drawn > 0 and draw_listener.is_valid():
+		draw_listener.call(hand, drawn)
 	return drawn
 
 

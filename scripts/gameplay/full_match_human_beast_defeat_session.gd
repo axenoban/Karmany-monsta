@@ -12,7 +12,7 @@ extends KarmanyFullMatchHumanAeternaSession
 #   risk:<roll|skip> · k02:<…> · res:<tipo> · k26:pay:<tipo> · k26:decline · card:<id>
 #   rcard:<id> · rfilter:<id> · reward:pl · reward:res:<a>:<b> · k28:<tipo> · hand:<id>
 
-enum Stage { NONE, RISK_DECISION, K02, RESOURCES, K26, CARD, RISK_CARD, RISK_FILTER, RISK_REWARD, K28, HAND }
+enum Stage { NONE, RISK_DECISION, K02, RESOURCES, K26, CARD, RISK_CARD, RISK_FILTER, RISK_REWARD, K28, HAND, K18 }
 
 var _beast_defeat_player_id: StringName = &""
 var _beast_defeat_result: KarmanyBeastCombatResult = null
@@ -104,6 +104,12 @@ func _complete_explicit_human_action(player: KarmanyPlayerState, candidate: Karm
 # EQ-05 (roba 2 y conserva 1, obligatorio una vez por ronda) y K-04 (opcional:
 # descarta 1, roba 2 y juega 1 de las robadas en este combate).
 func _begin_human_combat_decision(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate) -> bool:
+	# K-19 Velkar: en PvP el rival declara su Resonancia antes; la ves al elegir la tuya.
+	if candidate != null and candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP and KarmanyBeastDefeatFlow.active_karmany_id(player) == &"K-19" and not bool(candidate.payload.get("k19_shown", false)):
+		candidate.payload["k19_shown"] = true
+		var defender_card := StringName(candidate.payload.get("defender_resonance_id", ""))
+		var declared: KarmanyResonanceData = runtime.coordinator._resonance_data_by_id(defender_card) if defender_card != &"" else null
+		candidate.debug_label += " · El rival declara: %s" % ("%s (+%d)" % [declared.display_name, declared.printed_power] if declared != null else "ninguna Resonancia")
 	if candidate == null or not (candidate.action_type in [KarmanyAiActionCandidate.ActionType.FIGHT_BEAST, KarmanyAiActionCandidate.ActionType.PVP, KarmanyAiActionCandidate.ActionType.AETERNA]) or bool(candidate.payload.get("pre_combat_done", false)):
 		return super._begin_human_combat_decision(player, candidate)
 	_pre_candidate = candidate
@@ -480,6 +486,12 @@ func get_pending_human_beast_defeat_choice() -> Dictionary:
 			var choice := _choice("Derrota contra Bestia: elige %d recursos básicos para descartar" % _beast_defeat_result.basic_resource_loss_pending, _beast_defeat_result.basic_resource_loss_pending, options)
 			choice["allow_repeated_options"] = true
 			return choice
+		Stage.K18:
+			var k18_options: Array[Dictionary] = []
+			for card in player.get_resonance_hand():
+				k18_options.append({"option_id": StringName("k18:%s" % String(card.resonance_id)), "label": "Torkal: descartar %s en lugar de perder recursos" % card.display_name, "detail": card.rules_text})
+			k18_options.append({"option_id": &"k18:resources", "label": "Perder los recursos básicos", "detail": ""})
+			return _choice("Derrota contra Bestia: Torkal puede descartar 1 Resonancia en lugar de perder recursos", 1, k18_options)
 		Stage.K26:
 			for resource_type in KarmanyBeastDefeatFlow.BASIC_TYPES:
 				if player.get_resource(resource_type) > 0:
@@ -643,6 +655,15 @@ func _resolve_beast_defeat_choice_rest(option_ids: Array[StringName]) -> bool:
 			if not KarmanyCombatConsequenceResolver.resolve_beast_basic_resource_loss_choice(player, _beast_defeat_result, picks):
 				return false
 			_log("BEAST DEFEAT HUMAN | %s | recursos descartados=%s" % [String(player.player_id), str(picks)])
+		Stage.K18:
+			if option_ids.size() != 1 or not first.begins_with("k18:"):
+				return false
+			if first == "k18:resources":
+				_beast_defeat_stage = Stage.RESOURCES
+				return true
+			if not KarmanyBeastDefeatFlow.k18_replace_loss(player, _beast_defeat_result, StringName(first.substr(4)), runtime.coordinator.resonance_deck):
+				return false
+			_log("BEAST DEFEAT HUMAN | %s | K-18 descarta %s en lugar de recursos" % [String(player.player_id), first.substr(4)])
 		Stage.K26:
 			if option_ids.size() != 1:
 				return false
@@ -727,6 +748,9 @@ func _advance_beast_defeat(player: KarmanyPlayerState) -> bool:
 	var has_hand := not player.get_resonance_hand().is_empty()
 	if result.is_defeat():
 		KarmanyBeastDefeatFlow.clamp_loss_to_available(player, result)
+		if _beast_defeat_stage != Stage.K18 and _beast_defeat_stage != Stage.RESOURCES and KarmanyBeastDefeatFlow.k18_available(player, result):
+			_beast_defeat_stage = Stage.K18
+			return true
 		if result.basic_resource_loss_pending > 0:
 			_beast_defeat_stage = Stage.RESOURCES
 			return true

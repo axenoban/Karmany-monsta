@@ -127,6 +127,7 @@ func _execute_candidate(
 		statistics["aeterna_attempts"] = int(statistics.get("aeterna_attempts", 0)) + 1
 		var aeterna_result: KarmanyAeternaResult = execution.raw_result as KarmanyAeternaResult
 		if aeterna_result != null:
+			_mitigate_aeterna_loss(player, aeterna_result)
 			_resolve_aeterna_post_result(player, aeterna_result)
 			_resolve_aeterna_risk(player, candidate, aeterna_result)
 	var resonance_id: StringName = _candidate_resonance_id(candidate)
@@ -191,6 +192,12 @@ func _execute_bond_combat(player: KarmanyPlayerState, candidate: KarmanyAiAction
 		if resonance_id != &"":
 			runtime.objectives_missions.record_event(player, EVENT_COMBAT_WON_WITH_RESONANCE, {"resonance_id": String(resonance_id)}, runtime.local_session.turn_manager.current_round)
 		return true
+	# F48.20 · K-21: perder contra un Karmany sin vincular es una derrota de
+	# combate (sin pérdida de recursos) y consume su primera derrota de la ronda.
+	if combat_result.is_defeat() and active.karmany_data.karmany_id == &"K-21":
+		var manager := runtime.local_session.turn_manager
+		if KarmanyAbilityRuntimeService.commit_combat_loss(active.karmany_data, player.player_id, manager.current_round, manager.get_instance_id(), true):
+			_log("KARMANY | %s | Celestia: su primera derrota de la ronda fue el combate de vínculo" % String(player.player_id))
 	return complete.status == KarmanyEncounterResult.Status.COMBAT_FAILED
 
 
@@ -658,6 +665,9 @@ func _offer_trainer(player: KarmanyPlayerState, option: Dictionary) -> void:
 
 func _trainer_after_explore(player: KarmanyPlayerState) -> void:
 	_mark_visited(player, player.current_coord)
+	# K-06 Brisu: después de explorar una loseta Nivel 1, mira 1 loseta oculta adyacente.
+	if KarmanyBeastDefeatFlow.active_karmany_id(player) == &"K-06" and runtime.board_state.get_structural_level(player.current_coord) == KarmanyTileData.TileLevel.N1 and _tile_option_legal(player, {"peek": -1}):
+		_offer_trainer(player, {"label": "Brisu: mirar 1 loseta oculta adyacente", "peek": -1})
 	if _trainer_id(player) != &"alderion":
 		return
 	var coord := player.current_coord
@@ -720,10 +730,19 @@ func _trainer_combat_bonus(player: KarmanyPlayerState, kind: String, tier: int, 
 			bonus += 4
 	if bonus > 0:
 		_log("ENTRENADOR | %s | +%d Poder de Entrenador" % [String(player.player_id), bonus])
+	# K-23 Eryndra: una Resonancia +0 en combate puede valer +4 (una vez por combate).
+	if KarmanyBeastDefeatFlow.active_karmany_id(player) == &"K-23" and resonance_id != &"":
+		var zero_card := player.resonance_hand.get_card_by_id(resonance_id)
+		if zero_card != null and zero_card.printed_power == 0:
+			bonus += 4
+			_log("KARMANY | %s | Eryndra: la +0 vale +4" % String(player.player_id))
 	return bonus
 
 
 func _trainer_after_action(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate, execution: KarmanyAiExecutionResult, linked_before: int) -> void:
+	if player.get_linked_karmanys().size() > linked_before:
+		_after_karmany_linked(player)
+	_karmany_after_action(player, candidate, execution, linked_before)
 	var trainer := _trainer_id(player)
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.PVP:
 		_mark_trainer_round(player, "pvp_initiated")
@@ -774,6 +793,134 @@ func _trainer_after_action(player: KarmanyPlayerState, candidate: KarmanyAiActio
 	if candidate.action_type == KarmanyAiActionCandidate.ActionType.CRAFT_EQUIPMENT or bool(candidate.payload.get("nara_active", false)):
 		if bool(candidate.payload.get("nara_active", false)):
 			_mark_trainer_round(player, "nara_active")
+
+
+# Al vincular un Karmany, el jugador decide si pasa a ser el activo o queda en
+# la reserva del Libro (la IA lo activa si tiene más Poder que el actual).
+func _after_karmany_linked(player: KarmanyPlayerState) -> void:
+	var linked_list := player.get_linked_karmanys()
+	if linked_list.is_empty():
+		return
+	var newest: KarmanyRuntimeState = linked_list[linked_list.size() - 1]
+	var current := player.get_active_karmany()
+	if newest == null or newest == current or newest.karmany_data == null:
+		return
+	if runtime.ai_match_controller.is_human_player(player.player_id):
+		_offer_trainer(player, {"label": "Vinculaste a %s" % newest.karmany_data.display_name, "karmany_slot": String(newest.instance_id)})
+		return
+	if current == null or current.karmany_data == null or newest.karmany_data.power > current.karmany_data.power:
+		player.set_active_karmany(newest.instance_id)
+		_log("KARMANY | %s | %s pasa a ser su Karmany activo" % [String(player.player_id), newest.karmany_data.display_name])
+
+
+func _linked_by_instance(player: KarmanyPlayerState, instance_id: StringName) -> KarmanyRuntimeState:
+	for karmany in player.get_linked_karmanys():
+		if karmany.instance_id == instance_id:
+			return karmany
+	return null
+
+
+# --- F48.20 · Karmany activados (K-06..K-08, K-12..K-23) ----------------------
+func _karmany_after_action(player: KarmanyPlayerState, candidate: KarmanyAiActionCandidate, execution: KarmanyAiExecutionResult, linked_before: int) -> void:
+	var karmany := KarmanyBeastDefeatFlow.active_karmany_id(player)
+	var manager := runtime.local_session.turn_manager
+	var scope := manager.get_instance_id()
+	var won := false
+	var roll := 0
+	if execution.raw_result is KarmanyBeastCombatResult:
+		won = (execution.raw_result as KarmanyBeastCombatResult).is_victory()
+		roll = KarmanyBeastDefeatFlow.risk_roll_of(execution.raw_result as KarmanyBeastCombatResult)
+	elif execution.raw_result is KarmanyPvpCombatResult:
+		won = (execution.raw_result as KarmanyPvpCombatResult).winner_player_id == player.player_id
+		roll = int(candidate.payload.get("attacker_risk_roll", 0))
+	elif execution.raw_result is KarmanyAeternaResult:
+		won = (execution.raw_result as KarmanyAeternaResult).is_victory()
+		roll = int(candidate.payload.get("risk_roll", 0))
+	elif candidate.action_type == KarmanyAiActionCandidate.ActionType.BOND_COMBAT:
+		won = player.get_linked_karmanys().size() > linked_before
+	# K-14 Selenix: una vez por ronda, después de ganar un combate, roba 1.
+	if karmany == &"K-14" and won:
+		var key := KarmanyAbilityRuntimeService.round_usage_key(scope, player.player_id, &"K-14", manager.current_round, "win_draw")
+		if KarmanyAbilityRuntimeService.mark_round_usage(key):
+			runtime.coordinator.resonance_deck.draw_to_hand(player.resonance_hand, 1)
+			_log("KARMANY | %s | Selenix: gana y roba 1" % String(player.player_id))
+	# K-16 Volcrin: si el Riesgo sale 1, además descarta 1 Resonancia.
+	if karmany == &"K-16" and roll == 1 and player.get_resonance_count() > 0:
+		_offer_trainer(player, {"label": "Volcrin: el Riesgo salió 1, descarta 1 Resonancia", "discard": 1})
+	# K-20 Dravok: si gana con Riesgo 6, obtiene 2 recursos básicos.
+	if karmany == &"K-20" and roll == 6 and won:
+		_offer_trainer(player, {"label": "Dravok: Riesgo 6 y victoria (1 de 2)", "pick_basic": 1})
+		_offer_trainer(player, {"label": "Dravok: Riesgo 6 y victoria (2 de 2)", "pick_basic": 1})
+
+
+# K-07 (primera derrota de la ronda que te hace perder recursos: -2) y K-21
+# (primera derrota de la ronda: no pierdes recursos) también ante Aeterna.
+func _mitigate_aeterna_loss(player: KarmanyPlayerState, result: KarmanyAeternaResult) -> void:
+	if not result.is_defeat() or result.basic_resources_discard_pending <= 0:
+		return
+	var karmany := player.get_active_karmany()
+	if karmany == null or karmany.karmany_data == null:
+		return
+	var manager := runtime.local_session.turn_manager
+	var scope := manager.get_instance_id()
+	var id: StringName = karmany.karmany_data.karmany_id
+	if id == &"K-07":
+		var key := "%d:%s:%s:r%d:defeat_resource_loss" % [scope, String(player.player_id), String(id), manager.current_round]
+		if KarmanyAbilityRuntimeService.mark_round_usage(key):
+			result.basic_resources_discard_pending = maxi(0, result.basic_resources_discard_pending - 2)
+			_log("KARMANY | %s | Rocerno: pierde 2 recursos menos ante Aeterna" % String(player.player_id))
+	elif id == &"K-21":
+		if KarmanyAbilityRuntimeService.commit_combat_loss(karmany.karmany_data, player.player_id, manager.current_round, scope, true):
+			result.basic_resources_discard_pending = 0
+			_log("KARMANY | %s | Celestia: no pierde recursos por su primera derrota de la ronda" % String(player.player_id))
+
+
+# K-08 Mistolin: una vez por ronda, cuando robas Resonancias, roba 1 más y
+# descarta 1 (el descarte queda pendiente para la siguiente elección o el fin de turno).
+var _k08_busy: bool = false
+
+
+func _on_resonance_drawn(hand: KarmanyResonanceHand, _drawn: int) -> void:
+	if _k08_busy or match_state != MatchState.PLAYING:
+		return
+	var owner: KarmanyPlayerState = null
+	for candidate_player in runtime.local_session.players:
+		if candidate_player.resonance_hand == hand:
+			owner = candidate_player
+	if owner == null or KarmanyBeastDefeatFlow.active_karmany_id(owner) != &"K-08":
+		return
+	var manager := runtime.local_session.turn_manager
+	var key := KarmanyAbilityRuntimeService.round_usage_key(manager.get_instance_id(), owner.player_id, &"K-08", manager.current_round, "draw_extra")
+	if not KarmanyAbilityRuntimeService.mark_round_usage(key):
+		return
+	_k08_busy = true
+	var extra := runtime.coordinator.resonance_deck.draw_to_hand(hand, 1)
+	_k08_busy = false
+	if extra > 0:
+		hand.request_discard(1)
+		if not runtime.ai_match_controller.is_human_player(owner.player_id):
+			_resolve_pending_hand_discard_ai(owner)
+		_log("KARMANY | %s | Mistolin: roba 1 adicional y descarta 1" % String(owner.player_id))
+
+
+# K-15 Lignar: al recolectar con Interactuar, puede convertir 1 recurso obtenido en otro.
+func _lignar_offer(player: KarmanyPlayerState, gains: Dictionary) -> void:
+	if KarmanyBeastDefeatFlow.active_karmany_id(player) != &"K-15":
+		return
+	var types: Array = []
+	for t in gains.keys():
+		if int(gains[t]) > 0 and int(t) <= KarmanyEffectData.ResourceType.EK and player.get_resource(int(t)) > 0:
+			types.append(int(t))
+	if types.is_empty():
+		return
+	if runtime.ai_match_controller.is_human_player(player.player_id):
+		_offer_trainer(player, {"label": "Lignar: convertir 1 recurso recolectado", "lignar_convert": types})
+		return
+	var target := KarmanyBeastDefeatFlow.ai_scarcest_resource(player)
+	if not types.has(target):
+		player.spend_resource(int(types[0]), 1)
+		player.gain_resource(target, 1)
+		_log("KARMANY | %s | Lignar convierte 1 %s en 1 %s" % [String(player.player_id), RESOURCE_NAMES[int(types[0])], RESOURCE_NAMES[target]])
 
 
 func _defeated_beast_data(result: KarmanyBeastCombatResult) -> KarmanyBeastData:
@@ -1106,6 +1253,18 @@ func _tile_special_choices(player: KarmanyPlayerState, option: Dictionary) -> Ar
 			if player.get_resource(t) > 0:
 				choices.append({"label": "K-26: pagar 1 %s para evitar el descarte" % RESOURCE_NAMES[t], "a": t, "b": 0})
 		choices.append({"label": "Descartar", "a": -1, "b": 0})
+	elif option.has("karmany_slot"):
+		var linked := _linked_by_instance(player, StringName(option.karmany_slot))
+		var current := player.get_active_karmany()
+		if linked != null:
+			choices.append({"label": "Colocar a %s como Karmany activo%s" % [linked.karmany_data.display_name, (" (%s pasa a la reserva)" % current.karmany_data.display_name) if current != null and current != linked else ""], "a": 0, "b": 0})
+			choices.append({"label": "Dejar a %s en la reserva" % linked.karmany_data.display_name, "a": 1, "b": 0})
+	elif option.has("lignar_convert"):
+		for from_type in option.lignar_convert:
+			for to_type in [KarmanyEffectData.ResourceType.MN, KarmanyEffectData.ResourceType.MR, KarmanyEffectData.ResourceType.EK]:
+				if to_type != int(from_type):
+					choices.append({"label": "Convertir 1 %s en 1 %s" % [RESOURCE_NAMES[int(from_type)], RESOURCE_NAMES[to_type]], "a": int(from_type), "b": to_type})
+		choices.append({"label": "No convertir", "a": -1, "b": 0})
 	elif option.has("kael_reward"):
 		var reward: Dictionary = option.kael_reward
 		choices.append({"label": "Obtener 2 %s" % RESOURCE_NAMES[int(reward.type)], "a": 0, "b": int(reward.type)})
@@ -1214,6 +1373,16 @@ func _apply_tile_special_choice(player: KarmanyPlayerState, option: Dictionary, 
 		if forced > 0:
 			player.resonance_hand.request_discard(forced)
 			_resolve_post_action_discards(player)
+		return true
+	if option.has("karmany_slot"):
+		if int(choice.a) == 0 and player.set_active_karmany(StringName(option.karmany_slot)):
+			_log("KARMANY | %s | %s pasa a ser su Karmany activo" % [String(player.player_id), player.get_active_karmany().karmany_data.display_name])
+		return true
+	if option.has("lignar_convert"):
+		if int(choice.a) >= 0 and player.get_resource(int(choice.a)) > 0:
+			player.spend_resource(int(choice.a), 1)
+			player.gain_resource(int(choice.b), 1)
+			_log("KARMANY | %s | Lignar convierte 1 %s en 1 %s" % [String(player.player_id), RESOURCE_NAMES[int(choice.a)], RESOURCE_NAMES[int(choice.b)]])
 		return true
 	if option.has("kael_reward"):
 		if int(choice.a) == 2:
@@ -1492,6 +1661,7 @@ func _on_collect(player: KarmanyPlayerState, gains: Dictionary) -> void:
 	var obtained := _k27_obtained(player, gains)
 	if not obtained.is_empty():
 		_resolve_k27(player, obtained)
+	_lignar_offer(player, gains)
 
 
 func _apply_collect_bonuses(player: KarmanyPlayerState, gains: Dictionary) -> void:
@@ -1709,6 +1879,14 @@ func _resolve_beast_defeat(player: KarmanyPlayerState, result: KarmanyBeastComba
 		KarmanyBeastDefeatFlow.apply_k02(result, option)
 		_log("BEAST DEFEAT | %s | %s | K-02 %s" % [String(player.player_id), _beast_label(result), String(option)])
 	KarmanyBeastDefeatFlow.clamp_loss_to_available(player, result)
+	# K-18 Torkal (IA): descarta la Resonancia más débil si le quedan 3+ cartas.
+	if KarmanyBeastDefeatFlow.k18_available(player, result) and player.get_resonance_count() >= 3:
+		var weakest: Array[KarmanyResonanceData] = []
+		for card in player.get_resonance_hand():
+			weakest.append(card)
+		_sort_resonances_low_power_first(weakest)
+		if KarmanyBeastDefeatFlow.k18_replace_loss(player, result, weakest[0].resonance_id, runtime.coordinator.resonance_deck):
+			_log("BEAST DEFEAT | %s | K-18 descarta %s en lugar de recursos" % [String(player.player_id), String(weakest[0].resonance_id)])
 	if result.basic_resource_loss_pending > 0:
 		var picks := KarmanyBeastDefeatFlow.ai_resources(player, result.basic_resource_loss_pending)
 		if KarmanyCombatConsequenceResolver.resolve_beast_basic_resource_loss_choice(player, result, picks):

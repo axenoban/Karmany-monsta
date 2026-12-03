@@ -112,7 +112,8 @@ func _append_beast_candidate(result: Array[KarmanyAiActionCandidate], player: Ka
 	if runtime.board_state.has_beast(origin):
 		return
 	var tile := runtime.get_public_tile_data(origin)
-	if tile == null:
+	# Las losetas del catálogo (perfil clause) ofrecen su propio «Enfrentar».
+	if tile == null or tile.interaction_profile_id == KarmanyUniversalTileInteractionService.PROFILE_CLAUSE:
 		return
 	var tier_value: int = _beast_tier_from_tile(tile)
 	if tier_value < 0:
@@ -187,6 +188,8 @@ func _append_craft_candidate(result: Array[KarmanyAiActionCandidate], player: Ka
 	var tile := runtime.get_public_tile_data(player.current_coord)
 	if tile == null or runtime.board_state.is_blocked_by_beast(player.current_coord):
 		return
+	if tile.interaction_profile_id == KarmanyUniversalTileInteractionService.PROFILE_CLAUSE:
+		return   # el crafteo de estas losetas va por su «Uso posterior» del catálogo
 	var text: String = ("%s %s" % [" ".join(tile.function_tags), tile.later_use_text]).to_lower()
 	if not (text.contains("equipo") and (text.contains("crear") or text.contains("craf") or text.contains("taller"))):
 		return

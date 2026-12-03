@@ -126,6 +126,23 @@ static func risk_available(player: KarmanyPlayerState, resonance_id: StringName)
 	return card != null and card.tags.has("risk_authorization")
 
 
+# F48.20 · K-18 Torkal: «Si pierdes contra Bestia, puedes descartar 1
+# Resonancia en lugar de perder recursos básicos».
+const K18_ID: StringName = &"K-18"
+
+
+static func k18_available(player: KarmanyPlayerState, result: KarmanyBeastCombatResult) -> bool:
+	return active_karmany_id(player) == K18_ID and result != null and result.basic_resource_loss_pending > 0 and not player.get_resonance_hand().is_empty()
+
+
+static func k18_replace_loss(player: KarmanyPlayerState, result: KarmanyBeastCombatResult, resonance_id: StringName, deck: KarmanyResonanceDeck) -> bool:
+	if not k18_available(player, result) or not discard_card(player, resonance_id, deck):
+		return false
+	result.basic_resource_loss_pending = 0
+	KarmanyCombatConsequenceResolver._remove_beast_consequence(result, result.basic_resource_loss_consequence_id)
+	return true
+
+
 static func risk_roll_of(result: KarmanyBeastCombatResult) -> int:
 	return result.combat_result.risk_roll if result != null and result.combat_result != null else 0
 

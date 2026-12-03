@@ -208,6 +208,10 @@ func _resolve_defeat(authority: KarmanyMatchAuthority, seed_value: int, player: 
 			var pool: Array = options.duplicate()
 			for _i in range(int(choice.get("required_count", 1))):
 				selected.append(StringName(pool.pop_at(_rng.randi_range(0, pool.size() - 1)).option_id))
+		elif first.begins_with("k18:"):
+			# K-18: el arnés conserva la pérdida de recursos para validarla.
+			_stats["etapa_k18"] = int(_stats.get("etapa_k18", 0)) + 1
+			selected.append(&"k18:resources")
 		elif first.get_slice(":", 0) in ["tile", "tsub", "tinfo"]:
 			# F48.18: elecciones de loseta/Entrenador encoladas tras el combate.
 			_stats["etapa_entrenador_o_loseta"] = int(_stats.get("etapa_entrenador_o_loseta", 0)) + 1

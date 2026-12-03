@@ -323,7 +323,13 @@ func _render_own() -> void:
 	lines.append("PL %d · Libro %d" % [int(_view.get("legacy_points", 0)), int(_view.get("book_level", 0))])
 	lines.append("MN %d · MR %d · EK %d · FA %d" % [int(res.get("MN", 0)), int(res.get("MR", 0)), int(res.get("EK", 0)), int(res.get("FA", 0))])
 	var karmany: Dictionary = _view.get("active_karmany", {})
-	lines.append("Karmany: %s (Poder %d)" % [str(karmany.get("display_name", "—")), int(karmany.get("power", 0))])
+	lines.append("Karmany activo: %s (Poder %d)" % [str(karmany.get("display_name", "—")), int(karmany.get("power", 0))])
+	var reserve: Array = _view.get("reserve_karmanys", [])
+	if not reserve.is_empty():
+		var names := PackedStringArray()
+		for row in reserve:
+			names.append("%s (Poder %d)" % [str(row.get("display_name", "")), int(row.get("power", 0))])
+		lines.append("Reserva: %s" % ", ".join(names))
 	var zone: Dictionary = _view.get("zone", {})
 	lines.append("Zona: %s" % str(zone.get("display_name", "?")))
 	var mission: Dictionary = _view.get("secret_mission", {})
@@ -455,6 +461,8 @@ func _render_components() -> void:
 	var active: Dictionary = _view.get("active_karmany", {})
 	if not active.is_empty():
 		_component(str(active.get("display_name", "")), _matching("active_karmany", true))
+	for reserve_row in _view.get("reserve_karmanys", []):
+		_component("%s (reserva)" % str(reserve_row.get("display_name", "")), _matching("karmany_slot", true))
 	_card_group("resonances", "Mano de Resonancias", "resonance_id", "resonance_id")
 	_card_group("equipment", "Equipo", "equipment_id", "equipped_id")
 	_card_group("market", "Mercado", "equipment_id", "market_equipment_id")

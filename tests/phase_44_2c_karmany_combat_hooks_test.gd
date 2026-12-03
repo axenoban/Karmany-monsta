@@ -118,8 +118,9 @@ func _test_k21_shared_loss_window() -> bool:
 	)
 	if int(next_round.get("effective_amount", -1)) != 0:
 		return _fail("K-21 no reabrio su ventana de primera derrota en la ronda siguiente.")
-	if KarmanyAbilityRuntimeService.get_status(&"K-21") != KarmanyAbilityRuntimeService.STATUS_PARTIAL:
-		return _fail("K-21 fue promovido antes de cubrir Aeterna y Karmany sin vincular.")
+	# F48.20: Aeterna y combate contra Karmany sin vincular ya están cubiertos.
+	if KarmanyAbilityRuntimeService.get_status(&"K-21") != KarmanyAbilityRuntimeService.STATUS_FULLY:
+		return _fail("K-21 debe estar FULLY tras cubrir Aeterna y Karmany sin vincular (F48.20).")
 	print("F44.2C K-21 | derrota PvP consume la misma ventana de primera derrota de la ronda: OK")
 	return true
 

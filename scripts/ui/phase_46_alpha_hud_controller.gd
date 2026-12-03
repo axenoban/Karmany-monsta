@@ -315,6 +315,7 @@ func _render_snapshot(snapshot: Dictionary) -> void:
 		+ "[b]PL[/b] %d   [b]Libro[/b] %d\n"
 		+ "[b]Zona[/b] %s (%s) %s\n"
 		+ "[b]Karmany activo[/b] %s · Poder %s\n"
+		+ "[b]Reserva[/b] %s\n"
 		+ "[b]Efectos visibles[/b]\n%s"
 	) % [
 		int(resources.get("MN", 0)), int(resources.get("MR", 0)),
@@ -322,6 +323,7 @@ func _render_snapshot(snapshot: Dictionary) -> void:
 		int(snapshot.get("legacy_points", 0)), int(snapshot.get("book_level", 0)),
 		String(zone.get("display_name", "?")), String(zone.get("level", "?")), str(snapshot.get("position", Vector2i.ZERO)),
 		String(karmany.get("display_name", "Sin Karmany")), str(karmany.get("power", "-")),
+		_reserve_text(snapshot),
 		"\n".join(effects) if not effects.is_empty() else "Sin texto de efecto en la zona actual.",
 	]
 	_render_hand_equipment(snapshot)
@@ -524,3 +526,11 @@ func _on_turn_changed(_player: KarmanyPlayerState, _round: int, _actions: int) -
 
 func _on_action_spent(_player: KarmanyPlayerState, _cost: int, _remaining: int) -> void:
 	_refresh(true)
+
+
+# F48.20: Karmany vinculados en la reserva del Libro.
+func _reserve_text(snapshot: Dictionary) -> String:
+	var names := PackedStringArray()
+	for row in snapshot.get("reserve_karmanys", []):
+		names.append("%s (Poder %s)" % [String(row.get("display_name", "")), str(row.get("power", "-"))])
+	return ", ".join(names) if not names.is_empty() else "—"

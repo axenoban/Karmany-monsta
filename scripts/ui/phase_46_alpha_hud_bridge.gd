@@ -65,6 +65,7 @@ func get_snapshot() -> Dictionary:
 		"visible_effects": _build_visible_effects(tile),
 		"book_level": book.level if book != null else 0,
 		"active_karmany": _build_karmany_row(active_karmany_data),
+		"reserve_karmanys": _build_reserve_rows(human),
 		"public_objectives": _build_public_objective_rows(human.player_id),
 		"secret_mission": _build_secret_mission_row(human.player_id),
 		"resonances": _build_resonance_rows(human.get_resonance_hand()),
@@ -352,6 +353,19 @@ func _build_equipment_rows(cards: Array[KarmanyEquipmentData]) -> Array[Dictiona
 			"cost": format_cost(card.get_cost()),
 			"rules_text": card.rules_text,
 		})
+	return result
+
+
+# Karmany vinculados que no son el activo (reserva del Libro).
+func _build_reserve_rows(player: KarmanyPlayerState) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	var active := player.get_active_karmany()
+	for karmany in player.get_linked_karmanys():
+		if karmany == null or karmany == active or karmany.karmany_data == null:
+			continue
+		var row := _build_karmany_row(karmany.karmany_data)
+		row["instance_id"] = karmany.instance_id
+		result.append(row)
 	return result
 
 
