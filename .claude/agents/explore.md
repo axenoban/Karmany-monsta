@@ -1,5 +1,5 @@
 ---
-name: karmany-reader
+name: Explore
 description: Lee y explora el proyecto Karmany Monsta sin modificarlo. Úsalo para localizar código, reglas, datos (.tres), pruebas o documentación, y para resumir cómo funciona algo antes de cambiarlo.
 model: haiku
 tools: Read, Glob, Grep, Bash
