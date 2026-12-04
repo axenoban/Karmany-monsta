@@ -1,5 +1,7 @@
 # Decisiones aprobadas — Bloque 6B
 
+**Enmienda posterior vinculante:** [VC-02A/VC-02B](decisions_06b_amendment.md). El cupo de dos cartas permanece; el techo +10 descrito abajo es histórico y queda suspendido hasta pruebas. Conservar los demás efectos aprobados.
+
 Fecha 2026-12-04. HEAD anterior 6e2b2fd20a2835049882e5c2dde76285c47ff9f9. Fuentes: [auditoría 41 Resonancias](resonance_catalog_41_review.md), [comprobación de dependencias](resonance_dependencies_06b_check.md), decisions_06a.md. Estado: 10/10 aprobadas para prototipo documental. No modifica runtime.
 
 ## Respuestas del propietario
