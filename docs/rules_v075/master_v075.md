@@ -1,0 +1,183 @@
+# Karmany Monsta · Forja de Resonancia — Base normativa v0.75
+
+**Estado:** consolidación de decisiones aprobadas para el juego de mesa. Cierre de la revisión individual por decisión del propietario (04-12-2026). Pendiente rediseño de combate y validación de balance; no es una versión publicada ni un cambio de runtime.
+**Base de contenido:** [Libro de Reglas v0.74, extracción íntegra de texto](source_v074_extracted.txt), 47 páginas. Los 56 IDs de decisión se preservan en [1A](decisions_01a.md), [1B](decisions_01b.md), [1C](decisions_01c.md), [1D](decisions_01d.md) y [2 Entrenadores](decisions_02_trainers.md).
+**Precedencia:** este documento y las selecciones literales aprobadas sustituyen las cláusulas contradictorias de v0.74, incluidas tablas, FAQ, cartilla y guías. Consultar el texto histórico para el contenido no modificado: lore, montaje detallado, tablas completas de losetas, Karmany, Bestias, Equipos, Resonancias, Objetivos y Misiones. Las cuestiones expresamente pendientes no constituyen decisiones nuevas. No aplicar versiones obsoletas de los efectos modificados por esta revisión.
+**Cierre:** 44 decisiones de sistemas + 12 de Entrenadores. 55 no condicionadas (algunas conservaciones o reglas provisionales) y SYS-28 condicionada. El cuestionario 3A no se confirmó; no se aplican sus propuestas individuales. Se conserva todo componente no modificado expresamente, salvo reconciliación con reglas generales aprobadas.
+
+## 0. Cambios principales respecto de v0.74
+
+- Mapa 41 modalidad principal para 2–4; mapa 22 adicional. Se conserva aleatoriedad funcional controlada provisionalmente.
+- Primer jugador aleatorio y rotación horaria por ronda. Dos acciones; una Exploración por turno y un Llamado por ronda.
+- Entrar a bloqueada y combatir cuesta una acción; desplazamiento gratuito autorizado incluye su combate obligatorio. Bloqueo, retroceso y Supervivencia clarificados.
+- Cambios gratuitos de activo fuera de resolución; sustitución de cualquier Karmany, incluido inicial; una criatura visible por loseta; vínculo fallido sin penalizaciones genéricas añadidas.
+- Selección de Resonancia antes de Instinto; PvP simultáneo y elección previa de defensor. Máximo un ataque PvP por ronda provisional, condicionado a balance.
+- Mercado rota una carta al final de ronda; mulligan universal y robos parciales cuando faltan cartas.
+- Libro II conserva una carta de las dos robadas. Libro III cuesta 1 FA en vez de 2 y gana +2 contra complejas, Jefes y Legendarios.
+- Sin requisito de ronda para Aeterna; Sintonía híbrida; Santuario desactivado tras su derrota. K-24 solo encuentro. Corona puntúa inmediatamente una vez.
+- Recolección explícita diferenciada de otros ingresos. Mantener MN/MR/EK, metas, duraciones, hitos y desempates; clarificar reclamación de objetivos.
+- Entrenadores: elegir búsqueda o descuento de Lyra; coste de acción de Nara; conversiones de Maelis/Eryndra no acumulables entre sí; Kael sin recompensa común no genera comunes; visitas de Saira por partida; Oryn admite cualquier Karmany y usa resultado final.
+
+## 1. Identidad y componentes
+
+Juego competitivo de exploración, construcción de motor, vínculo, economía y combate táctico de 2–4 jugadores, ambientado en Vael. Cada jugador dirige un Entrenador, Karmany activo/reserva y Libro de Legado. Gana por PL, no por derrotar automáticamente a Aeterna.
+Inventario de referencia: 4 tableros personales, 1 tablero central, 8 Entrenadores, 28 cartas Karmany (8 iniciales, 5 N1 no iniciales, 9 N2, 5 N3, 1 encuentro K-24), 24 Bestias, 36 Equipos, 40 Resonancias, 12 Objetivos públicos (9 base + 3 ancestrales), 16 Misiones, 41 losetas, dos dados D6 (Instinto y Riesgo), 4 peones y ayudas, marcadores y recursos. No se añaden cartas ni se eliminan componentes físicos por esta revisión. K-24 no es reclutable en esta modalidad.
+Registrar con espacios/casillas en los tableros: nivel del Libro, cinco hitos, estados de criaturas, ronda/primer jugador, límite de PvP iniciado, usos únicos, visitas cuando importen, primera llegada al Santuario, mercado, visibles y caducidad. Fichas adicionales solo cuando sean necesarias; cantidades finales y plantilla pendientes de pruebas (SYS-40).
+
+## 2. Preparación, mapa y final de partida
+
+| Modalidad | Losetas | Rondas fijas | Carrera oficial | Objetivos |
+|---|---:|---:|---:|---:|
+| Principal | 41 | 8 o 9 | 25 PL | 4 (una de cada familia, incluida ancestral) |
+| Adicional compacta | 22 | 7 u 8 | 22 PL | 3 (exploración, desarrollo, confrontación) |
+
+Conservar variantes de Carrera v0.74: compacto demo 16–18 PL y épico 25; amplio rápido 22, épico 28, largo 30. En Carrera no hay límite de rondas y la meta se verifica al cierre de ronda. Terminan todos sus turnos y gana el mayor PL. En rondas fijas gana el mayor PL al terminar la última ronda. Conservar duraciones estimadas históricas solo como estimaciones (22: 35–55 min; 41: 60–90 min); no validadas en v0.75.
+
+Mapa principal: 4 Inicio + 18 N1 + 12 N2 + 6 N3 + 1 Santuario. Compacto: 4 Inicio + 8 N1 + 6 N2 + 3 N3 + 1 centro. Losetas ocultas salvo inicios. En 41, repartir fuentes de Bestias N1/N2 por cuatro sectores y separar Talleres y Vínculos, según §14.2 v0.74. Sin rutas internas; adyacencia por lado completo; orientación visual libre. Pendiente comparar fijo, azar controlado y azar completo, así como posiciones iniciales de 2/3/4; no inventar una plantilla definitiva.
+
+Preparación:
+1. Elegir o sortear Entrenador; revelar tres iniciales aleatorios, elegir uno y devolver los otros al fondo del mazo de iniciales. Conservar bonificaciones iniciales del Entrenador.
+2. Un tablero, marcador Libro I, peón, ayuda y guía por jugador. Recursos iniciales 2 MN, 1 MR, 1 EK, 0 FA. Mano inicial 5 Resonancias (aplicar bonificaciones iniciales de Entrenador según texto; orden exacto con mulligan pendiente).
+3. Separar mazos por tipo, Karmany por Inicial/N1/N2/N3 y Bestias por categoría; K-24 es encuentro del Santuario. Colocar mercado de 4 Equipos; para aprendizaje conservar recomendación de básicos. Objetivos por familias, no se reemplazan. Elegir en secreto una de dos Misiones del Entrenador; para primera partida conservar recomendación *.
+4. Mulligan opcional universal una vez: descartar toda la mano inicial y robar 4, sin justificar la decisión (SYS-29). No hay robo automático por turno/ronda.
+5. Sortear primer jugador; al completar cada ronda, rotar inicio en sentido horario (SYS-01). Conservar igualdad de turnos.
+6. Desempate en orden: más Objetivos públicos, misión completada, mayor Libro, más Karmany vinculados, más recursos restantes. Si persiste, victoria compartida casual; conservar regla de torneo v0.74 (último en actuar) hasta revisión. Precisar interpretación de conteo histórico/actual en la prueba.
+
+## 3. Turno, movimiento y bloqueos
+
+Inicio de ronda: reactivar usos por ronda. Inicio de turno: recuperar Karmany agotados del jugador según regla de derrota; comprobar efectos aplicables. Dos acciones completas, repetibles salvo una Exploración por turno y un Llamado por ronda. Efectos incluidos en la acción no cuestan acciones adicionales. Acciones especiales solo cuando un efecto lo autoriza.
+
+| Acción | Coste | Resolución |
+|---|---:|---|
+| Explorar | 1 | Revelar, entrar en loseta oculta adyacente, resolver Al explorar, incluido encuentro obligatorio. No activa entrada. |
+| Mover | 1 | Entrar en revelada adyacente; puede activar entrada. Si bloqueada, entrar y combatir inmediatamente en esa acción. |
+| Interactuar | 1 | Resolver una sola opción de Uso posterior de la loseta actual. Incluye recolectar, fabricar, renovar u otras operaciones autorizadas. |
+| Combatir | 1 | Declarar combate legal; aplicar secuencia §5. |
+| Llamar / Vincular | 1 | Buscar criatura visible o vincular según §4. |
+| Mejorar Libro | 1 | Pagar siguiente nivel, sin saltar niveles. |
+
+Entrada voluntaria en revelada mediante Mover o efecto de movimiento: máximo dos bonificaciones por turno, solo primera entrada a cada loseta, nunca la loseta inicial del turno. No en Explorar, inicio de turno, retroceso ni desplazamiento forzado. No acumular bonos de Poder de entrada; no dan PL/FA, fabricación, vínculo ni Libro. Si mirar adyacente oculta es imposible, robar 1 Resonancia y descartar 1. En bloqueada solo se cobra entrada elegible si se derrota la Bestia y se permanece. Los movimientos gratuitos legales pueden incluir combate obligatorio sin coste de acción adicional y activar entrada conforme a límites; no se aumenta el límite de dos entradas. No se aprueba una cadena sin límite.
+
+Una Bestia por loseta. Bloqueada impide paso libre, recolección, crafteo, Interactuar y Llamar. No revelar una segunda Bestia donde ya hay una. Si se entra, se combate inmediatamente con Karmany disponible. Los encuentros ordinarios no se prohíben por nivel de Libro (B-17, B-22); la dificultad permanece. Aeterna tiene requisitos específicos (SYS-15). Si no hay Karmany disponible no se puede iniciar combate, pero sí otras acciones legales.
+
+Derrota contra Bestia: aplicar penalización de la carta, retroceder según la regla provisional y agotar no inicial hasta su siguiente turno. Inicial no se agota. Bestia no derrotada permanece bloqueando. Si protección impide retroceso, se puede permanecer, combatir otra vez o salir, pero no Interactuar/Llamar mientras bloqueada. Si se pierde de nuevo desde ella, retroceder a última revelada legal desde la que se ingresó o, si no es legal, otra revelada adyacente no bloqueada. Si no hay destino legal, permanecer y aplicar las demás penalizaciones. No activar entrada por retroceder o permanecer.
+
+Supervivencia una vez/ronda: si todas las salidas están bloqueadas y no existe Karmany disponible o no es posible alcanzar la Defensa mínima de ninguna Bestia con medios legales, elegir recolección doble (consume Interactuar, solo si Uso posterior permite recolectar y la propia loseta no está bloqueada) o una acción extra que no permite Explorar ni entrar en bloqueada. No equivale a victoria improbable. Pendiente método de verificación sin revelar mano privada en físico/red.
+
+Fin de turno: resolver efectos, revisar límite de mano base 5 (o capacidad modificada por Equipo), caducidad de visibles y objetivos al final de turno. Misiones se revelan al cumplirse durante el turno. Al final de ronda, comprobar cierre de partida y renovar mercado si procede; orden fino de cierre y renovación final pendiente.
+
+## 4. Vínculo, Libro, recursos y mercado
+
+Llamar una vez/ronda en revelada N1+ no bloqueada: mirar 2 Karmany del nivel de la loseta, elegir 1 visible y devolver el otro al fondo. Solo uno visible por loseta. Si ya hay uno, resolver su disponibilidad antes de revelar otro; no sustituirlo arbitrariamente ni acumular. Permanece hasta el final del siguiente turno de quien lo reveló; si nadie lo vincula, descartar.
+Vincular visible: pagar, combatir contra Defensa o cumplir condición de la carta. No convertir una Defensa impresa en método de obtención si el texto no lo permite. Si falla el combate, consumir acción y cartas usadas, aplicar solo penalizaciones explícitas; la criatura permanece visible hasta caducidad normal. No se otorgan PL directos por vínculo salvo hito u otro efecto explícito.
+Vínculo guiado: Uso posterior permite mirar 2 y elegir/ intentar vincular en la misma acción, máximo una vez por turno; si ya hay visible, se puede intentar ese. Lyra: §8. Capacidad llena: sustituir cualquier Karmany, incluido inicial, devolviéndolo al fondo de su mazo correspondiente; inicial no vuelve al común. No se ha aprobado recuperar iniciales durante la partida. Mantener al menos activo cuando corresponda. Cambiar activo gratis e ilimitadamente fuera de resolución de acciones y combates; no reinicia usos ni agotamiento. Solo activo aporta habilidades salvo texto expreso.
+
+| Libro | Capacidad | Coste | Efecto |
+|---|---|---|---|
+| I | 1 activo + 1 reserva | Inicial | — |
+| II | 1 activo + 2 reservas | 2 MR + 3 EK | Una vez/ronda durante preparación de combate, robar 2, conservar 1 en mano, descartar la otra. Puede usarse ahora o después. |
+| III | 1 activo + 2 reservas | 3 MR + 3 EK + 1 FA | Conserva II; habilita Aeterna/Legendarios; +2 Poder contra complejas, Jefes y Legendarios; hito 3 PL al alcanzar por primera vez. |
+
+Recursos visibles, persistentes y sin límite. MN Material Natural, MR Mineral Rúnico, EK Esencia Kármica (comunes); FA Fragmento Ancestral (no común). No intercambio salvo efecto explícito. Mantener producción, costes y usos de comunes. Recolección solo efectos expresos de recolectar; entrada, victoria y recompensas no cuentan como recolección para Gemmir, Floravia, Lignar, Pico u otros disparadores. Forja 2 comunes → 1 FA una vez por jugador según v0.74. No ajustar recursos por hipótesis de balance.
+Mercado: cuatro cartas visibles; reposición inmediata al salir. Al fin de cada ronda retirar la que lleve más tiempo, colocar al fondo del mazo y reemplazar. Conservar efectos específicos de renovación; política de empate de antigüedad inicial y caso de mazo vacío pendiente. Máximo tres Equipos equipados, sin duplicados; al cuarto descartar uno. Crear paga coste y usa Interactuar o efecto específico (Nara §8); recibir Equipo no equivale a crearlo.
+Si un mazo se agota, barajar su descarte si existe; resolver con las cartas disponibles si no hay suficientes. Si ninguna, omitir solo parte imposible; no compensar ni reciclar cartas aún visibles, vinculadas o equipadas.
+
+## 5. Combate vigente (provisional hasta rediseño PvP/PvE)
+
+1. Declarar objetivo legal, Karmany disponible, coste/alcance y efectos de preparación/robo (incluido Libro II, Núcleo Lumínico, Lumirra según su texto).
+2. Elegir Resonancia ordinaria o pasar. Máximo una por jugador por combate salvo excepción explícita; no sustituir al conocer Instinto por defecto. Cartas de reacción conservan ventanas expresas; revisar incompatibilidades en cada carta antes de implementar.
+3. Contra Bestia, Jefe, Aeterna o vínculo por combate, lanzar Instinto y fijar Defensa efectiva: base + ajuste. No se usa en PvP.
+4. Resolver modificadores de Karmany, Equipo, Entrenador, Libro y Resonancia; lanzar Riesgo si autorizado; resolver reacciones legales.
+5. Comparar Poder total contra Defensa efectiva; igualdad es victoria PvE. Resolver premio o derrota, descartes y agotamiento. Mantener todos los textos no modificados.
+Poder = base del activo + modificadores legales. Los bonos de entrada explícitos pueden aplicarse según su límite; no dar Poder genérico por loseta.
+
+**Instinto:** D6 1=-2, 2=-1, 3=0, 4=0, 5=+1, 6=+2 a Defensa enemiga; se lanza después de elegir Resonancia. No afecta PvP. Riesgo no modifica Instinto.
+
+**Riesgo 2.0:** solo con permiso de Karmany, Entrenador, Equipo o carta y restricciones particulares.
+| Cara | Resultado |
+|---|---|
+| 1 | −3 Poder |
+| 2 | Descartar 1 Resonancia después del combate |
+| 3 | +0 |
+| 4 | +0; robar 1 y descartar 1 después del combate |
+| 5 | +7 Poder |
+| 6 | +10 Poder; si gana, +1 PL o +2 recursos comunes |
+Una repetición **o** conversión por jugador y combate. Protecciones frente a pérdidas posteriores pueden coexistir. Conservar prohibiciones explícitas de modificación de cartas/Bestias (p.ej. B-23, R-02, R-40). El resultado final determina pasiva de Oryn. No conceder un segundo lanzamiento ni un permiso adicional por defecto.
+
+### PvP
+Prohibido ronda 1. Desde ronda 2 solo con loseta/carta/efecto y alcance legal. No atacar si rival no tiene Karmany disponible. Defensor elige Karmany disponible antes de seleccionar Resonancias o revelar información de combate; no cambia durante resolución salvo efecto expreso.
+Ambos comprometen su Resonancia o pasan de forma simultánea y oculta; después revelan. Velkar K-19 decide tras ver la elección del rival. Resolver efectos reactivos según ventana. Comparar Poder; empate favorece a quien no inició el combate. Conservar recompensa base 2 PL y Resonancia Cruzada (ambos roban 1 al finalizar). No robar FA, Equipo ni Karmany salvo permiso explícito. Aplicar consecuencias de derrota y efectos según canon.
+**Tregua provisional SYS-28 C:** un PvP iniciado por jugador y ronda; no limita defensa. Si se demuestra nerf drástico a un personaje, volver a A (pareja atacante→defensor por ronda) por condición del propietario. Dorian no recibe excepción adicional. El rediseño de combate y derrota seguirá en bloque separado.
+
+## 6. Santuario y Aeterna
+
+K-24 es exclusivamente encuentro final de esta modalidad. No entra a Libro ni a mazos de vínculo; no se usa Poder 18 ni habilidad como criatura vinculada. No elimina su carta física.
+Requisitos: Libro III, 1 FA para pagar cada intento, estar en Santuario, Karmany activo disponible; **sin requisito de ronda**. Defensa 26 + Instinto (24–28). Derrota: perder FA usado, descartar 2 recursos comunes elegidos y 1 Resonancia, retroceder según regla vigente. Victoria: 8 PL y elegir 1 Equipo ancestral o robar 3 Resonancias y conservar 2. Solo una derrota de Aeterna por partida; no victoria automática. Conservar fuentes y procedimiento de Equipo de v0.74.
+Sintonía: primera llegada personal antes de derrota de Aeterna, gratis y sin PL. Primer visitante de la partida elige 1 FA o robar 3 Resonancias y conservar 2 (descartar restante); posteriores roban 3 y conservan 2. Máximo un FA total por este sistema. Separada de **Sintonizar**, acción especial del Santuario una vez/partida por jugador cuando no enfrenta Aeterna: gastar una acción para robar 3 y conservar 1, sin PL/FA. Resolver orden fino de llegada simultánea a exploración/combate y cobro del FA antes de intento como cuestión pendiente, no decisión nueva.
+Tras derrotar a Aeterna se desactivan **todas** las funciones del Santuario: no Sintonía, Sintonizar, entrada especial, Al explorar ni recolección 2 EK posterior de L-01. No se revierten beneficios ya recibidos ni se convierte en obstáculo por defecto. Loseta transitable según reglas generales.
+L-01: sustituir ventanas de ronda, recompensa de llegada y efecto posterior a derrota según §§6. Mantener funciones originales restantes antes de victoria en lo no incompatible; el solapamiento Al explorar/Sintonía y encuentro inmediato requiere resolución explícita.
+
+## 7. Puntuación y objetivos
+
+| Fuente | PL |
+|---|---:|
+| Bestia básica / media / compleja | 1 / 2 / 3 (según carta) |
+| Jefe | 5–6 (según carta) |
+| Aeterna | 8 |
+| PvP ganado | 2 salvo efecto |
+| Objetivo público | 3–5 según carta |
+| Misión | 4 + 1 FA |
+| Primer vínculo N2 / N3 | 1 / 2 |
+| Primer Equipo avanzado / ancestral creado | 1 / 2 |
+| Primer Libro III | 3 |
+| Corona de Resonancia EQ-36 + Libro III | 3 una vez |
+
+Cinco hitos (9 PL total), inmediatos y personales, registrar permanentemente. Equipo recibido no activa hito de creación; readquirir no repite hito. Corona otorga inmediatamente 3 PL cuando se reúnen Libro III y Corona equipada en cualquier orden, una vez/partida; no repetir por readquirir, no pagar otros 3 al final. Puede activar Carrera al cierre de ronda.
+Objetivos públicos: solo primer jugador que cumple al final de su turno, no se reemplazan. Históricos conservan hechos cumplidos; estados actuales deben cumplirse al reclamar. Revisar condición de cada carta, no reinterpretar todas igual. Misión secreta elegida en preparación: revelar durante turno al cumplir y recibir 4 PL + 1 FA, una por jugador. Guía Aprendiz sin puntuación. Conservar criterios y recompensas de cartas no modificadas.
+
+## 8. Entrenadores — textos funcionales consolidados
+
+Cada activa conserva su límite original de una vez por ronda, salvo texto específico. Bonificaciones iniciales y misiones conservadas.
+
+| ID / Entrenador | Pasiva | Activa | Preparación |
+|---|---|---|---|
+| E-01 Alderion, Explorador Errante | Primera exploración de ronda: mira una oculta adyacente adicional del mismo nivel antes de elegir; si revela una que miró obtiene 1 común a elección después de resolverla. Primera revelación N2+ por ronda: 1 común adicional o roba 1 Resonancia. | Después de explorar oculta, roba 2 Resonancias y descarta 1. | Mira 1 N1 adyacente antes de primera exploración. |
+| E-02 Lyra, Guardiana de Vínculo | Por ronda elige mirar 1 Karmany adicional durante búsqueda **o** reservar descuento de 1 común para vínculo; no ambos, nunca FA. Primer vínculo de partida: roba 2 y descarta 1. | Al Llamar puede intentar vincular al elegido en la misma acción; respetar único visible y capacidad. | Mira primera carta del mazo de Karmany, arriba o fondo. Nivel exacto pendiente de reconciliación. |
+| E-03 Dorian, Duelista de Vael | Al ganar PvP roba 2 y descarta 1. | Desde ronda 2 puede iniciar PvP contra rival en su loseta/adyacente con igual o más PL aun sin permiso de loseta; primer PvP de ronda +3 Poder. Tregua aplica. | Roba 1 Resonancia adicional. |
+| E-04 Nara, Forjadora Kármica | Primer crafteo por ronda cuesta 1 común menos, nunca FA. | Por 1 acción, crea 1 básico visible desde cualquier revelada legal, o avanzado en N2/N3. Paga coste con descuentos. Ancestral requiere Forja o efecto específico. | Mira primera carta Equipo, arriba o fondo. |
+| E-05 Maelis, Tejedora de Resonancia | Primera Resonancia +0 jugada cada ronda, roba 1. | Una Resonancia +0 jugada legalmente en combate puede convertirse en +4 una vez/ronda. No duplicar conversión con Eryndra; modificadores aditivos independientes sí pueden sumarse. | Roba 1 adicional y descarta 1. |
+| E-06 Kael, Cazador del Umbral | Primer combate avanzado (media/compleja/Jefe/Legendaria) de ronda +2 si no inició PvP; contra básicas +1 según texto original. | Tras derrotar Bestia, +2 recursos comunes del tipo de recompensa o mirar primera Bestia de mazo correspondiente. Si no hay comunes, solo mirar. | Mira primera Bestia básica, arriba o fondo. |
+| E-07 Saira, Cartógrafa de Terrenos | Primera entrada de ronda en revelada nunca antes visitada por ella en partida: 1 común o +1 Poder próximo combate de ronda. Primera entrada de cada nivel nuevo en partida: roba 1 o gana 1 común. | Tras moverse, mira una oculta N2/N3 adyacente o mueve una revelada adicional gratis, incluido combate obligatorio si corresponde. | Mira 1 N1 adyacente antes de primera exploración. |
+| E-08 Oryn, Apostador del Eco | Primer Riesgo de ronda: resultado final 3–4 roba 1; 5–6 ganador +1 PL (máx. 2 PL/partida por pasiva). | Permite Riesgo a no Salvaje; cualquier Karmany puede convertir su 1/2 a 3 al usar activa. Compartir límite de repetición/conversión y prohibiciones expresas; no segundo dado. | Roba 1 Resonancia adicional. |
+
+Reconciliar preparación de entrenadores con mulligan; Kael con recompensas de varios tipos, Dorian con orden PvP; persistencia y consumo de bonos tras cambios de activo; permiso de Oryn frente a restricciones especiales de Vulkai. Son cuestiones abiertas; no reinterpretar sin aprobación.
+
+## 9. Tabla de reconciliación del catálogo (normativa sobre fuente histórica)
+
+| Familia / ID | Cambio vinculante |
+|---|---|
+| K-02 Aquaris, EQ-11 y protecciones de retroceso | SYS-04/22/42; conservar efectos impresos; bloqueo sigue activo. |
+| K-19 Velkar | Excepción al compromiso simultáneo PvP; conservar efecto de ver elección del rival. |
+| K-23 Eryndra / E-05 Maelis | Una conversión +0 → +4 por carta, no acumulación de conversiones; EQ-02 Guante +2 puede añadirse. |
+| K-24 Aeterna | Solo encuentro, requisitos §6, sin ronda, no vinculable. |
+| K-05/K-15/K-27, EQ-19 | Activación por recolección explícita conforme a SYS-13; conservar habilidad y límites originales. |
+| B-17 Guardián del Umbral y B-22 Custodio del Santuario | Quitar requisito Libro II de enfrentamiento, conservar Defensa/recompensa/derrota. B-24 mantiene bono condicionado a Libro III. |
+| EQ-36 Corona | +3 PL inmediatos una vez al reunir Libro III y Corona equipada. |
+| L-01 Santuario | §6 sustituye ventana de ronda, Sintonía y recolección posterior; desactivación total tras derrota. |
+| Todas las cartas/losetas que mueven gratis | Aplicar SYS-23, límites de entrada y ventana expresa; no añadir usos. |
+| Cartas de robo/selección y reacciones | Aplicar SYS-09/10/11/19/26 y ventanas originales; no cambiar estadísticas ni añadir reacciones. |
+| Cartas de búsqueda/vínculo y losetas | Aplicar SYS-06/25/26/44 y límite de visibles, sin inventar reemplazo. |
+| Todo el resto | Conservar texto, coste, Poder/Defensa, recompensa y contenido v0.74. |
+
+**No aprobadas**: propuestas de cambios individuales K-01 a K-28 del bloque 3A ni propuestas para restantes componentes. En particular Lumirra conserva su texto v0.74 (elegir 1 para ese combate); no se aprueba que la conserve para después. La nueva secuencia general sí se aplica. Conservar Rauk/Volcrin, Verdan, Rocerno y otras diferencias conocidas, incluso si se detectó riesgo de balance. Registrar observaciones como deuda de revisión futura, no corregirlas por cuenta propia.
+El catálogo completo, inventario, lore, misión, objetivos y tablas de losetas están en §16 de [fuente v0.74](source_v074_extracted.txt). Esta base es un documento compuesto: reglas consolidadas + catálogo histórico con tabla de sustituciones, no un DOCX original remaquetado. En versiones de cartas, ayudas y guías prevalece §9 y el texto de este documento. No distribuir la fuente histórica como manual v0.75.
+
+## 10. Criterios de aceptación y pendientes
+
+- Rediseño de PvP/PvE (SYS-19) para añadir interacción y decisiones no reducidas a suma de Poder; alternativa a retroceso (SYS-22). Evaluar compatibilidad de Resonancias, dados, criaturas, Equipos, Entrenadores, recompensas y acciones. Mantener actual provisional hasta aprobar diseño.
+- SYS-28: comprobar Tregua C vs A, especialmente Dorian en 2–4 y 41. SYS-31: mapa fijo vs azar controlado vs azar completo. Medir duración y metas, recursos sobrantes/déficit, PL/acción, rondas de vínculo y Libro, progreso, ventaja de asientos y centro. No declarar equilibrio sin prueba.
+- Cerrar casos límite identificados en decisiones previas: secuencia L-01/Sintonía, orden de preparación/mulligan, sustitución/recuperación de iniciales, visible anterior, antigüedad mercado, ventanas reactiva R-35/R-40, empate/uso múltiple, bono pendiente al cambiar activo, Supervivencia con privacidad, costes/ventanas de movimiento encadenado. Preservar regla específica de carta mientras no exista decisión incompatible.
+- Correcciones de ayudas: Instinto después de compromiso, caras 4/6 de Riesgo, límites de Llamar, misión, mapa 41 principal, K-24 y Corona, Tregua provisional. No imprimir material final antes de resolver diseño.
+- El runtime Godot permanece en baseline v0.74 con adaptaciones ya documentadas. La base normativa v0.75 no se ha implementado ni probado; realizar reconciliación de catálogo, contratos y tests en fase separada tras decidir combate, respetando AGENTS.md. No fusionar a dev sin validación del propietario.
+
+Registro de cierre: las correcciones por componente se suspenden por decisión del propietario. Mantener este archivo como punto de entrada para nuevas sesiones y futuras revisiones; los cinco registros son trazabilidad, no tareas a ejecutar de manera automática.
