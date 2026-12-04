@@ -1,6 +1,6 @@
 # Catálogo normativo de 41 Resonancias — v0.75
 
-Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasificación y sustituciones vinculantes en [6B](decisions_06b.md), [6A](decisions_06a.md), [5A](decisions_05a.md). Este índice sintetiza efectos: para textos completos y restricciones no modificadas consultar esos registros y v0.74 §16.12. No convierte observaciones de auditoría no aprobadas en reglas. O ordinaria, R reacción, U utilidad. Aporte máximo propio no incluye bonificaciones externas ni techo. R-25 ocupa ordinaria si aporta Poder. R-21 evita encuentro. R-36 puede ocurrir fuera de combate. R-28 impreso 0 aprobado.
+Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasificación y sustituciones vinculantes en [6B](decisions_06b.md), [6A](decisions_06a.md), [5A](decisions_05a.md). Este índice sintetiza efectos: para textos completos y restricciones no modificadas consultar esos registros y v0.74 §16.12. No convierte observaciones de auditoría no aprobadas en reglas. O ordinaria, R reacción, U utilidad. Aporte máximo propio no incluye bonificaciones externas. [Enmienda VC-02B](decisions_06b_amendment.md): sin techo global de Poder hasta pruebas. R-25 ocupa ordinaria si aporta Poder. R-21 evita encuentro. R-36 puede ocurrir fuera de combate. R-28 impreso 0 aprobado.
 
 | ID | Nombre | Ventana | Impreso | Máximo propio | Efecto resumido |
 |---|---|---|---:|---:|---|
@@ -28,7 +28,7 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-22 | Mirada del Sendero | U | 0 | 0 | Antes de Explorar, mira adyacentes; robo/filtro. |
 | R-23 | Visita Segura | U | 0 | 0 | Tras Mover a revelada nueva para ti, roba 2 descarta 1. |
 | R-24 | Avance Ligero | U | 0 | 0 | Movimiento adicional revelado; robo si termina N2+. |
-| R-25 | Rastreo de Vael | U | 2 | 2 | Exploración N2, mira Bestia; +2 Poder total si combate esa Bestia, ocupa cupo ordinario y cuenta hacia +10. No sumar dos veces el impreso. |
+| R-25 | Rastreo de Vael | U | 2 | 2 | Exploración N2, mira Bestia; +2 Poder total si combate esa Bestia, ocupa cupo ordinario. No sumar dos veces el impreso. |
 | R-26 | Eco del Bosque | U | 0 | 0 | Al explorar N1, recolecta 2 MN adicionales; al explorar N2+, gana 1 EK en lugar de MN. Determinar por loseta explorada; ganancia EK no es recolección. |
 | R-27 | Brújula Espiritual | U | 0 | 0 | Antes de Explorar N3, mira loseta; robo según Santuario. |
 | R-28 | Camino Abierto | U | 0 | 0 | Cambiar impreso +2 a +0. Conservar movimiento adicional revelado adyacente después de explorar, restricciones y SYS-23. |
@@ -47,4 +47,4 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-41 | Convergencia elemental | O | 4 | 6 | +2 adicional contra Jefes/Legendarios con ventaja elemental. |
 
 ## Regla vinculante
-VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Techo +10 de Resonancias, incluye conversiones y mejoras de carta; excluye fuentes independientes y Riesgo. Ver decisions_06b.md para orden, reducción específica y excepciones. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión solicitada, pendiente de diseño y aprobación, no forma parte del inventario.
+VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Sin techo global de Poder de Resonancias hasta pruebas (VC-02B enmendado). Sumar aportes legales y aplicar reducciones particulares; no duplicar valores impresos ni conversiones. Ver decisions_06b.md y decisions_06b_amendment.md para orden, reducción específica y excepciones. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión propuesta en 6C, pendiente de aprobación, no forma parte del inventario.
