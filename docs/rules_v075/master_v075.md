@@ -1,6 +1,6 @@
 # Karmany Monsta · Forja de Resonancia — Base normativa v0.75
 
-**Estado:** consolidación de decisiones aprobadas para el juego de mesa. Cierre de la revisión individual por decisión del propietario (04-12-2026). Pendiente rediseño de combate y validación de balance; no es una versión publicada ni un cambio de runtime.
+**Estado:** consolidación de decisiones aprobadas para el juego de mesa. Cierre de la revisión individual por decisión del propietario (04-12-2026). Desarrollo elemental aprobado en curso; pendientes asignaciones restantes, balance e implementación. No es una versión publicada ni un cambio de runtime.
 **Base de contenido:** [Libro de Reglas v0.74, extracción íntegra de texto](source_v074_extracted.txt), 47 páginas. Los 56 IDs de decisión se preservan en [1A](decisions_01a.md), [1B](decisions_01b.md), [1C](decisions_01c.md), [1D](decisions_01d.md) y [2 Entrenadores](decisions_02_trainers.md).
 **Precedencia:** este documento y las selecciones literales aprobadas sustituyen las cláusulas contradictorias de v0.74, incluidas tablas, FAQ, cartilla y guías. Consultar el texto histórico para el contenido no modificado: lore, montaje detallado, tablas completas de losetas, Karmany, Bestias, Equipos, Resonancias, Objetivos y Misiones. Las cuestiones expresamente pendientes no constituyen decisiones nuevas. No aplicar versiones obsoletas de los efectos modificados por esta revisión.
 **Cierre:** 44 decisiones de sistemas + 12 de Entrenadores. 55 no condicionadas (algunas conservaciones o reglas provisionales) y SYS-28 condicionada. El cuestionario 3A no se confirmó; no se aplican sus propuestas individuales. Se conserva todo componente no modificado expresamente, salvo reconciliación con reglas generales aprobadas.
@@ -82,7 +82,7 @@ Recursos visibles, persistentes y sin límite. MN Material Natural, MR Mineral R
 Mercado: cuatro cartas visibles; reposición inmediata al salir. Al fin de cada ronda retirar la que lleve más tiempo, colocar al fondo del mazo y reemplazar. Conservar efectos específicos de renovación; política de empate de antigüedad inicial y caso de mazo vacío pendiente. Máximo tres Equipos equipados, sin duplicados; al cuarto descartar uno. Crear paga coste y usa Interactuar o efecto específico (Nara §8); recibir Equipo no equivale a crearlo.
 Si un mazo se agota, barajar su descarte si existe; resolver con las cartas disponibles si no hay suficientes. Si ninguna, omitir solo parte imposible; no compensar ni reciclar cartas aún visibles, vinculadas o equipadas.
 
-## 5. Combate vigente (provisional hasta rediseño PvP/PvE)
+## 5. Combate vigente — comparación de Poder con extensión elemental aprobada
 
 1. Declarar objetivo legal, Karmany disponible, coste/alcance y efectos de preparación/robo (incluido Libro II, Núcleo Lumínico, Lumirra según su texto).
 2. Elegir Resonancia ordinaria o pasar. Máximo una por jugador por combate salvo excepción explícita; no sustituir al conocer Instinto por defecto. Cartas de reacción conservan ventanas expresas; revisar incompatibilidades en cada carta antes de implementar.
@@ -90,6 +90,8 @@ Si un mazo se agota, barajar su descarte si existe; resolver con las cartas disp
 4. Resolver modificadores de Karmany, Equipo, Entrenador, Libro y Resonancia; lanzar Riesgo si autorizado; resolver reacciones legales.
 5. Comparar Poder total contra Defensa efectiva; igualdad es victoria PvE. Resolver premio o derrota, descartes y agotamiento. Mantener todos los textos no modificados.
 Poder = base del activo + modificadores legales. Los bonos de entrada explícitos pueden aplicarse según su límite; no dar Poder genérico por loseta.
+
+**Extensión elemental aprobada (EL-02):** seis elementos, matriz revisada de dos fortalezas/dos debilidades/dos neutrales por elemento, +1 al lado favorecido (Poder en PvP, Poder del Karmany o Defensa del enemigo en PvE/vínculo por combate), sin doble penalización. Conservar comparación, empate, cartas y dados. Se abandona el diseño de posturas tácticas. Consultar [matriz y textos funcionales de los ocho iniciales aprobados](decisions_elemental_02.md); sus reglas sustituyen las anteriores incompatibles. Las demás asignaciones y habilidades de criaturas siguen pendientes; no inventarlas.
 
 **Instinto:** D6 1=-2, 2=-1, 3=0, 4=0, 5=+1, 6=+2 a Defensa enemiga; se lanza después de elegir Resonancia. No afecta PvP. Riesgo no modifica Instinto.
 
@@ -107,7 +109,7 @@ Una repetición **o** conversión por jugador y combate. Protecciones frente a p
 ### PvP
 Prohibido ronda 1. Desde ronda 2 solo con loseta/carta/efecto y alcance legal. No atacar si rival no tiene Karmany disponible. Defensor elige Karmany disponible antes de seleccionar Resonancias o revelar información de combate; no cambia durante resolución salvo efecto expreso.
 Ambos comprometen su Resonancia o pasan de forma simultánea y oculta; después revelan. Velkar K-19 decide tras ver la elección del rival. Resolver efectos reactivos según ventana. Comparar Poder; empate favorece a quien no inició el combate. Conservar recompensa base 2 PL y Resonancia Cruzada (ambos roban 1 al finalizar). No robar FA, Equipo ni Karmany salvo permiso explícito. Aplicar consecuencias de derrota y efectos según canon.
-**Tregua provisional SYS-28 C:** un PvP iniciado por jugador y ronda; no limita defensa. Si se demuestra nerf drástico a un personaje, volver a A (pareja atacante→defensor por ronda) por condición del propietario. Dorian no recibe excepción adicional. El rediseño de combate y derrota seguirá en bloque separado.
+**Tregua provisional SYS-28 C:** un PvP iniciado por jugador y ronda; no limita defensa. Si se demuestra nerf drástico a un personaje, volver a A (pareja atacante→defensor por ronda) por condición del propietario. Dorian no recibe excepción adicional. El desarrollo de afinidades y habilidades conserva esta estructura; las alternativas de derrota se estudiarán por separado.
 
 ## 6. Santuario y Aeterna
 
@@ -156,7 +158,7 @@ Reconciliar preparación de entrenadores con mulligan; Kael con recompensas de v
 
 | Familia / ID | Cambio vinculante |
 |---|---|
-| K-02 Aquaris, EQ-11 y protecciones de retroceso | SYS-04/22/42; conservar efectos impresos; bloqueo sigue activo. |
+| K-02 Aquaris, EQ-11 y protecciones de retroceso | SYS-04/22/42; bloqueo sigue activo. Para Aquaris aplicar su habilidad aprobada en decisions_elemental_02.md; conservar los demás efectos impresos. |
 | K-19 Velkar | Excepción al compromiso simultáneo PvP; conservar efecto de ver elección del rival. |
 | K-23 Eryndra / E-05 Maelis | Una conversión +0 → +4 por carta, no acumulación de conversiones; EQ-02 Guante +2 puede añadirse. |
 | K-24 Aeterna | Solo encuentro, requisitos §6, sin ronda, no vinculable. |
@@ -169,15 +171,15 @@ Reconciliar preparación de entrenadores con mulligan; Kael con recompensas de v
 | Cartas de búsqueda/vínculo y losetas | Aplicar SYS-06/25/26/44 y límite de visibles, sin inventar reemplazo. |
 | Todo el resto | Conservar texto, coste, Poder/Defensa, recompensa y contenido v0.74. |
 
-**No aprobadas**: propuestas de cambios individuales K-01 a K-28 del bloque 3A ni propuestas para restantes componentes. En particular Lumirra conserva su texto v0.74 (elegir 1 para ese combate); no se aprueba que la conserve para después. La nueva secuencia general sí se aplica. Conservar Rauk/Volcrin, Verdan, Rocerno y otras diferencias conocidas, incluso si se detectó riesgo de balance. Registrar observaciones como deuda de revisión futura, no corregirlas por cuenta propia.
+**Extensión aprobada posterior:** [EL-02 y los ocho Karmany iniciales](decisions_elemental_02.md) (K-01 a K-04, K-25 a K-28) prevalecen sobre v0.74 y las cláusulas anteriores incompatibles; en particular Lumirra conserva una carta en mano y puede jugarla o no. Las propuestas del antiguo bloque 3A no se aprobaron por sí mismas; solo se sustituyen textos mediante las decisiones explícitas de la fase elemental. Conservar el resto de componentes y estadísticas hasta sus nuevas aprobaciones.
 El catálogo completo, inventario, lore, misión, objetivos y tablas de losetas están en §16 de [fuente v0.74](source_v074_extracted.txt). Esta base es un documento compuesto: reglas consolidadas + catálogo histórico con tabla de sustituciones, no un DOCX original remaquetado. En versiones de cartas, ayudas y guías prevalece §9 y el texto de este documento. No distribuir la fuente histórica como manual v0.75.
 
 ## 10. Criterios de aceptación y pendientes
 
-- Rediseño de PvP/PvE (SYS-19) para añadir interacción y decisiones no reducidas a suma de Poder; alternativa a retroceso (SYS-22). Evaluar compatibilidad de Resonancias, dados, criaturas, Equipos, Entrenadores, recompensas y acciones. Mantener actual provisional hasta aprobar diseño.
+- SYS-19: conservar comparación de Poder y abandonar posturas tácticas por decisión del propietario. Añadir afinidades y habilidades según aprobaciones de la fase elemental. Alternativa a retroceso (SYS-22) sigue pendiente. Evaluar compatibilidad de Resonancias, dados, criaturas, Equipos, Entrenadores, recompensas y acciones. No cambiar el resto sin aprobación.
 - SYS-28: comprobar Tregua C vs A, especialmente Dorian en 2–4 y 41. SYS-31: mapa fijo vs azar controlado vs azar completo. Medir duración y metas, recursos sobrantes/déficit, PL/acción, rondas de vínculo y Libro, progreso, ventaja de asientos y centro. No declarar equilibrio sin prueba.
 - Cerrar casos límite identificados en decisiones previas: secuencia L-01/Sintonía, orden de preparación/mulligan, sustitución/recuperación de iniciales, visible anterior, antigüedad mercado, ventanas reactiva R-35/R-40, empate/uso múltiple, bono pendiente al cambiar activo, Supervivencia con privacidad, costes/ventanas de movimiento encadenado. Preservar regla específica de carta mientras no exista decisión incompatible.
 - Correcciones de ayudas: Instinto después de compromiso, caras 4/6 de Riesgo, límites de Llamar, misión, mapa 41 principal, K-24 y Corona, Tregua provisional. No imprimir material final antes de resolver diseño.
 - El runtime Godot permanece en baseline v0.74 con adaptaciones ya documentadas. La base normativa v0.75 no se ha implementado ni probado; realizar reconciliación de catálogo, contratos y tests en fase separada tras decidir combate, respetando AGENTS.md. No fusionar a dev sin validación del propietario.
 
-Registro de cierre: las correcciones por componente se suspenden por decisión del propietario. Mantener este archivo como punto de entrada para nuevas sesiones y futuras revisiones; los cinco registros son trazabilidad, no tareas a ejecutar de manera automática.
+Registro de cierre: las correcciones individuales de la auditoría original se suspendieron por decisión del propietario. La nueva fase elemental está aprobada como dirección de desarrollo; [bloque elemental 2 aprobado](decisions_elemental_02.md). Siguiente: K-05 a K-09. Mantener este archivo como punto de entrada; los registros aprobados son trazabilidad normativa y las propuestas pendientes no son tareas a ejecutar automáticamente.
