@@ -1,6 +1,6 @@
 # Catálogo normativo de 41 Resonancias — v0.75
 
-**Enmienda 10B-R:** [decisions_10br.md](decisions_10br.md) exige huida obligatoria y ocupación exclusiva; R-13/17/19 no se pueden aplicar como excepción de coexistencia sin resolver conflicto. [HU-03 en 10C](occupancy_escape_binding_10c_review.md) propone ajustes pendientes; no modificar valor/tipo ni aprobar efecto nuevo. R-21 sigue evasión previa, no huida por derrota.
+**Enmienda 10B-R:** [decisions_10br.md](decisions_10br.md) exige huida obligatoria y ocupación exclusiva; [HU-03 aprobado en 10C](decisions_10c.md) sustituye R-13/17/19; ninguna permite evitar huida; agotamiento pendiente. R-30 requiere adaptar búsqueda sin visibles persistentes (10D). R-21 sigue evasión previa, no huida por derrota.
 
 Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasificación y sustituciones vinculantes en [6B](decisions_06b.md), [6A](decisions_06a.md), [5A](decisions_05a.md). Este índice sintetiza efectos: para textos completos y restricciones no modificadas consultar esos registros y v0.74 §16.12. No convierte observaciones de auditoría no aprobadas en reglas. O ordinaria, R reacción, U utilidad. Aporte máximo propio no incluye bonificaciones externas. [Enmienda VC-02B](decisions_06b_amendment.md): sin techo global de Poder hasta pruebas. R-25 ocupa ordinaria si aporta Poder. R-21 evita encuentro. R-36 ahora es reacción de derrota PvP (SIM-07), no fuera de combate. R-28 impreso 0 aprobado. [9D](decisions_09d.md) aprueba R-23/R-27 y secuencia RG-08.
 
@@ -18,13 +18,13 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-10 | Pulso de Batalla | O | 4 | 6 | +4 impreso. En PvP +2 adicional si rival comprometió ordinaria, +1 si pasó. No recalcular por reacciones posteriores. |
 | R-11 | Destello Final | O | 8 | 8 | +8 impreso. Desde ronda 6 inclusive, no contra Aeterna. Descarta 2 comunes después. |
 | R-12 | Ira del Santuario | O | 5 | 8 | +3 contra Jefe/Legendario. |
-| R-13 | Defensa Instintiva | O | 3 | 3 | Si pierde, no retrocede. |
+| R-13 | Defensa Instintiva | O | 3 | 3 | Si pierde contra Bestia/Jefe/Legendario, roba 1 Resonancia. +3 legal también en PvP. |
 | R-14 | Guardia de Raíz | R | 0 | 0 | Derrota contra Bestia: evita recursos; roba 1 si evita al menos uno. |
 | R-15 | Reflejo Kármico | O | 3 | 3 | Si pierde PvP, roba 1 Resonancia (SIM-07). |
 | R-16 | Escudo Breve | O | 4 | 4 | Reduce hasta 2 comunes de penalización si pierde. |
-| R-17 | Paso Cubierto | R | 0 | 0 | Evita retroceso obligatorio; después puede mover 1 revelada adyacente (PE-02 en PvE). |
+| R-17 | Paso Cubierto | R | 0 | 0 | Tras perder contra Bestia/Jefe/Legendario, roba 2 Resonancias y descarta 1. |
 | R-18 | Calma Interior | R | 0 | 0 | Cancela descarte de 1 Resonancia por derrota; si cancela, roba 1 y descarta 1. |
-| R-19 | Piel de Bruma | R | 0 | 0 | Si pierde combate, no retrocede. |
+| R-19 | Piel de Bruma | R | 0 | 0 | Al perder contra Bestia/Jefe/Legendario, evita el agotamiento del propio Karmany; no recupera agotado previo. |
 | R-20 | Última Defensa | O | 5 | 5 | Si pierde, roba 2 y descarta 1. |
 | R-21 | Paso Silencioso | R | 0 | 0 | Evita combate obligatorio excepto Cuernillo/Jefes/Legendarios. |
 | R-22 | Mirada del Sendero | U | 0 | 0 | Antes de Explorar, mira adyacentes; robo/filtro. |
@@ -49,4 +49,4 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-41 | Convergencia elemental | O | 4 | 6 | +2 adicional contra Jefes/Legendarios con ventaja elemental. |
 
 ## Regla vinculante
-VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Sin techo global de Poder de Resonancias hasta pruebas (VC-02B enmendado). Sumar aportes legales y aplicar modificadores particulares de Defensa; no duplicar valores impresos ni conversiones. Ver decisions_06b.md y decisions_06b_amendment.md para orden y excepciones; SIM-03/04/05 sustituyen las reducciones B-07/11/21. PE-01/02: las protecciones de retroceso PvE evitan el retorno obligatorio de entrada fallida, no la huida opcional estacionaria. PvP pendiente. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión propuesta en 6C, pendiente de aprobación, no forma parte del inventario.
+VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Sin techo global de Poder de Resonancias hasta pruebas (VC-02B enmendado). Sumar aportes legales y aplicar modificadores particulares de Defensa; no duplicar valores impresos ni conversiones. Ver decisions_06b.md y decisions_06b_amendment.md para orden y excepciones; SIM-03/04/05 sustituyen las reducciones B-07/11/21. HU-01/02/03 de 10C: huida obligatoria, sin protección posicional; agotamiento pendiente. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión propuesta en 6C, pendiente de aprobación, no forma parte del inventario.
