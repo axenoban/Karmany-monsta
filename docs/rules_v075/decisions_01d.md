@@ -1,5 +1,7 @@
 # Revisión v0.75 — Bloque 1D: mapas, economía, puntuación y material
 
+**Enmienda posterior 10B-R:** huida obligatoria y ocupación exclusiva ([decisions_10br.md](decisions_10br.md)). SYS-42 permanencia sin salida entra en conflicto con ocupación exclusiva si hay coincidencia de ocupantes; resolución HU-02 pendiente, no inferir excepción ni teletransporte. Ver [10C](occupancy_escape_binding_10c_review.md).
+
 **Enmienda posterior 9B:** [decisiones_09b.md](decisions_09b.md) sustituye SYS-31 por azar dentro de nivel provisional para pruebas, resuelve asientos MP-02, preparación, visibles, desempate y cierre. No aplicar cuotas de distribución controlada ni registro personal nuevo rechazado.
 
 Fecha: 2026-12-03. Fuentes: Libro de Reglas v0.74; Auditoria_Karmany_Forja_v074.xlsx, Sistemas y material; decisions_01a.md, decisions_01b.md y decisions_01c.md.
