@@ -1,5 +1,7 @@
 # Catálogo normativo de 41 losetas v0.75
 
+**Enmienda 11D:** las seis N3 y L-01 se mezclan en las siete posiciones interiores; consultas de ocultas N3 usan ese grupo de reverso común. Tras revelar, respetar identidad de cada loseta. L-01 no adquiere efectos N3. Ver [decisions_11d.md](decisions_11d.md).
+
 **Enmienda 10D:** [decisions_10d.md](decisions_10d.md) aprueba las seis losetas de vínculo guiado y elimina agotamiento. Conservar demás opciones y límites.
 
 **Enmienda 10B-R:** [decisions_10br.md](decisions_10br.md) exige ocupación exclusiva y huida obligatoria, sin bonificación de entrada; [10C aprobado parcialmente](decisions_10c.md) cierra acceso, salida y protecciones; VN-03/04 y AG-01 de 10D cierran vínculo sin visibles y eliminan agotamiento. Conservar opciones de losetas; no autorizar convivencia permanente ni cambiar Vínculo por analogía.
