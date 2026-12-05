@@ -1,5 +1,7 @@
 # Bloque 8B — clasificación de Equipos, acceso y mercado
 
+**Decisión posterior:** [8B](decisions_08b.md) aprueba niveles de fabricación y acceso uniforme EQ-CL01/02; EQ-CL03 original no se aprueba y queda en reformulación de tres mazos/tres espacios. Las reglas históricas de acceso de esta auditoría ya no son las vigentes donde contradigan las decisiones.
+
 Fecha: 2026-12-04. HEAD de partida: 09eac4be19ddf465696576a63792bfac1e386974. Estado: análisis y propuestas pendientes; las cinco decisiones 7A-R/8A ya están aprobadas. Por solicitud del propietario, no continuar revisión general de losetas, objetivos y misiones hasta decidir este bloque. VC-02B sin techo hasta pruebas; 6C pendiente.
 Fuentes: source_v074_extracted.txt §§3, 6, 7, 9, 14.2, 16.1, 16.3–16.7, 16.10–16.14 y cartilla; master_v075.md, equipment_catalog_37.md, trainer_catalog_8.md, decisions_01d.md SYS-35, decisions_06a.md, decisions_07ar_08a.md. Se analiza canon documental, no se ha auditado exhaustivamente el runtime.
 
