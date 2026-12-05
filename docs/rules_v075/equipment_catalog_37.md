@@ -43,4 +43,4 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-37 | Égida del Equilibrio | AN | 1 FA + 2 MR + 1 EK | +3 Poder contra Jefes/Legendarios y reduce hasta 1 bono Defensa de habilidad propia enemiga. | Conservar norma vigente |
 
 ## Pendientes
-Consultas/renovaciones específicas y recompensas de Equipo EQ-M02/03 pendientes de nivel explícito; EQ-26 alcance de FA generado por Forja pendiente de reconciliar con losetas. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
+[Consultas y recompensas por nivel aprobadas](decisions_08br2.md); EQ-26 alcance de FA generado por Forja pendiente de reconciliar con losetas. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
