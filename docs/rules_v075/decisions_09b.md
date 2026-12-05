@@ -1,5 +1,7 @@
 # Decisiones 9B — mapa y reglas generales
 
+**Enmienda 11D:** [decisión](decisions_11d.md) sustituye el centro fijo de 41 por barajado conjunto de N3/L-01; demás niveles y reglas de inicio intactos.
+
 **Enmienda 10C:** OC-01 de [decisions_10c.md](decisions_10c.md) sustituye RG-02: no Karmany visibles entre resoluciones, sin caducidad. Procedimiento de llamada y guiado pendiente 10D. Otras decisiones intactas.
 
 **Enmienda posterior 9C:** [decisions_09c.md](decisions_09c.md) aprueba la simplificación, sustituye historial LO-09-R por simultaneidad SP-05 y pasiva Saira por SP-12; no añadir registro de visitas.
