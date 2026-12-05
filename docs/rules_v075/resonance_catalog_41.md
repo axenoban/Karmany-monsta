@@ -1,6 +1,6 @@
 # Catálogo normativo de 41 Resonancias — v0.75
 
-Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasificación y sustituciones vinculantes en [6B](decisions_06b.md), [6A](decisions_06a.md), [5A](decisions_05a.md). Este índice sintetiza efectos: para textos completos y restricciones no modificadas consultar esos registros y v0.74 §16.12. No convierte observaciones de auditoría no aprobadas en reglas. O ordinaria, R reacción, U utilidad. Aporte máximo propio no incluye bonificaciones externas. [Enmienda VC-02B](decisions_06b_amendment.md): sin techo global de Poder hasta pruebas. R-25 ocupa ordinaria si aporta Poder. R-21 evita encuentro. R-36 puede ocurrir fuera de combate. R-28 impreso 0 aprobado. [9D](decisions_09d.md) aprueba R-23/R-27 y secuencia RG-08.
+Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasificación y sustituciones vinculantes en [6B](decisions_06b.md), [6A](decisions_06a.md), [5A](decisions_05a.md). Este índice sintetiza efectos: para textos completos y restricciones no modificadas consultar esos registros y v0.74 §16.12. No convierte observaciones de auditoría no aprobadas en reglas. O ordinaria, R reacción, U utilidad. Aporte máximo propio no incluye bonificaciones externas. [Enmienda VC-02B](decisions_06b_amendment.md): sin techo global de Poder hasta pruebas. R-25 ocupa ordinaria si aporta Poder. R-21 evita encuentro. R-36 ahora es reacción de derrota PvP (SIM-07), no fuera de combate. R-28 impreso 0 aprobado. [9D](decisions_09d.md) aprueba R-23/R-27 y secuencia RG-08.
 
 | ID | Nombre | Ventana | Impreso | Máximo propio | Efecto resumido |
 |---|---|---|---:|---:|---|
@@ -18,9 +18,9 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-12 | Ira del Santuario | O | 5 | 8 | +3 contra Jefe/Legendario. |
 | R-13 | Defensa Instintiva | O | 3 | 3 | Si pierde, no retrocede. |
 | R-14 | Guardia de Raíz | R | 0 | 0 | Derrota contra Bestia: evita recursos; roba 1 si evita al menos uno. |
-| R-15 | Reflejo Kármico | O | 3 | 3 | Derrota PvP impide robo/asimilación por rival y roba 1. |
+| R-15 | Reflejo Kármico | O | 3 | 3 | Si pierde PvP, roba 1 Resonancia (SIM-07). |
 | R-16 | Escudo Breve | O | 4 | 4 | Reduce hasta 2 comunes de penalización si pierde. |
-| R-17 | Paso Cubierto | R | 0 | 0 | Evita retroceso; luego puede mover 1 revelada adyacente. |
+| R-17 | Paso Cubierto | R | 0 | 0 | Evita retroceso obligatorio; después puede mover 1 revelada adyacente (PE-02 en PvE). |
 | R-18 | Calma Interior | R | 0 | 0 | Cancela descarte de 1 Resonancia por derrota; si cancela, roba 1 y descarta 1. |
 | R-19 | Piel de Bruma | R | 0 | 0 | Si pierde combate, no retrocede. |
 | R-20 | Última Defensa | O | 5 | 5 | Si pierde, roba 2 y descarta 1. |
@@ -39,7 +39,7 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-33 | Marca de Confianza | U | 0 | 0 | Solo al vincular mediante pago con al menos 1 común descontable; reduce coste en 1 común, no FA; roba 1 Resonancia tras vínculo exitoso. Sin devolución en vínculo sin pago. |
 | R-34 | Eco de Compañía | U | 0 | 0 | Final de turno con 2+ Karmany: roba 2 descarta 1. |
 | R-35 | Contraimpulso | R | 2 | 2 | Tras revelar ordinaria rival en PvP, +2 total. |
-| R-36 | Mano Rápida | R | 0 | 0 | Cancela robo/asimilación de mano por rival; roba 1 si cancela. |
+| R-36 | Mano Rápida | R | 0 | 0 | Tras perder PvP, recupera su Resonancia ordinaria jugada, si existe, al cierre (SIM-07); consume reacción. |
 | R-37 | Instinto de Caza | O | 0 | 2 | +2 contra Bestia. |
 | R-38 | Reserva Oculta | R | 0 | 0 | Tras perder recursos básicos por derrota, roba 1 descarta 1. |
 | R-39 | Destino Cambiante | R | 0 | 0 | Repite, convierte 1→3 o protege descarte de 2. |
@@ -47,4 +47,4 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-41 | Convergencia elemental | O | 4 | 6 | +2 adicional contra Jefes/Legendarios con ventaja elemental. |
 
 ## Regla vinculante
-VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Sin techo global de Poder de Resonancias hasta pruebas (VC-02B enmendado). Sumar aportes legales y aplicar reducciones particulares; no duplicar valores impresos ni conversiones. Ver decisions_06b.md y decisions_06b_amendment.md para orden, reducción específica y excepciones. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión propuesta en 6C, pendiente de aprobación, no forma parte del inventario.
+VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Sin techo global de Poder de Resonancias hasta pruebas (VC-02B enmendado). Sumar aportes legales y aplicar modificadores particulares de Defensa; no duplicar valores impresos ni conversiones. Ver decisions_06b.md y decisions_06b_amendment.md para orden y excepciones; SIM-03/04/05 sustituyen las reducciones B-07/11/21. PE-01/02: las protecciones de retroceso PvE evitan el retorno obligatorio de entrada fallida, no la huida opcional estacionaria. PvP pendiente. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión propuesta en 6C, pendiente de aprobación, no forma parte del inventario.
