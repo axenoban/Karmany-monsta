@@ -1,5 +1,7 @@
 # Decisión aprobada — Bloque 5B, VN-01
 
+**Revisión posterior 10B-R:** [decisions_10br.md](decisions_10br.md) solicita analizar huida de jugador o retorno de objetivo al mazo tras fallo. VN-02 pendiente en [10C](occupancy_escape_binding_10c_review.md). No sustituir SYS-25 por inferencia; resistencia natural y métodos de obtención intactos.
+
 Fecha: 2026-12-04. HEAD anterior: 5cac135e97dcdfa5667c6bcb6b491b52770d544e. Fuente: [revisión de no vinculados](unbound_karmany_combat_review.md).
 El propietario seleccionó VN-01 opción A, observaciones: Ninguna.
 Estado: aprobado para prototipo documental. B y C no aprobadas; no añadir habilidades de vínculo individuales.
