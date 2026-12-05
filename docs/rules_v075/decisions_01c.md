@@ -1,5 +1,7 @@
 # Revisión v0.75 — Bloque 1C: casos límite y estabilidad
 
+**Enmienda 10C:** [decisions_10c.md](decisions_10c.md) cierra huida HU-01/02/03 y fallo VN-02 (retorno al fondo, agotamiento pendiente); sustituye permanencia/caducidad previa. Tregua C intacta.
+
 **Enmienda posterior 10B-R:** huida obligatoria y ocupación exclusiva ([decisions_10br.md](decisions_10br.md)). SYS-22/25 necesitan cierre 10C; Tregua C intacta. Ver [10C](occupancy_escape_binding_10c_review.md).
 
 **Ratificación 10B:** [decisions_10b.md](decisions_10b.md) conserva SYS-28 C provisional, una acción por duelo iniciado y sin cerrar fase de acciones. A sigue condicionada a evidencia de nerf drástico; PV-02 pendiente.
