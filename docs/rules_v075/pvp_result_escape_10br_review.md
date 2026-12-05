@@ -1,4 +1,6 @@
 # Bloque 10B-R — PV-02, huida y consecuencias de duelo
+
+**Resolución posterior:** [10B-R](decisions_10br.md) rechaza huida opcional, exige huida obligatoria y ocupación exclusiva; [10C](occupancy_escape_binding_10c_review.md) estudia aplicación, protecciones y vínculo fallido. Las alternativas históricas de este documento no constituyen aprobación.
 Fecha: 2026-12-05. Fuente: [PV-01 aprobado](decisions_10b.md), [PE-01/02](decisions_10a.md), master_v075.md, tile_catalog_41.md, elemental_catalog_53.md, resonance_catalog_41.md, equipment_catalog_37.md, trainer_catalog_8.md, objectives_missions_catalog.md; docs/f48_5_pvp_parity.md y docs/f48_14_tiles_batch3.md. Estado: propuesta pendiente, no norma definitiva. PV-01 conserva Tregua C provisional; 6C pendiente, VC-02B sin techo, MP-01 azar por nivel hasta pruebas.
 
 ## Alternativas de huida
