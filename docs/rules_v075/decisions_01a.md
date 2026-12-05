@@ -1,5 +1,7 @@
 # Karmany Monsta: Forja de Resonancia — registro de decisiones v0.75
 
+**Enmienda 10C:** [decisions_10c.md](decisions_10c.md) elimina excepción posicional SYS-04; ninguna habilidad evita huida. SYS-02 límite llamada se conserva, procedimiento sin visibles pendiente 10D. Agotamiento pendiente.
+
 **Enmienda posterior 10B-R:** huida obligatoria y ocupación exclusiva ([decisions_10br.md](decisions_10br.md)). SYS-04 permite históricamente permanecer en bloqueada por protección; la ocupación exclusiva y huida obligatoria requieren resolver HU-03 antes de aplicar. Ver [10C](occupancy_escape_binding_10c_review.md).
 
 **Enmienda 9C:** RG-05 en [decisions_09c.md](decisions_09c.md) cierra SYS-06: inicial sustituido vuelve al fondo del mazo inicial y no puede volver a obtenerse en esa partida. RG-06 regula pérdida de bono propio al cambiar activo.
