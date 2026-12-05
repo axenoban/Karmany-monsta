@@ -1,5 +1,7 @@
 # Decisiones 9C — simplificación y reglas generales
 
+**Resolución posterior 9D:** [decisions_09d.md](decisions_09d.md) aprueba R-23-R y RG-08, elimina historial de visitas de esa Resonancia. MAT-01/PR-01 pendientes.
+
 Fecha: 2026-12-05. HEAD anterior comprobado: 03fc3097a09c6f24bf71afc6972b8e925a08ceaf.
 Fuente: [revisión 9C](scoring_simplification_general_09c_review.md) y cuestionario presentado. Las quince propuestas SP-01–12 y RG-05–07 reciben «Apruebo la propuesta completa.» Ninguna omitida.
 
