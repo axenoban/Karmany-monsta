@@ -14,7 +14,7 @@ Fecha: 2026-12-04. Vigente para prototipo documental. Fuentes: v0.74 §16.1, [bl
 | E-08 Oryn, Apostador del Eco | Primer Riesgo de ronda: resultado final 3–4 roba 1; 5–6 ganador +1 PL (máx. 2 PL/partida por pasiva). | Permite Riesgo mediante autorización de la activa sin depender de clase; cualquier Karmany puede convertir su 1/2 a 3 al usar activa. Compartir límite de repetición/conversión y prohibiciones expresas; no segundo dado. | Roba 1 Resonancia adicional. |
 
 ## Notas de uso
-- Dorian: la bonificación +3 se aplica al primer PvP de ronda; SYS-28 C provisional, alternativa condicionada A si hay nerf drástico probado.
+- Dorian: la bonificación +3 se aplica al primer PvP de ronda; SYS-28 C provisional ratificada por [PV-01, 10B](decisions_10b.md): coste de una acción, un ataque iniciado/ronda, defensas no limitadas; alternativa condicionada A si hay nerf drástico probado. No añadir excepción de Dorian. PV-02 pendiente.
 - Nara: no fabricar gratis; pagar coste y consumir acción; los Ancestrales requieren Forja o efecto específico. Conservar la excepción según EQ-CL02; su preparación consulta el mazo básico (8B-R2).
 - Maelis: primera +0 jugada para pasiva; conversión de +0 ordinaria legal, una conversión por carta con Eryndra; Guante y Prisma según EQ-02/08. VC-02B sin techo global hasta pruebas.
 - Oryn: aplicar VC-04, incluido Vulkai fuera de Bestias y Aeterna legal; máximo una conversión o repetición por combate, prohibiciones particulares. No crear segundo dado.
