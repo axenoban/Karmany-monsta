@@ -1,5 +1,7 @@
 # Bloque 9B — distribución del mapa y reglas generales pendientes
 
+**Resolución posterior:** [9B](decisions_09b.md). LO-07-R registro rechazado; MP-01 azar completo por nivel provisional en lugar de cuotas controladas; restantes seis aprobadas. Geometría exacta aún propuesta de evaluación.
+
 Fecha 2026-12-04. Base 3b54b31a10cc1c497198a18b2eaae1aa914309a1. Fuentes: master_v075.md, decisions_01a/01b/01c/01d.md, decisions_09a.md, tile_catalog_41.md, objectives_missions_catalog.md, decisions_08br2.md, v0.74 §§3,14.2,16.2–16.8; docs/f48_14_tiles_batch3.md. Propuestas pendientes, no norma ni implementación. SYS-31 conserva distribución controlada provisional; 41 principal 2–4, 22 adicional. 6C pendiente; VC-02B sin techo global. No modificar duración, metas ni balance por análisis estático.
 
 ## LO-07-R — componente de seguimiento
