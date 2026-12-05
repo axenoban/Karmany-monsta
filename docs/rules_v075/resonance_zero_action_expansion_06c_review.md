@@ -1,5 +1,7 @@
 # Bloque 6C — ampliar Resonancias +0 y ahorrar acciones (propuestas)
 
+**Dependencia posterior 10C:** OC-01 elimina Karmany visibles persistentes; R-47 propuesto ya no es ejecutable con su texto anterior. Revisar cuando se abra 6C según procedimiento de búsqueda que se apruebe en 10D. Toda expansión permanece pendiente, no se añaden cartas ni se modifica VC-02B.
+
 **Reconciliación posterior:** [enmienda VC-02B](decisions_06b_amendment.md). Se conserva la propuesta de siete cartas y AC-01, aún pendientes. No aplicar techo +10; evaluar picos sin techo en pruebas.
 
 Fecha: 2026-12-04. HEAD de partida 58f49e336319c85e590448a1ec118ffbc6d464ff. Estado: propuesta documental pendiente de aprobación; no nuevas cartas en inventario vigente ni runtime.
