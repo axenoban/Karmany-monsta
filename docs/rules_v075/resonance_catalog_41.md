@@ -1,5 +1,7 @@
 # Catálogo normativo de 41 Resonancias — v0.75
 
+**Enmienda 10B-R:** [decisions_10br.md](decisions_10br.md) exige huida obligatoria y ocupación exclusiva; R-13/17/19 no se pueden aplicar como excepción de coexistencia sin resolver conflicto. [HU-03 en 10C](occupancy_escape_binding_10c_review.md) propone ajustes pendientes; no modificar valor/tipo ni aprobar efecto nuevo. R-21 sigue evasión previa, no huida por derrota.
+
 Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasificación y sustituciones vinculantes en [6B](decisions_06b.md), [6A](decisions_06a.md), [5A](decisions_05a.md). Este índice sintetiza efectos: para textos completos y restricciones no modificadas consultar esos registros y v0.74 §16.12. No convierte observaciones de auditoría no aprobadas en reglas. O ordinaria, R reacción, U utilidad. Aporte máximo propio no incluye bonificaciones externas. [Enmienda VC-02B](decisions_06b_amendment.md): sin techo global de Poder hasta pruebas. R-25 ocupa ordinaria si aporta Poder. R-21 evita encuentro. R-36 ahora es reacción de derrota PvP (SIM-07), no fuera de combate. R-28 impreso 0 aprobado. [9D](decisions_09d.md) aprueba R-23/R-27 y secuencia RG-08.
 
 | ID | Nombre | Ventana | Impreso | Máximo propio | Efecto resumido |
