@@ -1,5 +1,7 @@
 # Bloque 11C — ejecución parcial y experimento Santuario aleatorio
 
+**Enmienda posterior:** [11D](../decisions_11d.md) adopta B para mapa41. Este informe conserva el experimento histórico de búsqueda; [balance 11D](balance_report_11d.md) documenta el modelo de ocho rondas y sus limitaciones.
+
 Fecha: 2026-12-05. HEAD previo a ejecución: a42b51d78755f38f217c068ecd58520e55ddde70. Baseline dev: 44307865f7eab1674eaddc526a481aa28b42199f. Solicitud del propietario: continuar pruebas y evaluar mezcla L-01 con N3 en las siete posiciones interiores. **Experimento, no cambio canónico.** Mantener Tregua C provisional, 6C pendiente, VC-02B sin techo y MP-01 azar por nivel. No modificar runtime ni ramas estables.
 
 ## Evidencia ejecutada
