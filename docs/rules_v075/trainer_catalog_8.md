@@ -19,4 +19,4 @@ Fecha: 2026-12-04. Vigente para prototipo documental. Fuentes: v0.74 §16.1, [bl
 - Maelis: primera +0 jugada para pasiva; conversión de +0 ordinaria legal, una conversión por carta con Eryndra; Guante y Prisma según EQ-02/08. VC-02B sin techo global hasta pruebas.
 - Oryn: aplicar VC-04, incluido Vulkai fuera de Bestias y Aeterna legal; máximo una conversión o repetición por combate, prohibiciones particulares. No crear segundo dado.
 - Lyra y Kael: ajustes 8A ya aprobados; conservar límites y recompensas. No ampliar Alderion a exploración gratuita por inferencia.
-- Misiones, preparación/mulligan general, 6C sigue pendiente. Sin pruebas Godot ni balance validado.
+- RG-01 de [9B](decisions_09b.md): inspecciones iniciales según texto, Nara antes de revelar mercado; mulligan de mano base antes de bonificaciones de Dorian/Oryn/Maelis. LO-09-R misión de Lyra cuenta cada ID una vez. Simplificación de misiones y 6C pendientes; historial de Saira no revocado. Sin pruebas Godot ni balance validado.
