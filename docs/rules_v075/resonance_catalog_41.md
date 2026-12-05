@@ -1,6 +1,6 @@
 # Catálogo normativo de 41 Resonancias — v0.75
 
-**Enmienda 10B-R:** [decisions_10br.md](decisions_10br.md) exige huida obligatoria y ocupación exclusiva; [HU-03 aprobado en 10C](decisions_10c.md) sustituye R-13/17/19; ninguna permite evitar huida; agotamiento pendiente. R-30 requiere adaptar búsqueda sin visibles persistentes (10D). R-21 sigue evasión previa, no huida por derrota.
+**Enmienda 10B-R:** [decisions_10br.md](decisions_10br.md) exige huida obligatoria y ocupación exclusiva; [HU-03 aprobado en 10C](decisions_10c.md) sustituye R-13/17/19; ninguna permite evitar huida; agotamiento eliminado por AG-01 de 10D; R-19 sustituida nuevamente por AG-02 y R-30 adaptada por VN-05. R-21 sigue evasión previa, no huida por derrota.
 
 Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasificación y sustituciones vinculantes en [6B](decisions_06b.md), [6A](decisions_06a.md), [5A](decisions_05a.md). Este índice sintetiza efectos: para textos completos y restricciones no modificadas consultar esos registros y v0.74 §16.12. No convierte observaciones de auditoría no aprobadas en reglas. O ordinaria, R reacción, U utilidad. Aporte máximo propio no incluye bonificaciones externas. [Enmienda VC-02B](decisions_06b_amendment.md): sin techo global de Poder hasta pruebas. R-25 ocupa ordinaria si aporta Poder. R-21 evita encuentro. R-36 ahora es reacción de derrota PvP (SIM-07), no fuera de combate. R-28 impreso 0 aprobado. [9D](decisions_09d.md) aprueba R-23/R-27 y secuencia RG-08.
 
@@ -24,7 +24,7 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-16 | Escudo Breve | O | 4 | 4 | Reduce hasta 2 comunes de penalización si pierde. |
 | R-17 | Paso Cubierto | R | 0 | 0 | Tras perder contra Bestia/Jefe/Legendario, roba 2 Resonancias y descarta 1. |
 | R-18 | Calma Interior | R | 0 | 0 | Cancela descarte de 1 Resonancia por derrota; si cancela, roba 1 y descarta 1. |
-| R-19 | Piel de Bruma | R | 0 | 0 | Al perder contra Bestia/Jefe/Legendario, evita el agotamiento del propio Karmany; no recupera agotado previo. |
+| R-19 | Piel de Bruma | R | 0 | 0 | Después de perder contra Bestia/Jefe/Legendario, recupera tu Resonancia ordinaria jugada, si existe, al cierre. Consume reacción; no duplicar recuperación ni repetir efecto. |
 | R-20 | Última Defensa | O | 5 | 5 | Si pierde, roba 2 y descarta 1. |
 | R-21 | Paso Silencioso | R | 0 | 0 | Evita combate obligatorio excepto Cuernillo/Jefes/Legendarios. |
 | R-22 | Mirada del Sendero | U | 0 | 0 | Antes de Explorar, mira adyacentes; robo/filtro. |
@@ -35,7 +35,7 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-27 | Brújula Espiritual | U | 0 | 0 | Antes de Explorar mira una oculta adyacente N3 o Santuario; si es Santuario roba 1, si no roba 1 y descarta 1 (9D). |
 | R-28 | Camino Abierto | U | 0 | 0 | Cambiar impreso +2 a +0. Conservar movimiento adicional revelado adyacente después de explorar, restricciones y SYS-23. |
 | R-29 | Pulso de Vínculo | O | 2 | 4 | +2 adicional en vínculo por combate. |
-| R-30 | Llamado Sereno | U | 0 | 0 | Histórico: modifica Llamar, mira 3, revela 1 o gana 1 EK si no revela. OC-01 elimina visible persistente; adaptación VN-05 pendiente en 10D, no ejecutar texto incompatible. |
+| R-30 | Llamado Sereno | U | 0 | 0 | Al Llamar, mira 3 Karmany en lugar de 2. Si no intentas vincular ninguno, obtén 1 EK. No usar en guiado ni obtener EK tras fallo de combate. Mantener coste y límite VN-03 A. |
 | R-31 | Cambio de Guardia | R | 0 | 1 | Cambio de activo y +1 Poder. |
 | R-32 | Resonancia Compartida | O | 2 | 4 | +2 si combatiente vinculado esta ronda. |
 | R-33 | Marca de Confianza | U | 0 | 0 | Solo al vincular mediante pago con al menos 1 común descontable; reduce coste en 1 común, no FA; roba 1 Resonancia tras vínculo exitoso. Sin devolución en vínculo sin pago. |
@@ -49,4 +49,4 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-41 | Convergencia elemental | O | 4 | 6 | +2 adicional contra Jefes/Legendarios con ventaja elemental. |
 
 ## Regla vinculante
-VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Sin techo global de Poder de Resonancias hasta pruebas (VC-02B enmendado). Sumar aportes legales y aplicar modificadores particulares de Defensa; no duplicar valores impresos ni conversiones. Ver decisions_06b.md y decisions_06b_amendment.md para orden y excepciones; SIM-03/04/05 sustituyen las reducciones B-07/11/21. HU-01/02/03 de 10C: huida obligatoria, sin protección posicional; agotamiento pendiente. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión propuesta en 6C, pendiente de aprobación, no forma parte del inventario.
+VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Sin techo global de Poder de Resonancias hasta pruebas (VC-02B enmendado). Sumar aportes legales y aplicar modificadores particulares de Defensa; no duplicar valores impresos ni conversiones. Ver decisions_06b.md y decisions_06b_amendment.md para orden y excepciones; SIM-03/04/05 sustituyen las reducciones B-07/11/21. HU-01/02/03 de 10C: huida obligatoria, sin protección posicional; sin agotamiento por AG-01. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión propuesta en 6C, pendiente de aprobación (R-47 requiere reformularse sin visibles), no forma parte del inventario.
