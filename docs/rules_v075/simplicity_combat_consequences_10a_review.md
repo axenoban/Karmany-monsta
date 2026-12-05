@@ -1,5 +1,7 @@
 # Bloque 10A — auditoría de simplicidad y consecuencias de combate
 
+**Resolución posterior:** [10A](decisions_10a.md): SIM-01–08 y PE-02 aprobados, PE-01 modificado (huida opcional); PV-01/02 pendientes. Las alternativas históricas siguientes no sustituyen ese registro.
+
 Fecha: 2026-12-05. Base bf4bb94f0dc7819dc98c95216cae88978f6452e9. Fuentes: [9D](decisions_09d.md), decisions_07a.md, master_v075.md, catálogos de 53 criaturas, 41 Resonancias, 37 Equipos, 8 Entrenadores, 41 losetas y objetivos/misiones; decisions_01a/01c/01d.md (SYS-04/19/20/22/23/24/25/28/42/43), decisions_06a/06b/06b_amendment.md, decisions_09c.md, source_v074_extracted.txt §§6–8/16.7/16.9–12, docs/f48_5_pvp_parity.md y docs/f48_14_tiles_batch3.md. Estado: revisión documental, propuestas pendientes. No aprobar rediseño de combate por inferencia ni modificar runtime. MAT-01 y PR-01 pendientes. 6C pendiente, VC-02B sin techo, azar por nivel provisional.
 
 ## Método
