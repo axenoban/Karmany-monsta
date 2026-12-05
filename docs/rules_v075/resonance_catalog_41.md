@@ -35,7 +35,7 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 | R-27 | Brújula Espiritual | U | 0 | 0 | Antes de Explorar mira una oculta adyacente N3 o Santuario; si es Santuario roba 1, si no roba 1 y descarta 1 (9D). |
 | R-28 | Camino Abierto | U | 0 | 0 | Cambiar impreso +2 a +0. Conservar movimiento adicional revelado adyacente después de explorar, restricciones y SYS-23. |
 | R-29 | Pulso de Vínculo | O | 2 | 4 | +2 adicional en vínculo por combate. |
-| R-30 | Llamado Sereno | U | 0 | 0 | Modifica Llamar legal, consume acción y límite de llamada por ronda; mirar 3, revelar 1 o ganar 1 EK si no revela, respetar único visible. |
+| R-30 | Llamado Sereno | U | 0 | 0 | Histórico: modifica Llamar, mira 3, revela 1 o gana 1 EK si no revela. OC-01 elimina visible persistente; adaptación VN-05 pendiente en 10D, no ejecutar texto incompatible. |
 | R-31 | Cambio de Guardia | R | 0 | 1 | Cambio de activo y +1 Poder. |
 | R-32 | Resonancia Compartida | O | 2 | 4 | +2 si combatiente vinculado esta ronda. |
 | R-33 | Marca de Confianza | U | 0 | 0 | Solo al vincular mediante pago con al menos 1 común descontable; reduce coste en 1 común, no FA; roba 1 Resonancia tras vínculo exitoso. Sin devolución en vínculo sin pago. |
