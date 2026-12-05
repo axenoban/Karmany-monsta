@@ -1,5 +1,7 @@
 # Revisión v0.75 — Bloque 2: Entrenadores
 
+**Enmienda posterior:** SP-12 de [9C](decisions_09c.md) sustituye primera pasiva E-07A; entrada voluntaria en revelada por ronda, sin requisito de primera visita personal. Mantener segundo beneficio por nivel y activa.
+
 Fecha: 2026-12-03. Fuentes: Libro de Reglas v0.74 §16.1, Auditoria_Karmany_Forja_v074.xlsx (Entrenadores), decisiones 1A–1D.
 HEAD previo verificado: e547271863a469c6f3b9d40eeb00d5db444c1ed0. Solo documentación.
 
