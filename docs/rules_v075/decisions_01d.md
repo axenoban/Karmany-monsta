@@ -1,5 +1,7 @@
 # Revisión v0.75 — Bloque 1D: mapas, economía, puntuación y material
 
+**Enmienda posterior 9B:** [decisiones_09b.md](decisions_09b.md) sustituye SYS-31 por azar dentro de nivel provisional para pruebas, resuelve asientos MP-02, preparación, visibles, desempate y cierre. No aplicar cuotas de distribución controlada ni registro personal nuevo rechazado.
+
 Fecha: 2026-12-03. Fuentes: Libro de Reglas v0.74; Auditoria_Karmany_Forja_v074.xlsx, Sistemas y material; decisions_01a.md, decisions_01b.md y decisions_01c.md.
 HEAD previo verificado: 90edc44b709bab3e654ad9fe048729797a3a5b9c. Alcance exclusivamente documental.
 
