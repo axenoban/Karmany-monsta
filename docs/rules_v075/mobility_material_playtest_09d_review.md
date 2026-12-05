@@ -1,5 +1,7 @@
 # Bloque 9D — movilidad, material y preparación del prototipo
 
+**Resolución posterior:** [9D](decisions_09d.md) aprueba RG-08, R-23-R, R-27-R y MAT-02; MAT-01/PR-01 requieren nueva revisión. No aplicar inventario final ni protocolo de combate como aprobados.
+
 Fecha: 2026-12-05. Base 7dca55c7d1ecedbe26f2d41daa95bc125e6bf953. Fuentes: master_v075.md, decisions_09b.md, decisions_09c.md, tile_catalog_41.md, resonance_catalog_41.md, equipment_catalog_37.md, trainer_catalog_8.md, decisions_07a.md, decisions_06a.md, decisions_06b.md, v0.74 §§2,3,5,6,16.12. Estado: propuestas pendientes; no aplicar por omisión. 6C pendiente, VC-02B sin techo, mapa aleatorio por nivel provisional.
 
 ## Hallazgos y propuestas
