@@ -1,5 +1,7 @@
 # Bloque 11A — validación normativa y preparación de pruebas v0.75
 
+**Enmienda 11D:** mapa principal con Santuario aleatorio en núcleo. Centro fijo es comparador, no montaje vigente. Conservar protocolo y estados de ejecución. [Decisión](decisions_11d.md).
+
 Fecha: 2026-12-05. Base: decisiones aprobadas hasta [10D](decisions_10d.md), maestro y catálogos de esta rama. Esta es evidencia documental y protocolo de pruebas, no una simulación de partida ; MAT-01/PR-01 posteriormente aprobados en [decisions_11a.md](decisions_11a.md). Tregua C provisional, 6C pendiente, VC-02B sin techo, azar por nivel. No tocar runtime ni ramas estables.
 
 ## 1. Verificación ejecutada
@@ -34,7 +36,7 @@ Matriz EL-02: 36 pares ordenados, 12 ventajas, 12 desventajas, 12 neutrales (inc
 Todos los siguientes son casos preparados, NO ejecutados en mesa ni Godot. Cada caso debe fijar mazos/manos/dados/posición inicial y registrar resultado real frente a esperado. Las condiciones numéricas indicadas son fixtures, no estadísticas nuevas de cartas.
 | ID | Caso | Resultado esperado |
 |---|---|---|
-| SET-01 | Preparación 2/3/4 jugadores, mapa41 | 4 inicios visibles, dos opuestos en 2, libre sorteado en 3, todos en 4; 18/12/6 ocultas aleatorias por nivel, centro; recursos, mano y mulligan/bonos RG-01 correctos. |
+| SET-01 | Preparación 2/3/4 jugadores, mapa41 | 4 inicios visibles, dos opuestos en 2, libre sorteado en 3, todos en 4; 18 N1/12 N2 ocultas aleatorias por nivel, seis N3 y L-01 mezcladas en siete posiciones interiores según 11D (centro fijo solo control); recursos, mano y mulligan/bonos RG-01 correctos. |
 | SET-02 | Mazo pequeño/agotado y mercado | Reciclar solo descartes elegibles; tres espacios de nivel fijo, reposición y renovación solo si continúa partida. No duplicar carta ni activar hito de creación por premio. |
 | EL-T01 | Ascua vs Raíz y vs Mineral, y Ascua vs Vendaval | +1 solo a lado favorecido, neutral cero; sin doble penalización. En PvE/vínculo ventaja enemiga +1 D; PvP ventaja +1 P. |
 | EL-T02 | Libro I con activo y reserva de elementos distintos, derrota previa | Ambos elegibles para siguiente combate legal; cambio gratuito fuera de resolución, sin recuperar usos. No tercera criatura en I. |
