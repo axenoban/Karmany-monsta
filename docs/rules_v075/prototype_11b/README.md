@@ -32,5 +32,9 @@ Los HTML son archivos locales autocontenidos (sin librerías ni conexión necesa
 
 [Balance por segmentos](balance_report_11d.md): 240 recorridos de ocho rondas en modelo restringido, 120 pares A/B, sin errores detectados de invariantes en última ejecución. [Script](restricted_round_model_11d.mjs) y [resultados](restricted_round_results_11d.json). Los 42 casos integrales y partidas de mesa siguen pendientes; no equivalen a la ejecución de todo el canon. Coordenadas CSV conserva etiquetas geométricas N3/L para reproducir control A; en B las siete se barajan juntas. No inferir posición de L-01 por coordenada.
 
+## Ejecución 11E — perfiles y combinaciones
+
+[Informe de balance por perfiles](balance_profiles_11e.md), [modelo](profile_model_11e.mjs), [registros](profile_results_11e.json), [resumen](profile_summary_11e.json) y [combinaciones exactas](aeterna_build_results_11e.json). 432 ejecuciones; 424 terminadas y 8 carreras censuradas en ronda 40 (no límite reglamentario). Modelo parcial, no validar canon ni cambiar precios/estadísticas por inferencia. Sin partidas integrales ni Godot; mantener focal_results.csv pendiente.
+
 ## Límites
 No se ha ejecutado Godot ni comprobado runtime v0.75. No se han realizado partidas físicas, ni validado impresión, legibilidad de todos los cortes o balance. El kit incluye referencias de catálogo, algunas resumidas, por lo que el maestro y decisiones son necesarios para resolución exacta. No es una versión de arte comercial. Tamaños de material, geometría definitiva y cantidades de fichas se validan con mesa; 6C continúa pendiente, incluidas dependencias R-47/ME-M2. Cualquier cambio de sistema, estadísticas o canon requiere aprobación. No integrar a dev ni publicar en main hasta validación del propietario.
