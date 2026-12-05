@@ -1,5 +1,7 @@
 # Revisión v0.75 — Bloque 1C: casos límite y estabilidad
 
+**Enmienda posterior de mercado:** [8B-R](decisions_08br.md) sustituye rotación SYS-08; SYS-27 conserva devolución al fondo del mazo correspondiente, SYS-26 se aplica por nivel.
+
 Fecha: 2026-12-03. Fuentes: Libro de Reglas v0.74; Auditoria_Karmany_Forja_v074.xlsx; decisions_01a.md y decisions_01b.md.
 Base de trabajo verificada: 19bb0e5196cda2359d52e27a65e52120aff2c577. Solo documentación; no modificar runtime ni canon v0.74.
 
