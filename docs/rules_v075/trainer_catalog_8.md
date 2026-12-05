@@ -25,3 +25,6 @@ Fecha: 2026-12-04. Vigente para prototipo documental. Fuentes: v0.74 §16.1, [bl
 
 
 **Fabricación personal únicamente.** Se ratifica el rechazo del sistema de encargos: no fabricación para otros entrenadores, comisiones, cesión de acciones, reventa, crédito ni mercado entre jugadores. El fabricante paga sus propios recursos y equipa su propio Equipo de acuerdo con las reglas vigentes; premios y efectos expresos existentes se mantienen. No introducir transferencias libres ni conceder hitos por Equipo recibido. Nara conserva sus habilidades y las condiciones de N1/N2 vigentes.
+
+
+**Revisión editorial 13 (05-12-2026):** usar [criterio editorial permanente](editorial_policy.md) y [catálogo de texto visible](editorial_card_text_v075.md) para cartas, fichas y UI. Los efectos normativos de este archivo permanecen intactos; no imprimir sus notas internas. El texto abreviado no altera la mecánica.

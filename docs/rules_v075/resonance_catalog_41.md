@@ -50,3 +50,6 @@ Estado: aprobado para prototipo documental, no implementado ni balanceado. Clasi
 
 ## Regla vinculante
 VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 permite dos ordinarias antes de Instinto en Jefes/Legendarios, sin tercera carta. Sin techo global de Poder de Resonancias hasta pruebas (VC-02B enmendado). Sumar aportes legales y aplicar modificadores particulares de Defensa; no duplicar valores impresos ni conversiones. Ver decisions_06b.md y decisions_06b_amendment.md para orden y excepciones; SIM-03/04/05 sustituyen las reducciones B-07/11/21. HU-01/02/03 de 10C: huida obligatoria, sin protección posicional; sin agotamiento por AG-01. Los 41 IDs son únicos (20 O/11 R/10 U). Nueva expansión propuesta en 6C, pendiente de aprobación (R-47 requiere reformularse sin visibles), no forma parte del inventario.
+
+
+**Revisión editorial 13 (05-12-2026):** usar [criterio editorial permanente](editorial_policy.md) y [catálogo de texto visible](editorial_card_text_v075.md) para cartas, fichas y UI. Los efectos normativos de este archivo permanecen intactos; no imprimir sus notas internas. El texto abreviado no altera la mecánica.

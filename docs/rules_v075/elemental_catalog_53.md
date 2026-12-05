@@ -104,3 +104,6 @@ Verificación programática: 53 IDs únicos, K-01 a K-29 y B-01 a B-24 completos
 ## Componentes no criatura modificados por 5A
 
 Consultar [decisions_05a.md](decisions_05a.md) para textos completos de R-41, EQ-37, R-08, EQ-33 y permisos de Riesgo sin dependencia de clase. Inventario: 29 cartas Karmany, 24 Bestias, 41 Resonancias, 37 Equipos.
+
+
+**Revisión editorial 13 (05-12-2026):** usar [criterio editorial permanente](editorial_policy.md) y [catálogo de texto visible](editorial_card_text_v075.md) para cartas, fichas y UI. Los efectos normativos de este archivo permanecen intactos; no imprimir sus notas internas. El texto abreviado no altera la mecánica.

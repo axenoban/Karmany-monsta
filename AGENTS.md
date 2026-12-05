@@ -13,3 +13,5 @@
 - Ante una decisión real de producto/canon o una operación destructiva/arquitectónica irreversible, detener ese punto y pedir decisión; continuar las partes independientes. No introducir políticas de guardado no aprobadas.
 - Entregar evidencia, pruebas y siguiente alcance para validación. No integrar en `dev/karmany-core` sin la validación del propietario (**“prueba correcta”**) ni publicar en `main` automáticamente. Si el bloque exige detenerse, no implementar el siguiente.
 - Estado actual, entorno y siguiente bloque: leer `docs/handoff.md` al empezar; guías de Godot en `.claude/skills/`.
+
+- Para documentación y textos visibles del juego, aplicar `docs/rules_v075/editorial_policy.md`: simplificación selectiva, no cambiar mecánicas por redacción; distinguir carta/UI de especificación normativa. Consultar `editorial_card_text_v075.md` antes de maquetar.

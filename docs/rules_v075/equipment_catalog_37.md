@@ -52,3 +52,6 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 
 ## Pendientes
 [Consultas y recompensas por nivel aprobadas](decisions_08br2.md); EQ-26 reconciliado mediante LO-03 en decisions_09a.md. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. SIM-08: texto breve separado, conservar alcance normativo. HU-03 sustituye protección posicional de EQ-11; ninguna habilidad evita huida. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
+
+
+**Revisión editorial 13 (05-12-2026):** usar [criterio editorial permanente](editorial_policy.md) y [catálogo de texto visible](editorial_card_text_v075.md) para cartas, fichas y UI. Los efectos normativos de este archivo permanecen intactos; no imprimir sus notas internas. El texto abreviado no altera la mecánica.
