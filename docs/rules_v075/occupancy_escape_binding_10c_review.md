@@ -1,5 +1,7 @@
 # Bloque 10C — ocupación exclusiva, huida y vínculo fallido
 
+**Resolución posterior:** [10C](decisions_10c.md) aprueba HU-01/02/03, PV-02-S/VN-02 salvo agotamiento, y elimina visibles persistentes OC-01; la propuesta histórica de oferta persistente queda descartada. Ver 10D.
+
 Fecha: 2026-12-05. Fuente: [decisiones 10B-R](decisions_10br.md), [10A](decisions_10a.md), [5B](decisions_05b.md), master_v075.md, tile_catalog_41.md, elemental_catalog_53.md, resonance_catalog_41.md, equipment_catalog_37.md, trainer_catalog_8.md, objectives_missions_catalog.md, SYS-03/04/20/22/23/25/28/42/43/44, RG-02/07/08, LO-06, SP-12. Estado: huida obligatoria y ocupación exclusiva son decisiones del propietario; siguientes detalles y modificaciones de componentes son propuestas pendientes. No combinar reglas incompatibles de 10A con esta dirección. PV-01 C provisional, 6C pendiente, VC-02B sin techo, azar por nivel hasta pruebas.
 
 ## 1. OC-01 — ocupación y acceso
