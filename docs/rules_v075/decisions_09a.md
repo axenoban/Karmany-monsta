@@ -1,5 +1,7 @@
 # Decisiones 9A — losetas, objetivos y misiones
 
+**Resolución posterior:** [9B](decisions_09b.md) aprueba LO-09-R (cada ID cuenta una vez), rechaza registro personal LO-07-R y solicita simplificación de misiones. Las observaciones históricas abajo no son nuevas reglas.
+
 Fecha: 2026-12-04. HEAD anterior c4dbfbff8906a936fdde9e57be86d6c01014d797.
 Fuente: [auditoría 9A](tiles_objectives_missions_09a_review.md).
 Estado: siete propuestas aprobadas, dos reformulaciones pendientes. Ninguna omitida.
