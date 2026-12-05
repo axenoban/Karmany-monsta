@@ -1,5 +1,7 @@
 # Catálogo normativo de 37 Equipos — v0.75
 
+**Enmienda 10B-R:** EQ-11 protección de retorno aprobada antes de ocupación exclusiva; conflicto posicional pendiente HU-03 de [10C](occupancy_escape_binding_10c_review.md). No aplicar permanencia con Bestia ni nueva compensación por inferencia; conservar demás Equipos.
+
 Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_review.md), [decisiones 7A](decisions_07a.md), decisions_05a.md, decisions_06a.md, decisions_06b.md, decisions_06b_amendment.md, SYS-18. Los efectos no modificados conservan texto y alcance histórico; esta tabla sintetiza, no aprueba las observaciones de auditoría. Máximo tres Equipos equipados, sin duplicados. 16 básicos, 12 avanzados, 9 ancestrales. Sin techo global de Poder hasta pruebas. EQ-28/32 aprobados en [7A-R y 8A](decisions_07ar_08a.md); [EQ-CL01/02 aprobadas](decisions_08b.md): niveles de fabricación, no escala de potencia; Taller N1 B, Taller N2 B/A, Forja N3 B/A/AN. [EQ-CL03-R/EQ-M01 aprobados](decisions_08br.md): tres mazos separados, un visible por nivel, renovación completa al final de ronda. EQ-31 conservado explícitamente. No runtime.
 
 | ID | Equipo | Nivel de fabricación | Coste | Efecto vigente | Estado |
