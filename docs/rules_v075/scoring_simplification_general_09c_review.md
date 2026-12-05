@@ -1,5 +1,7 @@
 # Bloque 9C — puntuación sin registros adicionales y últimas reglas
 
+**Resolución posterior:** las quince propuestas aprobadas en [decisions_09c.md](decisions_09c.md). SP-05 elige simultaneidad ME-L1, SP-08 conserva ME-M2, SP-12 nueva pasiva Saira. La tabla siguiente preserva comparación histórica.
+
 Fecha 2026-12-04. Base 249f69c8efca4fd20863e5ac8392b1e1adad3e84. Fuentes: [9B](decisions_09b.md), objectives_missions_catalog.md, trainer_catalog_8.md, master_v075.md, decisions_01a.md/01c.md/01d.md, decisions_elemental_02.md, decisions_06a.md y enmienda 6B. Estado: propuestas pendientes, no modificar catálogos por esta revisión. 6C pendiente, VC-02B sin techo. Prioridad propietario: evitar contadores y registros adicionales.
 
 ## Criterio
