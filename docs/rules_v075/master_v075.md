@@ -1,5 +1,7 @@
 # Karmany Monsta · Forja de Resonancia — Base normativa v0.75
 
+**Enmienda 11D:** [decisión Santuario aleatorio](decisions_11d.md) sustituye centro fijo de 41. Identidad L-01 y condiciones de combate intactas; centro fijo solo control. Balance pendiente de partidas válidas.
+
 **Cierre 11A:** [decisions_11a.md](decisions_11a.md) aprueba inventario y protocolo, resuelve B-24. Material de prueba en [prototype_11b](prototype_11b/README.md); ejecución y equilibrio pendientes. No cambios runtime.
 
 **Cierre 10D:** [decisiones 10D](decisions_10d.md) prevalecen sobre referencias históricas incompatibles: búsqueda e intento atómicos, dos acciones ordinarias (Lyra/guiado una), sin visibles persistentes ni agotamiento. Disponibilidad elemental sin aumentar capacidad. [11A aprobado](decisions_11a.md): VAL-01/MAT-01/PR-01 cerrados; [prototipo de pruebas](prototype_11b/README.md), 6C pendiente.
@@ -11,7 +13,7 @@
 
 ## 0. Cambios principales respecto de v0.74
 
-- Mapa 41 modalidad principal para 2–4; mapa 22 adicional. Se prueba aleatoriedad completa dentro de cada nivel, sin cuotas funcionales (MP-01); controlado queda alternativa experimental.
+- Mapa 41 modalidad principal para 2–4; mapa 22 adicional. Aleatoriedad por nivel sin cuotas funcionales (MP-01); [11D](decisions_11d.md) mezcla L-01 con las seis N3 en núcleo de siete. Centro fijo queda control comparativo.
 - Primer jugador aleatorio y rotación horaria por ronda. Dos acciones; una Exploración por turno y un Llamado por ronda.
 - Entrar a bloqueada y combatir cuesta una acción; desplazamiento gratuito autorizado incluye su combate obligatorio. Bloqueo, retroceso y Supervivencia clarificados.
 - Cambios gratuitos de activo fuera de resolución; sustitución de cualquier Karmany, incluido inicial; sin Karmany visibles persistentes (OC-01); vínculo fallido devuelve objetivo al fondo del mazo; VN-03 A regula llamada en una resolución; AG-01 elimina agotamiento en todo combate.
@@ -37,7 +39,7 @@ Registrar con espacios/casillas en los tableros: nivel del Libro, cinco hitos, s
 
 Conservar variantes de Carrera v0.74: compacto demo 16–18 PL y épico 25; amplio rápido 22, épico 28, largo 30. En Carrera no hay límite de rondas y la meta se verifica al cierre de ronda. Terminan todos sus turnos y gana el mayor PL. En rondas fijas gana el mayor PL al terminar la última ronda. Conservar duraciones estimadas históricas solo como estimaciones (22: 35–55 min; 41: 60–90 min); no validadas en v0.75.
 
-Mapa principal: 4 Inicio + 18 N1 + 12 N2 + 6 N3 + 1 Santuario. Compacto: 4 Inicio + 8 N1 + 6 N2 + 3 N3 + 1 centro (22). Losetas ocultas salvo inicios. En 41, barajar cada nivel por separado y colocar oculto aleatoriamente sin cuotas por sector (MP-01 provisional). Cuatro inicios visibles; 2 jugadores opuestos, 3 con inicio vacío sorteado, 4 todos; inicios libres transitables/utilizables. Sortear asientos independientemente de primer jugador. Sin rutas internas; adyacencia por lado completo; orientación visual libre. [9B](decisions_09b.md) sustituye SYS-31 controlado provisional por azar por nivel para pruebas. Geometría definitiva pendiente de maqueta.
+Mapa principal: 4 Inicio + 18 N1 + 12 N2 + 6 N3 + 1 Santuario. Compacto: 4 Inicio + 8 N1 + 6 N2 + 3 N3 + 1 centro (22). Losetas ocultas salvo inicios. En 41, barajar N1 y N2 por separado; mezclar las seis N3 con L-01 y distribuirlas ocultas en las siete posiciones interiores, centro incluido, con reversos indistinguibles (MP-01/11D). No cuotas por sector. L-01 conserva identidad y efectos de Santuario; N3 en centro sigue siendo N3. Consultas de ocultas N3 usan el grupo interior indistinguible, sin extender efectos de identidad revelada. Compacto22 conserva montaje anterior por ahora. Cuatro inicios visibles; 2 jugadores opuestos, 3 con inicio vacío sorteado, 4 todos; inicios libres transitables/utilizables. Sortear asientos independientemente de primer jugador. Sin rutas internas; adyacencia por lado completo; orientación visual libre. [9B](decisions_09b.md) sustituye SYS-31 controlado provisional por azar por nivel para pruebas. Geometría definitiva pendiente de maqueta.
 
 Preparación (RG-01 aprobado):
 1. Sortear primer jugador y asignar inicios según MP-02; preparar mapa y barajar mazos separados por tipo/nivel/categoría, K-24 solo encuentro. Elegir o sortear Entrenador, revelar tres iniciales aleatorios, elegir uno y devolver otros al fondo del mazo inicial.
