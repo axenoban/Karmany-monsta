@@ -1,5 +1,7 @@
 # Bloque 8B-R — mercado de tres mazos y tres espacios
 
+**Decisión posterior:** [8B-R](decisions_08br.md) aprueba EQ-CL03-R/EQ-M01; EQ-M02 (elección libre) rechazado para reformular con niveles fijos, EQ-M03 pendiente de comparación. Este documento conserva propuestas históricas, no aplicar efectos rechazados o pendientes.
+
 Fecha: 2026-12-04. HEAD de partida: 408fb4cae14a68db68610e6a1f5a0151cc8ef201. Estado: propuesta pendiente, **no norma vigente**. Fuente: solicitud literal del propietario en decisions_08b.md; revisión 8B; catálogo de 37 Equipos; catálogo de ocho Entrenadores; SYS-08/26/27/35; v0.74 §§3/6/7/16.1/16.3–16.7/16.10–16.11; decisiones de B-13, B-18, B-23 y K-24. EQ-CL01/02 aprobadas e independientes del mercado. VC-02B sin techo, 6C pendiente. Mantener un mazo y 4 visibles mientras no se apruebe EQ-CL03-R.
 
 ## Comparación objetiva
