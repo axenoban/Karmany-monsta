@@ -1,5 +1,7 @@
 # Karmany Monsta: Forja de Resonancia — registro de decisiones v0.75
 
+**Enmienda posterior:** SYS-08 (rotación de mercado de una carta) queda sustituido por EQ-M01 de [8B-R](decisions_08br.md); consultar norma vigente de tres mazos y renovación de las tres visibles.
+
 Estado: revisión de diseño del juego de mesa, en curso. No es todavía el reglamento consolidado ni autoriza cambios en el runtime Godot.
 Fecha de aprobación del bloque 1A: 2026-12-03.
 Baseline remoto: dev/karmany-core @ 44307865f7eab1674eaddc526a481aa28b42199f.
