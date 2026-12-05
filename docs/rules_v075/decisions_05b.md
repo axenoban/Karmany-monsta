@@ -1,5 +1,7 @@
 # Decisión aprobada — Bloque 5B, VN-01
 
+**Enmienda 10C:** [decisions_10c.md](decisions_10c.md) aprueba VN-02: objetivo retorna al fondo tras fallo, sin huida del entrenador; agotamiento pendiente. OC-01 elimina visibles persistentes y caducidad. VN-01 resistencia natural y métodos intactos. Procedimiento nuevo en revisión 10D.
+
 **Revisión posterior 10B-R:** [decisions_10br.md](decisions_10br.md) solicita analizar huida de jugador o retorno de objetivo al mazo tras fallo. VN-02 pendiente en [10C](occupancy_escape_binding_10c_review.md). No sustituir SYS-25 por inferencia; resistencia natural y métodos de obtención intactos.
 
 Fecha: 2026-12-04. HEAD anterior: 5cac135e97dcdfa5667c6bcb6b491b52770d544e. Fuente: [revisión de no vinculados](unbound_karmany_combat_review.md).
