@@ -1,5 +1,7 @@
 # Decisiones aprobadas — 7A-R y 8A
 
+**Enmienda posterior 10D:** [10D](decisions_10d.md) mantiene pasiva excluyente de Lyra y activa una acción total al declarar Llamar; descuentos EQ-28/32 y R-33 no reducen acciones ni FA. No visible persistente.
+
 Fecha: 2026-12-04. HEAD anterior comprobado: 535619f9d6a863c4b72e86dc9e4726c877cd55eb.
 Fuentes: [7A](decisions_07a.md), [8A](trainer_compatibility_08a_review.md).
 Estado: cinco aprobaciones completas, ninguna omitida. TR-03 aprobado con solicitud independiente de revisar clasificación de Equipo antes de continuar losetas, objetivos y misiones.
