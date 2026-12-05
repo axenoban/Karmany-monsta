@@ -1,5 +1,7 @@
 # Catálogo normativo de objetivos y misiones v0.75
 
+**11D:** OP-A02 y ME-S2 se refieren a L-01, no al centro geométrico. Requisitos explícitos N3 conservan identidad N3 aunque esté en el centro; L-01 no se convierte en N3. [Decisión](decisions_11d.md).
+
 Fuente: v0.74 §§14.3–14.5, 16.13–16.16, SYS-34/35/36 y [9A](decisions_09a.md). [9C aprobado](decisions_09c.md): siete objetivos y catorce misiones modificados, cinco objetivos y ME-N1/ME-M2 conservados. Recompensas y familias intactas. LO-08 umbrales mínimos; SP-05 sustituye LO-09-R; LO-07-R registro rechazado. La tabla es resumen operativo, los nombres conservan ortografía del catálogo.
 
 ## Objetivos públicos (12)
