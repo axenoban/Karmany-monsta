@@ -1,5 +1,7 @@
 # Karmany Monsta: Forja de Resonancia — registro de decisiones v0.75
 
+**Enmienda 9C:** RG-05 en [decisions_09c.md](decisions_09c.md) cierra SYS-06: inicial sustituido vuelve al fondo del mazo inicial y no puede volver a obtenerse en esa partida. RG-06 regula pérdida de bono propio al cambiar activo.
+
 **Enmienda posterior:** SYS-08 (rotación de mercado de una carta) queda sustituido por EQ-M01 de [8B-R](decisions_08br.md); consultar norma vigente de tres mazos y renovación de las tres visibles.
 
 Estado: revisión de diseño del juego de mesa, en curso. No es todavía el reglamento consolidado ni autoriza cambios en el runtime Godot.
