@@ -1,5 +1,7 @@
 # Decisiones 8B-R — mercado de tres mazos
 
+**Cierre posterior:** [8B-R2](decisions_08br2.md) aprueba niveles fijos y alternativa B. Los pendientes históricos siguientes quedan resueltos salvo N2-05/N3-02 expresamente diferidos.
+
 Fecha: 2026-12-04. HEAD anterior: 0e9f39c63398d46311c5c97568251f29ff51ed51.
 Fuente: [propuestas 8B-R](equipment_market_three_decks_08br_review.md).
 Estado: dos aprobaciones completas, dos reformulaciones pendientes; ninguna omitida.
