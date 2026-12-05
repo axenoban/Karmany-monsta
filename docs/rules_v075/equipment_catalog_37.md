@@ -1,5 +1,7 @@
 # Catálogo normativo de 37 Equipos — v0.75
 
+**Enmienda 10D:** sin agotamiento en ningún combate; conservar descuentos EQ-28/32 en vínculo por pago, incluido guiado. No reducir acciones ni FA. Ver [10D](decisions_10d.md).
+
 **Enmienda 10B-R:** EQ-11 actualizado por [HU-03](decisions_10c.md): robo, no protección posicional. Conservar demás Equipos.
 
 Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_review.md), [decisiones 7A](decisions_07a.md), decisions_05a.md, decisions_06a.md, decisions_06b.md, decisions_06b_amendment.md, SYS-18. Los efectos no modificados conservan texto y alcance histórico; esta tabla sintetiza, no aprueba las observaciones de auditoría. Máximo tres Equipos equipados, sin duplicados. 16 básicos, 12 avanzados, 9 ancestrales. Sin techo global de Poder hasta pruebas. EQ-28/32 aprobados en [7A-R y 8A](decisions_07ar_08a.md); [EQ-CL01/02 aprobadas](decisions_08b.md): niveles de fabricación, no escala de potencia; Taller N1 B, Taller N2 B/A, Forja N3 B/A/AN. [EQ-CL03-R/EQ-M01 aprobados](decisions_08br.md): tres mazos separados, un visible por nivel, renovación completa al final de ronda. EQ-31 conservado explícitamente. No runtime.
@@ -22,7 +24,7 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-14 | Manto de Serenidad | A | 2 EK + 1 MN | Una vez por ronda, evita el descarte de una Resonancia de tu mano impuesto por una Bestia ordinaria, incluso por su habilidad previa o posterior al resultado. No protege costes propios, descartes de Riesgo ni descarte normal. | Aprobado 7A |
 | EQ-15 | Coraza Rúnica | A | 2 MR + 2 EK | Una vez/ronda ignora efecto negativo cara 1/2 de Riesgo. | Conservar norma vigente |
 | EQ-16 | Guardia del Libro | A | 2 MR + 2 EK | Una vez/ronda después de perder combate roba 2, conserva 1. | Conservar norma vigente |
-| EQ-17 | Placa Ancestral | AN | 1 FA + 2 MR | En tu primera derrota por ronda contra Bestia compleja o Jefe, evita todas las pérdidas de recursos comunes de esa derrota. No protege FA, cartas, retroceso, agotamiento ni costes anteriores o desgaste previo. | Aprobado 7A |
+| EQ-17 | Placa Ancestral | AN | 1 FA + 2 MR | En tu primera derrota por ronda contra Bestia compleja o Jefe, evita todas las pérdidas de recursos comunes de esa derrota. No protege FA, cartas, huida ni costes anteriores o desgaste previo. | Aprobado 7A |
 | EQ-18 | Velo de Aeterna | AN | 1 FA + 2 EK | Contra Jefe/Legendario hasta dos ordinarias en lugar de ordinaria + reacción. | Conservar norma vigente |
 | EQ-19 | Pico Rúnico | B | 2 MN + 1 MR | Recolectar MR: +2 MR una vez/ronda. | Conservar norma vigente |
 | EQ-20 | Botas Ligeras | B | 3 MN | Una vez por ronda, tras resolver una llegada voluntaria legal a N2 o superior, puedes moverte a una revelada adyacente sin gastar acción. No se activa por retroceso, desplazamiento forzado, inicio de turno ni derrota con retroceso. SYS-23. | Aprobado 7A |
