@@ -17,7 +17,7 @@ function experiment(data){
  const dist=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q-b.q+a.r-b.r));
  const center=xy.find(x=>x.zone==="L").i, inner=xy.filter(x=>x.zone==="N3"||x.zone==="L").map(x=>x.i), startIds=xy.filter(x=>x.zone==="I").map(x=>x.i);
  const adj=xy.map(a=>xy.filter(b=>dist(a,b)===1).map(x=>x.i));
- const rng=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const rng=seed=>()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296};
  const shuffle=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const nr=id=>+id.slice(id.lastIndexOf("-")+1), common=["MN","MR","EK"], rkeys=[...common,"FA"];
  const cost=s=>Object.fromEntries(rkeys.map(k=>[k,+(s.match(new RegExp("(\\d+) "+k))?.[1]||0)]));
@@ -39,7 +39,7 @@ function experiment(data){
   const eqd=Object.fromEntries(["B","A","AN"].map(k=>[k,shuffle(Object.keys(ec).filter(x=>ec[x].level===k),deckR)]));
   const market=Object.fromEntries(["B","A","AN"].map(k=>[k,eqd[k].shift()]));
   const publicOps=["E","D","C","A"].map(k=>shuffle(objectives.filter(x=>x.id[3]===k),deckR)[0]);
-  const stats={seed,n,variant:mixed?"B":"A",cohort,mode:rounds===40?"race25":String(rounds),rounds,firstReveal:null,firstVisitor:null,attempts:0,defeated:null,winRound:null,reveals:0,moves:0,actions:0,emptyActions:0,pve:0,pveWins:0,bind:0,bindWins:0,paidBinds:0,pvp:0,huida:0,blockedAttempts:0,blockedNoAction:0,risks:0,positiveRisk:0,affinity:[0,0,0],changed:0,marketCraft:[0,0,0],calls:0,guided:0,book2:0,book3:0,sintonia:0,resourceFA:0,objectiveClaims:0,missionClaims:0,eqPrizes:0,compromised:0,reacted:0,usedO:{},players:[],firstVisitDist:null,errors:[]};
+  const stats={seed,n,variant:mixed?"B":"A",cohort,mode:rounds===40?"race25":String(rounds),rounds,firstReveal:null,firstVisitor:null,encounters:{},legendLog:[],freeMoves:0,attempts:0,defeated:null,winRound:null,reveals:0,moves:0,actions:0,emptyActions:0,pve:0,pveWins:0,bind:0,bindWins:0,paidBinds:0,pvp:0,huida:0,blockedAttempts:0,blockedNoAction:0,risks:0,positiveRisk:0,affinity:[0,0,0],changed:0,marketCraft:[0,0,0],calls:0,guided:0,book2:0,book3:0,sintonia:0,resourceFA:0,objectiveClaims:0,missionClaims:0,eqPrizes:0,compromised:0,reacted:0,usedO:{},players:[],firstVisitDist:null,errors:[]};
   let order=shuffle([0,1,2,3],policyR);if(n===2)order=[order[0],(order[0]+2)%4];else order=order.slice(0,n);
   const trainers=shuffle([1,2,3,4,5,6,7,8],policyR),ps=[];
   let round=0,turn=null,globalVisit=false,legendDead=false;
@@ -206,10 +206,10 @@ function experiment(data){
   function free(i,u){return rev.has(i)&&!beasts.has(i)&&!ps.some(v=>v!==u&&v.pos===i)}
   function escape(u,origin=null){if(origin!==null){u.pos=origin;stats.huida++;return}const a=adj[u.pos].filter(i=>free(i,u));if(a.length){u.pos=a.sort((a,b)=>dist(xy[a],xy[center])-dist(xy[b],xy[center]))[0];stats.huida++}}
   function defeat(u,e,com,rr,react){let id=e.id,c=0,specific={},d=0;
-   switch(id){case "B-01":case "B-05":case "B-07":case "B-13":case "B-20":c=2;break;
+   switch(id){case "B-01":case "B-05":case "B-07":case "B-13":c=2;break;
     case "B-03":if(u.r.MN>=2)specific.MN=2;else c=2;break;
     case "B-04":case "B-08":case "B-12":case "B-14":case "B-17":d=1;break;
-    case "B-09":case "B-16":case "B-22":c=3;break;
+    case "B-09":c=2;break;case "B-16":case "B-22":c=3;break;case "B-20":c=1;break;
     case "B-11":if(u.r.MR>=2)specific.MR=2;else c=2;break;
     case "B-15":c=2;d=1;break;case "B-18":specific.MR=2;c=1;break;
     case "B-19":d=2;break;case "B-21":if(u.eq.length){let k=u.eq.shift();edisc[ec[k].level].push(k)}else c=1;break;
@@ -241,7 +241,7 @@ function experiment(data){
    const rw=e.reward;for(const z of rkeys){let m=rw.match(new RegExp("(\\d+) "+z));if(m&&!(id==="B-05"&&z==="EK"))gain(u,z,+m[1])}
    if(id==="B-04"||id==="B-09"||id==="B-14"||id==="B-19")draw(u,3,1);
    if(id==="B-21")draw(u,1);if(id==="B-24")keepDraw(u,2,1);
-   if(id==="B-13")renew("A");if(id==="B-18")rewardEq(u,"B",2);if(id==="B-23")rewardEq(u,"A",2);
+   if(id==="B-13")renew("A");if(id==="B-18")rewardEq(u,"A",2);if(id==="B-23")rewardEq(u,"A",2);
    if(id==="B-19"&&com.cards.some(x=>rc[x].p>=3))addPL(u,1,"habilidad");
    if(id==="K-24"){if(u.style==="forge"||u.eq.length<3)rewardEq(u,"AN",1);else keepDraw(u,3,2);legendDead=true;stats.defeated=u.id;stats.winRound=round}
    if(k<=2&&com.cards.includes("R-09"))gain(u,"MR",2);
@@ -266,7 +266,7 @@ function experiment(data){
    D=target+di+(kind==="bind"?0:enemyBonus(e,u,b,com,rr,entering,remaining));
    if(P<D&&D-P<=4&&!react&&u.hand.includes("R-40")&&!(k>=3&&has(u,"EQ-18"))){react="R-40";removeR(u,react,false);P+=4}
    if(react)stats.reacted++;
-   const win=P>=D;stats.affinity[b.a+1]++;u.aff[b.a+1]++;u.combats++;
+   const win=P>=D;let label=kind==="bind"?"bind":e.id==="K-24"?"legend":String(k);let z=stats.encounters[label]??(stats.encounters[label]={n:0,wins:0});z.n++;if(win)z.wins++;if(e.id==="K-24")stats.legendLog.push({round,player:u.id,trainer:u.tr,skill:u.skill,style:u.style,active:u.active,eq:[...u.eq],cards:[...com.cards],reaction:react,roll:rr.face,instinct:di,P,D,win,resources:{...u.r}});stats.affinity[b.a+1]++;u.aff[b.a+1]++;u.combats++;
    if(kind==="bind"){if(win){stats.bindWins++;u.bindWins++}else{if(u.active==="K-08"&&com.cards.length&&key(u,"mistLoss"))draw(u,1);if(has(u,"EQ-16")&&key(u,"guardia"))keepDraw(u,2,1);if(com.cards.includes("R-20"))draw(u,2,1)}}
    else if(win){stats.pveWins++;u.pveWins++;victory(u,e,com);if(k>=2&&k<=3)u.ev.complex=true}
    else react=defeat(u,e,com,rr,react);
@@ -275,7 +275,7 @@ function experiment(data){
    riskPost(u,rr,win,e,kind);if(com.cards.includes("R-11"))loseCommons(u,2);if(com.cards.includes("R-02"))drop(u,1);
    const nCards=com.cards.length+(react?1:0);if(win&&nCards>=2)u.ev.twoCards=true;
    discard.push(...com.cards);if(react)discard.push(react);
-   if(win||kind!=="bind")missionCheck(u,{win,ordinary:com.cards.length>0,beast:kind!=="bind"&&k<=3,category:k,converted:com.converted,risk:rr.face});
+   missionCheck(u,{win,ordinary:nCards>0,beast:kind!=="bind"&&k<=3,category:k,converted:com.converted,risk:rr.face});
    u.staff=0;u.zephyr=0;u.entryP=null;
    if(!win&&kind!=="bind"){u.ev.lostBeast=k<=3;escape(u,entering?origin:null);u.arrived=false}return win;
   }
@@ -303,8 +303,7 @@ function experiment(data){
    if(tiles[i]==="L-01"&&!legendDead&&!u.sintonia){u.sintonia=true;stats.sintonia++;if(!globalVisit){globalVisit=true;stats.firstVisitor=u.id;stats.firstVisitDist=dist(xy[u.start],xy[i]);if(u.skill==="expert"&&u.r.FA>=2&&u.book===3&&u.hand.length<=2)keepDraw(u,3,2);else gain(u,"FA",1)}else keepDraw(u,3,2);return true}return false;
   }
   function markMove(u,i,origin,ordinary=true){u.arrived=true;u.moveLevels.push(tc[tiles[i]].level);if(tc[tiles[origin]].level==="N1"&&tc[tiles[i]].level==="N2")u.stepFromN1=true;else if(u.stepFromN1&&tc[tiles[origin]].level==="N2"&&tc[tiles[i]].level==="N3"){u.ev.moveN1N2N3=true;u.stepFromN1=false}else u.stepFromN1=false;missionCheck(u);}
-  function entry(u,i){const t=tc[tiles[i]],first=firstArrival(u,i,false);if(u.entryCount>=2||u.entered.has(i)||i===u.startTurn)return;u.entered.add(i);u.entryCount++;
-   if(u.tr===7&&key(u,"sairaEntry"))gain(u,bestNeed(u),1);
+  function entry(u,i){const t=tc[tiles[i]],first=firstArrival(u,i,false);if(u.tr===7&&key(u,"sairaEntry"))gain(u,bestNeed(u),1);if(u.entryCount>=2||u.entered.has(i)||i===u.startTurn)return;u.entered.add(i);u.entryCount++;
    if(first)return;if(t.id==="L-01"){if(!legendDead)draw(u,1,1);return}
    let m=t.entry.match(/Obtén 1 (MN|MR|EK)/);if(m)gain(u,m[1],1);else if(t.entry.includes("común a elección"))gain(u,bestNeed(u),1);else if(t.entry.includes("Roba 1"))draw(u,1,1);else if(t.entry.includes("+1 Poder"))u.entryP=t.entry.includes("PvP")?"P":t.entry.includes("Compleja")?"C":t.entry.includes("media")?"M":"B";else if(t.entry.includes("oculta")&&!adj[i].some(j=>!rev.has(j)))draw(u,1,1);
    // Optional deck/hidden inspection normally declined except model uses R27 below.
@@ -411,9 +410,11 @@ function experiment(data){
     case "legend":legend(u,false,null);break;case "sintonizar":u.hits.add("sintonizar");keepDraw(u,3,1);break;
    }
   }
-  function move(u,i,ordinary){const from=u.pos;if(!rev.has(i)||!adj[from].includes(i)||ps.some(v=>v!==u&&v.pos===i))throw Error("illegal move");u.pos=i;if(ordinary)arrivalPower(u,false);stats.moves++;u.moves++;
+  function move(u,i,ordinary){const from=u.pos;if(!rev.has(i)||!adj[from].includes(i)||ps.some(v=>v!==u&&v.pos===i))throw Error("illegal move");u.pos=i;if(ordinary)arrivalPower(u,false);else stats.freeMoves++;stats.moves++;u.moves++;u.recentMoves.push(i);if(u.recentMoves.length>6)u.recentMoves.shift();
    if(beasts.has(i)&&!retry(u,i,from))return;
    entry(u,i);markMove(u,i,from,ordinary);
+   if(ordinary&&["N2","N3","L"].includes(getLevel(u))&&u.hand.includes("R-23")&&u.skill!=="new"){removeR(u,"R-23",false);draw(u,2,1);discard.push("R-23")}
+   optionalStep(u,false);
   }
   function explore(u,i){const origin=u.pos;if(rev.has(i)||!adj[origin].includes(i)||u.explored)throw Error("illegal explore");u.explored=true;rev.add(i);u.pos=i;u.arrived=true;u.stepFromN1=false;u.moveLevels=[];stats.reveals++;u.explores++;arrivalPower(u,true);
    const t=tc[tiles[i]],level=t.level;if(t.id==="L-01"&&stats.firstReveal===null)stats.firstReveal=round;
@@ -422,7 +423,33 @@ function experiment(data){
    if(u.tr===1&&level!=="N1"&&!u.used.has("alderHigh")){key(u,"alderHigh");gain(u,bestNeed(u),1)}
    if(u.tr===1&&key(u,"alderA"))draw(u,2,1);
    if(u.book>=2&&["N2","N3","L"].includes(level))u.ev.exploreHighWithBook=true;
-   missionCheck(u,{explore:level});
+   missionCheck(u,{explore:level});if(u.pos===i)optionalStep(u,true);
+  }
+  function optionalStep(u,exploring){
+   if(u.skill==="new")return;
+   // Choose a legal revealed free neighbor only; never look at a hidden face. Deliberately decline mandatory-combat paths here.
+   const candidates=adj[u.pos].filter(i=>free(i,u));if(!candidates.length)return;
+   const value=i=>{const t=tc[tiles[i]],l=t.level;let v=0;
+     if(u.actions>0&&!u.explored&&adj[i].some(j=>!rev.has(j)))v+=4;
+     if(u.actions>0){for(const k of common)if(t.use.includes("2 "+k))v+=resourceNeed(u,k)*1.5;
+       if(u.style==="hunter"&&/Combate/.test(t.use))v+=3;
+       if(t.use.includes("Vínculo guiado")&&u.ks.length<(u.book===1?2:3))v+=4;}
+     if(l==="N3"&&u.style==="ancestral")v+=3;
+     if(t.id==="L-01"&&!legendDead&&(u.book>=2||!u.sintonia))v+=5;
+     if(!u.entered.has(i)&&u.entryCount<2&&i!==u.startTurn)v+=1.5;
+     return v;
+   };
+   let best=candidates.sort((a,b)=>value(b)-value(a))[0];
+   if(value(best)<value(u.pos)+1)return;
+   let source=null;
+   if(has(u,"EQ-24")&&!u.used.has("cuerda"))source="cuerda";
+   else if(has(u,"EQ-20")&&["N2","N3","L"].includes(getLevel(u))&&!u.used.has("botas"))source="botas";
+   else if(!exploring&&u.tr===7&&!u.used.has("sairaA"))source="sairaA";
+   else if(exploring&&u.hand.includes("R-28"))source="R-28";
+   else if(!exploring&&u.hand.includes("R-24"))source="R-24";
+   if(!source)return;
+   if(source.startsWith("R-")){removeR(u,source,false);discard.push(source)}else key(u,source);
+   move(u,best,false);if(source==="R-24"&&["N2","N3","L"].includes(getLevel(u)))draw(u,1);
   }
   function paths(u){let q=[{i:u.pos,path:[]}],seen=new Set([u.pos]);for(let j=0;j<q.length;j++)for(const i of adj[q[j].i])if(!seen.has(i)&&free(i,u)){seen.add(i);q.push({i,path:[...q[j].path,i]})}return q}
   function selectPlan(u){
@@ -439,7 +466,7 @@ function experiment(data){
      const workshop=tt.id==="N3-02"?["B","A","AN"]:["N2-05","N2-09"].includes(tt.id)?["B","A"]:["N1-04","N1-15"].includes(tt.id)?["B"]:[];
      if(workshop.length&&u.eq.length<3&&craftCandidates(u,workshop).length)value=Math.max(value,11+(u.style==="forge"?5:0));
      if(tt.use.includes("Vínculo guiado")&&u.ks.length<(u.book===1?2:3))value=Math.max(value,11+(u.style==="binder"?5:0));
-     if(u.style==="hunter"&&/Combate/.test(tt.use))value=Math.max(value,10);
+     if(/Combate/.test(tt.use)){const k=tt.level==="N1"?0:tt.level==="N2"?1:2;if(combatEstimate(u,k))value=Math.max(value,8+(u.style==="hunter"?4:0)+(u.book>=2?2:0)+(round>=8?3:0));}
      if(u.style==="duelist"&&ps.some(v=>v!==u&&dist(xy[route.i],xy[v.pos])===1&&(u.tr===3&&v.pl>=u.pl||["N2-04","N3-01"].includes(tt.id))))value=Math.max(value,13);
      if(value)push("move",route.path[0],value-route.path.length*(u.skill==="expert"?1.2:2.2));
     }
@@ -448,7 +475,7 @@ function experiment(data){
      for(const route of routes){if(!route.path.length)continue;let tt=tc[tiles[route.i]],s=0;
       if(u.book<3&&u.r.MR<bookCost(u).MR&&tt.use.includes("2 MR"))s=13;
       if(u.book<3&&u.r.EK<bookCost(u).EK&&tt.use.includes("2 EK"))s=Math.max(s,13);
-      if(u.book>=2&&u.r.FA<2&&["N3-02","N3-03","N3-06"].includes(tt.id))s=Math.max(s,14);
+      if(u.book>=2&&u.r.FA<2&&(["N3-03","N3-06"].includes(tt.id)||tt.id==="N3-02"&&!u.hits.has("forjaFA")))s=Math.max(s,14);
       if(!legendDead&&tt.id==="L-01"&&(u.book===3&&u.r.FA||u.book>=2&&!u.sintonia))s=Math.max(s,18);
       if(u.book===3&&!u.ks.some(k=>cr[k].level==="N3")&&tt.id==="N3-05")s=Math.max(s,16);
       if(u.book===3&&u.hand.filter(x=>supportedO.has(x)).length<2&&tt.use.includes("Roba 2"))s=Math.max(s,13);
@@ -473,7 +500,7 @@ function experiment(data){
     if(tt.use.includes("Vínculo guiado")&&u.ks.length<(u.book===1?2:3))value+=5;
     if(tt.id==="L-01"&&!legendDead&&!u.sintonia)value+=5+(u.book>=2?2:0);
     if(tt.id==="L-01"&&!legendDead&&u.book===3&&u.r.FA)value+=9;
-    if(tt.id==="N3-02"&&u.r.FA<2)value+=5;
+    if(tt.id==="N3-02"&&u.r.FA<2&&!u.hits.has("forjaFA"))value+=5;
     if(u.tr===3&&ps.some(v=>v!==u&&v.pl>=u.pl&&dist(xy[j],xy[v.pos])===1))value+=3;
     push("move",j,value)
    }
@@ -481,12 +508,12 @@ function experiment(data){
    if(rev.has(sanctuary)&&!legendDead&&(u.book>=2||u.r.FA===0)&&!u.sintonia||rev.has(sanctuary)&&!legendDead&&u.book===3&&u.r.FA){
     let route=routes.find(x=>x.i===sanctuary);if(route?.path.length)push("move",route.path[0],8.8-route.path.length*.5+(u.book===3?3:0))
    }
-   if(u.skill==="new"){for(const x of a)x.score+=(policyR()-.5)*5;}else if(u.skill==="semi"){for(const x of a)x.score+=(policyR()-.5)*1.5;}return a.sort((a,b)=>b.score-a.score||String(a.v).localeCompare(String(b.v)))[0];
+   for(const x of a){if(x.type==="move"){const repeat=u.recentMoves.filter(i=>i===x.v).length;x.score-=repeat*(u.skill==="expert"?2.4:1.4);}if(x.type==="use"&&x.v.type==="fight"&&round>=8)x.score+=u.skill==="expert"?5:2;if(x.type==="use"&&x.v.type==="collect"&&u.r[x.v.v]>=8)x.score-=6;}if(u.skill==="new"){for(const x of a)x.score+=(policyR()-.5)*5;}else if(u.skill==="semi"){for(const x of a)x.score+=(policyR()-.5)*1.5;}return a.sort((a,b)=>b.score-a.score||String(a.v).localeCompare(String(b.v)))[0];
   }
   for(let i=0;i<n;i++){
    let cand=decks.I.splice(0,3),id=cohort==="new"?cand[Math.floor(policyR()*cand.length)]:cand.sort((a,b)=>cr[b].p-cr[a].p)[0];decks.I.push(...cand.filter(x=>x!==id));
    let tr=trainers[i],skill=cohort==="mixed"?["new","semi","expert"][(i+seed)%3]:cohort,style=skill==="new"?["balanced","explorer","duelist","hunter","forge","binder","ancestral"][(seed+i)%7]:((seed+i)%3===0?["balanced","explorer","duelist","hunter","forge","binder","ancestral"][(seed+i)%7]:["","explorer","binder","duelist","forge","balanced","hunter","explorer","ancestral"][tr]),u={id:i+1,tr,skill,style,mission:["","A","L","D","N","M","K","S","O"][tr]+(skill==="new"?1:1+((seed+i)%2)),missionDone:false,pos:startIds[order[i]],start:startIds[order[i]],r:{MN:2,MR:1,EK:1,FA:0},hand:[],ks:[id],active:id,eq:[],book:1,book2:null,book3:null,pl:0,sources:{},ops:0,hits:new Set(),used:new Set(),linkedRound:{},known:new Map(),seenLevels:new Set(),ev:{},changed:0,aff:[0,0,0],combats:0,craft:0,bindWins:0,pve:0,pveWins:0,pvpAttack:0,pvpDefense:0,pvpWins:0,aAttempts:0,explores:0,moves:0,orynPL:0,defenseClaim:false,sintonia:false};
-   draw(u,5);if(u.skill!=="new"&&u.hand.filter(k=>supportedO.has(k)).length===0){discard.push(...u.hand.splice(0));draw(u,4)}if(tr===3||tr===8)draw(u,1);if(tr===5)draw(u,1,1);u.initial=id;ps.push(u);
+   draw(u,5);if(u.skill!=="new"&&u.hand.filter(k=>supportedO.has(k)).length===0){discard.push(...u.hand.splice(0));draw(u,4)}if(tr===3||tr===8)draw(u,1);if(tr===5)draw(u,1,1);u.initial=id;u.recentMoves=[];ps.push(u);
   }
   const startPlayer=Math.floor(policyR()*n);
   function assertState(){
@@ -523,7 +550,7 @@ function experiment(data){
   stats.actualRounds=Math.min(round,rounds);stats.censored=rounds===40&&top.pl<25;stats.winnerPL=top.pl;stats.spread=top.pl-Math.min(...ps.map(u=>u.pl));stats.sanctuaryPos=[xy[sanctuary].q,xy[sanctuary].r];stats.finalRevealed=rev.size;return stats;
  }
  const all=[],errors=[];
- for(const cohort of ["new","semi","expert","mixed"])for(const n of [2,3,4])for(const rounds of [8,9,40])for(let j=0;j<8;j++){let seed=19001+n*100+j;try{all.push(match(seed,n,true,rounds,cohort))}catch(e){errors.push({seed,n,cohort,rounds,error:String(e)})}}
+ for(const cohort of ["new","semi","expert","mixed"])for(const n of [2,3,4])for(const rounds of [8,9,40])for(let j=0;j<12;j++){let seed=28001+n*100+j;try{all.push(match(seed,n,true,rounds,cohort))}catch(e){errors.push({seed,n,cohort,rounds,error:String(e)})}}
  const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
  function aggregate(a){let pl=a.flatMap(g=>g.players),source={};for(const x of pl)for(const [k,v] of Object.entries(x.sources))source[k]=(source[k]||0)+v;
   return {matches:a.length,players:pl.length,meanPL:mean(pl.map(x=>x.pl)),winnerPL:mean(a.map(x=>x.winnerPL)),spread:mean(a.map(x=>x.spread)),discoverRate:mean(a.map(x=>Number(x.firstReveal!==null))),discoverRound:mean(a.filter(x=>x.firstReveal!==null).map(x=>x.firstReveal)),attemptRate:mean(a.map(x=>Number(x.attempts>0))),victoryRate:mean(a.map(x=>Number(x.defeated!==null))),attempts:mean(a.map(x=>x.attempts)),victoryRound:mean(a.filter(x=>x.winRound!==null).map(x=>x.winRound)),book2:mean(pl.map(x=>Number(x.book>=2))),book3:mean(pl.map(x=>Number(x.book>=3))),linked:mean(pl.map(x=>x.linked)),diversity:mean(pl.map(x=>x.diversity)),equipment:mean(pl.map(x=>x.eq)),missionRate:mean(pl.map(x=>Number(x.missionDone))),pvpPerMatch:mean(a.map(x=>x.pvp)),pvePerMatch:mean(a.map(x=>x.pve)),pveWin:a.reduce((s,x)=>s+x.pveWins,0)/Math.max(1,a.reduce((s,x)=>s+x.pve,0)),bindCombatWin:a.reduce((s,x)=>s+x.bindWins,0)/Math.max(1,a.reduce((s,x)=>s+x.bind,0)),bindAttempts:a.reduce((s,x)=>s+x.bind+x.paidBinds,0),paidBinds:a.reduce((s,x)=>s+x.paidBinds,0),totalRisks:a.reduce((s,x)=>s+x.risks,0),positiveRisk:a.reduce((s,x)=>s+x.positiveRisk,0),moves:mean(a.map(x=>x.moves)),explores:mean(a.map(x=>x.reveals)),actions:mean(a.map(x=>x.actions)),emptyActions:a.reduce((s,x)=>s+x.emptyActions,0),changed:mean(pl.map(x=>x.changes)),affinity:[0,1,2].map(i=>a.reduce((s,x)=>s+x.affinity[i],0)),craft:[0,1,2].map(i=>a.reduce((s,x)=>s+x.marketCraft[i],0)),sources:Object.fromEntries(Object.entries(source).map(([k,v])=>[k,v/pl.length])),trainers:Array.from({length:8},(_,i)=>{const p=pl.filter(x=>x.tr===i+1);return {id:i+1,n:p.length,pl:mean(p.map(x=>x.pl)),mission:mean(p.map(x=>Number(x.missionDone))),pvp:mean(p.map(x=>x.pvpAttack)),linked:mean(p.map(x=>x.linked)),eq:mean(p.map(x=>x.eq))}})}
