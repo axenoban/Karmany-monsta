@@ -1,5 +1,7 @@
 # Decisiones aprobadas — Bloques elementales 4B-R y 4C
 
+**Enmienda posterior de premios:** B-13 renueva espacio avanzado; B-18 roba hasta dos avanzados y conserva uno o lo coloca en mercado avanzado, según [8B-R2](decisions_08br2.md). Resto intacto.
+
 Fecha: 2026-12-04. HEAD anterior: e0ea049f62c765d49f31de7059b2f5e3d1305e83.
 Fuente: [reformulaciones y propuestas complejas](elemental_beasts_medium_revision_complex_review.md).
 Estado: **12/12 aprobadas para prototipo documental**. No modifica runtime. Las tres medias aprobadas anteriormente se conservan según [decisiones 4B parciales](decisions_elemental_04b.md). Con este registro quedan 8/8 medias y 7/7 complejas aprobadas.
