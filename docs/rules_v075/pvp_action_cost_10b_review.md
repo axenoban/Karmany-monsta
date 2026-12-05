@@ -1,5 +1,7 @@
 # Bloque 10B — decisión exclusiva PV-01: coste de iniciar PvP
 
+**Resolución posterior:** [10B](decisions_10b.md) selecciona C provisional, no P2/P3. Las recomendaciones y cifras siguientes son análisis histórico; PV-02 queda en revisión separada.
+
 Fecha 2026-12-05. Fuente: [10A](decisions_10a.md), master_v075.md, trainer_catalog_8.md, elemental_catalog_53.md, objectives_missions_catalog.md, tile_catalog_41.md, resonance_catalog_41.md. Estado: análisis de sensibilidad, no resultado observado ni simulación de partida. PV-01/PV-02 pendientes. 6C pendiente, VC-02B sin techo, mapa aleatorio por nivel.
 
 ## Modelos comparados
