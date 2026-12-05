@@ -1,6 +1,6 @@
-# Catálogo normativo de 37 Equipos — v0.75 (consolidación parcial)
+# Catálogo normativo de 37 Equipos — v0.75
 
-Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_review.md), [decisiones 7A](decisions_07a.md), decisions_05a.md, decisions_06a.md, decisions_06b.md, decisions_06b_amendment.md, SYS-18. Los efectos no modificados conservan texto y alcance histórico; esta tabla sintetiza, no aprueba las observaciones de auditoría. Máximo tres Equipos equipados, sin duplicados. 16 básicos, 12 avanzados, 9 ancestrales. Sin techo global de Poder hasta pruebas. EQ-28/32 vigentes sin modificación; rediseño pendiente. EQ-31 conservado explícitamente. No runtime.
+Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_review.md), [decisiones 7A](decisions_07a.md), decisions_05a.md, decisions_06a.md, decisions_06b.md, decisions_06b_amendment.md, SYS-18. Los efectos no modificados conservan texto y alcance histórico; esta tabla sintetiza, no aprueba las observaciones de auditoría. Máximo tres Equipos equipados, sin duplicados. 16 básicos, 12 avanzados, 9 ancestrales. Sin techo global de Poder hasta pruebas. EQ-28/32 aprobados en [7A-R y 8A](decisions_07ar_08a.md); clasificación/acceso a Equipo en revisión separada. EQ-31 conservado explícitamente. No runtime.
 
 | ID | Equipo | Rareza | Coste | Efecto vigente | Estado |
 |---|---|---|---|---|---|
@@ -31,11 +31,11 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-25 | Kit de Artesano | A | 2 MN + 1 MR | Primer Equipo básico fabricado de ronda cuesta 1 común menos. | Conservar norma vigente |
 | EQ-26 | Taladro de Cristal | AN | 3 MR + 1 EK | Una vez/partida tras crear: primera obtención FA por loseta o victoria Bestia da +1 FA. | Conservar norma vigente |
 | EQ-27 | Mapa de las Derivas | AN | 1 FA + 2 MN | Antes de Explorar N3 mira hasta dos N3 ocultas adyacentes y elige. | Conservar norma vigente |
-| EQ-28 | Colgante de Armonía | B | 2 EK + 1 MR | Tu primer vínculo de cada ronda cuesta 1 recurso común menos. No reduce FA. | Texto previo vigente; reformulación pendiente |
+| EQ-28 | Colgante de Armonía | B | 2 EK + 1 MR | Una vez por ronda, paga 1 recurso común menos al vincular un Karmany. No reduce FA. | Aprobado 7A-R |
 | EQ-29 | Piedra de Calma | B | 2 EK | Después de perder PvP roba 1. | Conservar norma vigente |
 | EQ-30 | Amuleto de Raíz | B | 2 MN + 1 EK | Al final del turno sin combate roba 1. | Conservar norma vigente |
 | EQ-31 | Medallón del Eco | B | 2 MR | La primera vez por ronda que juegues una Resonancia +0, roba 1 Resonancia y descarta 1. | Conservado 7A |
-| EQ-32 | Reliquia de Vínculo | A | 2 EK + 1 MN | Tu primer Karmany Nivel 2 vinculado cada ronda cuesta 1 recurso común menos. No reduce FA. | Texto previo vigente; reformulación pendiente |
+| EQ-32 | Reliquia de Vínculo | A | 2 EK + 1 MN | Una vez por ronda, paga 2 recursos comunes menos al vincular un Karmany de Nivel 2. No reduce FA. | Aprobado 7A-R |
 | EQ-33 | Tótem del Guardián | A | 2 EK + 2 MR | +2 Poder contra Bestia que tiene ventaja elemental sobre activo. | Conservar norma vigente |
 | EQ-34 | Sello del Santuario | A | 1 FA + 2 EK | +4 Poder contra Legendarios. | Conservar norma vigente |
 | EQ-35 | Fragmento del Libro | AN | 1 FA + 2 EK | Una vez por partida, recupera una Resonancia propia legalmente jugada al finalizar su resolución (en combate, después de consecuencias). No recupera descartes de coste ni reinicia usos; no reutilizar en ese encuentro. | Aprobado 7A |
@@ -43,4 +43,4 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-37 | Égida del Equilibrio | AN | 1 FA + 2 MR + 1 EK | +3 Poder contra Jefes/Legendarios y reduce hasta 1 bono Defensa de habilidad propia enemiga. | Conservar norma vigente |
 
 ## Pendientes
-EQ-28/32 reformulación; EQ-26 alcance de FA generado por Forja pendiente de reconciliar con losetas. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
+Clasificación y acceso a Equipo en revisión por solicitud del propietario; EQ-26 alcance de FA generado por Forja pendiente de reconciliar con losetas. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
