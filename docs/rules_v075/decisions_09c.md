@@ -1,5 +1,7 @@
 # Decisiones 9C — simplificación y reglas generales
 
+**Enmienda posterior 10D:** [10D](decisions_10d.md) elimina agotamiento de RG-05/06/07; Supervivencia conserva el requisito de derrota contra Bestia bloqueante ese turno y ausencia de salidas, sin rama por agotamiento.
+
 **Resolución posterior 9D:** [decisions_09d.md](decisions_09d.md) aprueba R-23-R y RG-08, elimina historial de visitas de esa Resonancia. MAT-01/PR-01 pendientes.
 
 Fecha: 2026-12-05. HEAD anterior comprobado: 03fc3097a09c6f24bf71afc6972b8e925a08ceaf.
