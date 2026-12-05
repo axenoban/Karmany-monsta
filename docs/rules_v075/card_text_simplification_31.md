@@ -1,5 +1,7 @@
 # Textos de carta simplificados — SIM-08
 
+**Enmienda 10D:** AG-01/02 eliminan agotamiento; actualizar K-15 y referencias de protección. Catálogo normativo prevalece.
+
 31 componentes T identificados en 10A, borrador de presentación de los efectos aprobados. **No sustituye el catálogo normativo ni el reglamento**. Mantener valores impresos, costes, tipos, recompensas, pasivas y preparación no modificados. En caso de discrepancia, prevalece el texto normativo y las decisiones literales. Revisar equivalencia y legibilidad en maqueta antes de impresión; B-24 acumulación de Libro pendiente. No aplicar a 6C ni cambiar PvP pendiente. Las notas se explican una sola vez en reglas compartidas, sin borrar condiciones de uso. Los Entrenadores conservan tres campos.
 
 | ID | Texto breve propuesto | Detalle compartido / control de equivalencia |
@@ -7,7 +9,7 @@
 | K-06 | Una vez por ronda, tras el compromiso y la revelación PvP o Instinto, antes de Riesgo, puedes descartar 1 Resonancia de tu mano para ganar +2 Poder. Tras explorar N1, mira 1 oculta adyacente. | Coste de descarte no es carta jugada; conservar pasiva. |
 | K-10 | En N2, +2 Poder contra Bestias o +1 en PvP y vínculo por combate. | No acumular categorías. |
 | K-13 | +2 Poder contra Bestias medias; +1 en PvP si el rival tiene 2 o más Equipos. | Comprobar Equipos al declarar. |
-| K-15 | Una vez por ronda, +2 Poder si tienes una reserva disponible de otro elemento. Al recolectar mediante Interactuar, puedes convertir 1 común obtenido. | Antes del compromiso, conservar frecuencia de conversión histórica. |
+| K-15 | Una vez por ronda, +2 Poder si tienes una reserva de otro elemento. Al recolectar mediante Interactuar, puedes convertir 1 común obtenido. | Antes del compromiso, conservar frecuencia de conversión histórica. |
 | K-23 | Una vez por combate, puedes convertir tu Resonancia ordinaria de +0 impreso en +4 Poder. | No acumular otra conversión; preservar efectos y mejoras aditivas. |
 | K-26 | Una vez por ronda, paga 1 común para evitar un descarte impuesto por Bestia/rival o recuperar tu ordinaria jugada al perder. | No costes propios; recuperación al cierre. |
 | B-03 | Anula la ventaja elemental del Karmany contra esta Bestia. | No anula ventaja propia ni otros bonos. |
@@ -23,7 +25,7 @@
 | EQ-02 | Tu primera Resonancia ordinaria de +0 impreso en combate cada ronda gana +2 Poder. | Conservar conversiones aditivas legales. |
 | EQ-08 | Una ordinaria que elijas gana +2 Poder por combate. | Con Velo solo una. |
 | EQ-14 | Una vez por ronda, evita un descarte de mano impuesto por una Bestia ordinaria. | No costes, Riesgo ni descarte normal; antes/después del resultado. |
-| EQ-17 | En tu primera derrota de ronda contra Bestia compleja o Jefe, evita la pérdida de recursos comunes de esa derrota. | No FA, cartas, desgaste previo, costes, retorno ni agotamiento. |
+| EQ-17 | En tu primera derrota de ronda contra Bestia compleja o Jefe, evita la pérdida de recursos comunes de esa derrota. | No FA, cartas, desgaste previo, costes ni huida. |
 | EQ-18 | Contra Jefes y Legendarios, puedes jugar dos ordinarias en lugar de una ordinaria y una reacción. | Comprometer juntas; máximo 2. |
 | EQ-20 | Una vez por ronda, tras llegar voluntariamente a N2 o superior, puedes moverte una revelada adyacente gratis. | RG-08, llegada resuelta; no huida ni retorno. |
 | EQ-23 | En tu primera exploración N2 de la ronda con encuentro obligatorio, mira la primera Bestia del mazo y déjala arriba o al fondo. | Antes de robar, sin encuentro no consume. |
