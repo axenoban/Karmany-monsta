@@ -1,5 +1,7 @@
 # Decisiones 8B — niveles de fabricación y acceso
 
+**Resolución posterior:** [8B-R](decisions_08br.md) aprueba tres mazos/tres espacios y renovación completa. La regla transitoria de cuatro visibles descrita abajo queda sustituida; pendientes EQ-M02/03.
+
 Fecha: 2026-12-04. HEAD anterior comprobado: 4fffd080dd74d0ed086b93712020747882d7f989. Fuente: [revisión 8B](equipment_classification_08b_review.md).
 Estado: EQ-CL01 y EQ-CL02 aprobadas; EQ-CL03 reformulación pendiente. Ninguna respuesta omitida.
 
