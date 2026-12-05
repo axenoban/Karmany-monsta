@@ -28,7 +28,7 @@ function experiment(data){
  // Choose subset of ordinary cards with implemented effects; no use of most utilities/reactions or optional peeks/movement combos.
  const supportedO=new Set(["R-01","R-03","R-04","R-06","R-07","R-08","R-09","R-10","R-11","R-12","R-13","R-15","R-16","R-20","R-29","R-32","R-37","R-41"]);
  const eqValue={"EQ-01":5,"EQ-02":2,"EQ-03":3,"EQ-04":2,"EQ-05":4,"EQ-06":4,"EQ-07":2,"EQ-08":4,"EQ-09":5,"EQ-10":2,"EQ-11":2,"EQ-12":2,"EQ-13":1,"EQ-14":2,"EQ-15":2,"EQ-16":3,"EQ-17":2,"EQ-18":5,"EQ-19":3,"EQ-20":1,"EQ-21":1,"EQ-22":3,"EQ-23":1,"EQ-24":1,"EQ-25":2,"EQ-26":3,"EQ-27":1,"EQ-28":3,"EQ-29":2,"EQ-30":4,"EQ-31":2,"EQ-32":3,"EQ-33":3,"EQ-34":3,"EQ-35":2,"EQ-36":4,"EQ-37":5};
- function match(seed,n,mixed,rounds=8){
+ function match(seed,n,mixed,rounds=8,policy='balanced'){
   const mapR=rng(seed*17+1),deckR=rng(seed*31+7),diceR=rng(seed*71+9),policyR=rng(seed*43+3);
   const tiles=Array(xy.length),rev=new Set(startIds),beasts=new Map(),usedObjectives=new Set(),discard=[],edisc={B:[],A:[],AN:[]},dead=[[],[],[],[]];
   for(const z of ["I","N1","N2","N3"]){const a=shuffle(Object.keys(tc).filter(k=>tc[k].level===z),mapR);xy.filter(x=>x.zone===z).forEach((x,i)=>tiles[x.i]=a[i]);}
@@ -39,7 +39,7 @@ function experiment(data){
   const eqd=Object.fromEntries(["B","A","AN"].map(k=>[k,shuffle(Object.keys(ec).filter(x=>ec[x].level===k),deckR)]));
   const market=Object.fromEntries(["B","A","AN"].map(k=>[k,eqd[k].shift()]));
   const publicOps=["E","D","C","A"].map(k=>shuffle(objectives.filter(x=>x.id[3]===k),deckR)[0]);
-  const stats={seed,n,variant:mixed?"B":"A",rounds,firstReveal:null,firstVisitor:null,attempts:0,defeated:null,winRound:null,reveals:0,moves:0,actions:0,emptyActions:0,pve:0,pveWins:0,bind:0,bindWins:0,paidBinds:0,pvp:0,huida:0,blockedAttempts:0,blockedNoAction:0,risks:0,positiveRisk:0,affinity:[0,0,0],changed:0,marketCraft:[0,0,0],calls:0,guided:0,book2:0,book3:0,sintonia:0,resourceFA:0,objectiveClaims:0,missionClaims:0,eqPrizes:0,compromised:0,reacted:0,usedO:{},players:[],firstVisitDist:null,errors:[]};
+  const stats={seed,n,variant:mixed?"B":"A",policy,rounds,firstReveal:null,firstVisitor:null,attempts:0,defeated:null,winRound:null,reveals:0,moves:0,actions:0,emptyActions:0,pve:0,pveWins:0,bind:0,bindWins:0,paidBinds:0,pvp:0,huida:0,blockedAttempts:0,blockedNoAction:0,risks:0,positiveRisk:0,affinity:[0,0,0],changed:0,marketCraft:[0,0,0],calls:0,guided:0,book2:0,book3:0,sintonia:0,resourceFA:0,objectiveClaims:0,missionClaims:0,eqPrizes:0,compromised:0,reacted:0,usedO:{},players:[],firstVisitDist:null,errors:[]};
   let order=shuffle([0,1,2,3],policyR);if(n===2)order=[order[0],(order[0]+2)%4];else order=order.slice(0,n);
   const trainers=shuffle([1,2,3,4,5,6,7,8],policyR),ps=[];
   let round=0,turn=null,globalVisit=false,legendDead=false;
@@ -165,17 +165,17 @@ function experiment(data){
   function choices(u,enemy,kind,oppO=true){return u.hand.filter(x=>supportedO.has(x)&&(x!=="R-11"||round>=6&&enemy.id!=="K-24")).sort((a,b)=>ordValue(u,b,enemy,kind,oppO)-ordValue(u,a,enemy,kind,oppO))}
   function commit(u,enemy,kind,b,target,oppO=true){let a=choices(u,enemy,kind,oppO),k=b.k;let cards=[];
    if(kind==="pvp"||b.P<target+1){if(a.length)cards.push(a.shift());if(k>=3&&has(u,"EQ-18")&&a.length&&b.P+ordValue(u,cards[0],enemy,kind)<target+1)cards.push(a.shift())}
-   let power=0,converted=false;for(const id of cards){let value=ordValue(u,id,enemy,kind,oppO);if(rc[id].p===0&&(u.active==="K-23"||u.tr===5&&!u.used.has("maelisA"))){converted=true;if(u.active!=="K-23")key(u,"maelisA")}
-    if(rc[id].p===0&&has(u,"EQ-02"))key(u,"guante");power+=value;removeR(u,id,false);stats.compromised++;stats.usedO[id]=(stats.usedO[id]||0)+1;if(rc[id].p===0&&u.tr===5&&key(u,"maelisP"))draw(u,1);if(rc[id].p===0&&has(u,"EQ-31")&&key(u,"medallon"))draw(u,1,1);
+   let power=0,converted=false;for(const id of cards)removeR(u,id,false);const remaining=u.hand.length;for(const id of cards){let value=ordValue(u,id,enemy,kind,oppO);if(rc[id].p===0&&(u.active==="K-23"||u.tr===5&&!u.used.has("maelisA"))){converted=true;if(u.active!=="K-23")key(u,"maelisA")}
+    if(rc[id].p===0&&has(u,"EQ-02"))key(u,"guante");power+=value;stats.compromised++;stats.usedO[id]=(stats.usedO[id]||0)+1;if(rc[id].p===0&&u.tr===5&&key(u,"maelisP"))draw(u,1);if(rc[id].p===0&&has(u,"EQ-31")&&key(u,"medallon"))draw(u,1,1);
     if(id==="R-03"&&u.arrived)draw(u,2,1);if(id==="R-06"&&u.book>=2)draw(u,2,1)}
-   if(cards.length&&has(u,"EQ-08"))power+=2;return {cards,power,converted}}
-  function risk(u,enemy,kind,P,D,cards){const k=kind==="pvp"?-1:kind==="bind"?-2:cat(enemy.id),natural=["K-03","K-11","K-16","K-20"].includes(u.active)||u.active==="K-28"&&k>=0&&k<=2,oryn=u.tr===8&&!natural&&!u.used.has("orynA");
+   if(cards.length&&has(u,"EQ-08"))power+=2;return {cards,power,converted,remaining}}
+  function risk(u,enemy,kind,P,D,cards,slotUsed=false){const k=kind==="pvp"?-1:kind==="bind"?-2:cat(enemy.id),natural=["K-03","K-11","K-16","K-20"].includes(u.active)||u.active==="K-28"&&k>=0&&k<=2,oryn=u.tr===8&&!natural&&!u.used.has("orynA");
    if(!(natural||oryn)||P>=D+1)return {face:0,p:0,react:null,drop:false,filter:false};
    if(oryn)key(u,"orynA");let face=1+Math.floor(diceR()*6),reaction=null,modified=false;
    if(enemy.id!=="B-23"){
     if(oryn&&face<=2){face=3;modified=true}
     else if(face<=2&&has(u,"EQ-07")&&!u.used.has("ring")){key(u,"ring");face=1+Math.floor(diceR()*6);modified=true}
-    else if(face<=2&&u.hand.includes("R-39")&&!has(u,"EQ-07")&&!(k>=3&&has(u,"EQ-18"))){reaction="R-39";removeR(u,reaction,false);if(face===1)face=3;else face=1+Math.floor(diceR()*6);modified=true}
+    else if(face<=2&&!slotUsed&&u.hand.includes("R-39")&&!has(u,"EQ-07")&&!(k>=3&&has(u,"EQ-18"))){reaction="R-39";removeR(u,reaction,false);if(face===1)face=3;else face=1+Math.floor(diceR()*6);modified=true}
    }
    let delta=rv[face-1],drop=face===2,filter=face===4;
    if((face===1||face===2)&&has(u,"EQ-15")&&key(u,"coraza")){if(face===1)delta=0;else drop=false}
@@ -185,8 +185,8 @@ function experiment(data){
    if(cards.includes("R-08"))delta-=2;
    stats.risks++;if(face>=5)stats.positiveRisk++;return {face,p:delta,react:reaction,drop,filter,modified};
   }
-  function riskPost(u,rr,win,enemy){if(rr.drop)drop(u,1);if(rr.filter)draw(u,1,1);if(rr.face===6&&win){addPL(u,1,"riesgo");if(u.active==="K-11"&&!u.hits.has("rauk")){u.hits.add("rauk");addPL(u,1,"habilidad")};if(u.active==="K-20")gain(u,bestNeed(u),2)}
-   if(u.active==="K-28"&&win&&cat(enemy.id)<=2&&rr.face>=5)gain(u,bestNeed(u),1);
+  function riskPost(u,rr,win,enemy,kind){if(rr.drop)drop(u,1);if(rr.filter)draw(u,1,1);if(rr.face===6&&win){addPL(u,1,"riesgo");if(u.active==="K-11"&&!u.hits.has("rauk")){u.hits.add("rauk");addPL(u,1,"habilidad")};if(u.active==="K-20")gain(u,bestNeed(u),2)}
+   if(u.active==="K-28"&&win&&kind==="beast"&&cat(enemy.id)<=2&&rr.face>=5)gain(u,bestNeed(u),1);
    if(u.tr===8&&rr.face&&key(u,"orynP")){if(rr.face===3||rr.face===4)draw(u,1);if(rr.face>=5&&win&&u.orynPL<2){u.orynPL++;addPL(u,1,"habilidad")}}if(enemy.id==="B-16"&&rr.face===1)drop(u,1)
   }
   function enemyBonus(e,u,b,com,rr,entering,remainingHand){let extra=0,ids=com.cards,pr=ids.map(x=>rc[x].p),id=e.id;
@@ -223,7 +223,7 @@ function experiment(data){
    if(u.active==="K-18"&&u.hand.length&&(total+d>=2)&&key(u,"torkal")){drop(u,1);protection+=total;d=Math.max(0,d-1)}
    if(has(u,"EQ-10")&&cat(id)<=2&&key(u,"armadura"))protection+=2;
    if(has(u,"EQ-17")&&[2,3].includes(cat(id))&&key(u,"placa"))protection+=total;
-   if(has(u,"EQ-13")&&sum(specific)&&key(u,"brazal")){for(const k of ["MN","MR"]){let a=Math.min(specific[k]||0,2);specific[k]=(specific[k]||0)-a;if(a===2)break}}
+   if(has(u,"EQ-13")&&sum(specific)&&key(u,"brazal")){let limit=2;for(const k of ["MN","MR"]){let a=Math.min(specific[k]||0,limit);specific[k]=(specific[k]||0)-a;limit-=a;if(!limit)break}}
    if(com.cards.includes("R-16"))protection+=2;
    if(!react&&!(cat(id)>=3&&has(u,"EQ-18"))&&u.hand.includes("R-14")&&cat(id)<=2&&total>protection){react="R-14";removeR(u,react,false);protection+=total;draws++}
    if(!react&&d&&u.hand.includes("R-18")&&!(cat(id)>=3&&has(u,"EQ-18"))){react="R-18";removeR(u,react,false);d--;draw(u,1,1)}
@@ -256,7 +256,7 @@ function experiment(data){
    if(e.id==="B-13")loseCommons(u,1);if(e.id==="B-24")drop(u,1);
    selectActive(u,e,kind);u.combatTurn=true;prepare(u);
    let b=baseP(u,u.active,e,kind,false,true),target=e.d+(b.a===-1?1:0);
-   let com=commit(u,e,kind,b,target),remaining=u.hand.length;
+   let com=commit(u,e,kind,b,target),remaining=com.remaining;
    let di=inst[Math.floor(diceR()*6)],D=target+di+(kind==="bind"?0:enemyBonus(e,u,b,com,{face:0},entering,remaining));
    let P=b.P+com.power;
    if(u.active==="K-09"&&!com.cards.length&&key(u,"verdan"))P++;
@@ -267,19 +267,19 @@ function experiment(data){
    if(P<D&&D-P<=4&&!react&&u.hand.includes("R-40")&&!(k>=3&&has(u,"EQ-18"))){react="R-40";removeR(u,react,false);P+=4}
    if(react)stats.reacted++;
    const win=P>=D;stats.affinity[b.a+1]++;u.aff[b.a+1]++;u.combats++;
-   if(kind==="bind"){if(win){stats.bindWins++;u.bindWins++}}
+   if(kind==="bind"){if(win){stats.bindWins++;u.bindWins++}else{if(u.active==="K-08"&&com.cards.length&&key(u,"mistLoss"))draw(u,1);if(has(u,"EQ-16")&&key(u,"guardia"))keepDraw(u,2,1);if(com.cards.includes("R-20"))draw(u,2,1)}}
    else if(win){stats.pveWins++;u.pveWins++;victory(u,e,com);if(k>=2&&k<=3)u.ev.complex=true}
    else react=defeat(u,e,com,rr,react);
    if(win&&com.cards.includes("R-07")&&P===D)draw(u,1);
    if(kind==="bind"&&win&&com.cards.includes("R-01"))gain(u,"EK",2);
-   riskPost(u,rr,win,e);if(com.cards.includes("R-11"))loseCommons(u,2);
+   riskPost(u,rr,win,e,kind);if(com.cards.includes("R-11"))loseCommons(u,2);
    const nCards=com.cards.length+(react?1:0);if(win&&nCards>=2)u.ev.twoCards=true;
    discard.push(...com.cards);if(react)discard.push(react);
    if(win||kind!=="bind")missionCheck(u,{win,ordinary:com.cards.length>0,beast:kind!=="bind"&&k<=3,category:k,converted:com.converted,risk:rr.face});
    u.staff=0;u.zephyr=0;u.entryP=null;
-   if(!win&&kind!=="bind"){u.ev.lostBeast=k<=3;escape(u,entering?origin:null)}return win;
+   if(!win&&kind!=="bind"){u.ev.lostBeast=k<=3;escape(u,entering?origin:null);u.arrived=false}return win;
   }
-  function bindCost(u,id){let c=cost(cr[id].obt);if(u.tr===2&&!u.used.has("lyraP"))c=discount(c,u,1);if(has(u,"EQ-28")&&!u.used.has("colgante"))c=discount(c,u,1);if(cr[id].level==="N2"&&has(u,"EQ-32")&&!u.used.has("reliquia"))c=discount(c,u,2);if(u.hand.includes("R-33"))c=discount(c,u,1);return c}
+  function bindCost(u,id,includeR33=true){let c=cost(cr[id].obt);if(u.tr===2&&!u.used.has("lyraP"))c=discount(c,u,1);if(has(u,"EQ-28")&&!u.used.has("colgante"))c=discount(c,u,1);if(cr[id].level==="N2"&&has(u,"EQ-32")&&!u.used.has("reliquia"))c=discount(c,u,2);if(includeR33&&u.hand.includes("R-33"))c=discount(c,u,1);return c}
   function bind(u,level,guided=false){
    if(!decks[level]?.length)return false;
    if(guided){if(u.guided)return false;u.guided=true;stats.guided++}else{if(u.called||u.actions<(u.tr===2?1:2))return false;u.called=true;u.actions--;stats.actions++;stats.calls++;if(u.tr===2)key(u,"lyraA")}
@@ -291,13 +291,13 @@ function experiment(data){
    if(cand&&u.ks.length===(u.book===1?2:3)&&cr[cand].p<=Math.min(...u.ks.map(x=>cr[x].p))&&new Set(u.ks.map(x=>cr[x].el)).has(cr[cand].el)){cand=null;method=null}
    let success=false;if(cand){
     if(!guided&&u.tr!==2){u.actions--;stats.actions++}
-    if(method==="pay"){let c=bindCost(u,cand),r33=u.hand.includes("R-33");pay(u,c);if(u.tr===2)key(u,"lyraP");if(has(u,"EQ-28"))key(u,"colgante");if(cr[cand].level==="N2"&&has(u,"EQ-32"))key(u,"reliquia");if(r33){removeR(u,"R-33");draw(u,1)}stats.paidBinds++;success=true}
+    if(method==="pay"){let c=bindCost(u,cand),r33=u.hand.includes("R-33")&&common.some(k=>bindCost(u,cand,false)[k]>0);pay(u,c);if(u.tr===2)key(u,"lyraP");if(has(u,"EQ-28"))key(u,"colgante");if(cr[cand].level==="N2"&&has(u,"EQ-32"))key(u,"reliquia");if(r33){removeR(u,"R-33");draw(u,1)}stats.paidBinds++;success=true}
     else success=combat(u,cr[cand],"bind");
     if(success)recruit(u,cand);
    }else if(r30)gain(u,"EK",1);
    decks[level].push(...cards.filter(x=>!success||x!==cand));if(r30)discard.push("R-30");return true;
   }
-  function firstArrival(u,i,exploring){const level=tc[tiles[i]].level;if(u.tr===7&&!u.seenLevels.has(level)&&["N1","N2","N3"].includes(level)){u.seenLevels.add(level);gain(u,bestNeed(u),1)}
+  function firstArrival(u,i,exploring){const level=tc[tiles[i]].level;if(!exploring&&u.tr===7&&!u.seenLevels.has(level)&&["N1","N2","N3"].includes(level)){u.seenLevels.add(level);gain(u,bestNeed(u),1)}
    if(tiles[i]==="L-01"&&!legendDead&&!u.sintonia){u.sintonia=true;stats.sintonia++;if(!globalVisit){globalVisit=true;stats.firstVisitor=u.id;stats.firstVisitDist=dist(xy[u.start],xy[i]);gain(u,"FA",1)}else keepDraw(u,3,2);return true}return false;
   }
   function markMove(u,i,origin,ordinary=true){u.arrived=true;u.moveLevels.push(tc[tiles[i]].level);if(tc[tiles[origin]].level==="N1"&&tc[tiles[i]].level==="N2")u.stepFromN1=true;else if(u.stepFromN1&&tc[tiles[origin]].level==="N2"&&tc[tiles[i]].level==="N3"){u.ev.moveN1N2N3=true;u.stepFromN1=false}else u.stepFromN1=false;missionCheck(u);}
@@ -326,34 +326,34 @@ function experiment(data){
    // Fixed simultaneous policy commits independently; one Velkar can observe but policy still uses largest own ordinary.
    let cu=commit(u,enemy(v),"pvp",bu,bv.P),cv=commit(v,enemy(u),"pvp",bv,bu.P);
    let pu=bu.P+cu.power,pv=bv.P+cv.power;if(cu.cards.includes("R-10")&&!cv.cards.length)pu--;if(cv.cards.includes("R-10")&&!cu.cards.length)pv--;
-   let ru=risk(u,enemy(v),"pvp",pu,pv,cu.cards),rd=risk(v,enemy(u),"pvp",pv,pu,cv.cards);pu+=ru.p;pv+=rd.p;
-   let reactionU=ru.react,reactionV=rd.react;
+   let reactionU=null,reactionV=null;
    if(!reactionU&&cv.cards.length&&u.hand.includes("R-35")){reactionU="R-35";removeR(u,reactionU,false);pu+=2}
    if(!reactionV&&cu.cards.length&&v.hand.includes("R-35")){reactionV="R-35";removeR(v,reactionV,false);pv+=2}
+   let ru=risk(u,enemy(v),"pvp",pu,pv,cu.cards,!!reactionU),rd=risk(v,enemy(u),"pvp",pv,pu,cv.cards,!!reactionV);pu+=ru.p;pv+=rd.p;reactionU=reactionU||ru.react;reactionV=reactionV||rd.react;
    let loser=pu>pv?v:u,margin=Math.abs(pu-pv);if(margin<=4&&loser.hand.includes("R-40")&&!(loser===u?reactionU:reactionV)){removeR(loser,"R-40",false);if(loser===u){pu+=4;reactionU="R-40"}else{pv+=4;reactionV="R-40"}}
    let win=pu>pv?u:v;loser=win===u?v:u;let lc=loser===u?cu:cv;
    addPL(win,2,win===u?"pvpAtaque":"pvpDefensa");win.pvpWins++;win.ev.pvp=true;if(win===v)win.defenseClaim=true;escape(loser);
-   if(win.tr===3)draw(win,2,1);if(has(loser,"EQ-29"))draw(loser,1);
+   if(win.tr===3)draw(win,2,1);if(has(loser,"EQ-29"))draw(loser,1);if(loser.active==="K-02")draw(loser,1);if(loser.active==="K-08"&&lc.cards.length&&key(loser,"mistLoss"))draw(loser,1);if(has(loser,"EQ-16")&&key(loser,"guardia"))keepDraw(loser,2,1);if((win===u?cu:cv).cards.includes("R-01"))gain(win,"EK",2);if(cu.cards.includes("R-11"))loseCommons(u,2);if(cv.cards.includes("R-11"))loseCommons(v,2);
    if(lc.cards.includes("R-15"))draw(loser,1);if(lc.cards.includes("R-20"))draw(loser,2,1);
    if(loser.hand.includes("R-36")&&lc.cards.length&&!(loser===u?reactionU:reactionV)){removeR(loser,"R-36",false);loser.hand.push(lc.cards.pop());if(loser===u)reactionU="R-36";else reactionV="R-36"}
-   if(reactionU)discard.push(reactionU);if(reactionV)discard.push(reactionV);discard.push(...cu.cards,...cv.cards);riskPost(u,ru,win===u,enemy(v));riskPost(v,rd,win===v,enemy(u));draw(u,1);draw(v,1);if(has(u,"EQ-04"))draw(u,1);if(has(v,"EQ-04"))draw(v,1);
+   if(reactionU)discard.push(reactionU);if(reactionV)discard.push(reactionV);discard.push(...cu.cards,...cv.cards);riskPost(u,ru,win===u,enemy(v),"pvp");riskPost(v,rd,win===v,enemy(u),"pvp");draw(u,1);draw(v,1);if(has(u,"EQ-04"))draw(u,1);if(has(v,"EQ-04"))draw(v,1);
    if(win===u)missionCheck(u,{win:true,pvpWin:true,initiator:true,equalHigher:higher,ordinary:cu.cards.length>0,risk:ru.face});u.combatTurn=true;u.staff=0;u.zephyr=0;u.entryP=null;v.entryP=null;
   }
   function combatEstimate(u,k){const max=Math.max(...u.ks.map(id=>cr[id].p))+(u.book===3&&k>=2?2:0)+(u.tr===6?k===0?1:2:0)+(has(u,"EQ-01")&&k<=2?2:0)+(has(u,"EQ-09")&&k>=3?4:0)+(has(u,"EQ-37")&&k>=3?3:0)+(u.hand.length?Math.max(0,...u.hand.filter(x=>supportedO.has(x)).map(x=>rc[x].p)):0);return max>=[8,12,17,23][k]}
   function options(u,t,explore){
    const id=t.id,l=t.level, opts=[],add=(type,v,score)=>opts.push({type,v,score});
    const desired=k=>k==="FA"?u.book<3||u.r.FA<2?4:1:Math.max(0,(k==="MN"?3:k==="MR"?u.book===3?2:5:u.book===3?2:6)-u.r[k]);
-   const col=k=>add("collect",k,3+desired(k)*.7+(u.tr===4?1:0));
+   const col=k=>add("collect",k,3+desired(k)*.7+(u.tr===4?1:0)+(policy==="ancestral"&&u.book<3&&((k==="MR"&&u.r.MR<bookCost(u).MR)||(k==="EK"&&u.r.EK<bookCost(u).EK))?6:0));
    const dr=(a,b,keep=false)=>add("draw",{a,b,keep},3+Math.max(0,5-u.hand.length)*1.4);
    const cb=k=>add("fight",k,(combatEstimate(u,k)?5.5+k*1.1:0.4)+(u.tr===6?2:0)+(u.tr===8?1:0));
-   const gd=()=>{if(!u.guided&&decks[l]?.length)add("guided",l,5+(u.tr===2?2:0)+(u.ks.length< (u.book===1?2:3)?2:0)+(u.hits.has(l)?0:1))};
-   const cf=levels=>{if(!u.craftedTile)for(const e of craftCandidates(u,levels).slice(0,1))add("craft",e,5+eqValue[e]*.7+(u.tr===4?2:0))};
+   const gd=()=>{if(!u.guided&&decks[l]?.length)add("guided",l,5+(policy==="ancestral"&&l==="N3"?5:0)+(u.tr===2?2:0)+(u.ks.length< (u.book===1?2:3)?2:0)+(u.hits.has(l)?0:1))};
+   const cf=levels=>{if(!u.craftedTile)for(const e of craftCandidates(u,levels).slice(0,1))add("craft",e,5+eqValue[e]*.7+(u.tr===4?2:0)-(policy==="ancestral"&&u.book<3?3:0)+(policy==="ancestral"&&u.book===3&&["EQ-09","EQ-18","EQ-34","EQ-37","EQ-08"].includes(e)?4:0))};
    const peek=()=>add("peek",null,1);
    const step=()=>{const a=adj[u.pos].filter(i=>free(i,u));if(a.length)add("step",a.sort((a,b)=>dist(xy[a],xy[center])-dist(xy[b],xy[center]))[0],1.5)};
    const b=()=>{if(canBook(u))add("book",null,10)};
    const duelOpt=()=>{const a=canPvp(u);if(a.length)add("duel",a[0].id,u.tr===3?10:4)};
    const fa=()=>{if(!u.used.has("fa:"+id))add("fa",null,7+desired("FA"))};
-   if(id==="L-01"){if(legendDead)return [];if(!explore){if(u.book===3&&u.r.FA&&combatEstimate(u,3))add("legend",null,14);if(!u.hits.has("sintonizar"))add("sintonizar",null,4+Math.max(0,4-u.hand.length))}return opts}
+   if(id==="L-01"){if(legendDead)return [];if(!explore){if(u.book===3&&u.r.FA&&(policy==="ancestral"||combatEstimate(u,3)))add("legend",null,policy==="ancestral"?20:14);if(!u.hits.has("sintonizar"))add("sintonizar",null,4+Math.max(0,4-u.hand.length))}return opts}
    switch(id){
     case "I-01":col("MN");break;case "I-02":col("EK");break;case "I-03":col("MR");break;case "I-04":col("MN");col("EK");break;
     case "N1-01":col("MN");if(explore)dr(2,1);break;
@@ -391,25 +391,25 @@ function experiment(data){
    // No enemy reveal if no evacuation from stationary tile; no deck-exhausted choice.
    return opts.filter(o=>o.type!=="fight"||((explore||adj[u.pos].some(i=>free(i,u)))&&(bd[o.v].length||dead[o.v].length)));
   }
-  function peekTile(u,level=null){let a=adj[u.pos].filter(i=>!rev.has(i)&&(!level||level==="N3"&&mixed?inner.includes(i):xy[i].zone===level));if(a.length)u.known.set(a[0],tiles[a[0]]);else if(!adj[u.pos].some(i=>!rev.has(i)))draw(u,1,1)}
+  function peekTile(u,level=null){let a=adj[u.pos].filter(i=>!rev.has(i)&&(!level||(level==="N3"&&mixed?inner.includes(i):xy[i].zone===level)));if(a.length)u.known.set(a[0],tiles[a[0]]);else if(!adj[u.pos].some(i=>!rev.has(i)))draw(u,1,1)}
   function effect(u,o,explore,origin=null){if(!o)return;let t=tc[tiles[u.pos]],v=o.v;
    switch(o.type){case "collect":collect(u,v,2);break;case "draw":if(v.keep)keepDraw(u,v.a,v.b);else draw(u,v.a,v.b);break;
     case "craft":craft(u,v);u.craftedTile=true;break;case "guided":bind(u,v,true);break;case "book":book(u);break;case "fight":tryEnemy(u,v,explore,origin,t.id);break;
-    case "step":move(u,v,false);break;case "peek":peekTile(u);break;case "marketConsult":marketConsult(...v);break;case "marketRenew":renew(v);break;
+    case "step":move(u,v,false);break;case "peek":peekTile(u,explore?(t.level==="N1"?"N2":t.level==="N2"?"N3":null):null);break;case "marketConsult":marketConsult(...v);break;case "marketRenew":renew(v);break;
     case "swapMR":u.r.MN-=2;gain(u,"MR",2);break;case "atalaya":if(v)draw(u,1);peekTile(u,v?"N3":null);break;case "duel":duel(u,ps.find(x=>x.id===v));break;
     case "fa":key(u,"fa:"+t.id);collect(u,"FA",1);break;case "fissureFA":drop(u,2);key(u,"fa:"+t.id);collect(u,"FA",1);break;
     case "crystalDraw":collect(u,"MR",2);draw(u,2,1);break;case "forgeFA":loseCommons(u,2);u.hits.add("forjaFA");collect(u,"FA",1);break;
     case "legend":legend(u,false,null);break;case "sintonizar":u.hits.add("sintonizar");keepDraw(u,3,1);break;
    }
   }
-  function move(u,i,ordinary){const from=u.pos;if(!rev.has(i)||!adj[from].includes(i)||ps.some(v=>v!==u&&v.pos===i))throw Error("illegal move");u.pos=i;arrivalPower(u,false);stats.moves++;u.moves++;
+  function move(u,i,ordinary){const from=u.pos;if(!rev.has(i)||!adj[from].includes(i)||ps.some(v=>v!==u&&v.pos===i))throw Error("illegal move");u.pos=i;if(ordinary)arrivalPower(u,false);stats.moves++;u.moves++;
    if(beasts.has(i)&&!retry(u,i,from))return;
    entry(u,i);markMove(u,i,from,ordinary);
   }
   function explore(u,i){const origin=u.pos;if(rev.has(i)||!adj[origin].includes(i)||u.explored)throw Error("illegal explore");u.explored=true;rev.add(i);u.pos=i;u.arrived=true;u.stepFromN1=false;u.moveLevels=[];stats.reveals++;u.explores++;arrivalPower(u,true);
    const t=tc[tiles[i]],level=t.level;if(t.id==="L-01"&&stats.firstReveal===null)stats.firstReveal=round;
-   firstArrival(u,i,true);if(t.id==="L-01"){if(!legendDead&&u.book===3&&u.r.FA&&combatEstimate(u,3))legend(u,true,origin)}
-   else{let o=options(u,t,true).sort((a,b)=>b.score-a.score)[0];effect(u,o,true,origin)}
+   firstArrival(u,i,true);if(t.id==="L-01"){if(!legendDead&&u.book===3&&u.r.FA&&(policy==="ancestral"||combatEstimate(u,3)))legend(u,true,origin)}
+   else{let o=options(u,t,true).sort((a,b)=>b.score-a.score)[0];effect(u,o,true,origin);if(u.pos===i&&u.tr===7&&!u.seenLevels.has(level)&&["N1","N2","N3"].includes(level)){u.seenLevels.add(level);gain(u,bestNeed(u),1)}}
    if(u.tr===1&&level!=="N1"&&!u.used.has("alderHigh")){key(u,"alderHigh");gain(u,bestNeed(u),1)}
    if(u.tr===1&&key(u,"alderA"))draw(u,2,1);
    if(u.book>=2&&["N2","N3","L"].includes(level))u.ev.exploreHighWithBook=true;
@@ -420,10 +420,21 @@ function experiment(data){
    const t=tc[tiles[u.pos]],level=t.level,a=[],push=(type,v,score)=>a.push({type,v,score});
    if(canBook(u))push("book",null,12);
    if(u.tr===4&&!u.used.has("naraA")){let e=craftCandidates(u,["B",...(["N2","N3"].includes(level)?["A"]:[])])[0];if(e)push("naraCraft",e,9+eqValue[e]*.5)}
-   if(!u.called&&["N1","N2","N3"].includes(level)&&decks[level].length&&u.actions>=(u.tr===2?1:2)&&u.ks.length<(u.book===1?2:3))push("call",level,level==="N2"?9:level==="N3"?9.5:6.4+(u.tr===2?3:0));
+   if(!u.called&&["N1","N2","N3"].includes(level)&&decks[level].length&&u.actions>=(u.tr===2?1:2)&&(u.ks.length<(u.book===1?2:3)||policy==="ancestral"&&level==="N3"&&!u.ks.some(k=>cr[k].level==="N3")))push("call",level,(level==="N2"?9:level==="N3"?9.5:6.4+(u.tr===2?3:0))+(policy==="ancestral"?(level==="N3"?4:u.book<3?-2:0):0));
    let choicesLocal=options(u,t,false).sort((a,b)=>b.score-a.score);if(choicesLocal.length)push("use",choicesLocal[0],choicesLocal[0].score);
    const ds=canPvp(u);if(ds.length&&u.tr===3)push("duel",ds.sort((a,b)=>Math.max(...a.ks.map(k=>cr[k].p))-Math.max(...b.ks.map(k=>cr[k].p)))[0].id,10.5);
    const routes=paths(u);
+   if(policy==="ancestral"){
+     for(const route of routes){if(!route.path.length)continue;let tt=tc[tiles[route.i]],s=0;
+      if(u.book<3&&u.r.MR<bookCost(u).MR&&tt.use.includes("2 MR"))s=13;
+      if(u.book<3&&u.r.EK<bookCost(u).EK&&tt.use.includes("2 EK"))s=Math.max(s,13);
+      if(u.book>=2&&u.r.FA<2&&["N3-02","N3-03","N3-06"].includes(tt.id))s=Math.max(s,14);
+      if(!legendDead&&tt.id==="L-01"&&(u.book===3&&u.r.FA||u.book>=2&&!u.sintonia))s=Math.max(s,18);
+      if(u.book===3&&!u.ks.some(k=>cr[k].level==="N3")&&tt.id==="N3-05")s=Math.max(s,16);
+      if(u.book===3&&u.hand.filter(x=>supportedO.has(x)).length<2&&tt.use.includes("Roba 2"))s=Math.max(s,13);
+      if(s)push("move",route.path[0],s-route.path.length*1.5);
+     }
+   }
    // Plan without reading hidden tile identities. Bias explorers and early turns toward uncharted inner levels.
    for(const route of routes){for(const j of adj[route.i]){
      if(rev.has(j)||u.explored)continue;
@@ -460,7 +471,7 @@ function experiment(data){
   const startPlayer=Math.floor(policyR()*n);
   function assertState(){
    if(new Set(ps.map(u=>u.pos)).size!==ps.length)throw Error("players overlap");
-   for(const u of ps){if(!rev.has(u.pos)||beasts.has(u.pos)||u.ks.length>(u.book===1?2:3)||u.eq.length>3||rkeys.some(k=>u.r[k]<0)||!u.ks.includes(u.active))throw Error("state invalid player "+u.id)}
+   for(const u of ps){if(sum(u.sources)!==u.pl||!rev.has(u.pos)||beasts.has(u.pos)||u.ks.length>(u.book===1?2:3)||u.eq.length>3||rkeys.some(k=>u.r[k]<0)||!u.ks.includes(u.active))throw Error("state invalid player "+u.id)}
    const allR=[...decks.R,...discard,...ps.flatMap(u=>u.hand)];if(allR.length!==41||new Set(allR).size!==41)throw Error("resonance conservation "+allR.length);
    const allK=[...decks.I,...decks.N1,...decks.N2,...decks.N3,...ps.flatMap(u=>u.ks)];if(allK.length!==28||new Set(allK).size!==28)throw Error("karmany conservation");
    const allE=[...Object.values(eqd).flat(),...Object.values(edisc).flat(),...Object.values(market).filter(Boolean),...ps.flatMap(u=>u.eq)];if(allE.length!==37||new Set(allE).size!==37)throw Error("equip conservation "+allE.length);
@@ -482,7 +493,7 @@ function experiment(data){
     }
     if(u.active==="K-25"&&u.explored&&!u.combatTurn)draw(u,1);if(has(u,"EQ-30")&&!u.combatTurn)draw(u,1);
     if(u.ks.length>=2&&u.hand.includes("R-34")){removeR(u,"R-34");draw(u,2,1)}
-    drop(u,Math.max(0,u.hand.length-(has(u,"EQ-22")?7:5)));missionCheck(u,{end:true});opCheck(u);u.defenseClaim=false;assertState();
+    drop(u,Math.max(0,u.hand.length-(has(u,"EQ-22")?7:5)));missionCheck(u,{end:true});opCheck(u);u.defenseClaim=false;u.staff=0;u.zephyr=0;u.entryP=null;u.arrived=false;assertState();
    }
    if(round<rounds)for(const k of ["B","A","AN"])renew(k);
   }
@@ -492,12 +503,12 @@ function experiment(data){
   stats.winnerPL=top.pl;stats.spread=top.pl-Math.min(...ps.map(u=>u.pl));stats.sanctuaryPos=[xy[sanctuary].q,xy[sanctuary].r];stats.finalRevealed=rev.size;return stats;
  }
  const all=[],errors=[];
- for(const n of [2,3,4])for(let j=0;j<20;j++){let seed=12001+n*100+j;for(const mixed of [false,true]){try{all.push(match(seed,n,mixed))}catch(e){errors.push({seed,n,variant:mixed?"B":"A",error:String(e)})}}}
+ for(const policy of ["balanced","ancestral"])for(const n of [2,3,4])for(let j=0;j<20;j++){let seed=12001+n*100+j;for(const mixed of [false,true]){try{all.push(match(seed,n,mixed,8,policy))}catch(e){errors.push({seed,n,policy,variant:mixed?"B":"A",error:String(e)})}}}
  const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
  function aggregate(a){let pl=a.flatMap(g=>g.players),source={};for(const x of pl)for(const [k,v] of Object.entries(x.sources))source[k]=(source[k]||0)+v;
   return {matches:a.length,players:pl.length,meanPL:mean(pl.map(x=>x.pl)),winnerPL:mean(a.map(x=>x.winnerPL)),spread:mean(a.map(x=>x.spread)),discoverRate:mean(a.map(x=>Number(x.firstReveal!==null))),discoverRound:mean(a.filter(x=>x.firstReveal!==null).map(x=>x.firstReveal)),attemptRate:mean(a.map(x=>Number(x.attempts>0))),victoryRate:mean(a.map(x=>Number(x.defeated!==null))),attempts:mean(a.map(x=>x.attempts)),victoryRound:mean(a.filter(x=>x.winRound!==null).map(x=>x.winRound)),book2:mean(pl.map(x=>Number(x.book>=2))),book3:mean(pl.map(x=>Number(x.book>=3))),linked:mean(pl.map(x=>x.linked)),diversity:mean(pl.map(x=>x.diversity)),equipment:mean(pl.map(x=>x.eq)),missionRate:mean(pl.map(x=>Number(x.missionDone))),pvpPerMatch:mean(a.map(x=>x.pvp)),pvePerMatch:mean(a.map(x=>x.pve)),pveWin:a.reduce((s,x)=>s+x.pveWins,0)/Math.max(1,a.reduce((s,x)=>s+x.pve,0)),bindCombatWin:a.reduce((s,x)=>s+x.bindWins,0)/Math.max(1,a.reduce((s,x)=>s+x.bind,0)),bindAttempts:a.reduce((s,x)=>s+x.bind+x.paidBinds,0),paidBinds:a.reduce((s,x)=>s+x.paidBinds,0),totalRisks:a.reduce((s,x)=>s+x.risks,0),positiveRisk:a.reduce((s,x)=>s+x.positiveRisk,0),moves:mean(a.map(x=>x.moves)),explores:mean(a.map(x=>x.reveals)),actions:mean(a.map(x=>x.actions)),emptyActions:a.reduce((s,x)=>s+x.emptyActions,0),changed:mean(pl.map(x=>x.changes)),affinity:[0,1,2].map(i=>a.reduce((s,x)=>s+x.affinity[i],0)),craft:[0,1,2].map(i=>a.reduce((s,x)=>s+x.marketCraft[i],0)),sources:Object.fromEntries(Object.entries(source).map(([k,v])=>[k,v/pl.length])),trainers:Array.from({length:8},(_,i)=>{const p=pl.filter(x=>x.tr===i+1);return {id:i+1,n:p.length,pl:mean(p.map(x=>x.pl)),mission:mean(p.map(x=>Number(x.missionDone))),pvp:mean(p.map(x=>x.pvpAttack)),linked:mean(p.map(x=>x.linked)),eq:mean(p.map(x=>x.eq))}})}
  }
- const completePairs=all.filter(x=>all.some(y=>y.seed===x.seed&&y.n===x.n&&x.variant!==y.variant));
- return {scope:"Eight-round reduced tabletop reference model. Restricted action policy and incomplete optional/reaction/inspection/defensive handling; not full canon execution or runtime.",errors,completed:all.length,paired:completePairs.length/2,aggregate:Object.fromEntries(["A","B"].map(v=>[v,aggregate(completePairs.filter(x=>x.variant===v))])),bySize:Object.fromEntries([2,3,4].map(n=>[n,Object.fromEntries(["A","B"].map(v=>[v,aggregate(completePairs.filter(x=>x.n===n&&x.variant===v))]))])),runs:all};
+ const completePairs=all.filter(x=>all.some(y=>y.seed===x.seed&&y.n===x.n&&x.policy===y.policy&&x.variant!==y.variant));
+ return {scope:"Eight-round reduced tabletop reference model. Restricted action policy and incomplete optional/reaction/inspection/defensive handling; not full canon execution or runtime.",errors,completed:all.length,paired:completePairs.length/2,aggregate:Object.fromEntries(["A","B"].map(v=>[v,aggregate(completePairs.filter(x=>x.variant===v))])),bySize:Object.fromEntries([2,3,4].map(n=>[n,Object.fromEntries(["A","B"].map(v=>[v,aggregate(completePairs.filter(x=>x.n===n&&x.variant===v))]))])),byPolicy:Object.fromEntries(["balanced","ancestral"].map(policy=>[policy,Object.fromEntries(["A","B"].map(v=>[v,aggregate(completePairs.filter(x=>x.policy===policy&&x.variant===v))]))])),runs:all};
 }
 console.log(JSON.stringify(experiment(data),null,2));
