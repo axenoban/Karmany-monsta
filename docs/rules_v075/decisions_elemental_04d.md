@@ -1,5 +1,7 @@
 # Decisiones aprobadas — Bloque elemental 4D
 
+**Enmienda 11A:** [VAL-01](decisions_11a.md) sustituye la cláusula histórica particular de Libro III de B-24 por el único +2 general contra Jefes. No +4. El resto permanece aprobado.
+
 **Enmienda posterior de premios:** [8B-R2](decisions_08br2.md): Drakmaw roba hasta dos avanzados y conserva uno; Aeterna elige robar un ancestral o su alternativa de Resonancias. Resto de 4D intacto.
 
 Fecha: 2026-12-04. HEAD anterior: 5f903a0e51934994d260e246033860d964616024. Fuente: [propuestas Jefes y Aeterna](elemental_bosses_aeterna_review.md).
