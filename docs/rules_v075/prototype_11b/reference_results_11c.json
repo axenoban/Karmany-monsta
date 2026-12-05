@@ -1,0 +1,582 @@
+{
+  "checks": [
+    {
+      "id": "SET-01",
+      "scope": "conteo de posiciones, inicios y vecinos N1",
+      "actual": [
+        41,
+        4,
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        7
+      ],
+      "expected": [
+        41,
+        4,
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        7
+      ],
+      "pass": true
+    },
+    {
+      "id": "SET-02",
+      "scope": "separación de niveles de Equipos en catálogo",
+      "actual": [
+        16,
+        12,
+        9
+      ],
+      "expected": [
+        16,
+        12,
+        9
+      ],
+      "pass": true
+    },
+    {
+      "id": "EL-T01",
+      "scope": "ventajas Ascua y distribución de las 36 afinidades",
+      "actual": [
+        1,
+        -1,
+        0,
+        {
+          "0": 12,
+          "1": 12,
+          "-1": 12
+        }
+      ],
+      "expected": [
+        1,
+        -1,
+        0,
+        {
+          "0": 12,
+          "1": 12,
+          "-1": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "VC-T01",
+      "scope": "comparación de Poder/Defensa con Instinto cara5, igualdad PvE/vínculo",
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "id": "VC-T02",
+      "scope": "comparación empate defensor y afinidad (no privacidad ni Velkar)",
+      "actual": [
+        false,
+        true,
+        false
+      ],
+      "expected": [
+        false,
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "id": "VC-T03",
+      "scope": "suma de ordinarias legales sin cap",
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "id": "VC-T04",
+      "scope": "conversión única y adiciones R37, Guante, Prisma, contra Bestia",
+      "actual": [
+        10,
+        6
+      ],
+      "expected": [
+        10,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "id": "VC-T05",
+      "scope": "valores de Poder de Riesgo y condición aislada de modificación",
+      "actual": [
+        [
+          -3,
+          0,
+          0,
+          0,
+          7,
+          10
+        ],
+        true,
+        false,
+        false
+      ],
+      "expected": [
+        [
+          -3,
+          0,
+          0,
+          0,
+          7,
+          10
+        ],
+        true,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "id": "VC-T06",
+      "scope": "ventana numérica R40 (no cadena ni resolución completa)",
+      "actual": [
+        12,
+        null,
+        13,
+        null,
+        null
+      ],
+      "expected": [
+        12,
+        null,
+        13,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "id": "OC-T04",
+      "scope": "destino revelado, adyacente, libre; excluye ocupados y ocultos",
+      "actual": [
+        "0,-1"
+      ],
+      "expected": [
+        "0,-1"
+      ],
+      "pass": true
+    },
+    {
+      "id": "OC-T05",
+      "scope": "sin salida legal (no resuelve combate PvP)",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "id": "VN-T01",
+      "scope": "presupuesto aislado VN03",
+      "actual": [
+        false,
+        true,
+        false,
+        1,
+        2
+      ],
+      "expected": [
+        false,
+        true,
+        false,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "id": "VN-T02",
+      "scope": "activa Lyra y coste, no verifica efectos de mano",
+      "actual": [
+        true,
+        1
+      ],
+      "expected": [
+        true,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "id": "VN-T03",
+      "scope": "seis IDs guiadas en ambas ventanas",
+      "actual": [
+        "N1-08",
+        "N1-13",
+        "N2-02",
+        "N2-06",
+        "N2-08",
+        "N3-05"
+      ],
+      "expected": [
+        "N1-08",
+        "N1-13",
+        "N2-02",
+        "N2-06",
+        "N2-08",
+        "N3-05"
+      ],
+      "pass": true
+    },
+    {
+      "id": "VN-T04",
+      "scope": "tamaño de consulta y EK aislados",
+      "actual": [
+        3,
+        4,
+        0,
+        1
+      ],
+      "expected": [
+        3,
+        4,
+        0,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "id": "VN-T06",
+      "scope": "resistencia de vínculo igual a Defensa final",
+      "actual": [
+        true,
+        false
+      ],
+      "expected": [
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "id": "VN-T07",
+      "scope": "capacidad según tabla maestra",
+      "actual": [
+        2,
+        3,
+        3
+      ],
+      "expected": [
+        2,
+        3,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "id": "AG-T01",
+      "scope": "canon no fatiga, texto de decisión",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "BOS-T02",
+      "scope": "D impresa y ausencia de duplicación en catálogo",
+      "actual": [
+        23,
+        true,
+        true
+      ],
+      "expected": [
+        23,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "id": "SAN-T02",
+      "scope": "bono de Aeterna una vez, reducción Égida, no por impreso 0 convertido",
+      "actual": [
+        26,
+        2,
+        0,
+        1
+      ],
+      "expected": [
+        26,
+        2,
+        0,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "id": "PL-T01",
+      "scope": "suma hitos y Corona",
+      "actual": [
+        9,
+        12
+      ],
+      "expected": [
+        9,
+        12
+      ],
+      "pass": true
+    }
+  ],
+  "geometry": {
+    "fixed": {
+      "n": 4,
+      "mean": 4,
+      "min": 4,
+      "max": 4,
+      "hist": {
+        "4": 4
+      }
+    },
+    "mixed": {
+      "n": 28,
+      "mean": 4,
+      "min": 3,
+      "max": 5,
+      "hist": {
+        "3": 8,
+        "4": 12,
+        "5": 8
+      }
+    },
+    "directN2Fixed": 0,
+    "directN2Mixed": [
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3
+    ],
+    "outerChance": 0.8571428571428571,
+    "blockSensitivity": [
+      {
+        "blockedN2": 0,
+        "fixed": {
+          "n": 4,
+          "unreachable": 0,
+          "meanReachable": 4
+        },
+        "mixed": {
+          "n": 28,
+          "unreachable": 0,
+          "meanReachable": 4
+        }
+      },
+      {
+        "blockedN2": 1,
+        "fixed": {
+          "n": 48,
+          "unreachable": 0,
+          "meanReachable": 4
+        },
+        "mixed": {
+          "n": 336,
+          "unreachable": 0,
+          "meanReachable": 4.023809523809524
+        }
+      },
+      {
+        "blockedN2": 2,
+        "fixed": {
+          "n": 264,
+          "unreachable": 0,
+          "meanReachable": 4.015151515151516
+        },
+        "mixed": {
+          "n": 1848,
+          "unreachable": 0,
+          "meanReachable": 4.054112554112554
+        }
+      },
+      {
+        "blockedN2": 3,
+        "fixed": {
+          "n": 880,
+          "unreachable": 0,
+          "meanReachable": 4.045454545454546
+        },
+        "mixed": {
+          "n": 6160,
+          "unreachable": 0,
+          "meanReachable": 4.0941558441558445
+        }
+      }
+    ]
+  },
+  "search": {
+    "fixed": {
+      "round": {
+        "n": 1792,
+        "mean": 4,
+        "min": 4,
+        "max": 4,
+        "hist": {
+          "4": 1792
+        }
+      },
+      "reveals": {
+        "n": 1792,
+        "mean": 4,
+        "min": 4,
+        "max": 4,
+        "hist": {
+          "4": 1792
+        }
+      },
+      "moves": {
+        "n": 1792,
+        "mean": 0,
+        "min": 0,
+        "max": 0,
+        "hist": {
+          "0": 1792
+        }
+      },
+      "actions": {
+        "n": 1792,
+        "mean": 4,
+        "min": 4,
+        "max": 4,
+        "hist": {
+          "4": 1792
+        }
+      },
+      "innerSeen": {
+        "n": 1792,
+        "mean": 2,
+        "min": 2,
+        "max": 2,
+        "hist": {
+          "2": 1792
+        }
+      }
+    },
+    "mixed": {
+      "round": {
+        "n": 1792,
+        "mean": 6,
+        "min": 3,
+        "max": 9,
+        "hist": {
+          "3": 256,
+          "4": 256,
+          "5": 256,
+          "6": 256,
+          "7": 256,
+          "8": 256,
+          "9": 256
+        }
+      },
+      "reveals": {
+        "n": 1792,
+        "mean": 6,
+        "min": 3,
+        "max": 9,
+        "hist": {
+          "3": 256,
+          "4": 256,
+          "5": 256,
+          "6": 256,
+          "7": 256,
+          "8": 256,
+          "9": 256
+        }
+      },
+      "moves": {
+        "n": 1792,
+        "mean": 0.11551339285714286,
+        "min": 0,
+        "max": 2,
+        "hist": {
+          "0": 1591,
+          "1": 195,
+          "2": 6
+        }
+      },
+      "actions": {
+        "n": 1792,
+        "mean": 6.115513392857143,
+        "min": 3,
+        "max": 11,
+        "hist": {
+          "3": 256,
+          "4": 256,
+          "5": 256,
+          "6": 256,
+          "7": 239,
+          "8": 218,
+          "9": 182,
+          "10": 123,
+          "11": 6
+        }
+      },
+      "innerSeen": {
+        "n": 1792,
+        "mean": 4,
+        "min": 1,
+        "max": 7,
+        "hist": {
+          "1": 256,
+          "2": 256,
+          "3": 256,
+          "4": 256,
+          "5": 256,
+          "6": 256,
+          "7": 256
+        }
+      }
+    }
+  },
+  "builds": [
+    {
+      "name": "Thalvyr + Libro III",
+      "p": 18,
+      "bonus": 0,
+      "wins": 0,
+      "faces": 6
+    },
+    {
+      "name": "+ R41",
+      "p": 24,
+      "bonus": 0,
+      "wins": 1,
+      "faces": 6
+    },
+    {
+      "name": "+ R41 + Égida",
+      "p": 27,
+      "bonus": 0,
+      "wins": 5,
+      "faces": 6
+    },
+    {
+      "name": "+ Velo, R12 y R41",
+      "p": 32,
+      "bonus": 2,
+      "wins": 6,
+      "faces": 6
+    }
+  ],
+  "samplesCount": 1792,
+  "limits": "Reference model checks only; no full game, no Godot, no resources/combat or opponent blocking in discovery search."
+}
