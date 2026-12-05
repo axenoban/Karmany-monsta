@@ -1,5 +1,7 @@
 # Decisión 10B — PV-01 y dirección de PV-02
 
+**Resolución posterior:** [10B-R](decisions_10br.md) establece huida obligatoria y ocupación exclusiva; PV-01 C provisional se mantiene. Detalles en [10C](occupancy_escape_binding_10c_review.md), aún pendientes.
+
 Fecha: 2026-12-05. HEAD previo comprobado: 6e0f4e208c3cc5b6aac08af0e5a60b2a7a5ebc2f. Fuente: [comparativa 10B](pvp_action_cost_10b_review.md), [10A](decisions_10a.md).
 
 ## PV-01 aprobado para pruebas
