@@ -17,25 +17,25 @@ Fuente: [v0.74 §§16.2–16.8](source_v074_extracted.txt), [8B](decisions_08b.m
 | N1-05 | Sendero Verde | Revela y combate básica o recolecta 2 MN | Combate básica o mueve 1 revelada adyacente |  +1 Poder próxima Bestia este turno | Bloqueo si no derrotada |
 | N1-06 | Claro de Resonancia | Roba 3 Resonancias y descarta 1 o recolecta 2 EK | Roba 1 Resonancia y descarta 1 | Roba 1 Resonancia y descarta 1 | — |
 | N1-07 | Ruinas del Eco | Revela y combate básica o recolecta 2 MR o 2 EK | Combate básica o recolecta 2 MR o 2 EK | Obtén 1 MR o 1 EK | Bloqueo |
-| N1-08 | Puente de Musgo | Mira 2 Karmany N1, deja 1 visible y otro al fondo, o mira oculta N2 adyacente | Vínculo guiado N1 | Mira tope Karmany N1, arriba/fondo | Guiado 1/turno |
+| N1-08 | Puente de Musgo | Búsqueda de 2 Karmany N1 (histórico: deja 1 visible; VN-04 pendiente, no ejecutar visible persistente), o mira oculta N2 adyacente | Vínculo guiado N1 | Mira tope Karmany N1, arriba/fondo | Guiado 1/turno |
 | N1-09 | Pradera de Luma | Mueve 1 revelada adyacente o mira oculta N2 adyacente | Mueve 1 revelada adyacente o mira oculta adyacente | Mira 1 oculta adyacente | — |
 | N1-10 | Pozo de Bruma | Recolecta 2 EK o roba 2 Resonancias y descarta 1 | Recolecta 2 EK o roba 1 Resonancia y descarta 1 | Roba 1 Resonancia y descarta 1 | — |
 | N1-11 | Rocas del Alba | Recolecta 2 MR o cambia 2 MN por 2 MR | Recolecta 2 MR | Obtén 1 MR | — |
 | N1-12 | Sendero Partido | Mueve 1 revelada adyacente o mira oculta N2 adyacente | Mueve 1 revelada adyacente o mira oculta adyacente | Mira 1 oculta adyacente | — |
-| N1-13 | Refugio Menor | Mira 2 Karmany N1, deja 1 visible y otro al fondo, o recolecta 2 MN | Vínculo guiado N1 o recolecta 2 MN | Mira tope Karmany N1, arriba/fondo | Guiado 1/turno |
+| N1-13 | Refugio Menor | Búsqueda de 2 Karmany N1 (histórico: deja 1 visible; VN-04 pendiente, no ejecutar visible persistente), o recolecta 2 MN | Vínculo guiado N1 o recolecta 2 MN | Mira tope Karmany N1, arriba/fondo | Guiado 1/turno |
 | N1-14 | Hierbas de Vael | Revela y combate básica o recolecta 2 MN | Combate básica o roba 2 Resonancias y descarta 1 |  +1 Poder próxima Bestia este turno | Bloqueo |
 | N1-15 | Taller Improvisado | Fabrica 1 básico pagando o recolecta 2 MN | Fabrica 1 básico o recolecta 2 MN | Mira tope Equipo básico, arriba/fondo | 8B/8B-R2 |
 | N1-16 | Fuente Serena | Roba 2 Resonancias y descarta 1 o recolecta 2 EK | Recolecta 2 EK o roba 2 Resonancias y descarta 1 | Roba 1 Resonancia y descarta 1 | — |
 | N1-17 | Colina de Guardia | Revela y combate básica o mira oculta N2 adyacente | Combate básica o recolecta 2 MR | Mira 1 oculta adyacente | Bloqueo |
 | N1-18 | Cruce de Raíces | Recolecta 2 MN, 2 MR o 2 EK | Recolecta 2 MN | Obtén 1 común a elección | — |
 | N2-01 | Nido de Bruma | Revela y combate media o recolecta 2 EK | Combate media o recolecta 2 EK |  +1 Poder próxima Bestia media o superior este turno | Bloqueo |
-| N2-02 | Bosque de Vínculo | Mira 2 Karmany N2, deja 1 visible y otro al fondo, o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno |
+| N2-02 | Bosque de Vínculo | Búsqueda de 2 Karmany N2 (histórico: deja 1 visible; VN-04 pendiente, no ejecutar visible persistente), o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno |
 | N2-03 | Ruinas del Eco | Revela y combate media; si ganas roba 2 Resonancias conserva 1; o recolecta 2 EK | Combate media o roba 2 Resonancias conserva 1 | Roba 1 Resonancia y descarta 1 | Bloqueo |
 | N2-04 | Atalaya Exterior | Roba 1 Resonancia y mira oculta N3 adyacente o inicia duelo contra adyacente legal | Mira oculta adyacente o inicia duelo en misma/adyacente |  +1 Poder próximo PvP este turno; sin rival legal roba 1 descarta 1 | Tregua y ronda 2+ |
 | N2-05 | Paso de Cristal | Recolecta 2 MR o fabrica 1 básico/avanzado pagando | Recolecta 2 MR o fabrica 1 básico/avanzado | Mira tope Equipo avanzado, arriba/fondo | 1 fabricación/turno; LO-01 |
-| N2-06 | Santuario Quebrado | Mira 2 Karmany N2, deja 1 visible y otro al fondo, o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno |
+| N2-06 | Santuario Quebrado | Búsqueda de 2 Karmany N2 (histórico: deja 1 visible; VN-04 pendiente, no ejecutar visible persistente), o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno |
 | N2-07 | Garganta del Aullido | Revela y combate media o roba 2 Resonancias y descarta 1 | Combate media o roba 2 Resonancias y descarta 1 |  +1 Poder próxima Bestia media o superior este turno | Bloqueo |
-| N2-08 | Refugio de Karmany | Mira 2 Karmany N2, deja 1 visible y otro al fondo, o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno; no reduce FA |
+| N2-08 | Refugio de Karmany | Búsqueda de 2 Karmany N2 (histórico: deja 1 visible; VN-04 pendiente, no ejecutar visible persistente), o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno; no reduce FA |
 | N2-09 | Mercado de Ruinas | Mira 2 Equipos avanzados, coloca 1 visible, o fabrica 1 básico/avanzado pagando | Fabrica 1 básico/avanzado o renueva espacio avanzado | Mira tope Equipo avanzado, arriba/fondo | 1 fabricación/turno; 8B/8B-R2 |
 | N2-10 | Puente de Atalaya | Mueve 1 revelada o mira oculta N3 adyacente | Mueve 1 revelada o mira oculta adyacente | Mira 1 oculta N3 adyacente | — |
 | N2-11 | Nido Salvaje | Revela y combate media o roba 2 Resonancias y descarta 1 | Combate media o roba 2 Resonancias y descarta 1 |  +1 Poder próxima Bestia media o superior este turno | Bloqueo |
@@ -44,7 +44,7 @@ Fuente: [v0.74 §§16.2–16.8](source_v074_extracted.txt), [8B](decisions_08b.m
 | N3-02 | Forja Antigua | Fabrica 1 Equipo visible pagando o mira 3 ancestrales y coloca 1 en mercado ancestral, demás al fondo (sin fabricar en esa consulta) | Fabrica 1 Equipo pagando o mejora Libro pagando o convierte 2 comunes en 1 FA | Mira tope Equipo ancestral, arriba/fondo | 1 fabricación/turno; conversión 1 vez/jugador/partida; LO-02/03 |
 | N3-03 | Cueva de Cristal Ancestral | Elige Compleja o Jefe y combate; victoria Compleja da +1 FA de loseta; o recolecta 1 FA; o recolecta 2 MR y roba 2 Resonancias descarta 1 | Combate Compleja/Jefe o recolecta 2 MR o 1 FA |  +1 Poder próxima Compleja/Jefe/Legendaria este turno | 1 FA de loseta/jugador/ronda; LO-04/05 |
 | N3-04 | Puerta del Santuario | Roba 3 Resonancias conserva 2 | Roba 2 Resonancias conserva 1 | Roba 1 Resonancia y descarta 1 | — |
-| N3-05 | Santuario del Eco Ancestral | Mira 2 Karmany N3, deja 1 visible y otro al fondo | Vínculo guiado N3 | Mira tope Karmany N3, arriba/fondo | Guiado 1/turno |
+| N3-05 | Santuario del Eco Ancestral | Búsqueda de 2 Karmany N3 (histórico: deja 1 visible; VN-04 pendiente, no ejecutar visible persistente) | Vínculo guiado N3 | Mira tope Karmany N3, arriba/fondo | Guiado 1/turno |
 | N3-06 | Fisura Ancestral | Elige Compleja o Jefe y combate o recolecta 1 FA descartando 2 cartas de mano | Combate Compleja/Jefe o recolecta 1 FA descartando 2 cartas |  +1 Poder próxima Compleja/Jefe/Legendaria este turno | 1 FA de loseta/jugador/ronda; LO-04/05 |
 | L-01 | Santuario de Aeterna | Primera llegada Sintonía; si cumple requisitos puede intentar Aeterna en misma Exploración; sin robo adicional histórico | Intentar Aeterna legalmente o Sintonizar (roba 3 Resonancias conserva 1, una acción/partida por jugador) | Primera llegada Sintonía; siguientes entradas legales roba 1 y descarta 1 | Libro III, 1 FA por intento, activo disponible; sin requisito de ronda; tras victoria desactivado; LO-06 |
 
