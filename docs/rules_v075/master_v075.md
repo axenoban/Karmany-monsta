@@ -1,6 +1,6 @@
 # Karmany Monsta · Forja de Resonancia — Base normativa v0.75
 
-**Enmienda 11D:** [decisión Santuario aleatorio](decisions_11d.md) sustituye centro fijo de 41. Identidad L-01 y condiciones de combate intactas; centro fijo solo control. Balance pendiente de partidas válidas.
+**Enmienda 11D:** [decisión Santuario aleatorio](decisions_11d.md) sustituye centro fijo de 41. Identidad L-01 y condiciones de combate intactas; centro fijo solo control. [Modelo y balance 11D](prototype_11b/balance_report_11d.md): 240 recorridos de ocho rondas, no pruebas integrales. Balance pendiente de partidas válidas.
 
 **Cierre 11A:** [decisions_11a.md](decisions_11a.md) aprueba inventario y protocolo, resuelve B-24. Material de prueba en [prototype_11b](prototype_11b/README.md); ejecución y equilibrio pendientes. No cambios runtime.
 
