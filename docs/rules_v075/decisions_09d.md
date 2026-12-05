@@ -1,5 +1,7 @@
 # Decisiones 9D — movilidad y marcadores
 
+**Enmienda 10C:** [decisions_10c.md](decisions_10c.md) elimina visibles/caducidad, no incluir fichas de revelador; HU-01/02/03 aprobados, agotamiento pendiente. MAT-01/PR-01 siguen pendientes.
+
 Fecha: 2026-12-05. HEAD anterior verificado f98e1effb6a72060f5086943648ab1bc1bc7ac6c. Fuente: [revisión 9D](mobility_material_playtest_09d_review.md). Cuatro aprobaciones completas; dos solicitudes de revisión, ninguna omitida.
 
 ## Aprobaciones
