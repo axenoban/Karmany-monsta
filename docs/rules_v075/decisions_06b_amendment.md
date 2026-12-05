@@ -1,5 +1,7 @@
 # Enmienda 6B — VC-02A y VC-02B
 
+**Enmienda posterior:** [10A](decisions_10a.md) sustituye reducciones de aporte B-07/11/21 por bonos de Defensa y R-36 pasa a reacción de derrota PvP. No restablecer techo global ni alterar cupo VC-02A.
+
 Fecha: 2026-12-04. HEAD anterior comprobado: c9ac91a341371fe82d78c3dcd256adf79192d45f.
 Respuesta del propietario: VC-02A «Apruebo la propuesta completa.»; VC-02B «mantendrmos el sin techo, hasta realizar pruebas». R-03/07/10/11/25/26/28/30/33: «Apruebo la propuesta completa.»
 Las nueve cartas y el cupo ya estaban aprobados en decisions_06b.md; se ratifican sin duplicar decisiones ni cambiar sus efectos. La nueva respuesta sustituye expresamente el techo aprobado anteriormente. La petición anterior de ampliar +0 y ahorrar acciones permanece pendiente en 6C, no se anula ni se aprueba por omisión.
