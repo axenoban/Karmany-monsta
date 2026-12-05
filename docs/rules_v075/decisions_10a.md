@@ -1,4 +1,6 @@
 # Decisiones 10A — simplicidad y consecuencias de combate
+
+**Decisión posterior:** [10B](decisions_10b.md) confirma Tregua C provisional y coste de una acción (PV-01); registra huida sin entrada y ganador permanece como dirección PV-02, detalles pendientes. PE-01/02 no modificadas.
 Fecha: 2026-12-05. HEAD previo 979caada4402de2253343ae6607448faaedc88eb. Fuente: [10A](simplicity_combat_consequences_10a_review.md). Ocho SIM y PE-02 aprobados; PE-01 modificado, PV-01/PV-02 pendientes. Ninguna respuesta omitida.
 
 ## Aprobaciones
