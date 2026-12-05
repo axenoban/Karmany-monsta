@@ -1,5 +1,7 @@
 # Decisiones 9D — movilidad y marcadores
 
+**Cierre posterior 11A:** [decisions_11a.md](decisions_11a.md) aprueba MAT-01 y PR-01 con las enmiendas 10C/10D, sin agotamiento ni visibles, y 42 casos focales. Las cantidades definitivas siguen sujetas a prueba.
+
 **Enmienda 10C:** [decisions_10c.md](decisions_10c.md) elimina visibles/caducidad, no incluir fichas de revelador; HU-01/02/03 aprobados, agotamiento pendiente. MAT-01/PR-01 siguen pendientes.
 
 Fecha: 2026-12-05. HEAD anterior verificado f98e1effb6a72060f5086943648ab1bc1bc7ac6c. Fuente: [revisión 9D](mobility_material_playtest_09d_review.md). Cuatro aprobaciones completas; dos solicitudes de revisión, ninguna omitida.
