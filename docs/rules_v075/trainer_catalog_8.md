@@ -1,5 +1,7 @@
 # Catálogo de ocho Entrenadores — v0.75
 
+**11D:** consultas de Alderion por mismo grupo oculto y de Saira N3 incluyen las ocultas del núcleo indistinguible N3/L-01 en mapa41. No modificar beneficios de llegada/revelación ni límites; ver [decisión](decisions_11d.md).
+
 Fecha: 2026-12-04. Vigente para prototipo documental. Fuentes: v0.74 §16.1, [bloque 2](decisions_02_trainers.md), [6A](decisions_06a.md), [7A-R y 8A](decisions_07ar_08a.md), master_v075.md. Conservar todos los límites originales y aprobados, incluida una activa por ronda; la tabla resume las habilidades, no incorpora nuevas facultades. Misiones vigentes en [catálogo de objetivos y misiones](objectives_missions_catalog.md); SP-12 modifica primera pasiva de Saira, otras habilidades intactas. Niveles de fabricación y permisos de Taller/Forja aprobados en [8B](decisions_08b.md); mercado de tres mazos aprobado en [8B-R](decisions_08br.md); [EQ-M02-R/03-R aprobados](decisions_08br2.md); 6C pendiente.
 
 | ID / Entrenador | Especialidad y pasivas | Activa (una vez por ronda) | Preparación |
