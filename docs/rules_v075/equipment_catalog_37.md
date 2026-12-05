@@ -1,5 +1,7 @@
 # Catálogo normativo de 37 Equipos — v0.75
 
+**11D:** EQ-27 usa el grupo oculto indistinguible del núcleo en mapa41; conserva límite y ventana. Compacto sin cambio. [Decisión](decisions_11d.md).
+
 **Enmienda 10D:** sin agotamiento en ningún combate; conservar descuentos EQ-28/32 en vínculo por pago, incluido guiado. No reducir acciones ni FA. Ver [10D](decisions_10d.md).
 
 **Enmienda 10B-R:** EQ-11 actualizado por [HU-03](decisions_10c.md): robo, no protección posicional. Conservar demás Equipos.
@@ -34,7 +36,7 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-24 | Cuerda de Atalaya | A | 2 MN + 1 EK | Una vez por ronda, tras completar una exploración o entrada voluntaria en revelada y resolver sus efectos/encuentro, puedes moverte a una revelada adyacente sin gastar acción. No Interactuar, permanencia, retroceso ni derrota que provoque retroceso. SYS-23. | Aprobado 7A |
 | EQ-25 | Kit de Artesano | A | 2 MN + 1 MR | Primer Equipo básico fabricado de ronda cuesta 1 común menos. | Conservar norma vigente |
 | EQ-26 | Taladro de Cristal | AN | 3 MR + 1 EK | Una vez/partida tras crear: primera obtención FA por loseta (incluida conversión Forja) o victoria Bestia da +1 FA. No Misión ni Sintonía. | Aprobado LO-03 |
-| EQ-27 | Mapa de las Derivas | AN | 1 FA + 2 MN | Antes de Explorar N3 mira hasta dos N3 ocultas adyacentes y elige. | Conservar norma vigente |
+| EQ-27 | Mapa de las Derivas | AN | 1 FA + 2 MN | Antes de Explorar en el núcleo mira hasta dos ocultas adyacentes del grupo N3/L-01 y elige (11D en mapa41). | Conservar norma vigente |
 | EQ-28 | Colgante de Armonía | B | 2 EK + 1 MR | Una vez por ronda, paga 1 recurso común menos al vincular un Karmany. No reduce FA. | Aprobado 7A-R |
 | EQ-29 | Piedra de Calma | B | 2 EK | Después de perder PvP roba 1. | Conservar norma vigente |
 | EQ-30 | Amuleto de Raíz | B | 2 MN + 1 EK | Al final del turno sin combate roba 1. | Conservar norma vigente |
