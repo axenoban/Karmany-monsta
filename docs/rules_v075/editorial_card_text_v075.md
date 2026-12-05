@@ -23,14 +23,14 @@ Aprobación editorial del propietario, 05-12-2026. Aplicar junto con [criterio p
 | K-15 | Lignar / Raíz | Raíces de apoyo: Una vez por ronda, antes del compromiso, obtén +2 Poder si tienes un Karmany de otro elemento en reserva. | Al recolectar mediante Interactuar, puedes convertir 1 recurso común recolectado en otro común. | Simplificar |
 | K-16 | Volcrin / Ascua | Llamarada de ceniza: Puedes lanzar Riesgo. Una vez por ronda, si obtienes un 5, gana +2 Poder adicional. | — | Simplificar |
 | K-17 | Orial / Eco | Guardia lumínica: Obtén +2 Poder al defenderte en PvP. | — | Simplificar |
-| K-18 | Torkal / Mineral | Caparazón de ruinas: Una vez por ronda, al perder un combate, puedes descartar 1 Resonancia de tu mano para evitar todas las pérdidas de comunes y hasta 1 descarte de Resonancia de esa derrota. | — | Simplificar |
-| K-19 | Velkar / Vendaval | Acecho preciso: En PvP, elige tu Resonancia ordinaria después de que el rival revele su compromiso o pase. | — | Simplificar |
+| K-18 | Torkal / Mineral | Caparazón de ruinas: Una vez por ronda, al perder un combate, puedes descartar 1 Resonancia de tu mano para evitar todas las pérdidas de comunes y hasta 1 descarte de Resonancia de esa derrota. Solo si hay una pérdida que evitar. | — | Simplificar |
+| K-19 | Velkar / Vendaval | Acecho preciso: En PvP, elige tu Resonancia ordinaria después de que el rival revele su compromiso o declare que pasa. | — | Simplificar |
 | K-20 | Dravok / Ascua | Furia de obsidiana: Puedes lanzar Riesgo. Si ganas con un 6, obtén 2 recursos comunes adicionales a elección. | — | Simplificar |
 | K-21 | Celestia / Eco | Amparo del santuario: Una vez por ronda, al perder un combate, evita todas las pérdidas de recursos comunes y hasta 1 descarte de Resonancia de esa derrota. | — | Simplificar |
 | K-22 | Runakar / Mineral | Fuerza titánica: Obtén +2 Poder contra Bestias complejas, Jefes o Legendarios. | — | Simplificar |
 | K-23 | Eryndra / Eco | Resonancia ascendente: Una vez por combate, puedes convertir una Resonancia ordinaria jugada de +0 impreso en +4 Poder. | — | Simplificar |
 | K-25 | Zephyr / Vendaval | Una vez por ronda, al entrar mediante una acción Explorar o Mover, prepara +2 Poder para tu próximo combate de ese turno, incluido el de entrada. | Si exploraste con Zephyr activo y no combatiste ese turno, roba 1 Resonancia al finalizarlo. | Simplificar |
-| K-26 | Umbrio / Eco | Una vez por ronda, paga 1 común para evitar un descarte de Resonancia impuesto por Bestia o rival, o conservar tu ordinaria jugada tras perder. | — | Simplificar |
+| K-26 | Umbrio / Eco | Una vez por ronda, puedes pagar 1 común para evitar un descarte de Resonancia impuesto por Bestia o rival, o conservar al cierre tu Resonancia ordinaria jugada tras perder. | — | Simplificar |
 | K-27 | Gemmir / Mineral | Una vez por ronda, antes del compromiso, puedes pagar 1 MR para recuperar del descarte una Resonancia de +0 impreso legal como ordinaria en ese combate. | En tu primera recolección de MN o MR de cada ronda, puedes convertir 1 recurso recolectado en otro común. | Simplificar |
 | K-28 | Vulkai / Ascua | Contra Bestias, puedes lanzar Riesgo y obtienes +1 Poder si sacas 3 o 4. | Al derrotar una Bestia con 5 o 6 en Riesgo, obtén 1 recurso común adicional. | Simplificar |
 | K-29 | Thalvyr / Marea | Corriente ancestral: Obtén +3 Poder contra Jefes o Legendarios. | — | Simplificar |
@@ -40,29 +40,29 @@ Aprobación editorial del propietario, 05-12-2026. Aplicar junto con [criterio p
 
 | ID | Nombre / elemento | Habilidad visible | Decisión |
 | --- | --- | --- | --- |
-| B-01 | Garravol / Vendaval | Reflejos de caza: Si el Karmany juega alguna Resonancia ordinaria de +5 impreso o superior, obtiene +1 Defensa. | Simplificar |
+| B-01 | Garravol / Vendaval | Reflejos de caza: Obtiene +1 Defensa si el Karmany juega alguna Resonancia ordinaria de +5 impreso o superior. | Simplificar |
 | B-02 | Picorroca / Mineral | Fisura expuesta: Si el Karmany lanza Riesgo, el Karmany obtiene +2 Poder. | Simplificar |
 | B-03 | Raicillo Feral / Raíz | Raíces resistentes: Anula la ventaja elemental del Karmany contra Raicillo Feral. | Simplificar |
-| B-04 | Murciélago Bruma / Marea | Sigilo de niebla: Si el Karmany pasa en el compromiso ordinario, pierde 1 Defensa. | Simplificar |
+| B-04 | Murciélago Bruma / Marea | Sigilo de niebla: Pierde 1 Defensa si el Karmany pasa en el compromiso ordinario. | Simplificar |
 | B-05 | Cuernillo Verde / Raíz | Embestida contenida: Si el Karmany juega alguna Resonancia ordinaria de categoría impresa Defensa, pierde 1 Defensa. No se puede evitar este encuentro con cartas de movimiento. | Simplificar |
-| B-06 | Limo de Runa / Eco | Amortiguación rúnica: Si el Karmany juega alguna Resonancia ordinaria de +0 impreso, obtiene +1 Defensa. | Simplificar |
+| B-06 | Limo de Runa / Eco | Amortiguación rúnica: Obtiene +1 Defensa si el Karmany juega alguna Resonancia ordinaria de +0 impreso. | Simplificar |
 | B-07 | Terranuk / Mineral | Coraza de roca: Si alguna Resonancia ordinaria aporta Poder positivo, obtiene +2 Defensa. | Simplificar |
-| B-08 | Brumacerno / Marea | Niebla densa: Si el Karmany juega alguna Resonancia ordinaria de +0 impreso, obtiene +2 Defensa. | Simplificar |
-| B-09 | Garraespina / Raíz | Acecho de espinas: Tras el compromiso ordinario, si el jugador no tiene Resonancias en mano, obtiene +2 Defensa. | Simplificar |
+| B-08 | Brumacerno / Marea | Niebla densa: Obtiene +2 Defensa si el Karmany juega alguna Resonancia ordinaria de +0 impreso. | Simplificar |
+| B-09 | Garraespina / Raíz | Acecho de espinas: Obtiene +2 Defensa si, tras el compromiso ordinario o pase y antes de Instinto, el jugador no tiene Resonancias en mano. | Simplificar |
 | B-10 | Vigía de Atalaya / Vendaval | Ataque desde lo alto: Obtiene +2 Defensa si el combate ocurre al entrar en su loseta. | Simplificar |
 | B-11 | Escarabajo Rúnico / Mineral | Caparazón rúnico: Obtiene +2 Defensa si los Equipos del jugador aportan Poder directo positivo (no mejoras de Resonancia). | Simplificar |
 | B-12 | Aullador de Bruma / Eco | Aullido disonante: Obtiene +1 Defensa si el Karmany lanza Riesgo. | Simplificar |
 | B-13 | Raptor de Ruinas / Ascua | Hostigamiento: Al comenzar el combate, el jugador pierde 1 recurso común a elección, si tiene. | Simplificar |
-| B-14 | Feraluz / Eco | Hambre de resonancia: Si el Karmany pasa en el compromiso ordinario, obtiene +2 Defensa. | Simplificar |
+| B-14 | Feraluz / Eco | Hambre de resonancia: Obtiene +2 Defensa si el Karmany pasa en el compromiso ordinario. | Simplificar |
 | B-15 | Vermis de Cristal / Mineral | Blindaje cristalino: Obtiene +2 Defensa si el Karmany no tiene ventaja elemental contra Vermis. | Simplificar |
 | B-16 | Colmillo de Ceniza / Ascua | Ceniza abrasadora: Si el Karmany obtiene 1 en Riesgo, el jugador descarta 1 Resonancia adicional al finalizar el combate, gane o pierda. | Simplificar |
-| B-17 | Guardián del Umbral / Eco | Sello del umbral: Anula las bonificaciones de Poder de entrada a loseta, no las habilidades de movimiento. | Simplificar |
+| B-17 | Guardián del Umbral / Eco | Sello del umbral: Anula las bonificaciones de Poder de entrada de losetas; no otros bonos por explorar o mover. | Simplificar |
 | B-18 | Cervix de Obsidiana / Ascua | Golpe de obsidiana: Al derrotar al Karmany, este pierde 1 común adicional (ya incluido en la penalización). | Simplificar |
 | B-19 | Brumagor / Marea | Presión de bruma: Obtiene +2 Defensa si el Karmany juega alguna Resonancia ordinaria de +3 impreso o superior. | Simplificar |
 | B-20 | Raíz Devora / Raíz | Raíces opresoras: Obtiene +2 Defensa si la habilidad propia del Karmany le concede Poder positivo. | Simplificar |
 | B-21 | Centinela Rúnico / Eco | Interferencia rúnica: Obtiene +2 Defensa si el jugador tiene al menos 2 Equipos equipados al declarar. | Simplificar |
 | B-22 | Custodio del Santuario / Mineral | Barrera ancestral: Obtiene +2 Defensa si el jugador tiene menos de 2 Equipos equipados al declarar. | Simplificar |
-| B-23 | Drakmaw / Ascua | Rugido intimidante: No se puede repetir ni convertir el resultado de Riesgo durante este combate. | Simplificar |
+| B-23 | Drakmaw / Ascua | Rugido intimidante: No se puede repetir ni modificar el resultado de Riesgo durante este combate. | Simplificar |
 | B-24 | Eco de Aeterna / Eco | Memoria distorsionada: Al comenzar el combate, antes del compromiso ordinario, el jugador descarta 1 Resonancia de su mano, si tiene. | Simplificar |
 
 ## Equipos (37)
@@ -143,7 +143,7 @@ Aprobación editorial del propietario, 05-12-2026. Aplicar junto con [criterio p
 | R-30 | Llamado Sereno | U | 0 | Al Llamar, mira 3 Karmany en lugar de 2. Si no intentas vincular ninguno, obtén 1 EK. | Simplificar |
 | R-31 | Cambio de Guardia | R | 0 | Conservar texto normativo completo; consultar manual §16.12 y decisiones vinculantes. | Retener precisión |
 | R-32 | Resonancia Compartida | O | 2 | +2 si combatiente vinculado esta ronda. | Conservar efecto vigente |
-| R-33 | Marca de Confianza | U | 0 | Al vincular mediante pago, reduce el coste en 1 común. Si vinculas con éxito, roba 1 Resonancia. | Simplificar |
+| R-33 | Marca de Confianza | U | 0 | Al vincular mediante pago con al menos 1 común descontable, reduce el coste en 1 común. Si vinculas con éxito, roba 1 Resonancia. | Simplificar |
 | R-34 | Eco de Compañía | U | 0 | Final de turno con 2+ Karmany: roba 2 descarta 1. | Conservar efecto vigente |
 | R-35 | Contraimpulso | R | 2 | Conservar texto normativo completo; consultar manual §16.12 y decisiones vinculantes. | Retener precisión |
 | R-36 | Mano Rápida | R | 0 | Tras perder PvP, recupera al cierre tu Resonancia ordinaria jugada, si existe. | Simplificar |

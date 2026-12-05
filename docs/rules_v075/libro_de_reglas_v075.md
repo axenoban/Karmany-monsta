@@ -3,13 +3,15 @@
 
 **Libro de reglas e información completa v0.75 — Revisión integral para prototipo físico**
 
-05 de diciembre de 2026 | Estado: consolidación documental, pendiente de validación de balance y actualización del juego digital.
+05 de diciembre de 2026 | Revisión editorial 13 | Estado: consolidación documental, pendiente de validación de balance y actualización del juego digital.
 
 ## Nota de versión
 
 La v0.75 conserva la organización de la v0.74, pero sustituye las reglas y tablas incompatibles por las aprobaciones vigentes en el repositorio y las enmiendas 12A–E. No constituye una versión de producción ni pruebas superadas. No se introduce fabricación para otros entrenadores. La variante de recompensas decrecientes PvP es experimental, separada de la regla base.
 
 **Importante:** la última aprobación de Libro III (2 MR + 2 EK + 2 FA) prevalece sobre la reducción anterior de FA a uno. Aeterna mantiene 1 FA por intento: son 3 FA acumulados para Libro III más un intento, no los 2 de la revisión anterior. La fuente N2 se añade como compensación. No modificar precios de Equipos ni vínculos por inferencia.
+
+**Revisión editorial 13:** simplificación selectiva de habilidades y efectos de los componentes; se mantienen estadísticas, costes, premios, condiciones y ventanas. Las convenciones comunes se centralizan en §6.3. No es una nueva versión de balance.
 
 ## Ficha técnica
 
@@ -176,6 +178,23 @@ Una Bestia por loseta. Bloqueada impide paso libre, recolección, crafteo, Inter
 **Ocupación y huida (10C):** al completar resolución, máximo un jugador o una Bestia bloqueante por loseta; coincidencia solo durante encuentro autorizado. No entrar/pasar por jugador salvo PvP autorizado; duelo adyacente no implica entrada. Derrota al entrar: retornar al origen inmediato reservado legal; conservar loseta revelada y Bestia bloqueando. Derrota estacionaria PvE/PvP: elegir obligatoriamente una revelada adyacente libre de otros jugadores y Bestias, gratis y sin bonificación, Sintonía, primer acceso de nivel, Mover/Explorar ni cadenas. Ganador permanece. Prevalidar salida para cualquier resultado que genere coexistencia; si no se garantiza, no iniciar ni consumir acción/revelar/pagar. En PvP adyacente o Aeterna estacionaria sin coexistencia y sin salida, permanecer solo por imposibilidad. Mantener penalizaciones impresas PvE, sin agotamiento en ningún combate (AG-01). HU-03 sustituye siete protecciones: ninguna permite evitar huida. Ver [10C](decisions_10c.md).
 
 Supervivencia (RG-07/AG-03) una vez/ronda: si todas las salidas adyacentes están bloqueadas (no hay revelada libre de jugador/Bestia ni oculta legal para Explorar) y ya perdió un combate contra una Bestia bloqueante durante ese turno, elegir recolección doble (consume Interactuar, solo si Uso posterior permite recolectar y la propia loseta no está bloqueada) o una acción extra que no permite Explorar ni entrar en bloqueada. No calcular máximo de Poder ni mostrar mano. Mantener SYS-43; evaluar caso sin acción útil.
+
+### 6.3 Convenciones de lectura de habilidades y efectos
+
+- Un límite al comienzo de una habilidad afecta a toda esa habilidad. Los usos de habilidad y pasiva son independientes si así están definidos. No reiniciar usos al cambiar de activo.
+- Una condición alternativa con «o» concede el efecto una sola vez si se cumple cualquiera; cuando se ofrecen efectos distintos como elección, se elige uno. No convertir efectos acumulativos expresos en alternativas.
+- Los tipos de encuentro son excluyentes. No repetir exclusiones obvias.
+- «Riesgo» se refiere al resultado final cuando se comprueba una cara; los permisos del dado no anulan sus prohibiciones específicas. No repetir límites generales.
+- Descartar de mano no equivale a jugar; las cartas comprometidas ya no forman parte de la mano. Robar y conservar N significa añadir N a la mano y descartar el resto, salvo destino explícito de otro mazo.
+- «Impreso» es el valor original de la carta. Una conversión sustituye el valor, no añade otra conversión; los bonos aditivos legales conservan su efecto. Una carta recuperada no reabre el combate ni repite su resolución.
+- «Recursos comunes» = MN/MR/EK. Prevenir pérdidas de derrota no protege costes, pérdidas anteriores, Riesgo, descarte normal de cartas jugadas ni huida. Descuentos de comunes no reducen FA. No conceder beneficios adicionales por analogía.
+- Solo el activo aplica sus habilidades salvo texto expreso. «Llegada voluntaria completada» excluye huida, retroceso, desplazamiento forzado y entrada fallida; una acción Mover no equivale a movimiento gratuito.
+- Las ventanas y condiciones se verifican en el momento normativo correspondiente; no recalcular disparadores fijados ni reabrir compromisos. Una condición de combate no concede bonos múltiples por varias cartas que la satisfacen.
+- El texto visible complementa las reglas generales y el catálogo normativo. No inventar excepciones para escenarios imposibles o de impacto despreciable. En casos raros sin efecto relevante, favorecer la lectura natural y resolver de común acuerdo; si hay impacto en PL, recursos, acciones, Poder, información oculta o resultado, consultar regla y registrar la duda para pruebas. No autorizar interpretaciones que contradigan canon.
+
+**Precisiones que se conservan:** Las elecciones y condiciones de combate mantienen sus ventanas normativas. Lumirra actúa una vez por combate; Brisu después del compromiso o Instinto y antes de Riesgo; Zephyr antes del combate de entrada si corresponde. El filtro de Mistolin puede aplicarse al robo de su habilidad si aún está disponible. Gemmir recupera una carta a la mano y puede jugar otra o pasar. Torkal solo se activa si existe una pérdida que pueda prevenir. Umbrio conserva la ordinaria jugada al cierre, no cancela costes propios ni descartes explícitos de esa carta. Eryndra y Maelis no duplican conversiones; se mantienen los bonos aditivos legales. Si ambos combatientes son Velkar, el compromiso es simultáneo (§7.1 y §7.3). Aeterna obtiene un único +2 aunque se cumplan ambas condiciones. Garraespina comprueba la mano una sola vez antes de Instinto; no recalcula. Cuernillo Verde conserva su excepción de evasión R-21. Eco de Aeterna recibe el modificador general de Libro III sin duplicarlo. Marca de Confianza requiere un coste común descontable. Las limitaciones de losetas y las ventanas especiales de Resonancias se conservan en sus secciones.
+
+Los textos breves de §16 reflejan la revisión editorial 13; los catálogos normativos y sus decisiones aprobadas conservan los detalles técnicos y prevalecen si aparece una discrepancia. Consultar [criterio editorial permanente](editorial_policy.md) y [catálogo de texto visible](editorial_card_text_v075.md).
 
 ## 7. Combate y PvP: Resonancia Cruzada
 
@@ -388,15 +407,17 @@ No producir arte final ni geometría definitiva hasta validar el prototipo.
 
 ## 16. Tablas completas de referencia
 
+Los textos de las tablas se han abreviado selectivamente según §6.3; las precisiones normativas siguen vigentes. Los efectos complejos conservan su redacción detallada cuando es necesaria.
+
 ### 16.1 Entrenadores (8)
 
 | ID / Entrenador | Especialidad y pasivas | Activa (una vez por ronda) | Preparación |
 |---|---|---|---|
 | E-01 Alderion, Explorador Errante | Primera exploración de ronda: mira una oculta adyacente adicional del mismo nivel antes de elegir; si revela una que miró obtiene 1 común a elección después de resolverla. Primera revelación N2+ por ronda: 1 común adicional o roba 1 Resonancia. | Después de explorar oculta, roba 2 Resonancias y descarta 1. | Mira 1 N1 adyacente antes de primera exploración. |
-| E-02 Lyra, Guardiana de Vínculo | Una vez por ronda, al Llamar mira un Karmany adicional **o**, al vincular, paga 1 recurso común menos; no ambos, nunca FA. Primer vínculo de partida: roba 2 y descarta 1. | Una vez por ronda, al declarar Llamar, busca e intenta vincular por una sola acción total; no recuperar acción al fallar. | Mira primera carta del mazo de Karmany N1, arriba o fondo. |
+| E-02 Lyra, Guardiana de Vínculo | Una vez por ronda, al Llamar mira un Karmany adicional o, al vincular, paga 1 común menos. Primer vínculo de partida: roba 2 y descarta 1. | Una vez por ronda, al declarar Llamar, busca e intenta vincular por una sola acción total. | Mira primera carta del mazo de Karmany N1, arriba o fondo. |
 | E-03 Dorian, Duelista de Vael | Al ganar PvP roba 2 y descarta 1. | Desde ronda 2 puede iniciar PvP contra rival en su loseta/adyacente con igual o más PL aun sin permiso de loseta; primer PvP de ronda +3 Poder. Tregua aplica. | Roba 1 Resonancia adicional. |
 | E-04 Nara, Forjadora Kármica | Primer crafteo por ronda cuesta 1 común menos, nunca FA. | Por 1 acción, crea 1 básico visible desde cualquier revelada legal, o avanzado en N2/N3. Paga coste con descuentos. Ancestral requiere Forja o efecto específico. | Mira primera carta del mazo de Equipos básicos, arriba o fondo. |
-| E-05 Maelis, Tejedora de Resonancia | Primera Resonancia +0 jugada cada ronda, roba 1. | Una Resonancia +0 jugada legalmente en combate puede convertirse en +4 una vez/ronda. No duplicar conversión con Eryndra; modificadores aditivos independientes sí pueden sumarse. | Roba 1 adicional y descarta 1. |
+| E-05 Maelis, Tejedora de Resonancia | Primera Resonancia +0 jugada cada ronda: roba 1. | Una vez por ronda, convierte una Resonancia ordinaria de +0 impreso jugada en combate en +4 Poder. | Roba 1 adicional y descarta 1. |
 | E-06 Kael, Cazador del Umbral | Primer combate avanzado (media/compleja/Jefe/Legendaria) de ronda +2 si no inició PvP; contra básicas +1 según texto original. | Una vez por ronda, tras derrotar Bestia, obtiene 2 comunes adicionales de un tipo presente en la recompensa (elige uno) o mira primera Bestia del mazo correspondiente. Si no hay comunes, solo mirar. | Mira primera Bestia básica, arriba o fondo. |
 | E-07 Saira, Cartógrafa de Terrenos | Primera entrada voluntaria de ronda en revelada: 1 común o +1 Poder próximo combate de ronda (SP-12). Primera entrada de cada nivel nuevo en partida: roba 1 o gana 1 común. | Tras moverse, mira una oculta N2/N3 adyacente o mueve una revelada adicional gratis, incluido combate obligatorio si corresponde. | Mira 1 N1 adyacente antes de primera exploración. |
 | E-08 Oryn, Apostador del Eco | Primer Riesgo de ronda: resultado final 3–4 roba 1; 5–6 ganador +1 PL (máx. 2 PL/partida por pasiva). | Permite Riesgo mediante autorización de la activa sin depender de clase; cualquier Karmany puede convertir su 1/2 a 3 al usar activa. Compartir límite de repetición/conversión y prohibiciones expresas; no segundo dado. | Roba 1 Resonancia adicional. |
@@ -425,9 +446,9 @@ No producir arte final ni geometría definitiva hasta validar el prototipo.
 | ID | Loseta | Al explorar (alternativas salvo texto conjunto) | Uso posterior (1 Interactuar) | Entrada legal | Límites específicos |
 |---|---|---|---|---|---|
 | N1-01 | Bosque de Raíces | Recolecta 2 MN o roba 2 Resonancias y descarta 1 | Recolecta 2 MN | Obtén 1 MN | — |
-| N1-02 | Mina Pequeña | Recolecta 2 MR o mira 2 Equipos básicos, deja 1 visible y otro al fondo | Recolecta 2 MR | Obtén 1 MR | 8B-R2 |
+| N1-02 | Mina Pequeña | Recolecta 2 MR o mira 2 Equipos básicos, deja 1 visible y otro al fondo | Recolecta 2 MR | Obtén 1 MR | — |
 | N1-03 | Arroyo Kármico | Recolecta 2 EK o roba 2 Resonancias y descarta 1 | Recolecta 2 EK | Obtén 1 EK | — |
-| N1-04 | Campamento Antiguo | Fabrica 1 básico pagando o recolecta 2 MN | Fabrica 1 básico o recolecta 2 MN | Mira tope Equipo básico, arriba/fondo | 8B/8B-R2 |
+| N1-04 | Campamento Antiguo | Fabrica 1 básico pagando o recolecta 2 MN | Fabrica 1 básico o recolecta 2 MN | Mira tope Equipo básico, arriba/fondo | — |
 | N1-05 | Sendero Verde | Revela y combate básica o recolecta 2 MN | Combate básica o mueve 1 revelada adyacente |  +1 Poder próxima Bestia este turno | Bloqueo si no derrotada |
 | N1-06 | Claro de Resonancia | Roba 3 Resonancias y descarta 1 o recolecta 2 EK | Roba 1 Resonancia y descarta 1 | Roba 1 Resonancia y descarta 1 | — |
 | N1-07 | Ruinas del Eco | Revela y combate básica o recolecta 2 MR o 2 EK | Combate básica o recolecta 2 MR o 2 EK | Obtén 1 MR o 1 EK | Bloqueo |
@@ -443,7 +464,7 @@ No producir arte final ni geometría definitiva hasta validar el prototipo.
 | N1-12 | Sendero Partido | Mueve 1 revelada adyacente o mira oculta N2 adyacente | Mueve 1 revelada adyacente o mira oculta adyacente | Mira 1 oculta adyacente | — |
 | N1-13 | Refugio Menor | Vínculo guiado N1, o recolecta 2 MN | Vínculo guiado N1 o recolecta 2 MN | Mira tope Karmany N1, arriba/fondo | Guiado 1/turno |
 | N1-14 | Hierbas de Vael | Revela y combate básica o recolecta 2 MN | Combate básica o roba 2 Resonancias y descarta 1 |  +1 Poder próxima Bestia este turno | Bloqueo |
-| N1-15 | Taller Improvisado | Fabrica 1 básico pagando o recolecta 2 MN | Fabrica 1 básico o recolecta 2 MN | Mira tope Equipo básico, arriba/fondo | 8B/8B-R2 |
+| N1-15 | Taller Improvisado | Fabrica 1 básico pagando o recolecta 2 MN | Fabrica 1 básico o recolecta 2 MN | Mira tope Equipo básico, arriba/fondo | — |
 | N1-16 | Fuente Serena | Roba 2 Resonancias y descarta 1 o recolecta 2 EK | Recolecta 2 EK o roba 2 Resonancias y descarta 1 | Roba 1 Resonancia y descarta 1 | — |
 | N1-17 | Colina de Guardia | Revela y combate básica o mira oculta N2 adyacente | Combate básica o recolecta 2 MR | Mira 1 oculta adyacente | Bloqueo |
 | N1-18 | Cruce de Raíces | Recolecta 2 MN, 2 MR o 2 EK | Recolecta 2 MN | Obtén 1 común a elección | — |
@@ -456,7 +477,7 @@ No producir arte final ni geometría definitiva hasta validar el prototipo.
 | N2-02 | Bosque de Vínculo | Vínculo guiado N2, o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno |
 | N2-03 | Ruinas del Eco | Revela y combate media; si ganas roba 2 Resonancias conserva 1; o recolecta 2 EK | Combate media o roba 2 Resonancias conserva 1 | Roba 1 Resonancia y descarta 1 | Bloqueo |
 | N2-04 | Atalaya Exterior | Roba 1 Resonancia y mira oculta N3 adyacente o inicia duelo contra adyacente legal | Mira oculta adyacente o inicia duelo en misma/adyacente |  +1 Poder próximo PvP este turno; sin rival legal roba 1 descarta 1 | Tregua y ronda 2+ |
-| N2-05 | Paso de Cristal | Recolecta 2 MR o fabrica 1 básico/avanzado pagando | Recolecta 2 MR o fabrica 1 básico/avanzado | Mira tope Equipo avanzado, arriba/fondo | 1 fabricación/turno; LO-01 |
+| N2-05 | Paso de Cristal | Recolecta 2 MR o fabrica 1 básico/avanzado pagando | Recolecta 2 MR o fabrica 1 básico/avanzado | Mira tope Equipo avanzado, arriba/fondo | 1 fabricación/turno |
 | N2-06 | Santuario Quebrado | Vínculo guiado N2, o recolecta 2 EK | Vínculo guiado N2, recolecta 2 EK o paga 1 MR + 1 EK para obtener 1 FA | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno; conversión FA 1 vez/entrenador/partida, sin descuentos |
 
 ### 16.6 Losetas Nivel 2 adicionales mapa 41
@@ -474,10 +495,10 @@ No producir arte final ni geometría definitiva hasta validar el prototipo.
 
 | ID | Loseta | Al explorar (alternativas salvo texto conjunto) | Uso posterior (1 Interactuar) | Entrada legal | Límites específicos |
 |---|---|---|---|---|---|
-| N3-01 | Arena de Ruinas | Inicia duelo misma/adyacente o roba 3 Resonancias conserva 2 | Inicia duelo misma/adyacente o roba 2 conserva 1 | Roba 1 Resonancia y descarta 1 | Ronda 2+, Tregua C; huida obligatoria HU-01/02; sin retroceso extra |
-| N3-02 | Forja Antigua | Fabrica 1 Equipo visible pagando o mira 3 ancestrales y coloca 1 en mercado ancestral, demás al fondo (sin fabricar en esa consulta) | Fabrica 1 Equipo pagando o mejora Libro pagando o convierte 2 comunes en 1 FA | Mira tope Equipo ancestral, arriba/fondo | 1 fabricación/turno; conversión 1 vez/jugador/partida; LO-02/03 |
-| N3-03 | Cueva de Cristal Ancestral | Elige Compleja o Jefe y combate; victoria Compleja da +1 FA de loseta; o recolecta 1 FA; o recolecta 2 MR y roba 2 Resonancias descarta 1 | Combate Compleja/Jefe o recolecta 2 MR o 1 FA |  +1 Poder próxima Compleja/Jefe/Legendaria este turno | 1 FA de loseta/jugador/ronda; LO-04/05 |
-| L-01 | Santuario de Aeterna | Primera llegada Sintonía; si cumple requisitos puede intentar Aeterna en misma Exploración; sin robo adicional histórico | Intentar Aeterna legalmente o Sintonizar (roba 3 Resonancias conserva 1, una acción/partida por jugador) | Primera llegada Sintonía; siguientes entradas legales roba 1 y descarta 1 | Libro III, 1 FA por intento, activo disponible; sin requisito de ronda; tras victoria desactivado; LO-06 |
+| N3-01 | Arena de Ruinas | Inicia duelo misma/adyacente o roba 3 Resonancias conserva 2 | Inicia duelo misma/adyacente o roba 2 conserva 1 | Roba 1 Resonancia y descarta 1 | Desde ronda 2; reglas generales PvP y huida. |
+| N3-02 | Forja Antigua | Fabrica 1 Equipo visible pagando o mira 3 ancestrales y coloca 1 en mercado ancestral, demás al fondo (sin fabricar en esa consulta) | Fabrica 1 Equipo pagando o mejora Libro pagando o convierte 2 comunes en 1 FA | Mira tope Equipo ancestral, arriba/fondo | 1 fabricación/turno; conversión 1 vez/jugador/partida |
+| N3-03 | Cueva de Cristal Ancestral | Elige Compleja o Jefe y combate; victoria Compleja da +1 FA de loseta; o recolecta 1 FA; o recolecta 2 MR y roba 2 Resonancias descarta 1 | Combate Compleja/Jefe o recolecta 2 MR o 1 FA | +1 Poder próxima Compleja/Jefe/Legendaria este turno | 1 FA de loseta/jugador/ronda |
+| L-01 | Santuario de Aeterna | Primera llegada Sintonía; si cumple requisitos puede intentar Aeterna en misma Exploración; sin robo adicional histórico | Intentar Aeterna legalmente o Sintonizar (roba 3 Resonancias conserva 1, una acción/partida por jugador) | Primera llegada Sintonía; siguientes entradas legales roba 1 y descarta 1 | Libro III, 1 FA por intento, activo disponible; sin requisito de ronda; tras victoria desactivado |
 
 ### 16.8 Losetas Nivel 3 adicionales mapa 41
 
@@ -485,7 +506,7 @@ No producir arte final ni geometría definitiva hasta validar el prototipo.
 |---|---|---|---|---|---|
 | N3-04 | Puerta del Santuario | Roba 3 Resonancias conserva 2 | Roba 2 Resonancias conserva 1 | Roba 1 Resonancia y descarta 1 | — |
 | N3-05 | Santuario del Eco Ancestral | Vínculo guiado N3 | Vínculo guiado N3 | Mira tope Karmany N3, arriba/fondo | Guiado 1/turno |
-| N3-06 | Fisura Ancestral | Elige Compleja o Jefe y combate o recolecta 1 FA descartando 2 cartas de mano | Combate Compleja/Jefe o recolecta 1 FA descartando 2 cartas |  +1 Poder próxima Compleja/Jefe/Legendaria este turno | 1 FA de loseta/jugador/ronda; LO-04/05 |
+| N3-06 | Fisura Ancestral | Elige Compleja o Jefe y combate o recolecta 1 FA descartando 2 cartas de mano | Combate Compleja/Jefe o recolecta 1 FA descartando 2 cartas | +1 Poder próxima Compleja/Jefe/Legendaria este turno | 1 FA de loseta/jugador/ronda |
 
 **Reglas compartidas de losetas:** elegir una opción, resolver completamente; movimiento gratuito y bloqueo SYS-03/04/23; al entrar en bloqueada resolver su enemigo existente, no robar otro; al ganar aplicar entrada si corresponde y permanece. Al explorar no activa entrada. 10B-R: huida obligatoria y ocupación exclusiva tras encuentros. HU-01/02 aprobados: retorno origen reservado al fallar entrada; huida estacionaria a revelada adyacente libre; prevalidar salida si podría haber coexistencia. No permiso PvP implícito. VN-02 devuelve objetivo fallido al fondo; VN-04 permite vínculo guiado en seis losetas al explorar o interactuar. Entrada máximo 2/turno, primera entrada de cada loseta, no origen ni retroceso. Si mirar oculta adyacente no es posible porque no queda ninguna conforme a v0.74, roba 1 Resonancia y descarta 1. Bonos de entrada no se acumulan entre sí. Robos «conserva» descartan restantes salvo mazos de Equipo/Karmany cuyo retorno al fondo está aprobado. Vínculo guiado VN-04: consulta privada hasta 2 del nivel, elige e intenta inmediatamente en la misma acción de Explorar o Interactuar; un guiado por turno compartido, independiente de Llamar. Si desistes, consume acción. Devuelve no elegidos/rehusados al fondo; objetivo fallido al fondo según VN-02. No persistir visible. R-30 y mirar adicional Lyra no aplican; descuentos de pago legales sí. Sin agotamiento. Fabricación paga coste y usa oferta de mercado del nivel permitido; LO-02 consulta no fabrica. Jefe en N3-03/06 solo por elección previa cuando no hay bloqueante; sin requisitos nuevos. FA de loseta no incluye recompensa de enemigo ni Taladro; no cap global. No alterar opciones originales no resumidas sin consultar fuente. Sintonía primer visitante global elige 1 FA o 3 Resonancias conserva 2; demás primera llegada 3 conserva 2; gratis, antes de intento, no después de derrota. Mover al Santuario no concede combate gratuito. 9C sustituye registro general de visitas y misión de Lyra; 12A conserva el seguimiento privado mínimo de S1; RG-08 de [9D](decisions_09d.md) resuelve movimientos encadenados; 6C y balance pendientes. Sin runtime.
 
@@ -495,34 +516,34 @@ No producir arte final ni geometría definitiva hasta validar el prototipo.
 
 | ID | Nombre / elemento | Nivel / Poder / Defensa de vínculo | Obtención | Habilidad | Pasiva |
 |---|---|---|---|---|---|
-| K-01 | Terrakor / Raíz | Inicial / 6 / — | Inicial; sin Defensa de vínculo | Una vez por ronda, al combatir puedes obtener +2 Poder contra Bestia/Jefe/Legendario, o +1 en PvP o vínculo por combate. Un único uso compartido; no activar dos bonos en un encuentro. | Ninguna |
-| K-02 | Aquaris / Marea | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Al perder contra Bestia/Jefe/Legendario o jugador, elige robar 1 Resonancia o reducir hasta 2 comunes de esa derrota. No vínculo. | Ninguna |
-| K-03 | Pyrox / Ascua | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Puede lanzar voluntariamente Riesgo en cualquier combate legal que lo admita. Conservar reglas, caras y permisos actuales; una habilidad de combate por sí misma. | Ninguna |
-| K-04 | Lumirra / Eco | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Una vez por combate antes del compromiso ordinario, descarta 1 Resonancia, roba 2, conserva 1 en mano y descarta la otra; puede jugarla o no. Cambio respecto de obligación de elegir carta para ese combate; no permite segunda Resonancia ni ver Instinto antes. | Ninguna |
-| K-05 | Floravia / Raíz | N1 / 5 / 8 | 2 MN + 1 EK o combate | Vitalidad de raíces: una vez por ronda, antes del compromiso de Resonancia, puede gastar 1 MN que ya posea para ganar +2 Poder en ese combate. No usar recursos de la recompensa de ese combate. PvP/PvE/vínculo. | Conservar +2 MN adicionales en primera recolección válida de MN por ronda (SYS-13). |
-| K-06 | Brisu / Vendaval | N1 / 5 / 8 | 2 EK o combate | Reflejo veloz: una vez por ronda, tras revelar las Resonancias comprometidas en PvP o fijar Defensa por Instinto en PvE/vínculo, antes de Riesgo y resolución final, puede descartar 1 Resonancia no comprometida de su mano para ganar +2 Poder. No juega esa carta ni aplica su texto/Poder impreso; no sustituye la Resonancia comprometida. | Conservar mirar 1 oculta adyacente después de explorar una loseta N1. |
-| K-07 | Rocerno / Mineral | N1 / 6 / 9 | 2 MR + 1 MN o combate | Coraza pétrea: una vez por ronda, al perder contra Bestia/Jefe/Legendario, reduce hasta 2 recursos comunes de la derrota y roba 1 Resonancia. No afecta FA ni huida. | Ninguna; protección de recursos anterior integrada en habilidad. |
-| K-08 | Mistolin / Marea | N1 / 6 / 9 impresa | Solo 2 EK | Velo de niebla: una vez por ronda, después de perder un combate en el que jugó una Resonancia ordinaria, roba 1 Resonancia. No recupera la carta utilizada ni cancela penalizaciones. | Conservar filtro una vez por ronda al robar Resonancias: roba 1 adicional y descarta 1. Puede aplicarse al robo de la habilidad si aún disponible. |
-| K-09 | Verdan / Raíz | N1 / 6 / 9 | Solo combate | Fortaleza natural: una vez por ronda, si elige no comprometer Resonancia ordinaria, gana +1 Poder para ese combate. Las reacciones expresamente legales conservan su ventana; no se añade otra carta ordinaria. | Ninguna. |
-| K-10 | Brumak / Marea | N2 / 8 / 12 | 3 EK o combate | Dominio de niebla: cuando combate contra Bestias en losetas N2, +2 Poder (conservar); en PvP o vínculo por combate, +1 Poder si Brumak se encuentra en una loseta N2. Un solo bono por combate. | Ninguna |
-| K-11 | Rauk Colmillo / Vendaval | N2 / 8 / 14 | Solo combate | Caza feroz: puede lanzar voluntariamente Riesgo en los combates legales que lo admitan. Si obtiene 6 definitivo y gana, +1 PL adicional, máximo una vez por partida (conservar). | Ninguna |
-| K-12 | Nimbara / Marea | N2 / 7 / 12 | 1 EK + 2 MR o combate | Manto de lluvia: una vez por ronda, tras Instinto, si su ajuste definitivo incrementa Defensa enemiga, puede ganar +2 Poder para ese combate. Alternativamente, al perder un combate, puede reducir hasta 2 recursos comunes de la pérdida. Un único uso compartido por ronda; si usó +2, no puede activar protección en esa ronda. Protección no altera huida. | Ninguna |
-| K-13 | Ferrak / Mineral | N2 / 9 / 14 | 2 MR + 2 MN o combate | Mandíbula rúnica: +2 Poder contra Bestias medias (conservar). En PvP, +1 Poder si el rival tiene al menos 2 Equipos equipados al declarar combate. No acumula ambos bonos. | Ninguna |
-| K-14 | Selenix / Eco | N2 / 7 / 12 impresa | Solo 1 MN + 2 EK | Eco victorioso: una vez por ronda, después de ganar un combate, roba 2 Resonancias, conserva una y descarta la otra. Sustituye robo de 1; no añade dos cartas netas. | Ninguna |
-| K-15 | Lignar / Raíz | N2 / 7 / 12 | 2 MN + 1 EK o combate | Raíces de apoyo: una vez por ronda, antes del compromiso, obtiene +2 Poder si posee al menos un Karmany en reserva, de elemento distinto al de Lignar. No activa habilidades de reserva, no acumula por cantidad ni cambia activo. | Conservar conversión de 1 recurso común obtenido mediante Interactuar que explícitamente recolecte. |
-| K-16 | Volcrin / Ascua | N2 / 8 / 14 | Solo combate | Llamarada de ceniza: puede lanzar Riesgo en combate legal que lo admita. Una vez por ronda, si el resultado definitivo es 5, +2 Poder adicionales (cara 5 pasa de +7 a +9 para este combate, no cambia el dado). Se elimina descarte extra de carta por cara 1; mantener -3 del dado. | Ninguna |
-| K-17 | Orial / Eco | N2 / 8 / 12 | 3 EK o combate | Guardia lumínica: +2 Poder al defenderse en PvP. Conservar habilidad actual; no se extiende a iniciar PvP ni PvE. | Ninguna |
-| K-18 | Torkal / Mineral | N2 / 7 / 14 | 3 MR o combate | Caparazón de ruinas: una vez por ronda, al perder, puedes descartar 1 Resonancia no comprometida para evitar todas las pérdidas de comunes y hasta 1 descarte de Resonancia impuesto por esa derrota. No FA, costes propios, Riesgo ni huida; no activar si ninguna consecuencia aplica. | Ninguna |
-| K-19 | Velkar / Vendaval | N3 / 11 / 16 | Solo combate | Acecho preciso: en PvP, el rival compromete y revela su Resonancia ordinaria (o declara que pasa) antes de que Velkar elija la suya. Conservar excepción SYS-07. El rival no sustituye su compromiso salvo efecto explícito. No se revela su mano completa. | Ninguna |
-| K-20 | Dravok / Ascua | N3 / 12 / 18 | Solo combate | Furia de obsidiana: puede lanzar voluntariamente Riesgo en cualquier combate legal que lo admita. Si gana con resultado definitivo 6, obtiene 2 recursos básicos adicionales a elección (conservar habilidad original). No modificar el dado ni repetir fuera del límite SYS-10. | Ninguna |
-| K-21 | Celestia / Eco | N3 / 11 / 16 | 1 FA + 2 EK o combate | Amparo del santuario: una vez por ronda, al perder un combate, evita todas las pérdidas de recursos comunes de esa derrota y hasta un descarte obligatorio de Resonancia provocado explícitamente por la derrota. No conserva la carta ordinaria jugada, no cancela el pago de FA, costes voluntarios, ni descartes de Riesgo o de la propia Resonancia; no evita huida. | Ninguna |
-| K-22 | Runakar / Mineral | N3 / 13 / 20 | 1 FA + 3 MR o combate | Fuerza titánica: +2 Poder contra Bestias complejas, Jefes o Legendarias. Conservar habilidad actual sin extenderla a PvP, dado su Poder base 13. | Ninguna |
-| K-23 | Eryndra / Eco | N3 / 11 / 16 | 1 FA + 2 EK o combate | Resonancia ascendente: una vez por combate, una Resonancia ordinaria de +0 impreso jugada legalmente en ese combate puede convertirse en +4 Poder. Conserva sus otros efectos. No transforma una reacción o carta de utilidad fuera de ventana en carta ordinaria. No acumular otra conversión +0→+4 (Maelis); sí modificadores aditivos independientes como EQ-02 Guante Rúnico. | Ninguna |
-| K-25 | Zephyr / Vendaval | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Una vez por ronda, tras entrar por Explorar o Mover ordinario, prepara +2 Poder para el próximo combate de ese turno, incluido obligatorio de entrada. Activar antes de combate; RG-06/08, no paso gratuito/retroceso, caduca al final del turno. | Si exploró con Zephyr activo y no combatió ese turno, roba 1 al final (conservar beneficio; una vez por turno). |
-| K-26 | Umbrio / Eco | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Una vez por ronda, pagar 1 común para elegir evitar un descarte de Resonancia impuesto por Bestia/rival (actual), o, tras perder, conservar en mano la Resonancia ordinaria jugada en lugar de enviarla al descarte normal. No cancelar costes voluntarios ni consecuencias explícitas de descarte de esa carta; no repetir efectos ni recuperar cartas de reacción adicionales. | Ninguna |
-| K-27 | Gemmir / Mineral | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Una vez por ronda, antes de compromiso, pagar 1 MR para recuperar del descarte una Resonancia de +0 impreso legal como carta ordinaria de ese combate y añadirla a la mano; puede elegir otra carta o pasar. No recuperar reacciones/acciones fuera de ventana, respetar límite de mano y cartas disponibles. | Conservar conversión de un recurso básico obtenido en primera recolección MN/MR de ronda (SYS-13). |
-| K-28 | Vulkai / Ascua | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Puede lanzar Riesgo naturalmente solo contra Bestias; contra ellas, si resultado definitivo es 3 o 4, +1 Poder. Conservar límite general de modificaciones. | Si gana contra Bestia con 5/6 final, +1 recurso básico (conservar premio original). |
-| K-29 | Thalvyr / Marea | N3 / 12 / 18 | 1 FA + 2 MN o combate | Corriente ancestral: +3 Poder contra Jefes o Legendarios. No bono propio contra básicas, medias, complejas, vínculo o PvP; sin Riesgo natural. | Ninguna |
+| K-01 | Terrakor / Raíz | Inicial / 6 / — | Inicial; sin Defensa de vínculo | Una vez por ronda, puedes obtener +2 Poder contra Bestias, Jefes o Legendarios, o +1 en PvP o vínculo por combate. | — |
+| K-02 | Aquaris / Marea | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Al perder contra Bestia, Jefe, Legendario o jugador, elige robar 1 Resonancia o evitar hasta 2 recursos comunes de la derrota. | — |
+| K-03 | Pyrox / Ascua | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Puedes lanzar Riesgo en cualquier combate. | — |
+| K-04 | Lumirra / Eco | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Una vez por combate, antes del compromiso ordinario, puedes descartar 1 Resonancia para robar 2 y conservar 1. | — |
+| K-05 | Floravia / Raíz | N1 / 5 / 8 | 2 MN + 1 EK o combate | Vitalidad de raíces: Una vez por ronda, antes del compromiso, puedes pagar 1 MN para obtener +2 Poder en ese combate. | Obtén +2 MN en tu primera recolección de MN de cada ronda. |
+| K-06 | Brisu / Vendaval | N1 / 5 / 8 | 2 EK o combate | Reflejo veloz: Una vez por ronda, tras revelar las ordinarias en PvP o resolver Instinto en PvE/vínculo, y antes de Riesgo, puedes descartar 1 Resonancia de tu mano para obtener +2 Poder. | Después de explorar N1, mira 1 loseta oculta adyacente. |
+| K-07 | Rocerno / Mineral | N1 / 6 / 9 | 2 MR + 1 MN o combate | Coraza pétrea: Una vez por ronda, al perder contra Bestia, Jefe o Legendario, evita hasta 2 recursos comunes de la derrota y roba 1 Resonancia. | — |
+| K-08 | Mistolin / Marea | N1 / 6 / 9 impresa | Solo 2 EK | Velo de niebla: Una vez por ronda, si pierdes un combate en el que jugaste una Resonancia ordinaria, roba 1 Resonancia. | Una vez por ronda, al robar Resonancias, roba 1 adicional y descarta 1. |
+| K-09 | Verdan / Raíz | N1 / 6 / 9 | Solo combate | Fortaleza natural: Una vez por ronda, si pasas en el compromiso ordinario, obtén +1 Poder en ese combate. | — |
+| K-10 | Brumak / Marea | N2 / 8 / 12 | 3 EK o combate | Dominio de niebla: En losetas N2, obtén +2 Poder contra Bestias o +1 en PvP o vínculo por combate. | — |
+| K-11 | Rauk Colmillo / Vendaval | N2 / 8 / 14 | Solo combate | Caza feroz: Puedes lanzar Riesgo. Si ganas con un 6, obtén +1 PL adicional una vez por partida. | — |
+| K-12 | Nimbara / Marea | N2 / 7 / 12 | 1 EK + 2 MR o combate | Manto de lluvia: Una vez por ronda, puedes elegir: +2 Poder tras un Instinto que aumente la Defensa enemiga, o evitar hasta 2 recursos comunes al perder un combate. | — |
+| K-13 | Ferrak / Mineral | N2 / 9 / 14 | 2 MR + 2 MN o combate | Mandíbula rúnica: Obtén +2 Poder contra Bestias medias o +1 en PvP si el rival tiene al menos 2 Equipos equipados al declarar. | — |
+| K-14 | Selenix / Eco | N2 / 7 / 12 impresa | Solo 1 MN + 2 EK | Eco victorioso: Una vez por ronda, al ganar un combate, roba 2 Resonancias y conserva 1. | — |
+| K-15 | Lignar / Raíz | N2 / 7 / 12 | 2 MN + 1 EK o combate | Raíces de apoyo: Una vez por ronda, antes del compromiso, obtén +2 Poder si tienes un Karmany de otro elemento en reserva. | Al recolectar mediante Interactuar, puedes convertir 1 recurso común recolectado en otro común. |
+| K-16 | Volcrin / Ascua | N2 / 8 / 14 | Solo combate | Llamarada de ceniza: Puedes lanzar Riesgo. Una vez por ronda, si obtienes un 5, gana +2 Poder adicional. | — |
+| K-17 | Orial / Eco | N2 / 8 / 12 | 3 EK o combate | Guardia lumínica: Obtén +2 Poder al defenderte en PvP. | — |
+| K-18 | Torkal / Mineral | N2 / 7 / 14 | 3 MR o combate | Caparazón de ruinas: Una vez por ronda, al perder un combate, puedes descartar 1 Resonancia de tu mano para evitar todas las pérdidas de comunes y hasta 1 descarte de Resonancia de esa derrota. Solo si hay una pérdida que evitar. | — |
+| K-19 | Velkar / Vendaval | N3 / 11 / 16 | Solo combate | Acecho preciso: En PvP, elige tu Resonancia ordinaria después de que el rival revele su compromiso o declare que pasa. | — |
+| K-20 | Dravok / Ascua | N3 / 12 / 18 | Solo combate | Furia de obsidiana: Puedes lanzar Riesgo. Si ganas con un 6, obtén 2 recursos comunes adicionales a elección. | — |
+| K-21 | Celestia / Eco | N3 / 11 / 16 | 1 FA + 2 EK o combate | Amparo del santuario: Una vez por ronda, al perder un combate, evita todas las pérdidas de recursos comunes y hasta 1 descarte de Resonancia de esa derrota. | — |
+| K-22 | Runakar / Mineral | N3 / 13 / 20 | 1 FA + 3 MR o combate | Fuerza titánica: Obtén +2 Poder contra Bestias complejas, Jefes o Legendarios. | — |
+| K-23 | Eryndra / Eco | N3 / 11 / 16 | 1 FA + 2 EK o combate | Resonancia ascendente: Una vez por combate, puedes convertir una Resonancia ordinaria jugada de +0 impreso en +4 Poder. | — |
+| K-25 | Zephyr / Vendaval | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Una vez por ronda, al entrar mediante una acción Explorar o Mover, prepara +2 Poder para tu próximo combate de ese turno, incluido el de entrada. | Si exploraste con Zephyr activo y no combatiste ese turno, roba 1 Resonancia al finalizarlo. |
+| K-26 | Umbrio / Eco | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Una vez por ronda, puedes pagar 1 común para evitar un descarte de Resonancia impuesto por Bestia o rival, o conservar al cierre tu Resonancia ordinaria jugada tras perder. | — |
+| K-27 | Gemmir / Mineral | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Una vez por ronda, antes del compromiso, puedes pagar 1 MR para recuperar del descarte una Resonancia de +0 impreso legal como ordinaria en ese combate. | En tu primera recolección de MN o MR de cada ronda, puedes convertir 1 recurso recolectado en otro común. |
+| K-28 | Vulkai / Ascua | Inicial / 5 / — | Inicial; sin Defensa de vínculo | Contra Bestias, puedes lanzar Riesgo y obtienes +1 Poder si sacas 3 o 4. | Al derrotar una Bestia con 5 o 6 en Riesgo, obtén 1 recurso común adicional. |
+| K-29 | Thalvyr / Marea | N3 / 12 / 18 | 1 FA + 2 MN o combate | Corriente ancestral: Obtén +3 Poder contra Jefes o Legendarios. | — |
 
 K-24 se incluye con los enemigos en §16.10; no forma parte de los mazos de vínculo. Sin clase funcional normativa; conservar permisos individuales y afinidad. No hay PL directos por vincular salvo hitos y efectos expresos.
 
@@ -532,31 +553,31 @@ B-01–06 básicas; B-07–14 medias; B-15–21 complejas; B-22–24 Jefes. K-24
 
 | ID | Nombre / elemento | Defensa base | Recompensa | Derrota impresa/específica | Habilidad |
 |---|---|---:|---|---|---|
-| B-01 | Garravol / Vendaval | 8 | 1 PL + 2 MN | Descarta 2 recursos básicos a elección | Reflejos de caza: si el Karmany juega una Resonancia ordinaria de Poder impreso +5 o superior, Garravol obtiene +1 Defensa durante ese combate. Determinar al revelar la carta, sin considerar modificadores posteriores; una sola vez. |
-| B-02 | Picorroca / Mineral | 8 | 1 PL + 2 MR | Retrocede 1 loseta | Fisura expuesta: si el Karmany lanza legalmente el Dado de Riesgo, el Karmany obtiene +2 Poder adicionales en ese combate, independientemente de la cara definitiva. Es una vulnerabilidad de Picorroca; no autoriza el dado ni altera su resultado. Mantener la cifra original, explicitar destinatario como propuesta de interpretación del texto. |
-| B-03 | Raicillo Feral / Raíz | 9 | 1 PL + 2 MN | Pierde 2 MN si tiene; si no, 2 comunes a elección según texto de carta | Raíces resistentes: si el Karmany combatiente tiene ventaja elemental contra Raicillo Feral, anular exclusivamente el +1 de esa ventaja durante este combate. No anular la ventaja de Raicillo si este es favorecido, ni otros bonos de Poder, Equipo, Resonancia o habilidad. Sustituye por completo la condición Recolector. |
-| B-04 | Murciélago Bruma / Marea | 8 | 1 PL + roba 3 Resonancias y descarta 1 | Descarta 1 Resonancia | Sigilo de niebla: si el Karmany pasa y no compromete Resonancia ordinaria, Murciélago Bruma pierde 1 Defensa durante el combate. Determinar al terminar compromiso; no afecta reacciones expresamente legales ni concede otra carta. |
-| B-05 | Cuernillo Verde / Raíz | 9 | 1 PL + 2 MN o 2 EK | Descarta 2 comunes a elección | Embestida contenida: si el Karmany juega una Resonancia ordinaria de categoría impresa Defensa, Cuernillo pierde 1 Defensa durante ese combate. Conservar además su restricción de encuentro: no puede evitarse con cartas de movimiento. No extender esta prohibición a efectos de otra categoría por inferencia; revisar R-21 separadamente. |
-| B-06 | Limo de Runa / Eco | 9 | 1 PL + 2 EK | Retrocede 1 loseta | Amortiguación rúnica: si el Karmany juega una Resonancia ordinaria de +0 impreso, Limo gana +1 Defensa. Sustituye, no acumula, la antigua restricción de +0; los efectos legales de la carta y las conversiones/modificadores aprobados se conservan. No añadir permiso de uso fuera de ventana. |
-| B-07 | Terranuk / Mineral | 12 | 2 PL + 2 MR + 1 MN | Pierde 2 comunes a elección y retrocede 1 loseta | Coraza de roca: +2 Defensa si al menos una Resonancia ordinaria aporta Poder positivo; una vez por combate. |
-| B-08 | Brumacerno / Marea | 14 | 2 PL + 2 EK | Retrocede 1 loseta y descarta 1 Resonancia | Niebla densa: obtiene +2 Defensa si el Karmany juega una Resonancia ordinaria de +0 impreso. Sustituye la prohibición original de usar +0. No cancelar efectos legales de esa carta. |
-| B-09 | Garraespina / Raíz | 12 | 2 PL + 2 MN + roba 3 Resonancias y descarta 1 | Pierde 3 comunes a elección | Acecho de espinas: si tras comprometer la Resonancia ordinaria o pasar el jugador no tiene ninguna Resonancia no comprometida en su mano, Garraespina obtiene +2 Defensa para ese combate. Comprobar una vez antes de resolver Instinto, no recalcular por robos/descartes posteriores. |
-| B-10 | Vigía de Atalaya / Vendaval | 14 | 2 PL + mira 1 loseta oculta adyacente | Retrocede 1 loseta | Ataque desde lo alto: si el Karmany entra en su loseta y se enfrenta al Vigía en esa misma entrada, el Vigía obtiene +2 Defensa. No aplicar en un combate posterior desde esa loseta; incluye movimiento ordinario o gratuito autorizado y exploración con entrada. |
-| B-11 | Escarabajo Rúnico / Mineral | 12 | 2 PL + 2 MR | Pierde 2 MR si tiene; si no, 2 comunes según regla vigente | Caparazón rúnico: +2 Defensa si los Equipos del jugador aportan Poder directo positivo; una vez por combate. No cuenta la mejora de una Resonancia. |
-| B-12 | Aullador de Bruma / Eco | 14 | 2 PL + 2 EK | Descarta 1 carta de mano | Aullido disonante: si el Karmany lanza legalmente el Dado de Riesgo, Aullador obtiene +1 Defensa independientemente de la cara definitiva. Sustituye la exigencia redundante de jugar Resonancia boca abajo en PvE; no prohíbe Riesgo ni cambia el dado. |
-| B-13 | Raptor de Ruinas / Ascua | 14 | 2 PL + puedes renovar el espacio avanzado del mercado | Pierde 2 comunes y retrocede | Hostigamiento: al comenzar el combate, el jugador pierde 1 recurso común a elección si tiene alguno. Se aplica una vez, gane o pierda. No pierde FA. No es coste voluntario ni penalización de derrota; no impide el combate sin recursos. |
-| B-14 | Feraluz / Eco | 12 | 2 PL + roba 3 Resonancias y descarta 1 | Descarta 1 Resonancia si tiene | Hambre de resonancia: si el Karmany no compromete una Resonancia ordinaria, Feraluz obtiene +2 Defensa en ese combate. Conservar efecto original, precisar ventana; las reacciones legales no sustituyen compromiso ordinario. |
-| B-15 | Vermis de Cristal / Mineral | 18 | 3 PL + 1 FA | Descarta 2 comunes a elección y 1 carta de mano | Blindaje cristalino: obtiene +2 Defensa si el Karmany no posee ventaja elemental contra Vermis. Se suma la afinidad propia si procede. Permanece si no es derrotada conforme a regla general, no es una segunda habilidad. |
-| B-16 | Colmillo de Ceniza / Ascua | 16 | 3 PL + 2 MR + 2 EK | Descarta 3 comunes a elección | Ceniza abrasadora: si el Karmany usa Riesgo y el resultado definitivo es 1, descarta 1 Resonancia adicional de su mano al finalizar el combate, gane o pierda. Conservar efecto original y precisar ventana; no modificar resultado ni impedir repetición legal. |
-| B-17 | Guardián del Umbral / Eco | 20 | 3 PL + 1 FA | Retrocede 1 loseta y descarta 1 Resonancia | Sello del umbral: las bonificaciones de Poder obtenidas por entrada a loseta no se aplican en este combate. Solo anula bonos definidos como bonificación de entrada; no habilidades de Karmany o Equipo disparadas por explorar/mover salvo que su texto sea expresamente bonificación de entrada. No restaura el requisito Libro II eliminado. |
-| B-18 | Cervix de Obsidiana / Ascua | 18 | 3 PL + roba hasta 2 Equipos avanzados y conserva 1 o déjalo en mercado avanzado; otra al fondo | Pierde 2 MR y 1 común adicional a elección; huida obligatoria | Golpe de obsidiana: pierde 1 común adicional al ser derrotado por Cervix (ya incluido en la penalización). |
-| B-19 | Brumagor / Marea | 16 | 3 PL + 2 EK + roba 3 Resonancias y descarta 1; conserva +1 PL si gana usando carta ordinaria de +3 o mayor impreso | Descarta 2 Resonancias | Presión de bruma: si el Karmany juega una Resonancia ordinaria de +3 o superior impreso, Brumagor obtiene +2 Defensa. Mantener el premio condicional como incentivo separado. No contar +0 convertido. |
-| B-20 | Raíz Devora / Raíz | 18 | 3 PL + 2 MN + 1 FA | Pierde 2 comunes a elección | Raíces opresoras: si el Karmany obtiene un bono positivo de Poder de su propia habilidad durante el combate, Raíz Devora obtiene +2 Defensa, una sola vez. No contar bono elemental, Equipo, Entrenador, Resonancia o dado por sí solo. Sustituye requisito Recolector original. |
-| B-21 | Centinela Rúnico / Eco | 20 | 3 PL + 2 MR + roba 1 Resonancia | Descarta 1 Equipo equipado a elección; si no tiene, descarta 1 común a elección | Interferencia rúnica: +2 Defensa si el jugador tiene al menos 2 Equipos equipados al declarar combate. |
-| B-22 | Custodio del Santuario / Mineral | 22 | 5 PL + 1 FA | Descarta 3 recursos básicos a elección y retrocede 1 loseta | Barrera ancestral: obtiene +2 Defensa si el entrenador tiene menos de 2 Equipos equipados al declarar el combate. No desactiva ni destruye Equipos; no reintroduce el requisito de Libro II. |
-| B-23 | Drakmaw / Ascua | 24 | 6 PL + 2 FA + roba hasta 2 Equipos avanzados y conserva 1; otra al fondo | Pierde 2 recursos básicos, 1 Resonancia y retrocede 1 loseta | Rugido intimidante: durante este combate no se puede repetir ni modificar el resultado del Dado de Riesgo. Se conserva exactamente su restricción original; no prohíbe lanzarlo legalmente ni elimina los bonos independientes al Poder que no cambian la cara del dado. |
-| B-24 | Eco de Aeterna / Eco | 23 | 5 PL + roba 2 Resonancias y conserva 1 | Descarta 1 Resonancia y pierde 2 EK | Memoria distorsionada: al comenzar el combate, antes de comprometer Resonancia, el jugador descarta 1 Resonancia de su mano a elección, si tiene. Ocurre gane o pierda; no impide el combate con mano vacía. VAL-01: Libro III aporta únicamente el +2 Poder general contra Jefes; no bonificación particular adicional. |
-| K-24 | Aeterna Draconis / Eco | 26 | 8 PL y elegir robar 1 Equipo ancestral o robar 3 Resonancias y conservar 2 | Se consume FA pagado; pierde 2 comunes y 1 Resonancia; posición según PE-01 (retorno de entrada fallida o huida obligatoria estacionaria; HU-01/02 de 10C) | Resonancia ancestral: obtiene +2 Defensa si el Karmany lanza legalmente el Dado de Riesgo o juega una Resonancia ordinaria de +5 Poder impreso o superior. Un solo +2 aunque cumpla ambas condiciones. No modifica la cara del dado, no cancela la carta ni sus efectos, no cuenta un valor +0 convertido como +5 impreso. |
+| B-01 | Garravol / Vendaval | 8 | 1 PL + 2 MN | Descarta 2 recursos básicos a elección | Reflejos de caza: Obtiene +1 Defensa si el Karmany juega alguna Resonancia ordinaria de +5 impreso o superior. |
+| B-02 | Picorroca / Mineral | 8 | 1 PL + 2 MR | Retrocede 1 loseta | Fisura expuesta: Si el Karmany lanza Riesgo, el Karmany obtiene +2 Poder. |
+| B-03 | Raicillo Feral / Raíz | 9 | 1 PL + 2 MN | Pierde 2 MN si tiene; si no, 2 comunes a elección según texto de carta | Raíces resistentes: Anula la ventaja elemental del Karmany contra Raicillo Feral. |
+| B-04 | Murciélago Bruma / Marea | 8 | 1 PL + roba 3 Resonancias y descarta 1 | Descarta 1 Resonancia | Sigilo de niebla: Pierde 1 Defensa si el Karmany pasa en el compromiso ordinario. |
+| B-05 | Cuernillo Verde / Raíz | 9 | 1 PL + 2 MN o 2 EK | Descarta 2 comunes a elección | Embestida contenida: Si el Karmany juega alguna Resonancia ordinaria de categoría impresa Defensa, pierde 1 Defensa. No se puede evitar este encuentro con cartas de movimiento. |
+| B-06 | Limo de Runa / Eco | 9 | 1 PL + 2 EK | Retrocede 1 loseta | Amortiguación rúnica: Obtiene +1 Defensa si el Karmany juega alguna Resonancia ordinaria de +0 impreso. |
+| B-07 | Terranuk / Mineral | 12 | 2 PL + 2 MR + 1 MN | Pierde 2 comunes a elección y retrocede 1 loseta | Coraza de roca: Si alguna Resonancia ordinaria aporta Poder positivo, obtiene +2 Defensa. |
+| B-08 | Brumacerno / Marea | 14 | 2 PL + 2 EK | Retrocede 1 loseta y descarta 1 Resonancia | Niebla densa: Obtiene +2 Defensa si el Karmany juega alguna Resonancia ordinaria de +0 impreso. |
+| B-09 | Garraespina / Raíz | 12 | 2 PL + 2 MN + roba 3 Resonancias y descarta 1 | Pierde 3 comunes a elección | Acecho de espinas: Obtiene +2 Defensa si, tras el compromiso ordinario o pase y antes de Instinto, el jugador no tiene Resonancias en mano. |
+| B-10 | Vigía de Atalaya / Vendaval | 14 | 2 PL + mira 1 loseta oculta adyacente | Retrocede 1 loseta | Ataque desde lo alto: Obtiene +2 Defensa si el combate ocurre al entrar en su loseta. |
+| B-11 | Escarabajo Rúnico / Mineral | 12 | 2 PL + 2 MR | Pierde 2 MR si tiene; si no, 2 comunes según regla vigente | Caparazón rúnico: Obtiene +2 Defensa si los Equipos del jugador aportan Poder directo positivo (no mejoras de Resonancia). |
+| B-12 | Aullador de Bruma / Eco | 14 | 2 PL + 2 EK | Descarta 1 carta de mano | Aullido disonante: Obtiene +1 Defensa si el Karmany lanza Riesgo. |
+| B-13 | Raptor de Ruinas / Ascua | 14 | 2 PL + puedes renovar el espacio avanzado del mercado | Pierde 2 comunes y retrocede | Hostigamiento: Al comenzar el combate, el jugador pierde 1 recurso común a elección, si tiene. |
+| B-14 | Feraluz / Eco | 12 | 2 PL + roba 3 Resonancias y descarta 1 | Descarta 1 Resonancia si tiene | Hambre de resonancia: Obtiene +2 Defensa si el Karmany pasa en el compromiso ordinario. |
+| B-15 | Vermis de Cristal / Mineral | 18 | 3 PL + 1 FA | Descarta 2 comunes a elección y 1 carta de mano | Blindaje cristalino: Obtiene +2 Defensa si el Karmany no tiene ventaja elemental contra Vermis. |
+| B-16 | Colmillo de Ceniza / Ascua | 16 | 3 PL + 2 MR + 2 EK | Descarta 3 comunes a elección | Ceniza abrasadora: Si el Karmany obtiene 1 en Riesgo, el jugador descarta 1 Resonancia adicional al finalizar el combate, gane o pierda. |
+| B-17 | Guardián del Umbral / Eco | 20 | 3 PL + 1 FA | Retrocede 1 loseta y descarta 1 Resonancia | Sello del umbral: Anula las bonificaciones de Poder de entrada de losetas; no otros bonos por explorar o mover. |
+| B-18 | Cervix de Obsidiana / Ascua | 18 | 3 PL + roba hasta 2 Equipos avanzados y conserva 1 o déjalo en mercado avanzado; otra al fondo | Pierde 2 MR y 1 común adicional a elección; huida obligatoria | Golpe de obsidiana: Al derrotar al Karmany, este pierde 1 común adicional (ya incluido en la penalización). |
+| B-19 | Brumagor / Marea | 16 | 3 PL + 2 EK + roba 3 Resonancias y descarta 1; conserva +1 PL si gana usando carta ordinaria de +3 o mayor impreso | Descarta 2 Resonancias | Presión de bruma: Obtiene +2 Defensa si el Karmany juega alguna Resonancia ordinaria de +3 impreso o superior. |
+| B-20 | Raíz Devora / Raíz | 18 | 3 PL + 2 MN + 1 FA | Pierde 2 comunes a elección | Raíces opresoras: Obtiene +2 Defensa si la habilidad propia del Karmany le concede Poder positivo. |
+| B-21 | Centinela Rúnico / Eco | 20 | 3 PL + 2 MR + roba 1 Resonancia | Descarta 1 Equipo equipado a elección; si no tiene, descarta 1 común a elección | Interferencia rúnica: Obtiene +2 Defensa si el jugador tiene al menos 2 Equipos equipados al declarar. |
+| B-22 | Custodio del Santuario / Mineral | 22 | 5 PL + 1 FA | Descarta 3 recursos básicos a elección y retrocede 1 loseta | Barrera ancestral: Obtiene +2 Defensa si el jugador tiene menos de 2 Equipos equipados al declarar. |
+| B-23 | Drakmaw / Ascua | 24 | 6 PL + 2 FA + roba hasta 2 Equipos avanzados y conserva 1; otra al fondo | Pierde 2 recursos básicos, 1 Resonancia y retrocede 1 loseta | Rugido intimidante: No se puede repetir ni modificar el resultado de Riesgo durante este combate. |
+| B-24 | Eco de Aeterna / Eco | 23 | 5 PL + roba 2 Resonancias y conserva 1 | Descarta 1 Resonancia y pierde 2 EK | Memoria distorsionada: Al comenzar el combate, antes del compromiso ordinario, el jugador descarta 1 Resonancia de su mano, si tiene. |
+| K-24 | Aeterna Draconis / Eco | 26 | 8 PL y elegir robar 1 Equipo ancestral o robar 3 Resonancias y conservar 2 | Se consume FA pagado; pierde 2 comunes y 1 Resonancia; posición según PE-01 (retorno de entrada fallida o huida obligatoria estacionaria; HU-01/02 de 10C) | Resonancia ancestral: Obtiene +2 Defensa si su rival lanza Riesgo o juega alguna Resonancia ordinaria de +5 impreso o superior. |
 
 ### 16.11 Equipos (37)
 
@@ -565,40 +586,40 @@ B = Básico; A = Avanzado; AN = Ancestral. Son niveles de fabricación, no escal
 | ID | Equipo | Nivel de fabricación | Coste | Efecto vigente |
 |---|---|---|---|---|
 | EQ-01 | Cristal de Crecimiento | B | 2 MN + 1 EK | +2 Poder contra Bestias. |
-| EQ-02 | Guante Rúnico | B | 2 MR + 1 EK | La primera Resonancia ordinaria legal de +0 impreso que juegues en combate cada ronda gana +2 Poder. No se consume con reacciones/utilidades; acumula conversión legal. |
+| EQ-02 | Guante Rúnico | B | 2 MR + 1 EK | Tu primera Resonancia ordinaria de +0 impreso jugada en combate cada ronda obtiene +2 Poder. |
 | EQ-03 | Báculo de Bruma | B | 2 MN + 1 MR | Tras Explorar, +2 Poder próximo combate de ese turno. |
 | EQ-04 | Daga de Resonancia | B | 2 MR | Después de PvP roba 1. |
 | EQ-05 | Núcleo Lumínico | A | 2 EK + 2 MR | Una vez/ronda antes de combatir roba 2, conserva 1 y descarta otra. |
 | EQ-06 | Sello de Impacto | A | 2 MR + 2 EK | Primera victoria media/compleja de ronda +1 PL. |
 | EQ-07 | Anillo del Eco | A | 2 MR + 2 EK | Una vez/ronda repetir Riesgo y conservar resultado. |
-| EQ-08 | Prisma Ancestral | AN | 1 FA + 2 EK | Una Resonancia ordinaria comprometida que elijas gana +2 Poder por combate. Con Velo, solo una de las dos. |
+| EQ-08 | Prisma Ancestral | AN | 1 FA + 2 EK | En cada combate, añade +2 Poder a una Resonancia ordinaria comprometida que elijas. |
 | EQ-09 | Catalizador de Aeterna | AN | 1 FA + 2 MR + 1 EK | +4 Poder contra Jefes o Legendarios. |
 | EQ-10 | Armadura de Terracota | B | 2 MR + 1 MN | Primera derrota contra Bestia de ronda: pierde 2 básicos menos. |
 | EQ-11 | Capa de Bruma | B | 2 MN + 1 EK | Primera derrota contra Bestia de ronda: roba 1 Resonancia (HU-03). |
 | EQ-12 | Escudo de Raíz | B | 3 MN | +2 Poder al defender PvP. |
-| EQ-13 | Brazal de Piedra | B | 2 MR | La primera vez por ronda que pierdas MN o MR involuntariamente, evita hasta 2 unidades en total, a elección. No reduce costes voluntarios. |
-| EQ-14 | Manto de Serenidad | A | 2 EK + 1 MN | Una vez por ronda, evita el descarte de una Resonancia de tu mano impuesto por una Bestia ordinaria, incluso por su habilidad previa o posterior al resultado. No protege costes propios, descartes de Riesgo ni descarte normal. |
+| EQ-13 | Brazal de Piedra | B | 2 MR | En tu primera pérdida involuntaria de MN o MR de cada ronda, evita hasta 2 unidades en total, a elección. |
+| EQ-14 | Manto de Serenidad | A | 2 EK + 1 MN | Una vez por ronda, evita 1 descarte de Resonancia de tu mano impuesto por una Bestia ordinaria. |
 | EQ-15 | Coraza Rúnica | A | 2 MR + 2 EK | Una vez/ronda ignora efecto negativo cara 1/2 de Riesgo. |
 | EQ-16 | Guardia del Libro | A | 2 MR + 2 EK | Una vez/ronda después de perder combate roba 2, conserva 1. |
-| EQ-17 | Placa Ancestral | AN | 1 FA + 2 MR | En tu primera derrota por ronda contra Bestia compleja o Jefe, evita todas las pérdidas de recursos comunes de esa derrota. No protege FA, cartas, huida ni costes anteriores o desgaste previo. |
+| EQ-17 | Placa Ancestral | AN | 1 FA + 2 MR | En tu primera derrota de cada ronda contra Bestia compleja o Jefe, evita todas las pérdidas de recursos comunes de esa derrota. |
 | EQ-18 | Velo de Aeterna | AN | 1 FA + 2 EK | Contra Jefe/Legendario hasta dos ordinarias en lugar de ordinaria + reacción. |
 | EQ-19 | Pico Rúnico | B | 2 MN + 1 MR | Recolectar MR: +2 MR una vez/ronda. |
-| EQ-20 | Botas Ligeras | B | 3 MN | Una vez por ronda, tras resolver una llegada voluntaria legal a N2 o superior, puedes moverte a una revelada adyacente sin gastar acción. No se activa por retroceso, desplazamiento forzado, inicio de turno ni derrota con retroceso. SYS-23. |
+| EQ-20 | Botas Ligeras | B | 3 MN | Una vez por ronda, tras completar una llegada voluntaria a N2 o superior, puedes moverte gratis a una revelada adyacente. |
 | EQ-21 | Brújula de Vael | B | 2 MN + 1 EK | Antes de Explorar mira una oculta adyacente. |
 | EQ-22 | Mochila Reforzada | B | 2 MN | Límite de mano 7. |
-| EQ-23 | Lámpara de Ruinas | A | 2 MR + 1 MN | En tu primera exploración N2 de la ronda con encuentro obligatorio, mira la primera carta del mazo correspondiente antes de robarla; déjala arriba o ponla al fondo. Sin encuentro no consume uso. |
-| EQ-24 | Cuerda de Atalaya | A | 2 MN + 1 EK | Una vez por ronda, tras completar una exploración o entrada voluntaria en revelada y resolver sus efectos/encuentro, puedes moverte a una revelada adyacente sin gastar acción. No Interactuar, permanencia, retroceso ni derrota que provoque retroceso. SYS-23. |
+| EQ-23 | Lámpara de Ruinas | A | 2 MR + 1 MN | En tu primera exploración N2 de cada ronda con encuentro obligatorio, mira la primera carta del mazo del encuentro antes de robar: déjala arriba o al fondo. |
+| EQ-24 | Cuerda de Atalaya | A | 2 MN + 1 EK | Una vez por ronda, tras completar una exploración o llegada voluntaria a revelada, puedes moverte gratis a una revelada adyacente. |
 | EQ-25 | Kit de Artesano | A | 2 MN + 1 MR | Primer Equipo básico fabricado de ronda cuesta 1 común menos. |
-| EQ-26 | Taladro de Cristal | AN | 3 MR + 1 EK | Una vez/partida tras crear: primera obtención FA por loseta (incluida conversión Forja) o victoria Bestia da +1 FA. No Misión ni Sintonía. |
+| EQ-26 | Taladro de Cristal | AN | 3 MR + 1 EK | Una vez por partida, tras fabricar este Equipo, tu primera obtención de FA por loseta o victoria contra Bestia te concede +1 FA. |
 | EQ-27 | Mapa de las Derivas | AN | 1 FA + 2 MN | Antes de Explorar en el núcleo mira hasta dos ocultas adyacentes del grupo N3/L-01 y elige (11D en mapa41). |
-| EQ-28 | Colgante de Armonía | B | 2 EK + 1 MR | Una vez por ronda, paga 1 recurso común menos al vincular un Karmany. No reduce FA. |
+| EQ-28 | Colgante de Armonía | B | 2 EK + 1 MR | Una vez por ronda, paga 1 recurso común menos al vincular un Karmany. |
 | EQ-29 | Piedra de Calma | B | 2 EK | Después de perder PvP roba 1. |
 | EQ-30 | Amuleto de Raíz | B | 2 MN + 1 EK | Al final del turno sin combate roba 1. |
 | EQ-31 | Medallón del Eco | B | 2 MR | La primera vez por ronda que juegues una Resonancia +0, roba 1 Resonancia y descarta 1. |
-| EQ-32 | Reliquia de Vínculo | A | 2 EK + 1 MN | Una vez por ronda, paga 2 recursos comunes menos al vincular un Karmany de Nivel 2. No reduce FA. |
+| EQ-32 | Reliquia de Vínculo | A | 2 EK + 1 MN | Una vez por ronda, paga 2 recursos comunes menos al vincular un Karmany N2. |
 | EQ-33 | Tótem del Guardián | A | 2 EK + 2 MR | +2 Poder contra Bestia que tiene ventaja elemental sobre activo. |
 | EQ-34 | Sello del Santuario | A | 1 FA + 2 EK | +4 Poder contra Legendarios. |
-| EQ-35 | Fragmento del Libro | AN | 1 FA + 2 EK | Una vez por partida, recupera una Resonancia propia legalmente jugada al finalizar su resolución (en combate, después de consecuencias). No recupera descartes de coste ni reinicia usos; no reutilizar en ese encuentro. |
+| EQ-35 | Fragmento del Libro | AN | 1 FA + 2 EK | Una vez por partida, recupera una Resonancia propia jugada al finalizar su resolución (en combate, después de las consecuencias). |
 | EQ-36 | Corona de Resonancia | AN | 1 FA + 2 EK + 1 MR | +3 PL inmediata una vez al reunir Corona equipada y Libro III. |
 | EQ-37 | Égida del Equilibrio | AN | 1 FA + 2 MR + 1 EK | +3 Poder contra Jefes/Legendarios y reduce hasta 1 bono Defensa de habilidad propia enemiga. |
 
@@ -614,15 +635,15 @@ O = ordinaria, R = reacción, U = utilidad. Impreso y máximo propio no incluyen
 |---|---|---|---:|---:|---|
 | R-01 | Impulso Lumínico | O | 4 | 4 | Victoria: +2 EK. |
 | R-02 | Golpe Salvaje | O | 6 | 6 | Después del combate, descarta 1 carta de tu mano. Si tu combatiente no tiene permiso propio aplicable de Riesgo, esta carta permite lanzarlo con resultados 1–6 completos. Ese dado no puede repetirse ni modificarse mediante otro efecto. No concede segundo dado. |
-| R-03 | Corte de Bruma | O | 4 | 4 | +4 impreso. Si el jugador entró en su loseta actual mediante Mover o Explorar durante ese turno, roba 2 Resonancias y descarta 1. Resolver después de compromiso sin reabrirlo. |
+| R-03 | Corte de Bruma | O | 4 | 4 | Si llegaste a tu loseta actual mediante Mover o Explorar este turno, roba 2 Resonancias y descarta 1 después del compromiso. |
 | R-04 | Embate de Raíz | O | 3 | 5 | +2 adicional contra Bestias. |
 | R-05 | Furia Controlada | O | 6 | 6 | Solo PvP legal. Si pierdes, descarta 1 Resonancia adicional de tu mano si tienes. Autoriza Riesgo con caras 1–6 completas aun sin permiso propio; no combina con otro efecto que permita dado en ese PvP. |
 | R-06 | Chispa del Libro | O | 3 | 3 | Libro II/III: roba 2 y descarta 1. |
-| R-07 | Golpe Certero | O | 4 | 4 | +4 impreso. Si gana PvE o vínculo por combate igualando exactamente la Defensa final y esta carta aportó Poder positivo, roba 1 Resonancia. |
+| R-07 | Golpe Certero | O | 4 | 4 | Si ganas PvE o vínculo igualando la Defensa final y esta carta aportó Poder positivo, roba 1 Resonancia. |
 | R-08 | Resonancia Creciente | O | 3 | 5 | +2 si no usa Riesgo. |
 | R-09 | Ruptura Rúnica | O | 4 | 4 | Victoria contra Bestia: +2 MR. |
-| R-10 | Pulso de Batalla | O | 4 | 6 | +4 impreso. En PvP +2 adicional si rival comprometió ordinaria, +1 si pasó. No recalcular por reacciones posteriores. |
-| R-11 | Destello Final | O | 8 | 8 | +8 impreso. Desde ronda 6 inclusive, no contra Aeterna. Descarta 2 comunes después. |
+| R-10 | Pulso de Batalla | O | 4 | 6 | En PvP, +2 Poder adicional si el rival comprometió una ordinaria, o +1 si pasó. |
+| R-11 | Destello Final | O | 8 | 8 | Desde ronda 6, excepto contra Aeterna. Descarta 2 comunes después. |
 | R-12 | Ira del Santuario | O | 5 | 8 | +3 contra Jefe/Legendario. |
 | R-13 | Defensa Instintiva | O | 3 | 3 | Si pierde contra Bestia/Jefe/Legendario, roba 1 Resonancia. +3 legal también en PvP. |
 | R-14 | Guardia de Raíz | R | 0 | 0 | Derrota contra Bestia: evita recursos; roba 1 si evita al menos uno. |
@@ -630,24 +651,24 @@ O = ordinaria, R = reacción, U = utilidad. Impreso y máximo propio no incluyen
 | R-16 | Escudo Breve | O | 4 | 4 | Reduce hasta 2 comunes de penalización si pierde. |
 | R-17 | Paso Cubierto | R | 0 | 0 | Tras perder contra Bestia/Jefe/Legendario, roba 2 Resonancias y descarta 1. |
 | R-18 | Calma Interior | R | 0 | 0 | Cancela descarte de 1 Resonancia por derrota; si cancela, roba 1 y descarta 1. |
-| R-19 | Piel de Bruma | R | 0 | 0 | Después de perder contra Bestia/Jefe/Legendario, recupera tu Resonancia ordinaria jugada, si existe, al cierre. Consume reacción; no duplicar recuperación ni repetir efecto. |
+| R-19 | Piel de Bruma | R | 0 | 0 | Tras perder contra Bestia, Jefe o Legendario, recupera al cierre tu Resonancia ordinaria jugada, si existe. |
 | R-20 | Última Defensa | O | 5 | 5 | Si pierde, roba 2 y descarta 1. |
 | R-21 | Paso Silencioso | R | 0 | 0 | Antes de un combate obligatorio contra Bestia ordinaria: evita ese encuentro, excepto Cuernillo Verde B-05, Jefes, Legendarios, vínculo y PvP. Queda en origen legal, la loseta revelada y Bestia bloqueando; no victoria, botín, entrada ni nuevo movimiento gratuito. Acción de Mover/Explorar consumida si ya iniciada; si no hay origen legal no usar. |
 | R-22 | Mirada del Sendero | U | 0 | 0 | Antes de Explorar, mira 1 loseta oculta adyacente. Si es N1, puedes mirar otra N1 adyacente. Después roba 1 Resonancia y descarta 1. |
-| R-23 | Visita Segura | U | 0 | 0 | Después de usar Mover y llegar a revelada N2 o superior, roba 2 y descarta 1; no paso gratuito ni derrota con retroceso (9D). |
+| R-23 | Visita Segura | U | 0 | 0 | Tras llegar a una revelada N2 o superior mediante la acción Mover, roba 2 Resonancias y descarta 1. |
 | R-24 | Avance Ligero | U | 0 | 0 | Muévete 1 loseta revelada adicional legal, según SYS-23 y reglas de entrada/bloqueo. Si terminas en N2 o superior, roba 1 Resonancia. |
 | R-25 | Rastreo de Vael | U | 2 | 2 | Si revelas N2, puedes mirar la primera Bestia antes de combatir. Si combates esa Bestia, +2 Poder total; ocupa cupo ordinario. No sumar dos veces el impreso. |
-| R-26 | Eco del Bosque | U | 0 | 0 | Al explorar N1, recolecta 2 MN adicionales; al explorar N2+, gana 1 EK en lugar de MN. Determinar por loseta explorada; ganancia EK no es recolección. |
+| R-26 | Eco del Bosque | U | 0 | 0 | Al explorar N1, recolecta 2 MN adicionales; al explorar N2 o superior, obtén 1 EK en su lugar. |
 | R-27 | Brújula Espiritual | U | 0 | 0 | Antes de Explorar mira una oculta adyacente N3 o Santuario; si es Santuario roba 1, si no roba 1 y descarta 1 (9D). |
 | R-28 | Camino Abierto | U | 0 | 0 | Después de explorar, puedes moverte a una loseta revelada adyacente; aplica SYS-23, bloqueo, llegada legal y límites. Impreso +0. |
 | R-29 | Pulso de Vínculo | O | 2 | 4 | +2 adicional en vínculo por combate. |
-| R-30 | Llamado Sereno | U | 0 | 0 | Al Llamar, mira 3 Karmany en lugar de 2. Si no intentas vincular ninguno, obtén 1 EK. No usar en guiado ni obtener EK tras fallo de combate. Mantener coste y límite VN-03 A. |
+| R-30 | Llamado Sereno | U | 0 | 0 | Al Llamar, mira 3 Karmany en lugar de 2. Si no intentas vincular ninguno, obtén 1 EK. |
 | R-31 | Cambio de Guardia | R | 0 | 1 | Solo preparación antes de compromiso/Instinto, requiere reserva disponible. Cambia activo por uno en reserva sin gastar acción; nuevo activo +1 Poder. Consume reacción. No transferir bonos propios del activo anterior ni devolver costes; fijar afinidad con el definitivo. |
 | R-32 | Resonancia Compartida | O | 2 | 4 | +2 si combatiente vinculado esta ronda. |
-| R-33 | Marca de Confianza | U | 0 | 0 | Solo al vincular mediante pago con al menos 1 común descontable; reduce coste en 1 común, no FA; roba 1 Resonancia tras vínculo exitoso. Sin devolución en vínculo sin pago. |
+| R-33 | Marca de Confianza | U | 0 | 0 | Al vincular mediante pago con al menos 1 común descontable, reduce el coste en 1 común. Si vinculas con éxito, roba 1 Resonancia. |
 | R-34 | Eco de Compañía | U | 0 | 0 | Final de turno con 2+ Karmany: roba 2 descarta 1. |
 | R-35 | Contraimpulso | R | 2 | 2 | Reacción tras revelar ordinaria comprometida por rival en PvP, +2 Poder total (no +4). No contra pase ni reacción; ambos que cumplen pueden elegir simultáneamente. Consume reacción; no encadenar Contraimpulsos. |
-| R-36 | Mano Rápida | R | 0 | 0 | Tras perder PvP, recupera su Resonancia ordinaria jugada, si existe, al cierre (SIM-07); consume reacción. |
+| R-36 | Mano Rápida | R | 0 | 0 | Tras perder PvP, recupera al cierre tu Resonancia ordinaria jugada, si existe. |
 | R-37 | Instinto de Caza | O | 0 | 2 | +2 contra Bestia. |
 | R-38 | Reserva Oculta | R | 0 | 0 | Tras perder recursos básicos por derrota, roba 1 descarta 1. |
 | R-39 | Destino Cambiante | R | 0 | 0 | Después de lanzar Riesgo, elige repetir (conservar nuevo resultado), convertir 1→3 o cancelar descarte de cara 2. Repetición/conversión comparte límite con Oryn y Anillo; protección no modifica cara. No combinar con EQ-07 en mismo combate. Respetar B-23, R-02 y R-40. |
@@ -681,11 +702,11 @@ VC-02-R: una ordinaria + una reacción como máximo por jugador/combate; EQ-18 p
 | ME-A2 | Mapa de Legado | Explora N2 o superior teniendo Libro II o superior. | 4 PL + 1 FA |
 | ME-L1* | Vínculos del Camino | Termina tu turno con al menos dos Karmany no iniciales vinculados simultáneamente. | 4 PL + 1 FA |
 | ME-L2 | Guardián de Dos Ecos | Ten Libro II o superior y al menos un Karmany N2 vinculado. | 4 PL + 1 FA |
-| ME-D1* | Rival de Vael | Gana 1 PvP y derrota 1 Bestia durante la partida, sin exigir rondas distintas. | 4 PL + 1 FA |
+| ME-D1* | Rival de Vael | Gana 1 PvP y derrota 1 Bestia durante la partida. | 4 PL + 1 FA |
 | ME-D2 | Duelo Preparado | Gana 1 PvP o derrota 2 Bestias medias o superiores durante la partida; además, alcanza Libro II o superior. | 4 PL + 1 FA |
 | ME-N1* | Forja Personal | Termina tu turno con al menos 2 Equipos equipados y Libro II o superior. | 4 PL + 1 FA |
 | ME-N2 | Arsenal Escalonado | Termina tu turno con un Equipo básico y uno avanzado equipados y el hito de primer avanzado fabricado completado. | 4 PL + 1 FA |
-| ME-M1* | Resonancia Decisiva | Gana 3 combates en los que hayas jugado al menos una Resonancia legal. | 4 PL + 1 FA |
+| ME-M1* | Resonancia Decisiva | Gana 3 combates jugando al menos una Resonancia en cada uno. | 4 PL + 1 FA |
 | ME-M2 | Eco Transformado | Gana 1 combate usando una Resonancia +0 modificada por un efecto y mejora tu Libro a II. | 4 PL + 1 FA |
 | ME-K1* | Cazador del Umbral | Derrota 3 Bestias durante la partida, al menos una de ellas media o superior. | 4 PL + 1 FA |
 | ME-K2 | Camino del Cazador | Derrota una Bestia compleja o un Jefe en N3. | 4 PL + 1 FA |
@@ -737,6 +758,7 @@ Libro II permanece 2 MR + 3 EK. Libro III pasa a 2 MR + 2 EK + 2 FA, conserva ca
 | 12B | Libro III 2 MR + 2 EK + 2 FA; N2-06 conversión de FA; demás costes y rutas intactos. |
 | 12C | Tregua bilateral y protección tras derrota, 2 PL base, Dorian intacto. Recompensa decreciente experimental. |
 | 12D | Encargos rechazados; fabricación personal. |
+| 13 | Revisión editorial selectiva de componentes; convenciones comunes §6.3; sin cambios mecánicos. |
 | Pendientes | 6C/AC-01/R-42–48 no aprobados, balance sin techo VC-02B, criterio fino S1, pruebas integrales, geometría final, runtime. |
 
 Fuente estructural: Libro de Reglas e Información Completa v0.74, 47 páginas (Movimiento, Progresión e Instinto). Fuente normativa: revisión de rama `feature/rules-v075-review` en `7c9d1a5485f713cc9465eb9b285d19264e538acf`, más decisiones 12A–E del propietario. Las tablas de esta edición reproducen los catálogos vigentes y desarrollan las precisiones necesarias; no copiar reglas incompatibles del archivo histórico. Los registros completos son trazabilidad y conservan restricciones específicas no reescritas en una síntesis. 

@@ -228,3 +228,5 @@ Las seis nuevas condiciones acumulativas prevalecen sobre SP-04/06/08/09/10 en l
 
 
 **Revisión editorial 13 (05-12-2026):** usar [criterio editorial permanente](editorial_policy.md) y [catálogo de texto visible](editorial_card_text_v075.md) para cartas, fichas y UI. Los efectos normativos de este archivo permanecen intactos; no imprimir sus notas internas. El texto abreviado no altera la mecánica.
+
+**Integración editorial en manual v0.75:** por autorización del propietario, la revisión 13 se incorpora a [libro_de_reglas_v075.md](libro_de_reglas_v075.md), §6.3 y tablas §16; mantener catálogos normativos y efectos completos para resolver excepciones. No cambia versión ni balance.
