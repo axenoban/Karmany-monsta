@@ -1,5 +1,7 @@
 # Catálogo normativo de 37 Equipos — v0.75
 
+**Enmienda 12:** se ratifican todos los costes vigentes; no fabricación para terceros. **Fuente ancestral N2-06 (Santuario Quebrado).** Añadir una alternativa de Uso posterior: mediante Interactuar, pagar 1 MR + 1 EK y obtener 1 FA, máximo una conversión por entrenador y partida, sin descuentos. No es bonificación de entrada ni recompensa adicional de Explorar; no sustituye las opciones de vínculo guiado y recolección de EK. Disponible en ambos mapas. Registrar uso personal único, no agotar la loseta para los demás. Conservar la conversión independiente de Forja Antigua N3-02 de 2 recursos comunes por 1 FA, una vez por entrenador y partida. El Taladro EQ-26 mantiene su disparador vigente de obtención de FA por loseta tras crearlo, con su límite único, y su exclusión de Misión y Sintonía; la nueva conversión es una fuente de loseta, sin multiplicar su propio límite.
+
 **11D:** EQ-27 usa el grupo oculto indistinguible del núcleo en mapa41; conserva límite y ventana. Compacto sin cambio. [Decisión](decisions_11d.md).
 
 **Enmienda 10D:** sin agotamiento en ningún combate; conservar descuentos EQ-28/32 en vínculo por pago, incluido guiado. No reducir acciones ni FA. Ver [10D](decisions_10d.md).

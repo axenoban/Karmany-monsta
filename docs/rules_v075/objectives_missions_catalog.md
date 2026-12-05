@@ -1,5 +1,7 @@
 # Catálogo normativo de objetivos y misiones v0.75
 
+**Enmienda 12A:** [decisions_12_balance.md](decisions_12_balance.md) sustituye seis misiones (A1, D1, D2, M1, K1, S1). Las otras diez y los doce objetivos permanecen vigentes.
+
 **11D:** OP-A02 y ME-S2 se refieren a L-01, no al centro geométrico. Requisitos explícitos N3 conservan identidad N3 aunque esté en el centro; L-01 no se convierte en N3. [Decisión](decisions_11d.md).
 
 Fuente: v0.74 §§14.3–14.5, 16.13–16.16, SYS-34/35/36 y [9A](decisions_09a.md). [9C aprobado](decisions_09c.md): siete objetivos y catorce misiones modificados, cinco objetivos y ME-N1/ME-M2 conservados. Recompensas y familias intactas. LO-08 umbrales mínimos; SP-05 sustituye LO-09-R; LO-07-R registro rechazado. La tabla es resumen operativo, los nombres conservan ortografía del catálogo.
@@ -25,22 +27,26 @@ Reclama el primero que cumple al final de su turno. No reemplazar. Condiciones d
 Elige una de tus dos en secreto; * primera partida recomendada. 4 PL + 1 FA, una por jugador; se revela durante su turno al cumplir, si dice terminar turno verificar entonces.
 | ID | Nombre | Condición | Recompensa |
 |---|---|---|---|
-| ME-A1* | Cartógrafo del Primer Eco | Explora N3 teniendo al menos un Karmany no inicial vinculado. | 4 PL + 1 FA |
+| ME-A1* | Cartógrafo del Primer Eco | Revela 4 losetas durante la partida y entra al menos una vez en N2 o superior. | 4 PL + 1 FA |
 | ME-A2 | Mapa de Legado | Explora N2 o superior teniendo Libro II o superior. | 4 PL + 1 FA |
 | ME-L1* | Vínculos del Camino | Termina tu turno con al menos dos Karmany no iniciales vinculados simultáneamente. | 4 PL + 1 FA |
 | ME-L2 | Guardián de Dos Ecos | Ten Libro II o superior y al menos un Karmany N2 vinculado. | 4 PL + 1 FA |
-| ME-D1* | Rival de Vael | Gana un PvP iniciado por ti contra un rival con igual o más PL que tú al declarar. | 4 PL + 1 FA |
-| ME-D2 | Duelo Preparado | Gana un PvP durante tu turno teniendo Libro II o superior. | 4 PL + 1 FA |
+| ME-D1* | Rival de Vael | Gana 1 PvP y derrota 1 Bestia durante la partida, sin exigir rondas distintas. | 4 PL + 1 FA |
+| ME-D2 | Duelo Preparado | Gana 1 PvP o derrota 2 Bestias medias o superiores durante la partida; además, alcanza Libro II o superior. | 4 PL + 1 FA |
 | ME-N1* | Forja Personal | Termina tu turno con al menos 2 Equipos equipados y Libro II o superior. | 4 PL + 1 FA |
 | ME-N2 | Arsenal Escalonado | Termina tu turno con un Equipo básico y uno avanzado equipados y el hito de primer avanzado fabricado completado. | 4 PL + 1 FA |
-| ME-M1* | Resonancia Decisiva | Gana un combate usando una Resonancia y conserva al menos tres Resonancias en mano después de resolverlo. | 4 PL + 1 FA |
+| ME-M1* | Resonancia Decisiva | Gana 3 combates en los que hayas jugado al menos una Resonancia legal. | 4 PL + 1 FA |
 | ME-M2 | Eco Transformado | Gana 1 combate usando una Resonancia +0 modificada por un efecto y mejora tu Libro a II. | 4 PL + 1 FA |
-| ME-K1* | Cazador del Umbral | Derrota una Bestia media o superior sin jugar Resonancias en ese combate. | 4 PL + 1 FA |
+| ME-K1* | Cazador del Umbral | Derrota 3 Bestias durante la partida, al menos una de ellas media o superior. | 4 PL + 1 FA |
 | ME-K2 | Camino del Cazador | Derrota una Bestia compleja o un Jefe en N3. | 4 PL + 1 FA |
-| ME-S1* | Cartografía Viva | Durante el mismo turno muévete voluntariamente desde revelada adyacente hacia N2 revelada y luego a N3 revelada. | 4 PL + 1 FA |
+| ME-S1* | Cartografía Viva | Visita 7 losetas distintas durante la partida, incluyendo al menos una N2 y una N3. | 4 PL + 1 FA |
 | ME-S2 | Ruta al Centro | Termina tu turno en el Santuario con Libro II o superior. | 4 PL + 1 FA |
 | ME-O1* | Apuesta Victoriosa | Gana un combate obteniendo 5 o 6 como resultado final de Riesgo. | 4 PL + 1 FA |
 | ME-O2 | Riesgo Calculado | Gana un combate utilizando Riesgo teniendo Libro II o superior. | 4 PL + 1 FA |
 
 ## Dependencias
-Consultar [9C](decisions_09c.md): OP-E03/ME-S1 pasos consecutivos voluntarios hacia reveladas, incluidos gratuitos, sin Explorar ni retroceso; no contar paso terminado en retroceso. OP-C02 requiere dos cartas que ocupan cupo VC-02A; no encuentro evitado. Misiones nuevas de combate tras resolver combate en turno propio, estados en turno propio o cierre según texto. ME-L1 simultaneidad sustituye registro histórico de IDs. ME-N2 cuenta Equipos actualmente equipados (también premio), pero exige hito de fabricación avanzada, que nunca otorga un premio. ME-K1 permite Riesgo legal. ME-M2 conserva texto hasta 6C, no afirmar que no requiere ningún historial. No añadir registro personal de visitas. 6C pendiente, VC-02B sin techo, mapa aleatorio por nivel hasta pruebas. Guía Aprendiz sin puntuación.
+Consultar [9C](decisions_09c.md): OP-E03 pasos consecutivos voluntarios hacia reveladas, incluidos gratuitos, sin Explorar ni retroceso; no contar paso terminado en retroceso. OP-C02 requiere dos cartas que ocupan cupo VC-02A; no encuentro evitado. Misiones nuevas de combate tras resolver combate en turno propio, estados en turno propio o cierre según texto. ME-L1 simultaneidad sustituye registro histórico de IDs. ME-N2 cuenta Equipos actualmente equipados (también premio), pero exige hito de fabricación avanzada, que nunca otorga un premio. ME-K1 conserva permiso de Riesgo legal; su nueva condición no exige omitir Resonancias. ME-M2 conserva texto hasta 6C, no afirmar que no requiere ningún historial. No añadir registro general de visitas; excepción mínima privada de ME-S1 según 12A. 6C pendiente, VC-02B sin techo, mapa aleatorio por nivel hasta pruebas. Guía Aprendiz sin puntuación.
+
+
+## Enmienda de seguimiento 12A
+Las seis nuevas condiciones acumulativas prevalecen sobre SP-04/06/08/09/10 en los IDs indicados. Los eventos de combate de misión se registran durante el turno propio conforme a la regla general previa; los demás requisitos pueden cumplirse en momentos diferentes, y D2 exige Libro II o III en cualquiera de sus dos rutas. Una victoria cuenta una vez por condición, aunque se jueguen dos Resonancias. No se crea un registro general de 41 losetas: solo la misión elegida requiere una anotación privada mínima (conteo y, para S1, IDs distintos hasta siete). Para probar S1 se propone contar llegadas voluntarias efectivas por Explorar, Mover o movimiento gratuito legal, no la posición inicial, huida, retroceso, desplazamiento forzado ni llegada fallida; esta precisión operativa requiere ratificación en la prueba de mesa. L-01 conserva identidad de Santuario, no N3. S2 permanece como ya quedó aprobada en 9C/11D: terminar turno en L-01 con Libro II o superior, cualquiera sea su posición. No se modifica ninguna de las diez misiones restantes ni ningún objetivo público.

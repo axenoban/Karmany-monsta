@@ -1,5 +1,7 @@
 # Catálogo normativo de 41 losetas v0.75
 
+**Enmienda 12B:** **Fuente ancestral N2-06 (Santuario Quebrado).** Añadir una alternativa de Uso posterior: mediante Interactuar, pagar 1 MR + 1 EK y obtener 1 FA, máximo una conversión por entrenador y partida, sin descuentos. No es bonificación de entrada ni recompensa adicional de Explorar; no sustituye las opciones de vínculo guiado y recolección de EK. Disponible en ambos mapas. Registrar uso personal único, no agotar la loseta para los demás. Conservar la conversión independiente de Forja Antigua N3-02 de 2 recursos comunes por 1 FA, una vez por entrenador y partida. El Taladro EQ-26 mantiene su disparador vigente de obtención de FA por loseta tras crearlo, con su límite único, y su exclusión de Misión y Sintonía; la nueva conversión es una fuente de loseta, sin multiplicar su propio límite. Ver [decisions_12_balance.md](decisions_12_balance.md).
+
 **Enmienda 11D:** las seis N3 y L-01 se mezclan en las siete posiciones interiores; consultas de ocultas N3 usan ese grupo de reverso común. Tras revelar, respetar identidad de cada loseta. L-01 no adquiere efectos N3. Ver [decisions_11d.md](decisions_11d.md).
 
 **Enmienda 10D:** [decisions_10d.md](decisions_10d.md) aprueba las seis losetas de vínculo guiado y elimina agotamiento. Conservar demás opciones y límites.
@@ -37,7 +39,7 @@ Fuente: [v0.74 §§16.2–16.8](source_v074_extracted.txt), [8B](decisions_08b.m
 | N2-03 | Ruinas del Eco | Revela y combate media; si ganas roba 2 Resonancias conserva 1; o recolecta 2 EK | Combate media o roba 2 Resonancias conserva 1 | Roba 1 Resonancia y descarta 1 | Bloqueo |
 | N2-04 | Atalaya Exterior | Roba 1 Resonancia y mira oculta N3 adyacente o inicia duelo contra adyacente legal | Mira oculta adyacente o inicia duelo en misma/adyacente |  +1 Poder próximo PvP este turno; sin rival legal roba 1 descarta 1 | Tregua y ronda 2+ |
 | N2-05 | Paso de Cristal | Recolecta 2 MR o fabrica 1 básico/avanzado pagando | Recolecta 2 MR o fabrica 1 básico/avanzado | Mira tope Equipo avanzado, arriba/fondo | 1 fabricación/turno; LO-01 |
-| N2-06 | Santuario Quebrado | Vínculo guiado N2, o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno |
+| N2-06 | Santuario Quebrado | Vínculo guiado N2, o recolecta 2 EK | Vínculo guiado N2, recolecta 2 EK o paga 1 MR + 1 EK para obtener 1 FA | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno; conversión FA 1 vez/entrenador/partida, sin descuentos |
 | N2-07 | Garganta del Aullido | Revela y combate media o roba 2 Resonancias y descarta 1 | Combate media o roba 2 Resonancias y descarta 1 |  +1 Poder próxima Bestia media o superior este turno | Bloqueo |
 | N2-08 | Refugio de Karmany | Vínculo guiado N2, o recolecta 2 EK | Vínculo guiado N2 o recolecta 2 EK | Mira tope Karmany N2, arriba/fondo | Guiado 1/turno; no reduce FA |
 | N2-09 | Mercado de Ruinas | Mira 2 Equipos avanzados, coloca 1 visible, o fabrica 1 básico/avanzado pagando | Fabrica 1 básico/avanzado o renueva espacio avanzado | Mira tope Equipo avanzado, arriba/fondo | 1 fabricación/turno; 8B/8B-R2 |
