@@ -1,5 +1,7 @@
 # Bloque 10D — vínculo sin visibles y agotamiento
 
+**Resolución posterior:** [10D](decisions_10d.md) aprueba VN-03 A, VN-04/05, AG-01 B, AG-02 y AG-03 con aclaración de diversidad elemental sin ampliar vínculos. El resto del documento es análisis histórico, no alternativas vigentes.
+
 Fecha: 2026-12-05. Base documental: [decisiones 10C](decisions_10c.md); [5B](decisions_05b.md), [6B](decisions_06b.md), [7A-R/8A](decisions_07ar_08a.md), [9C](decisions_09c.md), master_v075.md y catálogos de criaturas, Resonancias, Equipos, Entrenadores, losetas, objetivos/misiones. Estado: propuestas pendientes. OC-01 elimina visibles persistentes; HU-01/02/03 y VN-02/PV-02-S salvo agotamiento aprobados. No dejar simultáneamente vigente procedimiento anterior incompatible. No cambiar runtime ni aprobar 6C. VC-02B sin techo, Tregua C provisional, azar por nivel.
 
 ## 1. Vínculo sin ofertas persistentes: VN-03
