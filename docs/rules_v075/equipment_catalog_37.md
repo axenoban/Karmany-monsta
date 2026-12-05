@@ -14,7 +14,7 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-08 | Prisma Ancestral | AN | 1 FA + 2 EK | Una Resonancia ordinaria comprometida que elijas gana +2 Poder por combate. Con Velo, solo una de las dos. | Aprobado 7A |
 | EQ-09 | Catalizador de Aeterna | AN | 1 FA + 2 MR + 1 EK | +4 Poder contra Jefes o Legendarios. | Conservar norma vigente |
 | EQ-10 | Armadura de Terracota | B | 2 MR + 1 MN | Primera derrota contra Bestia de ronda: pierde 2 básicos menos. | Conservar norma vigente |
-| EQ-11 | Capa de Bruma | B | 2 MN + 1 EK | Primera derrota contra Bestia de ronda: no retrocede. | Conservar norma vigente |
+| EQ-11 | Capa de Bruma | B | 2 MN + 1 EK | Primera derrota contra Bestia de ronda: evita retorno obligatorio de entrada fallida (PE-02); bloqueo permanece. | Conservar norma vigente |
 | EQ-12 | Escudo de Raíz | B | 3 MN | +2 Poder al defender PvP. | Conservar norma vigente |
 | EQ-13 | Brazal de Piedra | B | 2 MR | La primera vez por ronda que pierdas MN o MR involuntariamente, evita hasta 2 unidades en total, a elección. No reduce costes voluntarios. | Aprobado 7A |
 | EQ-14 | Manto de Serenidad | A | 2 EK + 1 MN | Una vez por ronda, evita el descarte de una Resonancia de tu mano impuesto por una Bestia ordinaria, incluso por su habilidad previa o posterior al resultado. No protege costes propios, descartes de Riesgo ni descarte normal. | Aprobado 7A |
@@ -43,4 +43,4 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-37 | Égida del Equilibrio | AN | 1 FA + 2 MR + 1 EK | +3 Poder contra Jefes/Legendarios y reduce hasta 1 bono Defensa de habilidad propia enemiga. | Conservar norma vigente |
 
 ## Pendientes
-[Consultas y recompensas por nivel aprobadas](decisions_08br2.md); EQ-26 reconciliado mediante LO-03 en decisions_09a.md. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
+[Consultas y recompensas por nivel aprobadas](decisions_08br2.md); EQ-26 reconciliado mediante LO-03 en decisions_09a.md. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. SIM-08: texto breve separado, conservar alcance normativo. PE-02 protege retorno obligatorio, no huida opcional estacionaria. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
