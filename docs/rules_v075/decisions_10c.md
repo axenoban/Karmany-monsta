@@ -1,4 +1,6 @@
 # Decisiones 10C — ocupación, huida y vínculo fallido
+
+**Enmienda posterior 10D:** [10D](decisions_10d.md) cierra las reservas de agotamiento en PvE/PvP/vínculo/Aeterna eliminándolo. VN-03/04/05 cierran vínculo sin visibles, AG-02 sustituye efectos de fatiga y AG-03 ajusta Supervivencia; HU-01/02 intactas.
 Fecha: 2026-12-05. HEAD previo verificado: 5824d80f77ca58ed71377e29e8da38e5f5cc6288. Fuente: [revisión 10C](occupancy_escape_binding_10c_review.md). Seis respuestas; HU-01/02/03 aprobadas completas, OC-01/PV-02-S/VN-02 modificadas. Ninguna omitida.
 
 ## OC-01 — modificación
