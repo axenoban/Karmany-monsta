@@ -1,5 +1,7 @@
 # Decisiones aprobadas — Bloque 6B
 
+**Enmienda posterior 10D:** VN-05 de [10D](decisions_10d.md) adapta R-30 al procedimiento VN-03 A: consultar 3 en llamada; 1 EK si no intenta vínculo, no tras fracaso; R-33 intacta.
+
 **Enmienda 10A:** [decisions_10a.md](decisions_10a.md) cambia R-36 a reacción tras perder PvP y elimina cláusulas de robo/asimilación R-15/36; B-07/11/21 ahora bonos de Defensa en vez de reducir aportes. Conservar VC-02A y enmienda VC-02B sin techo.
 
 **Enmienda posterior vinculante:** [VC-02A/VC-02B](decisions_06b_amendment.md). El cupo de dos cartas permanece; el techo +10 descrito abajo es histórico y queda suspendido hasta pruebas. Conservar los demás efectos aprobados.
