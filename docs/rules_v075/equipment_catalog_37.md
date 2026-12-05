@@ -29,7 +29,7 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-23 | Lámpara de Ruinas | A | 2 MR + 1 MN | En tu primera exploración N2 de la ronda con encuentro obligatorio, mira la primera carta del mazo correspondiente antes de robarla; déjala arriba o ponla al fondo. Sin encuentro no consume uso. | Aprobado 7A |
 | EQ-24 | Cuerda de Atalaya | A | 2 MN + 1 EK | Una vez por ronda, tras completar una exploración o entrada voluntaria en revelada y resolver sus efectos/encuentro, puedes moverte a una revelada adyacente sin gastar acción. No Interactuar, permanencia, retroceso ni derrota que provoque retroceso. SYS-23. | Aprobado 7A |
 | EQ-25 | Kit de Artesano | A | 2 MN + 1 MR | Primer Equipo básico fabricado de ronda cuesta 1 común menos. | Conservar norma vigente |
-| EQ-26 | Taladro de Cristal | AN | 3 MR + 1 EK | Una vez/partida tras crear: primera obtención FA por loseta o victoria Bestia da +1 FA. | Conservar norma vigente |
+| EQ-26 | Taladro de Cristal | AN | 3 MR + 1 EK | Una vez/partida tras crear: primera obtención FA por loseta (incluida conversión Forja) o victoria Bestia da +1 FA. No Misión ni Sintonía. | Aprobado LO-03 |
 | EQ-27 | Mapa de las Derivas | AN | 1 FA + 2 MN | Antes de Explorar N3 mira hasta dos N3 ocultas adyacentes y elige. | Conservar norma vigente |
 | EQ-28 | Colgante de Armonía | B | 2 EK + 1 MR | Una vez por ronda, paga 1 recurso común menos al vincular un Karmany. No reduce FA. | Aprobado 7A-R |
 | EQ-29 | Piedra de Calma | B | 2 EK | Después de perder PvP roba 1. | Conservar norma vigente |
@@ -43,4 +43,4 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-37 | Égida del Equilibrio | AN | 1 FA + 2 MR + 1 EK | +3 Poder contra Jefes/Legendarios y reduce hasta 1 bono Defensa de habilidad propia enemiga. | Conservar norma vigente |
 
 ## Pendientes
-[Consultas y recompensas por nivel aprobadas](decisions_08br2.md); EQ-26 alcance de FA generado por Forja pendiente de reconciliar con losetas. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
+[Consultas y recompensas por nivel aprobadas](decisions_08br2.md); EQ-26 reconciliado mediante LO-03 en decisions_09a.md. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
