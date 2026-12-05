@@ -1,6 +1,6 @@
 # Catálogo de ocho Entrenadores — v0.75
 
-Fecha: 2026-12-04. Vigente para prototipo documental. Fuentes: v0.74 §16.1, [bloque 2](decisions_02_trainers.md), [6A](decisions_06a.md), [7A-R y 8A](decisions_07ar_08a.md), master_v075.md. Conservar todos los límites originales y aprobados, incluida una activa por ronda; la tabla resume las habilidades, no incorpora nuevas facultades. No modificar misiones ni estadísticas. Niveles de fabricación y permisos de Taller/Forja aprobados en [8B](decisions_08b.md); mercado EQ-CL03 y 6C pendientes.
+Fecha: 2026-12-04. Vigente para prototipo documental. Fuentes: v0.74 §16.1, [bloque 2](decisions_02_trainers.md), [6A](decisions_06a.md), [7A-R y 8A](decisions_07ar_08a.md), master_v075.md. Conservar todos los límites originales y aprobados, incluida una activa por ronda; la tabla resume las habilidades, no incorpora nuevas facultades. No modificar misiones ni estadísticas. Niveles de fabricación y permisos de Taller/Forja aprobados en [8B](decisions_08b.md); mercado de tres mazos aprobado en [8B-R](decisions_08br.md); EQ-M02/03 y 6C pendientes.
 
 | ID / Entrenador | Especialidad y pasivas | Activa (una vez por ronda) | Preparación |
 |---|---|---|---|
@@ -15,8 +15,8 @@ Fecha: 2026-12-04. Vigente para prototipo documental. Fuentes: v0.74 §16.1, [bl
 
 ## Notas de uso
 - Dorian: la bonificación +3 se aplica al primer PvP de ronda; SYS-28 C provisional, alternativa condicionada A si hay nerf drástico probado.
-- Nara: no fabricar gratis; pagar coste y consumir acción; los Ancestrales requieren Forja o efecto específico. Conservar la excepción según EQ-CL02; su preparación de Equipo depende de EQ-CL03.
+- Nara: no fabricar gratis; pagar coste y consumir acción; los Ancestrales requieren Forja o efecto específico. Conservar la excepción según EQ-CL02; su preparación de Equipo depende de la asignación explícita de nivel EQ-M02, aún pendiente.
 - Maelis: primera +0 jugada para pasiva; conversión de +0 ordinaria legal, una conversión por carta con Eryndra; Guante y Prisma según EQ-02/08. VC-02B sin techo global hasta pruebas.
 - Oryn: aplicar VC-04, incluido Vulkai fuera de Bestias y Aeterna legal; máximo una conversión o repetición por combate, prohibiciones particulares. No crear segundo dado.
 - Lyra y Kael: ajustes 8A ya aprobados; conservar límites y recompensas. No ampliar Alderion a exploración gratuita por inferencia.
-- Misiones, preparación/mulligan general, mercado de Equipo EQ-CL03 y 6C siguen pendientes. Sin pruebas Godot ni balance validado.
+- Misiones, preparación/mulligan general, asignación de nivel de efectos EQ-M02/03 y 6C siguen pendientes. Sin pruebas Godot ni balance validado.
