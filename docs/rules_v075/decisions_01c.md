@@ -1,5 +1,7 @@
 # Revisión v0.75 — Bloque 1C: casos límite y estabilidad
 
+**Enmienda posterior 10B-R:** huida obligatoria y ocupación exclusiva ([decisions_10br.md](decisions_10br.md)). SYS-22/25 necesitan cierre 10C; Tregua C intacta. Ver [10C](occupancy_escape_binding_10c_review.md).
+
 **Ratificación 10B:** [decisions_10b.md](decisions_10b.md) conserva SYS-28 C provisional, una acción por duelo iniciado y sin cerrar fase de acciones. A sigue condicionada a evidencia de nerf drástico; PV-02 pendiente.
 
 **Enmienda 9C:** RG-07 en [decisions_09c.md](decisions_09c.md) sustituye elegibilidad SYS-24, conserva SYS-43. No cálculo de máximo de Poder ni revelar mano.
