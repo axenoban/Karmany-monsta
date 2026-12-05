@@ -1,6 +1,6 @@
 # Catálogo normativo de objetivos y misiones v0.75
 
-Fuente: v0.74 §§14.3–14.5, 16.13–16.16, SYS-34/35/36 y [9A](decisions_09a.md). Se conservan recompensas y condiciones originales; LO-08 normaliza umbrales de estado mínimos. No introducir propuestas LO-07/09 como norma. La tabla es resumen operativo, los nombres conservan ortografía del catálogo.
+Fuente: v0.74 §§14.3–14.5, 16.13–16.16, SYS-34/35/36 y [9A](decisions_09a.md). Se conservan recompensas y condiciones originales; LO-08 normaliza umbrales de estado mínimos. LO-09-R aprobado en [9B](decisions_09b.md); LO-07-R registro rechazado, reformulación de objetivos/misiones pendiente. La tabla es resumen operativo, los nombres conservan ortografía del catálogo.
 
 ## Objetivos públicos (12)
 Reclama el primero que cumple al final de su turno. No reemplazar. Hechos históricos persisten; condiciones de estado se verifican al reclamar. Mapa 41 revela uno de cada familia E/D/C/A; mapa 22 uno de E/D/C.
@@ -41,4 +41,4 @@ Elige una de tus dos en secreto; * primera partida recomendada. 4 PL + 1 FA, una
 | ME-O2 | Riesgo Calculado | Lanza Riesgo en 3 combates y mejora Libro a II. | 4 PL + 1 FA |
 
 ## Dependencias
-LO-07: componente y definición exacta de visita pendientes; no confundir exploración con movimiento, no asumir nuevos filtros. LO-09: mantener ME-L1 original; la posibilidad de revincular una carta devuelta al fondo según SYS-06 requiere resolver si cuenta otra vez. LO-08 aplica umbrales mínimos; no sustituir un histórico por estado simultáneo. OP-D02 y ME-N1 cuentan Equipos equipados (incluye obtenidos por recompensa); ME-N2 e hitos de creación requieren fabricación, no premio. ME-M2 se conserva hasta decidir 6C y probar. No cambiar PL, FA ni misiones por análisis estático. Guía Aprendiz permanece sin puntuación. 6C pendiente y VC-02B sin techo.
+LO-07-R: no añadir registro/contador personal de visitas; mantener condiciones originales hasta aprobar sustituciones. LO-09-R: ME-L1 mantiene texto; cada ID de Karmany no inicial cuenta una vez, aunque se sustituya y reaparezca, sin requerir simultaneidad. LO-08 aplica umbrales mínimos; no sustituir un histórico por estado simultáneo. OP-D02 y ME-N1 cuentan Equipos equipados (incluye obtenidos por recompensa); ME-N2 e hitos de creación requieren fabricación, no premio. ME-M2 se conserva hasta decidir 6C y probar. No cambiar PL, FA ni misiones por análisis estático. Guía Aprendiz permanece sin puntuación. 6C pendiente y VC-02B sin techo.
