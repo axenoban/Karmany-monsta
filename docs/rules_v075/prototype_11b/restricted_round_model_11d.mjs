@@ -123,7 +123,7 @@ function experiment(data){
   const bookCost=u=>u.book===1?{MR:2,EK:3}:{MR:3,EK:3,FA:1};
   function canBook(u){return u.book<3&&afford(u,bookCost(u))}
   function book(u){pay(u,bookCost(u));u.book++;if(u.book===2){stats.book2++;u.book2=round}else{stats.book3++;u.book3=round;hit(u,"book3",3)}corona(u);missionCheck(u)}
-  function recruit(u,id){const c=cr[id];if(u.ks.length===(u.book===1?2:3)){let old=[...u.ks].sort((a,b)=>cr[a].p-cr[b].p)[0];u.ks.splice(u.ks.indexOf(old),1);decks[cr[old].level==="Inicial"?"I":cr[old].level].push(old)}u.ks.push(id);u.linkedRound[id]=round;u.ev.bind=true;if(c.level==="N2")hit(u,"N2",1);if(c.level==="N3")hit(u,"N3",2);if(u.tr===2&&!u.firstBind){u.firstBind=true;draw(u,2,1)}missionCheck(u)}
+  function recruit(u,id){const c=cr[id];if(u.ks.length===(u.book===1?2:3)){let old=[...u.ks].sort((a,b)=>cr[a].p-cr[b].p)[0];u.ks.splice(u.ks.indexOf(old),1);decks[cr[old].level==="Inicial"?"I":cr[old].level].push(old)}u.ks.push(id);if(!u.ks.includes(u.active))setActive(u,id);u.linkedRound[id]=round;u.ev.bind=true;if(c.level==="N2")hit(u,"N2",1);if(c.level==="N3")hit(u,"N3",2);if(u.tr===2&&!u.firstBind){u.firstBind=true;draw(u,2,1)}missionCheck(u)}
   const getLevel=u=>tc[tiles[u.pos]].level;
   function baseP(u,id,enemy,kind,defending=false,consume=false){
    let c=cr[id],k=kind==="pvp"?-1:kind==="bind"?-2:cat(enemy.id),a=adv(c.el,enemy.el),P=c.p+(a===1&&enemy.id!=="B-03"?1:0);
@@ -471,7 +471,7 @@ function experiment(data){
   const startPlayer=Math.floor(policyR()*n);
   function assertState(){
    if(new Set(ps.map(u=>u.pos)).size!==ps.length)throw Error("players overlap");
-   for(const u of ps){if(sum(u.sources)!==u.pl||!rev.has(u.pos)||beasts.has(u.pos)||u.ks.length>(u.book===1?2:3)||u.eq.length>3||rkeys.some(k=>u.r[k]<0)||!u.ks.includes(u.active))throw Error("state invalid player "+u.id)}
+   for(const u of ps){if(sum(u.sources)!==u.pl||!rev.has(u.pos)||beasts.has(u.pos)||u.ks.length>(u.book===1?2:3)||u.eq.length>3||rkeys.some(k=>u.r[k]<0)||!u.ks.includes(u.active))throw Error("state invalid player "+u.id+" "+JSON.stringify({round,pos:u.pos,blocked:beasts.has(u.pos),book:u.book,ks:u.ks,active:u.active,resources:u.r,pl:u.pl,sources:u.sources,equipment:u.eq}))}
    const allR=[...decks.R,...discard,...ps.flatMap(u=>u.hand)];if(allR.length!==41||new Set(allR).size!==41)throw Error("resonance conservation "+allR.length);
    const allK=[...decks.I,...decks.N1,...decks.N2,...decks.N3,...ps.flatMap(u=>u.ks)];if(allK.length!==28||new Set(allK).size!==28)throw Error("karmany conservation");
    const allE=[...Object.values(eqd).flat(),...Object.values(edisc).flat(),...Object.values(market).filter(Boolean),...ps.flatMap(u=>u.eq)];if(allE.length!==37||new Set(allE).size!==37)throw Error("equip conservation "+allE.length);
