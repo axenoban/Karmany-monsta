@@ -1,0 +1,22 @@
+# Catálogo de ocho Entrenadores — v0.75
+
+Fecha: 2026-12-04. Vigente para prototipo documental. Fuentes: v0.74 §16.1, [bloque 2](decisions_02_trainers.md), [6A](decisions_06a.md), [7A-R y 8A](decisions_07ar_08a.md), master_v075.md. Conservar todos los límites originales y aprobados, incluida una activa por ronda; la tabla resume las habilidades, no incorpora nuevas facultades. No modificar misiones ni estadísticas. Las propuestas de clasificación de Equipo y 6C no son vigentes hasta aprobación.
+
+| ID / Entrenador | Especialidad y pasivas | Activa (una vez por ronda) | Preparación |
+|---|---|---|---|
+| E-01 Alderion, Explorador Errante | Primera exploración de ronda: mira una oculta adyacente adicional del mismo nivel antes de elegir; si revela una que miró obtiene 1 común a elección después de resolverla. Primera revelación N2+ por ronda: 1 común adicional o roba 1 Resonancia. | Después de explorar oculta, roba 2 Resonancias y descarta 1. | Mira 1 N1 adyacente antes de primera exploración. |
+| E-02 Lyra, Guardiana de Vínculo | Una vez por ronda, al Llamar mira un Karmany adicional **o**, al vincular, paga 1 recurso común menos; no ambos, nunca FA. Primer vínculo de partida: roba 2 y descarta 1. | Una vez por ronda, al Llamar puede intentar vincular al elegido en la misma acción; respetar único visible y capacidad. | Mira primera carta del mazo de Karmany N1, arriba o fondo. |
+| E-03 Dorian, Duelista de Vael | Al ganar PvP roba 2 y descarta 1. | Desde ronda 2 puede iniciar PvP contra rival en su loseta/adyacente con igual o más PL aun sin permiso de loseta; primer PvP de ronda +3 Poder. Tregua aplica. | Roba 1 Resonancia adicional. |
+| E-04 Nara, Forjadora Kármica | Primer crafteo por ronda cuesta 1 común menos, nunca FA. | Por 1 acción, crea 1 básico visible desde cualquier revelada legal, o avanzado en N2/N3. Paga coste con descuentos. Ancestral requiere Forja o efecto específico. | Mira primera carta Equipo, arriba o fondo. |
+| E-05 Maelis, Tejedora de Resonancia | Primera Resonancia +0 jugada cada ronda, roba 1. | Una Resonancia +0 jugada legalmente en combate puede convertirse en +4 una vez/ronda. No duplicar conversión con Eryndra; modificadores aditivos independientes sí pueden sumarse. | Roba 1 adicional y descarta 1. |
+| E-06 Kael, Cazador del Umbral | Primer combate avanzado (media/compleja/Jefe/Legendaria) de ronda +2 si no inició PvP; contra básicas +1 según texto original. | Una vez por ronda, tras derrotar Bestia, obtiene 2 comunes adicionales de un tipo presente en la recompensa (elige uno) o mira primera Bestia del mazo correspondiente. Si no hay comunes, solo mirar. | Mira primera Bestia básica, arriba o fondo. |
+| E-07 Saira, Cartógrafa de Terrenos | Primera entrada de ronda en revelada nunca antes visitada por ella en partida: 1 común o +1 Poder próximo combate de ronda. Primera entrada de cada nivel nuevo en partida: roba 1 o gana 1 común. | Tras moverse, mira una oculta N2/N3 adyacente o mueve una revelada adicional gratis, incluido combate obligatorio si corresponde. | Mira 1 N1 adyacente antes de primera exploración. |
+| E-08 Oryn, Apostador del Eco | Primer Riesgo de ronda: resultado final 3–4 roba 1; 5–6 ganador +1 PL (máx. 2 PL/partida por pasiva). | Permite Riesgo mediante autorización de la activa sin depender de clase; cualquier Karmany puede convertir su 1/2 a 3 al usar activa. Compartir límite de repetición/conversión y prohibiciones expresas; no segundo dado. | Roba 1 Resonancia adicional. |
+
+## Notas de uso
+- Dorian: la bonificación +3 se aplica al primer PvP de ronda; SYS-28 C provisional, alternativa condicionada A si hay nerf drástico probado.
+- Nara: no fabricar gratis; pagar coste y consumir acción; los Ancestrales requieren Forja o efecto específico. Conservar hasta decisión de clasificación.
+- Maelis: primera +0 jugada para pasiva; conversión de +0 ordinaria legal, una conversión por carta con Eryndra; Guante y Prisma según EQ-02/08. VC-02B sin techo global hasta pruebas.
+- Oryn: aplicar VC-04, incluido Vulkai fuera de Bestias y Aeterna legal; máximo una conversión o repetición por combate, prohibiciones particulares. No crear segundo dado.
+- Lyra y Kael: ajustes 8A ya aprobados; conservar límites y recompensas. No ampliar Alderion a exploración gratuita por inferencia.
+- Misiones, preparación/mulligan general, clasificación de Equipo y 6C siguen pendientes. Sin pruebas Godot ni balance validado.
