@@ -28,5 +28,9 @@ Los HTML son archivos locales autocontenidos (sin librerías ni conexión necesa
 
 [Informe 11C](aeterna_randomized_11c_report.md): 21 comprobaciones de referencia correctas y 1.792 escenarios pareados de búsqueda aislada. Los 42 casos completos y seis partidas de control siguen pendientes. Reproducir con `node docs/rules_v075/prototype_11b/reference_checks_11c.mjs`. [Resultados JSON](reference_results_11c.json). Variante B aprobada en 11D: mezclar L-01 y N3 en siete posiciones interiores; A se conserva solo para comparar; [registro A/B](match_comparison_aeterna.csv), seis pares pendientes. Consultas de ocultas N3 según grupo interior indistinguible; ver decisions_11d.md.
 
+## Ejecución 11D
+
+[Balance por segmentos](balance_report_11d.md): 240 recorridos de ocho rondas en modelo restringido, 120 pares A/B, sin errores detectados de invariantes en última ejecución. [Script](restricted_round_model_11d.mjs) y [resultados](restricted_round_results_11d.json). Los 42 casos integrales y partidas de mesa siguen pendientes; no equivalen a la ejecución de todo el canon. Coordenadas CSV conserva etiquetas geométricas N3/L para reproducir control A; en B las siete se barajan juntas. No inferir posición de L-01 por coordenada.
+
 ## Límites
 No se ha ejecutado Godot ni comprobado runtime v0.75. No se han realizado partidas físicas, ni validado impresión, legibilidad de todos los cortes o balance. El kit incluye referencias de catálogo, algunas resumidas, por lo que el maestro y decisiones son necesarios para resolución exacta. No es una versión de arte comercial. Tamaños de material, geometría definitiva y cantidades de fichas se validan con mesa; 6C continúa pendiente, incluidas dependencias R-47/ME-M2. Cualquier cambio de sistema, estadísticas o canon requiere aprobación. No integrar a dev ni publicar en main hasta validación del propietario.
