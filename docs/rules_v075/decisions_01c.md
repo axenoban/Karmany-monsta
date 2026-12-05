@@ -1,5 +1,7 @@
 # Revisión v0.75 — Bloque 1C: casos límite y estabilidad
 
+**Enmienda 9C:** RG-07 en [decisions_09c.md](decisions_09c.md) sustituye elegibilidad SYS-24, conserva SYS-43. No cálculo de máximo de Poder ni revelar mano.
+
 **Enmienda posterior de mercado:** [8B-R](decisions_08br.md) sustituye rotación SYS-08; SYS-27 conserva devolución al fondo del mazo correspondiente, SYS-26 se aplica por nivel.
 
 Fecha: 2026-12-03. Fuentes: Libro de Reglas v0.74; Auditoria_Karmany_Forja_v074.xlsx; decisions_01a.md y decisions_01b.md.
