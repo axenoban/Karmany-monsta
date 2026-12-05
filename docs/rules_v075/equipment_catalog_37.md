@@ -1,8 +1,8 @@
 # Catálogo normativo de 37 Equipos — v0.75
 
-Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_review.md), [decisiones 7A](decisions_07a.md), decisions_05a.md, decisions_06a.md, decisions_06b.md, decisions_06b_amendment.md, SYS-18. Los efectos no modificados conservan texto y alcance histórico; esta tabla sintetiza, no aprueba las observaciones de auditoría. Máximo tres Equipos equipados, sin duplicados. 16 básicos, 12 avanzados, 9 ancestrales. Sin techo global de Poder hasta pruebas. EQ-28/32 aprobados en [7A-R y 8A](decisions_07ar_08a.md); clasificación/acceso a Equipo en revisión separada. EQ-31 conservado explícitamente. No runtime.
+Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_review.md), [decisiones 7A](decisions_07a.md), decisions_05a.md, decisions_06a.md, decisions_06b.md, decisions_06b_amendment.md, SYS-18. Los efectos no modificados conservan texto y alcance histórico; esta tabla sintetiza, no aprueba las observaciones de auditoría. Máximo tres Equipos equipados, sin duplicados. 16 básicos, 12 avanzados, 9 ancestrales. Sin techo global de Poder hasta pruebas. EQ-28/32 aprobados en [7A-R y 8A](decisions_07ar_08a.md); [EQ-CL01/02 aprobadas](decisions_08b.md): niveles de fabricación, no escala de potencia; Taller N1 B, Taller N2 B/A, Forja N3 B/A/AN. Mercado EQ-CL03 pendiente. EQ-31 conservado explícitamente. No runtime.
 
-| ID | Equipo | Rareza | Coste | Efecto vigente | Estado |
+| ID | Equipo | Nivel de fabricación | Coste | Efecto vigente | Estado |
 |---|---|---|---|---|---|
 | EQ-01 | Cristal de Crecimiento | B | 2 MN + 1 EK | +2 Poder contra Bestias. | Conservar norma vigente |
 | EQ-02 | Guante Rúnico | B | 2 MR + 1 EK | La primera Resonancia ordinaria legal de +0 impreso que juegues en combate cada ronda gana +2 Poder. No se consume con reacciones/utilidades; acumula conversión legal. | Aprobado 7A |
@@ -43,4 +43,4 @@ Fecha: 2026-12-04. Fuente: v0.74 §16.11, [auditoría 7A](equipment_catalog_37_r
 | EQ-37 | Égida del Equilibrio | AN | 1 FA + 2 MR + 1 EK | +3 Poder contra Jefes/Legendarios y reduce hasta 1 bono Defensa de habilidad propia enemiga. | Conservar norma vigente |
 
 ## Pendientes
-Clasificación y acceso a Equipo en revisión por solicitud del propietario; EQ-26 alcance de FA generado por Forja pendiente de reconciliar con losetas. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
+Mercado de Equipo EQ-CL03 en reformulación; EQ-26 alcance de FA generado por Forja pendiente de reconciliar con losetas. Conservar alcance histórico en efectos no cambiados. 6C (R-42–48, AC-01) pendiente; no usar nuevos componentes como norma. Pruebas de balance y migración Godot pendientes. El catálogo no cierra los puntos de diseño expresamente pendientes.
