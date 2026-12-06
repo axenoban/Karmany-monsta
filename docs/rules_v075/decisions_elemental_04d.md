@@ -1,0 +1,32 @@
+# Decisiones aprobadas — Bloque elemental 4D
+
+**Enmienda 11A:** [VAL-01](decisions_11a.md) sustituye la cláusula histórica particular de Libro III de B-24 por el único +2 general contra Jefes. No +4. El resto permanece aprobado.
+
+**Enmienda posterior de premios:** [8B-R2](decisions_08br2.md): Drakmaw roba hasta dos avanzados y conserva uno; Aeterna elige robar un ancestral o su alternativa de Resonancias. Resto de 4D intacto.
+
+Fecha: 2026-12-04. HEAD anterior: 5f903a0e51934994d260e246033860d964616024. Fuente: [propuestas Jefes y Aeterna](elemental_bosses_aeterna_review.md).
+Estado: **4/4 aprobadas para prototipo documental**. No modifica runtime.
+
+## Respuestas del propietario
+B-22 Custodio del Santuario/Mineral, B-23 Drakmaw/Ascua y B-24 Eco de Aeterna/Eco: "Apruebo la propuesta completa."
+K-24 Aeterna Draconis/Eco: "Apruebo esta decisión pero quiero agregar al menos 1 karmany, una resonancia y un equipo ancestral, que ayuden a derrotar a jefes o aeterna, por si solos pueden aportar algo extra , pero que juntos sean lo suficientemente fuertes para vencer a aeterna".
+Interpretación: Aeterna se aprueba completa; la solicitud adicional es una ampliación de diseño independiente. Registrar como pendiente de especificación/aprobación, sin añadir todavía nuevas cartas al inventario. Las cuatro fichas existentes quedan aprobadas; ninguna omitida.
+
+## Textos aprobados
+| ID | Enemigo / elemento aprobado | Defensa base | Recompensa vigente | Derrota impresa / específica | Habilidad aprobada |
+|---|---|---:|---|---|---|
+| B-22 | Custodio del Santuario / Mineral | 22 | 5 PL + 1 FA | Descarta 3 recursos básicos a elección y retrocede 1 loseta | Barrera ancestral: obtiene +2 Defensa si el entrenador tiene menos de 2 Equipos equipados al declarar el combate. No desactiva ni destruye Equipos; no reintroduce el requisito de Libro II. |
+| B-23 | Drakmaw / Ascua | 24 | 6 PL + 2 FA + roba 2 Equipos y conserva 1 ancestral si está disponible (texto histórico y procedimientos vigentes) | Pierde 2 recursos básicos, 1 Resonancia y retrocede 1 loseta | Rugido intimidante: durante este combate no se puede repetir ni modificar el resultado del Dado de Riesgo. Se conserva exactamente su restricción original; no prohíbe lanzarlo legalmente ni elimina los bonos independientes al Poder que no cambian la cara del dado. |
+| B-24 | Eco de Aeterna / Eco | 23 | 5 PL + roba 2 Resonancias y conserva 1 | Descarta 1 Resonancia y pierde 2 EK | Memoria distorsionada: al comenzar el combate, antes de comprometer Resonancia, el jugador descarta 1 Resonancia de su mano a elección, si tiene. Ocurre gane o pierda; no impide el combate con mano vacía. Conservar la bonificación particular histórica de +2 Poder del jugador con Libro III, separada de esta habilidad enemiga y sin modificar la regla general del Libro. Reconciliar acumulación de ambos bonos en pruebas según canon aprobado. |
+| K-24 | Aeterna Draconis / Eco | 26 | 8 PL y elegir 1 Equipo ancestral o robar 3 Resonancias y conservar 2 | Se consume el FA pagado al intentar; pierde 2 comunes a elección y 1 Resonancia, retrocede según regla vigente | Resonancia ancestral: obtiene +2 Defensa si el Karmany lanza legalmente el Dado de Riesgo o juega una Resonancia ordinaria de +5 Poder impreso o superior. Un solo +2 aunque cumpla ambas condiciones. No modifica la cara del dado, no cancela la carta ni sus efectos, no cuenta un valor +0 convertido como +5 impreso. |
+
+## Alcance y restricciones
+- Custodio: no restituir barrera de acceso Libro II eliminada en SYS-21. El umbral de dos Equipos es una amenaza, no un requisito de entrada. Contar Equipos efectivamente equipados al declarar combate, no reservas de mercado. Con 0–1 Equipo D24 previa a afinidad/Instinto, con 2–3 D22; una vez por combate. Mineral por hipótesis de guardián pétreo, no arte confirmado.
+- Drakmaw: se mantiene prohibición de repetición/conversión (incluida Oryn) y cara original de Riesgo. Las bonificaciones de Poder de habilidades como Volcrin/Vulkai no se consideran cambio de cara; comprobar implementación y prohibiciones particulares. Con dado justo sin modificación, P medio adicional +14/6; sin otros efectos no hay victoria asegurada. Ascua es propuesta temática de falso dragón, no lore confirmado.
+- Eco de Aeterna: descarte previo a compromiso, no cuenta como Resonancia jugada. No revelar mano completa. Es desgaste de combate, no penalización de derrota ni coste voluntario; protecciones que solo operan tras perder no lo evitan. Con derrota, aplicar por separado descarte original de carta si disponible; nunca exigir cartas inexistentes. Umbrio puede proteger descarte impuesto según su habilidad aprobada y coste/límite. No eliminar premio de avance de Libro III ni convertirlo en habilidad del enemigo. No crear otro +2 de Libro por esta propuesta.
+- Aeterna: exclusivamente encuentro final del Santuario, no vinculable, no recuperar Poder 18 ni antigua habilidad de repetir carta vinculada. Libro III obligatorio, 1 FA por intento, presencia en Santuario y Karmany disponible, sin requisito de ronda. Defensa base 26, Instinto después de compromiso. Conserva todas las recompensas, consecuencias y cierre del Santuario aprobados; no convierte victoria en victoria automática de partida. Eco propuesto por su identidad de guardián de memoria. El +2 reacciona a recursos ofensivos de alta potencia, no impide usarlos. La condición de Riesgo se determina al lanzarlo, la de carta por valor impreso al comprometer/revelar; se aplica máximo una vez al comparar, sin exigir tirar Riesgo si no está permitido.
+- No se modifica ninguna Resonancia, Equipamiento, Entrenador ni permiso de dado en este bloque.
+
+- Se cierra el catálogo de 52 criaturas existentes (27 vinculables, 24 Bestias incluyendo tres Jefes, 1 encuentro legendario). No aumentar cifras ni inventar contenidos por esta aprobación.
+- Se solicita un nuevo conjunto de al menos un Karmany, una Resonancia y un Equipo ancestral, útiles individualmente y sinergia contra Jefes y Aeterna. Diseñar y comprobar umbrales sin alterar la habilidad aprobada de Aeterna, ni convertir el conjunto en requisito obligatorio o victoria automática. Evaluar adquisición y comparación con Runakar, R-12 y EQ-34 existentes. Los nuevos IDs, habilidades, valores, costes, disponibilidad e inventario requieren aprobación.
+- Consolidar catálogo y auditar dependencias de tipos funcionales antes de retirarlos; no retirar datos ni comportamiento vigente todavía. Quedan pendientes ventanas, conducta no vinculada, pruebas y reconciliación. No fusionar dev.

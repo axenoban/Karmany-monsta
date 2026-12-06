@@ -1,0 +1,35 @@
+# Bloque 5B — comportamiento de Karmany no vinculados
+
+Fecha: 2026-12-04. Estado: propuesta pendiente. HEAD de partida d648e5a48c35cbbf1acddb3c7ebacb059b6525ce. Fuentes: master_v075.md §§3–5, elemental_catalog_53.md, decisions_elemental_02.md (EL-02), decisions_01c.md SYS-19/25, decisions_01a.md SYS-02/06, decisions_02_trainers.md E-02, decisions_05a.md, source_v074_extracted.txt §§16.9/16.12.
+Objetivo: diferenciar un vínculo de un encuentro contra Bestia sin introducir clases, acciones, componentes, penalizaciones ni subsistema de IA adicionales.
+
+## Alcance confirmado
+28 vinculables: ocho iniciales de preparación y 20 no iniciales de mazos N1–N3. De estos últimos, 18 permiten vínculo por combate; K-08 Mistolin y K-14 Selenix solo por pago. K-24 Aeterna es encuentro exclusivo y no se incluye. 
+No vinculado no significa Bestia: no bloquea loseta, no inicia combate obligatorio por presencia/entrada, no tiene Entrenador, Equipo, Libro, recursos, mano de Resonancias ni reservas propios. No puede aplicar recompensas/penalizaciones de Bestia por inferencia. Los límites de Llamar, visible, capacidad, intento guiado, Lyra y caducidad no se cambian. 
+SYS-25: fallo consume acción y cartas usadas, solo penalizaciones expresas existentes (incluyendo consecuencias de carta/dado que corresponda); no agotar, retroceder, perder recursos o descartar adicional por el mero fallo. El objetivo permanece visible hasta caducidad normal. Vínculo por pago no es combate: sin Instinto, Riesgo, afinidad ni habilidades de combate. 
+EL-02 aplica en vínculo por combate: +1 Poder al activo favorecido, o +1 Defensa del objetivo favorecido, nunca ambos. Instinto después de compromiso, igualdad victoria PvE; conservar secuencia y ventanas legales. La habilidad aprobada del Karmany del entrenador se aplica según su texto; una habilidad que solo funciona contra Bestias/Jefes/Legendarios no se extiende a vínculo. Karmany adquirido no participa retroactivamente en el combate que permitió vincularlo.
+
+## VN-01 — alternativas de diseño
+
+A. **Resistencia natural (recomendada).** La criatura no vinculada utiliza exclusivamente Defensa de vínculo, afinidad e Instinto. Su habilidad y pasiva de Karmany vinculado se activan únicamente una vez adquirido y cuando cumpla las condiciones del texto aprobado. No tiene Riesgo, Resonancia propia ni otras reacciones. No añadir rasgos defensivos especiales todavía. Defensa efectiva = Defensa base + ajuste Instinto + (1 si el objetivo es favorecido). Poder del jugador = Poder activo + modificadores legales + (1 si el activo es favorecido). Conservar el resto del procedimiento.
+Justificación: la Defensa ya supera a menudo el Poder del mismo nivel, y la adquisición cuesta acción y cartas. El pago compite con combate. No aumentar la dificultad de los 18 objetivos sin evidencia de balance. Es compatible con 28 fichas aprobadas sin imprimir segundo texto. Permite reutilizar el motor PvE con política de resolución y consecuencias específica de vínculo, no confundir categorías.
+
+B. **Resistencia individual selectiva.** Mantener A, pero diseñar una reacción automática de vínculo solamente para criaturas cuya identidad tenga un efecto defensivo natural que no dependa del entrenador. Ejemplos ilustrativos no canónicos: Rocerno +1 Defensa al recibir ataque de Resonancia de +5 impreso o superior; Velkar +1 Defensa si se enfrenta sin Resonancia ordinaria. No aplicar estos ejemplos ni asignar rasgos por inferencia; primero aprobación VN-01 B y luego revisión individual de los 18 objetivos. Tope de diseño propuesto +1 comparativo, sin penalizaciones nuevas ni recursos propios. Riesgo de hacer que pago domine combate en ciertos niveles; requiere pruebas de frecuencia y accesibilidad.
+
+C. **Habilidad de vínculo individual para las 18 criaturas.** Diseñar una habilidad automática adicional por ficha, separada de su habilidad vinculada. Mayor personalidad, mayor coste de aprendizaje, texto y mantenimiento, riesgo de repetir las Bestias. No introducir acciones, dados ni clases nuevas. Requiere aprobación individual posterior; no es recomendada para prototipo actual.
+
+## Secuencia propuesta A (preserva reglas aprobadas)
+1. Confirmar objetivo visible, método por combate expresamente permitido, disponibilidad y capacidad conforme a reglas vigentes. Elegir activo fuera de resolución; resolver preparaciones/reacciones legalmente autorizadas.
+2. Comprometer una Resonancia ordinaria legal o pasar, con excepciones explícitas. No ver Instinto antes ni usar la habilidad del objetivo como si estuviera vinculada.
+3. Lanzar Instinto; aplicar afinidad de las dos criaturas realmente combatientes.
+4. Resolver modificadores, Riesgo del jugador si permitido, reacciones legales y comparación. No lanzar Riesgo por el objetivo. En cambio legal de activo, recalcular afinidad sin acumular; detalle de ventanas sigue pendiente.
+5. Si Poder >= Defensa, resolver vínculo según carta/efectos y capacidad; conceder solo hitos o efectos expresos, no recompensa de Bestia. Si falla, SYS-25. No añadir costes a la alternativa de combate si carta no los exige; R-29/R-33 solo descuentos de costes existentes según texto, no crear un EK que pagar ni premio por descuento no usado. R-29 Pulso de Vínculo tiene +2 y descuento de 1 EK al derrotar Karmany; alcance de ese descuento si vínculo por combate sin coste adicional sigue pendiente de reconciliación específica de cartas, no se modifica aquí.
+6. Al finalizar, cumplir límites y caducidad, sin renovar visibilidad por fallo ni dar otro intento gratuito.
+
+## Comprobación teórica aislada
+Con P igual a Defensa base, sin otros efectos, probabilidad de victoria = 5/6 favorable, 4/6 neutral, 2/6 desfavorable. Con P un punto por debajo de D base: 4/6 favorable, 2/6 neutral, 1/6 desfavorable. La afinidad ya importa. 
+Ejemplo Pyrox Ascua P5 + Resonancia +3 =8 contra Floravia Raíz D8: +1 Poder, P9, D6–10, 5/6 sin Riesgo ni otros modificadores. Contra Rocerno Mineral D9: D10+Instinto, P8, 1/6. Contra Selenix no es legal intentar combate. Para vincular K-29 Thalvyr Marea D18, Runakar Mineral P13 con una Resonancia +4 =17, afinidad neutral; no recibe Fuerza titánica (+2 contra Bestias complejas/Jefes/Legendarias) ni Libro III (+2 solo contra esas categorías). Resultado 2/6 sin otros efectos; K-29 no aporta Corriente ancestral mientras sea objetivo. 
+Prueba de balance posterior: tasa por nivel, acciones y cartas gastadas, comparación pago/combate, intentos de vínculo exitosos, acceso N3 y tiempo de completar conjunto especializado, diferencia de afinidad y ventaja de Lyra. Verificar persistencia del visible, intento fallido, capacidad, no aplicar recompensas/penalizaciones de Bestia, efectos de carta y casos de no disponibles. No ejecutar simulaciones ni Godot en esta fase.
+
+## Decisión requerida
+VN-01 A/B/C. Si A se aprueba, incorporar regla al maestro y seguir con compatibilidad de Resonancias, Equipos y Entrenadores/ventanas. Si B/C, preparar revisión individual antes de aplicar. Mantener catálogo vigente sin nuevos rasgos hasta aprobación.

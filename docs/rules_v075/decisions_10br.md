@@ -1,0 +1,16 @@
+# Decisiones 10B-R — huida obligatoria y ocupación
+
+Fecha: 2026-12-05. HEAD previo comprobado: bb276bc4e8a29c7a10ef139803e94b43141c5830. Fuentes: [10B](decisions_10b.md), [revisión 10B-R](pvp_result_escape_10br_review.md), [10A](decisions_10a.md), [5B](decisions_05b.md). Ambas respuestas son modificaciones, no aprobaciones completas de la propuesta A.
+
+## Decisiones expresas
+- PV-02-R: «Considero que si debe huir, así se define que en una loseta no pueden estar dos jugadores a menos que sea para pvp, lo mismo con bestia, y para vinvulo debemos aplicar también , si no se logra vincular analizar si el jugador hace huida o el karmany regresa al mazo tras vinculo fallido».
+- PE-03: «Huida obligatoria».
+
+**Dirección normativa aprobada:** la huida por derrota no es opcional. El ganador permanece; no se permite compartir permanentemente una loseta entre dos jugadores ni entre jugador y Bestia; la coincidencia durante un encuentro es transitoria. Extender el análisis al vínculo fallido. No se revoca la Tregua C provisional (PV-01), ni el coste de una acción, ni las recompensas base 2 PL y robo cruzado, ni las penalizaciones expresas de cartas/Riesgo. Se mantiene huida sin bonificación de entrada. No se crea un permiso general de PvP al mover hacia un rival: sigue siendo necesario permiso legal, ronda 2+ y objetivo disponible.
+
+## Alcance y bloqueadores
+PE-01/02 de 10A y SYS-04/42 permitían permanecer tras derrota por protección o ausencia de destino. Esa permanencia con Bestia o rival es incompatible con la nueva ocupación exclusiva. Se sustituye la opción general de permanecer voluntariamente por la obligación de huir; **no se da por resuelto** el caso sin salida, la aplicación de las protecciones ni la transición de ocupación. No aplicar simultáneamente reglas contradictorias al prototipo. Los detalles de destino (adyacente, revelada, libre de jugador y Bestia; sin acción/beneficios), cierre del encuentro, protección, ausencia de destino y Sintonía se someten a [10C](occupancy_escape_binding_10c_review.md). Mantener la parte no afectada de PE-01: entrada PvE fallida retorna al origen inmediato legal; no teletransporte, no nueva Bestia ni bonificación. Arena y Atalaya requieren reconciliación según decisión 10C. No convertir el Santuario o el objetivo de vínculo en bloqueo permanente por analogía.
+
+SYS-25/VN-01/RG-02: **vínculo fallido aún pendiente de nueva resolución**, no decidir automáticamente si hay huida o retorno al mazo. Conservar como referencia previa consumo de acción/cartas y efectos expresos, objetivo visible hasta caducidad. La nueva política de ocupación de jugadores/Bestias no convierte un Karmany visible en Bestia ni le asigna habilidades propias. Analizar distinción entre oferta visible, encuentro temporal y ocupación física; preservar vínculo por pago y no penalizar una acción ilegal que no comenzó. 
+
+No confirmar por omisión el apartado anterior de PV-02 sobre agotamiento genérico; requiere cierre explícito, además de las adaptaciones de cartas de protección. 6C pendiente, VC-02B sin techo, mapa aleatorio por nivel hasta pruebas. MAT-01/PR-01 pendientes; no validar balance con reglas incompletas. Sin cambios de runtime ni integración.

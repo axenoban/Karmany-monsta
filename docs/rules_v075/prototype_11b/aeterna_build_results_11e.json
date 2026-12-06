@@ -1,0 +1,2834 @@
+{
+  "examples": [
+    {
+      "label": "Thalvyr sin cartas",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [],
+      "reaction": null,
+      "trainer": null,
+      "P": 18,
+      "D": 26,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 18,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Thalvyr + Convergencia",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-41"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 24,
+      "D": 26,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 24,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 24,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 24,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 24,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 24,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 24,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Thalvyr + Ira",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-12"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 26,
+      "D": 28,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 26,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 26,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 26,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 26,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 26,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Thalvyr + Convergencia + Égida",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [
+        "EQ-37"
+      ],
+      "ordinary": [
+        "R-41"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 27,
+      "D": 26,
+      "wins": 5,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 7,
+        "EK": 7,
+        "FA": 3
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 7,
+        "EK": 7,
+        "FA": 4
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 27,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 27,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 27,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 27,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 27,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 27,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Thalvyr + Convergencia + Catalizador",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [
+        "EQ-09"
+      ],
+      "ordinary": [
+        "R-41"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 28,
+      "D": 26,
+      "wins": 6,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 7,
+        "EK": 7,
+        "FA": 3
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 7,
+        "EK": 7,
+        "FA": 4
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 28,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 28,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 28,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 28,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 28,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 28,
+          "win": true,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Thalvyr + Convergencia + Último Aliento",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-41"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 24,
+      "D": 26,
+      "wins": 6,
+      "total": 6,
+      "viaClosure": 5,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 24,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 28,
+          "win": true,
+          "close": true
+        }
+      ]
+    },
+    {
+      "label": "Thalvyr + Ira + Último Aliento",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-12"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 26,
+      "D": 28,
+      "wins": 6,
+      "total": 6,
+      "viaClosure": 5,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 30,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 30,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 30,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 29,
+          "P": 30,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 30,
+          "P": 30,
+          "win": true,
+          "close": true
+        }
+      ]
+    },
+    {
+      "label": "Thalvyr + Velo + Ira + Convergencia",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [
+        "EQ-18"
+      ],
+      "ordinary": [
+        "R-12",
+        "R-41"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 32,
+      "D": 28,
+      "wins": 6,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 8,
+        "FA": 3
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 8,
+        "FA": 4
+      },
+      "faces": [
+        {
+          "D": 26,
+          "P": 32,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 32,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 32,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 32,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 32,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 32,
+          "win": true,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Thalvyr + Velo/Catalizador/Sello + Ira/Convergencia",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [
+        "EQ-18",
+        "EQ-09",
+        "EQ-34"
+      ],
+      "ordinary": [
+        "R-12",
+        "R-41"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 40,
+      "D": 28,
+      "wins": 6,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 7,
+        "EK": 11,
+        "FA": 5
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 7,
+        "EK": 11,
+        "FA": 6
+      },
+      "faces": [
+        {
+          "D": 26,
+          "P": 40,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 40,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 40,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 40,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 40,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 40,
+          "win": true,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Runakar + Ira",
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-12"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 25,
+      "D": 29,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 27,
+          "P": 25,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 25,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 25,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 25,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 25,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 31,
+          "P": 25,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Runakar + Ira + Catalizador",
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [
+        "EQ-09"
+      ],
+      "ordinary": [
+        "R-12"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 29,
+      "D": 29,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 7,
+        "EK": 7,
+        "FA": 3
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 10,
+        "EK": 7,
+        "FA": 4
+      },
+      "faces": [
+        {
+          "D": 27,
+          "P": 29,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 29,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 29,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 29,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 29,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 31,
+          "P": 29,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Eryndra + R37 + Guante + Prisma",
+      "id": "K-23",
+      "name": "Eryndra / Eco",
+      "eq": [
+        "EQ-02",
+        "EQ-08"
+      ],
+      "ordinary": [
+        "R-37"
+      ],
+      "reaction": null,
+      "trainer": null,
+      "P": 21,
+      "D": 26,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 7,
+        "EK": 9,
+        "FA": 3
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 7,
+        "EK": 11,
+        "FA": 4
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "label": "Kael + Thalvyr + Convergencia",
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-41"
+      ],
+      "reaction": null,
+      "trainer": "Kael",
+      "P": 26,
+      "D": 26,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 26,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 26,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 26,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 26,
+          "win": false,
+          "close": false
+        }
+      ]
+    }
+  ],
+  "scan": [
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-01"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 22,
+      "D": 26,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 4,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 22,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-02"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 24,
+      "D": 28,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 4,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 26,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 29,
+          "P": 24,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 24,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-03"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 22,
+      "D": 26,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 4,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 22,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-04"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 26,
+      "wins": 2,
+      "total": 6,
+      "viaClosure": 2,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-06"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 26,
+      "wins": 2,
+      "total": 6,
+      "viaClosure": 2,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-07"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 22,
+      "D": 26,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 4,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 22,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-10"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 22,
+      "D": 26,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 4,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 22,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-12"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 26,
+      "D": 28,
+      "wins": 6,
+      "total": 6,
+      "viaClosure": 5,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 30,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 30,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 30,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 29,
+          "P": 30,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 30,
+          "P": 30,
+          "win": true,
+          "close": true
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-13"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 26,
+      "wins": 2,
+      "total": 6,
+      "viaClosure": 2,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-15"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 26,
+      "wins": 2,
+      "total": 6,
+      "viaClosure": 2,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-16"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 22,
+      "D": 26,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 4,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 26,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 22,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-20"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 23,
+      "D": 28,
+      "wins": 2,
+      "total": 6,
+      "viaClosure": 2,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 26,
+          "P": 27,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 27,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 23,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 23,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 23,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 23,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-29"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 20,
+      "D": 26,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 1,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 24,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 25,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 20,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-37"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 18,
+      "D": 26,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 18,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 18,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-29",
+      "name": "Thalvyr / Marea",
+      "eq": [],
+      "ordinary": [
+        "R-41"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 24,
+      "D": 26,
+      "wins": 6,
+      "total": 6,
+      "viaClosure": 5,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 2,
+        "MR": 5,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 24,
+          "P": 24,
+          "win": true,
+          "close": false
+        },
+        {
+          "D": 25,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 27,
+          "P": 28,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 28,
+          "win": true,
+          "close": true
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-01"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 27,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 1,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-02"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 23,
+      "D": 29,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 1,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 27,
+          "P": 27,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 23,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 23,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 23,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 23,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 31,
+          "P": 23,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-03"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 27,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 1,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-04"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 20,
+      "D": 27,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 20,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-06"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 20,
+      "D": 27,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 20,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-07"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 27,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 1,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-10"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 27,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 1,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-12"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 25,
+      "D": 29,
+      "wins": 4,
+      "total": 6,
+      "viaClosure": 4,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 27,
+          "P": 29,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 28,
+          "P": 29,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 29,
+          "P": 29,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 29,
+          "P": 29,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 30,
+          "P": 25,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 31,
+          "P": 25,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-13"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 20,
+      "D": 27,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 20,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-15"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 20,
+      "D": 27,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 20,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 20,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-16"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 27,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 1,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-20"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 22,
+      "D": 29,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 27,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 30,
+          "P": 22,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 31,
+          "P": 22,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-29"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 19,
+      "D": 27,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 19,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 19,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 19,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 19,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 19,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 19,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-37"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 17,
+      "D": 27,
+      "wins": 0,
+      "total": 6,
+      "viaClosure": 0,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 17,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 26,
+          "P": 17,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 17,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 17,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 17,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 17,
+          "win": false,
+          "close": false
+        }
+      ]
+    },
+    {
+      "id": "K-22",
+      "name": "Runakar / Mineral",
+      "eq": [],
+      "ordinary": [
+        "R-41"
+      ],
+      "reaction": "R-40",
+      "trainer": null,
+      "P": 21,
+      "D": 27,
+      "wins": 1,
+      "total": 6,
+      "viaClosure": 1,
+      "resourcesIfCombat": {
+        "MN": 0,
+        "MR": 5,
+        "EK": 6,
+        "FA": 2
+      },
+      "resourcesIfPaid": {
+        "MN": 0,
+        "MR": 8,
+        "EK": 6,
+        "FA": 3
+      },
+      "faces": [
+        {
+          "D": 25,
+          "P": 25,
+          "win": true,
+          "close": true
+        },
+        {
+          "D": 26,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 27,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 28,
+          "P": 21,
+          "win": false,
+          "close": false
+        },
+        {
+          "D": 29,
+          "P": 21,
+          "win": false,
+          "close": false
+        }
+      ]
+    }
+  ],
+  "oddsPair": {
+    "hand5": 0.012195121951219513,
+    "hand7": 0.025609756097560974
+  },
+  "scope": "Exact six-face fixtures, already assembled builds; no natural/external Risk, no unlisted modifiers. Costs include Libro II + III, one Aeterna attempt and listed equipment, plus paid Karmany where available; excludes actions, acquisition, other Karmany or discounts. Not probability of assembling build."
+}

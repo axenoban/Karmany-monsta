@@ -1,0 +1,1817 @@
+# Manual integral de diseño físico y maquetación v1.0 — extracción de texto del DOCX
+
+<PARSED TEXT FOR PAGE: 1 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •      ESPECIFICACIÓN FÍSICA
+
+Manual de diseño físico
+y maquetación
+Karmany Monsta: Forja de Resonancia • Documento independiente del reglamento v0.75, revisión editorial 13.
+Edición integral 1.0 · 06.12.2026 · 14 fases aprobadas para prototipo. Define componentes, dimensiones, información,
+ergonomía y criterios de aceptación. Independiente del canon v0.75. Colorimetría aprobada: Índigo astral híbrido con
+paneles claros de marfil antiguo. Los materiales anteriores son candidatos, no especificaciones finales. Sin códigos
+visibles; IDs solo internos. Geometría, encaje y fabricación sujetos a pruebas físicas.
+
+
+
+01 / Hoja de ruta de aprobaciones
+Fase                                    Familia                                   Inventario / estado
+01                                      Mapa y losetas                            41 • 100 mm / híbrido / 3 mm aprobados
+02                                      Figuras de Entrenadores                   8 identidades; estándar plano / premium
+                                                                                  3D; Ø25 mm aprobados
+03                                      Karmanys                                  28 cartas de 63 × 88 mm; módulo opcional
+                                                                                  de 28 miniaturas; aprobado
+04                                      Bestias y Jefes                           24 + Aeterna; aprobado para maqueta;
+                                                                                  losetas de Bestia en evaluación
+05                                      Tableros personales y Libro               4; 360 × 270 mm, Libro integrado;
+                                                                                  aprobado
+06                                      Equipos                                   37; 63 × 88 mm, marcos por nivel;
+                                                                                  aprobado
+07                                      Resonancias                               41; 63 × 88 mm, reverso común; aprobado
+08                                      Objetivos y misiones                      12 + 16 cartas; formatos e identidad
+                                                                                  aprobados
+09                                      Tablero central                           Base 740 × 680 mm; reversible y modular
+                                                                                  aprobada; perímetro y módulos revisados
+10                                      Recursos y marcadores                     144 piezas de recursos + 102 marcadores;
+                                                                                  cantidades aprobadas para prueba
+11                                      Dados                                     2 D6 de 22 mm; híbrido aprobado
+12                                      Ayudas y guías                            4 ayudas A5/A6 + 8 guías A6 + 4 registros;
+                                                                                  aprobado
+13                                      Caja e insertos                           Caja de 400 × 365 × 135 mm útiles;
+                                                                                  aprobada para maqueta
+14                                      Sistema gráfico y preprensa               Índigo astral híbrido; sistema gráfico
+                                                                                  aprobado para maqueta
+Las 14 fases tienen aprobación de diseño. La validación física es un hito posterior: no fabricar moldes ni encargar una
+tirada antes de comprobar dimensiones, lectura y funcionamiento. Los esquemas anteriores a la fase 14 ilustran
+distribución y escala; su color no prevalece sobre la paleta final.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 1
+
+<PARSED TEXT FOR PAGE: 2 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •   ESPECIFICACIÓN FÍSICA
+02 / Espacio de mesa y escala de losetas
+Mapa principal: 4 Inicio + 18 N1 + 12 N2 + 6 N3 + Santuario de Aeterna. Compacto: 4 + 8 + 6 + 3 + Santuario de Aeterna.
+Adyacencia por lado completo; sin rutas internas. En mapa41, N3 y Santuario de Aeterna comparten reverso
+indistinguible; el núcleo tiene siete posiciones. Fuente: reglamento §§2–3, 6, 14 y 16.
+Propuesta              Entre lados             Entre vértices          Área 41 / 22            Evaluación
+A / Compacta           70 mm                   80,8 mm                 0,174 / 0,093 m²        Menor espacio; lectura
+                                                                                               difícil
+B / Equilibrada        85 mm                   98,1 mm                 0,257 / 0,138 m²        Alternativa no
+                                                                                               seleccionada
+C / Amplia             100 mm                  115,5 mm                0,355 / 0,191 m²        Aprobada para
+                                                                                               maqueta
+Área calculada = cantidad × √3/2 × distancia entre lados². No representa el rectángulo envolvente. La forma exacta no
+está aprobada; medir ancho, alto y alcance real con una maqueta de 41 piezas, incluyendo espacios entre ellas.
+
+
+
+Hipótesis de disposición
+Mesa objetivo: 140 × 100 cm como control inicial; para mapa y tablero central modular con cuatro tableros de 36 × 27
+cm, probar también 160 × 130 cm. La superficie neta no garantiza encaje. Véase la ampliación de la fase 05.
+Cuatro peones y marcadores de Bestias bloqueantes representan ocupación exclusiva tras resolución; una coincidencia
+temporal puede ocurrir en encuentro. Probar dos bases de 25 mm (aprobado fase 02) en zona libre sin cubrir efectos.
+No es necesario colocar tres piezas simultáneas por entrenador ni representar reservas en el mapa.
+
+
+
+Material y producción propuestos
+Aprobado para maqueta: cartón gris troquelado de 3 mm, impresión mate a doble cara, bordes uniformes. Prototipo
+con papel impreso adherido a cartón de 3 mm. Arte a 300 ppp; sangrado y margen seguro provisionales de 3 mm,
+sujetos al fabricante. Comprobar que reversos, grosor y canto no identifiquen Santuario de Aeterna.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 2
+
+<PARSED TEXT FOR PAGE: 3 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •      ESPECIFICACIÓN FÍSICA
+03 / Sistema de información de la loseta
+Diseño híbrido B aprobado: arte ambiental central con una zona de ocupación despejada, y tres bandas de información
+diferenciadas. Priorizar texto de 9–10 pt como objetivo de prototipo, sin reducir automáticamente a tamaños ilegibles.
+Iconos acompañados de abreviaturas y nombres; nivel indicado por número, forma y color. No usar el color como único
+código.
+Zona                                   Información                                   Tratamiento
+Encabezado                             Nombre y nivel                                Nombre dominante; nivel en símbolo; sin
+                                                                                     código
+Centro                                 Ilustración y ocupación                       Arte visible, zona de bases sin texto
+                                                                                     crítico
+Explorar                               Alternativas o encuentro                      Icono + texto breve; separar opciones
+                                                                                     con O
+Entrada                                Bonificación legal                            Icono propio; banda corta diferenciada
+Interactuar                            Opciones posteriores                          Bloque de mayor contraste; costes y
+                                                                                     resultados
+Límite                                 Frecuencias específicas                       1/turno, 1/partida; no repetir reglas
+                                                                                     generales
+Reverso                                Grupo de nivel                                Mismo patrón y acabado dentro de cada
+                                                                                     grupo; N3/Santuario idénticos
+
+
+
+Casos reales de prueba
+Loseta                                                        Contenido que debe caber
+Bosque de Raíces                                              Explorar: recolecta 2 MN O roba 2 Resonancias y descarta 1.
+                                                              Entrada: obtén 1 MN. Interactuar: recolecta 2 MN.
+Santuario Quebrado                                            Explorar: vínculo guiado N2 O recolecta 2 EK. Entrada: mira
+                                                              tope N2, arriba/fondo. Interactuar: guiado N2 O recolecta 2 EK
+                                                              O paga 1 MR + 1 EK → 1 FA. Guiado 1/turno; conversión
+                                                              1/entrenador/partida sin descuentos.
+Cueva de Cristal Ancestral                                    Explorar: Compleja/Jefe (victoria Compleja +1 FA de loseta) O
+                                                              recolecta 1 FA O recolecta 2 MR y roba 2/descarta 1. Entrada:
+                                                              +1 Poder próxima Compleja/Jefe/Legendaria este turno.
+                                                              Interactuar: combate Compleja/Jefe O recolecta 2 MR O 1 FA.
+                                                              Límite 1 FA de loseta/jugador/ronda.
+Santuario de Aeterna                                          Sintonía primera llegada; intento legal al explorar; posterior
+                                                              intentar o Sintonizar; entrada posterior roba 1/descarta 1.
+                                                              Libro III, 1 FA/intento; tras victoria desactivado. Ver §8.2 para
+                                                              Sintonía/Sintonizar.
+Con 100 mm aprobados, verificar lectura de las opciones densas. Si no caben, reorganizar bandas o utilizar ayuda para
+casos especiales, sin omitir efectos.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 3
+
+<PARSED TEXT FOR PAGE: 4 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA              •    ESPECIFICACIÓN FÍSICA
+04 / Representación tridimensional y pruebas
+Alternativa                             Ventaja                                 Riesgo / decisión
+Peones de madera                        Económicos, resistentes, rápidos        Poca identidad; adecuados para
+                                                                                prototipo
+Figuras planas con base                 Identidad de los 8 Entrenadores; poco   Base puede cubrir texto; opción base
+                                        volumen                                 preferida a evaluar
+Miniaturas 3D                           Presencia y coleccionismo               Coste, fragilidad, volumen y moldes;
+                                                                                evaluar edición premium
+Bestias: marcador con retrato + carta   Identifica bloqueo sin 24 esculturas    Necesita asociación inequívoca con carta
+                                                                                fuera del mapa
+Aeterna: figura especial                Presencia del encuentro final           No revelar ubicación antes de descubrir
+                                                                                Santuario de Aeterna; colocar solo tras
+                                                                                revelación legal
+Karmanys: las cartas deben seguir siendo la fuente de información del activo y reservas. Una figura individual de cada
+criatura no es necesaria para las reglas actuales. Probar primero una representación opcional sin ocupar casillas
+adicionales. Fase 04 aprobó 24 fichas individuales, una por enemigo; alternativa de losetas en evaluación.
+
+
+
+Pruebas de aceptación de fase 01
+   Imprimir la maqueta aprobada de 100 mm entre lados a escala real y comprobar con regla.
+   Montar 41 hexágonos de prueba con la geometría candidata; medir envolvente y espacio para cuatro jugadores.
+   Leer Bosque de Raíces, Santuario Quebrado, Cueva de Cristal Ancestral y Santuario de Aeterna a distancia normal
+    de mesa sin levantar la loseta; permitir girarla según reglamento.
+   Colocar dos bases durante un encuentro, manipularlos sin tapar información esencial, comprobar estabilidad y
+    revelación.
+   Distinguir los niveles sin color y verificar que N3/Santuario ocultos no se distinguen.
+   Registrar decisión, incidencias y cambios de tamaño antes de cerrar la fase.
+Fuentes: Libro de Reglas v0.75, revisión editorial 13 (05.12.2026), §§2–3, 6, 8.2, 15–16. Referencias de fabricación: The
+Game Crafter, Custom Printed Component Pricing (thegamecrafter.com/make/pricing); Tabletop Runner, Component
+materials (tabletoprunner.com/learn/manufacturing/component-materials); Made Good Designs, Board Game Design
+(madegooddesigns.com/board-game-design/). Medidas y materiales son propuestas de prototipo, no cotizaciones ni
+tolerancias garantizadas.
+Fuente normativa: Libro de Reglas v0.75, revisión editorial 13, §§2–3, 5.1–5.2, 6, 7.2, 8.2, 15 y 16.9–16.10. Fuente de
+aprobación dimensional: decisiones 01 y 02 del propietario (05.12.2026). Las medidas de fase 03 aprobadas se registran
+en su cierre; las alturas y criterios técnicos de fabricación siguen como propuestas; no se modifican reglas, repositorio
+ni documento maestro. Próximo bloque: Bestias, Jefes, bloqueos y Aeterna.
+DECISIÓN 01 APROBADA (05.12.2026): 100 mm entre lados, 115,5 mm entre vértices, diseño híbrido, cartón de 3 mm.
+Pendiente prueba física; geometría y caja no cerradas.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 4
+
+<PARSED TEXT FOR PAGE: 5 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA              •   ESPECIFICACIÓN FÍSICA
+
+05 / Entrenadores: representación física
+Fase 02 • aprobada para maqueta (05.12.2026). Ocho identidades, hasta cuatro jugadores. La figura representa al
+entrenador y su posición; no sustituye la carta ni agrega acciones o estadísticas. Fuente: reglamento v0.75, §§2, 3, 6.2 y
+16.1.
+Alternativa                   Dimensiones candidatas         Ventajas                       Limitaciones
+A. Peones                     20–25 mm de base               Robustez y coste bajo          Identidad visual limitada
+B. Figuras planas             Altura 40–45 mm; base          Arte propio, coste y           Montaje y desgaste de
+                              Ø25 mm                         volumen moderados              ranura
+C. Miniaturas 3D              Altura 32–40 mm; base          Identidad, presencia y         Escultura, moldes,
+                              Ø25 mm                         coleccionismo                  fragilidad y coste
+
+
+
+Especificación candidata
+Aprobado: 8 figuras planas ilustradas para la edición estándar y 8 miniaturas 3D para la edición premium; ambas usan
+la misma lógica de posición. Base circular de 25 mm e identificación intercambiable mediante color y símbolo. Alturas
+propuestas: 40–45 mm (planas) y 32–40 mm (3D); ancho orientativo hasta 28 mm para planas, cartón de 2 mm y bases
+reutilizables. Para 3D, evaluar anillos de identificación y material. No exigir pintura manual. Dimensiones de altura y
+materiales de figura pendientes de ensayo.
+
+
+
+Información y diseño
+Figura: silueta y vestuario canónico, arte a doble cara, nombre breve si aporta legibilidad; sin código impreso. Base:
+color y símbolo redundantes. Carta de Entrenador: nombre, especialidad, pasiva, activa, preparación y retrato, 63 × 88
+mm aprobados. No imprimir habilidades sobre la figura ni asignar color de jugador a un personaje fijo.
+
+
+
+Compatibilidad espacial y pruebas
+Dos bases de 25 mm necesitan al menos 55 mm de ancho útil con 5 mm de separación; comprobar huella real y acceso
+con dedos, sin cubrir texto ni volcar piezas. La ocupación simultánea solo ocurre durante encuentros autorizados. No
+representar reservas ni añadir figuras al mapa por defecto. Probar lectura desde cuatro asientos, estabilidad,
+identificación sin color, giro de loseta y almacenamiento. La base de 25 mm y el formato doble están aprobados; altura,
+material y solución de encaje siguen pendientes de ensayo.
+DECISIÓN 02 APROBADA (05.12.2026): figuras planas estándar y miniaturas 3D premium; bases Ø25 mm, color y
+símbolo de jugador, adaptación fiel al diseño canónico. Ocho identidades y cuatro jugadores simultáneos; comprobar 4
+bases o anillos reutilizables, estabilidad y encaje. No se encargaron moldes ni se modificó el reglamento.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 5
+
+<PARSED TEXT FOR PAGE: 6 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •     ESPECIFICACIÓN FÍSICA
+
+06 / Karmanys: representación física
+Fase 03 • aprobada para maqueta (05.12.2026). Inventario normativo: 28 vinculables (8 iniciales, 5 N1, 9 N2 y 6 N3) y
+Aeterna Draconis, encuentro exclusivo. No hay oferta persistente de criaturas ni agotamiento. Libro I: activo + 1
+reserva; Libro II/III: activo + 2 reservas. Solo el activo aplica habilidades salvo texto expreso. No modificar el canon por
+motivos estéticos.
+
+
+
+Alternativas de representación
+Alternativa                    Edición estándar                Edición premium /                Evaluación
+                                                               opcional
+A · Solo cartas                28 cartas vinculables +         Sin figuras Karmany              Menor volumen y
+                               Aeterna                                                          manipulación; menos
+                                                                                                presencia.
+B · Doble formato              28 standees ilustrados +        28 miniaturas + cartas           Alta identidad, mayor
+                               cartas                                                           montaje y coste. Aeterna
+                                                                                                aparte.
+C · Módulo opcional            Cartas completas, sin           28 figuras 3D como               No encarece el juego base;
+(recomendada)                  figuras obligatorias            módulo opcional                  permite coleccionismo.
+D · Figuras 3D de serie        28 miniaturas + cartas          Mismos componentes o             Máxima presencia; mayor
+                                                               acabados premium                 inversión, volumen y riesgo
+                                                                                                de fabricación.
+
+
+
+Uso físico y escala
+La carta es fuente de reglas e identidad. Figura opcional: solo el Karmany activo, preferentemente junto a su carta, en
+zona personal. Reservas se representan únicamente por cartas. Si se desea presencia en el mapa, la figura acompaña al
+entrenador sin ocupar una segunda loseta ni producir efectos propios; se retira a la zona personal cuando obstaculiza la
+lectura o un encuentro. No hace falta manipular figuras durante búsquedas privadas de vínculo.
+Pieza candidata                           Huella y altura                            Criterio
+Karmany pequeño/medio                     Ø20 mm; 20–30 mm de alto                   Base estable; escala estilizada fiel al
+                                                                                     canon.
+Karmany voluminoso                        Ø25 mm; 25–35 mm de alto                   Priorizar silueta y resistencia; sin
+                                                                                     invadir información.
+Entrenador aprobado                       Ø25 mm                                     Alturas candidatas de fase 02.
+Aeterna                                   Figura especial; Ø50 mm aprobado           No mostrar ubicación oculta; solo
+                                          en fase 04                                 tras revelar Santuario de Aeterna.
+En una loseta de 100 mm, una base de entrenador Ø25 y compañero Ø20 con separación de 5 mm necesitan 50 mm de
+ancho. Dos entrenadores y dos compañeros requieren 105 mm en línea (25 + 20 + 25 + 20 + 3×5), por lo que no caben
+así: evitar obligar a desplegarlos en encuentros. Comprobar además anchura real de esculturas, zonas impresas y
+agarre. No es una prueba física.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 6
+
+<PARSED TEXT FOR PAGE: 7 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •   ESPECIFICACIÓN FÍSICA
+
+07 / Carta Karmany: tamaño e
+información
+Aprobado para Karmanys: orientación vertical, 63 × 88 mm. Ensayar textos densos antes de confirmar fabricación;
+cualquier cambio de tamaño requiere aprobación. Formato grande solo si aporta valor demostrable. Aeterna utiliza
+plantilla de encuentro, no carta de vínculo. Dimensiones aprobadas para maqueta; pendiente prueba con fundas.
+Formato candidato            3 cartas en fila (5 mm de     6 cartas en dos filas (5 mm    Evaluación
+                             separación)                   entre filas)
+63 × 88 mm                   199 × 88 mm                   199 × 181 mm                   Aprobado para maqueta;
+                                                                                          comprobar espacio
+                                                                                          restante.
+70 × 100 mm                  220 × 100 mm                  220 × 205 mm                   Más texto/arte; poco
+                                                                                          margen en tablero 300 ×
+                                                                                          220 mm.
+80 × 120 mm                  250 × 120 mm                  250 × 245 mm                   No cabe en altura de
+                                                                                          tablero preliminar sin
+                                                                                          redistribución.
+Huellas netas sin fundas, margen, entrenador, mano ni otros indicadores. Comparan tres Karmanys y tres Equipos
+hipotéticamente del mismo formato. Tablero 360 × 270 mm aprobado; formato de Equipos ratificado en fase 06.
+
+
+
+Jerarquía visual
+Zona                                                       Contenido y tratamiento
+Encabezado                                                 Nombre dominante; nivel Inicial/N1/N2/N3 e icono
+                                                           elemental con nombre. Sin código impreso.
+Ilustración                                                Arte canónico, espacio aproximado 40–45 % de la cara;
+                                                           no reducir texto para forzar este porcentaje.
+Estadísticas                                               Poder base grande; Defensa de vínculo claramente
+                                                           diferenciada. Iniciales sin defensa de vínculo.
+Obtención                                                  Coste exacto con iconos MN/MR/EK/FA + números;
+                                                           indicar pago, combate o ambos según carta. No habilitar
+                                                           combate si es solo pago.
+Habilidad y pasiva                                         Bloques separados, texto editorial v0.75 rev.13;
+                                                           frecuencia junto a cada efecto, no fusionar usos
+                                                           independientes. Objetivo 9–10 pt o más si es posible.
+Reverso                                                    Cuatro grupos distinguibles (Inicial, N1, N2, N3); reversos
+                                                           uniformes dentro de cada mazo. Sin revelar identidad.
+                                                           Aeterna se guarda aparte.
+No imprimir códigos de componentes, clase funcional (eliminada del canon), reglas universales repetidas, ni indicadores
+de agotamiento. Usar la matriz elemental en ayuda común y un icono elemental acompañado de texto; no depender
+solo del color. Arte a 300 ppp al tamaño final; margen y sangrado 3 mm provisionales sujetos al proveedor. Cartulina
+opaca, acabado mate como candidatos; probar lectura y mezcla con fundas.
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 7
+
+<PARSED TEXT FOR PAGE: 8 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •   ESPECIFICACIÓN FÍSICA
+Ejemplos reales del catálogo
+Terrakor                                                    Thalvyr
+Inicial / Raíz / Poder 6                                    N3 / Marea / Poder 12 / Defensa 18
+Sin Defensa de vínculo ni coste de vínculo.                 1 FA + 2 MN o combate.
+Una vez por ronda, puedes obtener +2 Poder contra           Corriente ancestral: Obtén +3 Poder contra Jefes o
+Bestias, Jefes o Legendarios, o +1 en PvP o vínculo por     Legendarios.
+combate.
+
+
+
+08 / Validación y decisiones de fase 03
+
+
+Producción y accesibilidad
+Módulo opcional de 28 figuras 3D: prototipo de resina, validar estabilidad y geometría antes de evaluar plástico de
+producción; mantener diseños canónicos, no imponer escala anatómica literal ni hacer moldes definitivos. El coste
+depende de cantidades, proveedor, geometría y embalaje; no se ha solicitado cotización.
+
+
+
+Pruebas de aceptación
+   Imprimir cartas 63 × 88 y 70 × 100 mm al 100 %, comprobar con regla; ensayar lectura de Terrakor, Brisu, Zephyr,
+    Gemmir, Torkal y Mistolin, incluyendo pasivas, frecuencia y costes.
+   Preparar tres cartas Karmany y tres Equipos simulados en tablero aprobado de 360 × 270 mm; comprobar huecos,
+    fundas, Entrenador, Libro, recursos y seguimiento.
+   Probar bases Ø20 y Ø25 mm con un Entrenador de Ø25 mm; medir sobresalientes, visibilidad y acceso desde los
+    cuatro asientos.
+   Cambiar activo y resolver búsqueda, vínculo y PvP sin confundir reservas, piezas de ocupación ni información
+    privada. Las figuras no agregan una acción ni una casilla ocupada.
+   Separar Aeterna del mazo de Karmanys. Verificar reversos por nivel sin identificar cartas individuales, así como
+    manipulación y almacenamiento de figuras.
+   Registrar cantidad de piezas, incidencias, legibilidad, tiempo de manipulación y coste cotizado antes de cerrar
+    fabricación.
+
+
+
+Decisión 03 aprobada por el propietario
+Decisión                                Recomendación inicial                   Estado
+Representación                          Cartas estándar; módulo opcional de     Aprobado para maqueta
+                                        28 miniaturas 3D
+Carta vinculable                        63 × 88 mm; probar casos densos         Aprobado para maqueta
+Ubicación figura                        Activo en zona personal o junto al      Aprobado para maqueta
+                                        Entrenador, sin afectar ocupación
+Escala figura                           Bases Ø20 o Ø25 mm según criatura;      Aprobado para maqueta
+                                        alturas propuestas
+Aeterna                                 Figura plana estándar / 3D premium,     Aprobado fase 04
+                                        base Ø50 mm, carta 70 × 100 mm
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 8
+
+<PARSED TEXT FOR PAGE: 9 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA              •   ESPECIFICACIÓN FÍSICA
+
+09 / Bestias y Jefes: representación física
+Fase 04 • aprobada para maqueta; alternativa de losetas superpuestas en evaluación. Fuente normativa: Reglamento
+v0.75 rev. 13, §§6.2, 7, 8.2, 16.10. Inventario: 6 básicas, 8 medias, 7 complejas y 3 Jefes (24), más Aeterna como
+encuentro independiente. Una Bestia bloqueante por loseta; la coincidencia con un Entrenador es temporal durante el
+encuentro. No añadir enemigos, cambiar reglas de ocupación o convertir a Aeterna en bloqueo ordinario.
+
+
+
+Alternativas de producción
+Alternativa                            Contenido                               Evaluación
+A. Marcadores ilustrados               24 fichas individuales con retrato      Menor coste y huella. Asociación directa;
+                                       idéntico al de su carta; sin códigos.   requiere localizar la carta fuera del
+                                                                               mapa.
+B. Figuras planas                      24 standees, con retrato/silueta        Mayor presencia; ocultan más
+                                       canónica y base.                        información y aumentan montaje y
+                                                                               volumen.
+C. Híbrida (recomendada)               24 marcadores ilustrados estándar; 3    Jerarquía visual sin hacer obligatorias 24
+                                       Jefes en miniatura 3D opcional o        esculturas. Aeterna se define aparte.
+                                       premium.
+D. Colección completa                  24 miniaturas 3D opcionales además de   Mayor inversión, volumen, manipulación
+                                       cartas y marcadores.                    y riesgo de fragilidad.
+
+
+
+Asociación entre mapa y carta
+Cada marcador reproduce el retrato, silueta y marco de dificultad de la carta. No usar números, códigos alfanuméricos
+ni colores de jugador para identificar enemigos. Mantener cartas de Bestias bloqueantes visibles fuera del mapa, en
+una zona de encuentros por dimensionar en fase 09. Colocar únicamente el marcador correspondiente cuando una
+Bestia permanece bloqueando; retirarlo al derrotarla. No revelar identidades antes de robar/resolver el encuentro. Una
+ficha por carta garantiza identidad incluso si se acumulan bloqueos; no se presupone un máximo menor sin prueba. Si
+una carta cambia de estado, retirar su ficha antes de reciclarla conforme al reglamento.
+
+
+
+Medidas y materiales candidatos
+Pieza                                  Huella                                  Altura / material
+Bestias básicas, medias y complejas    Ø30 mm aprobado                         Cartón troquelado 2–3 mm, mate, doble
+                                                                               cara
+Marcadores de Jefe                     Ø35 mm                                  Cartón 2–3 mm; marco de Jefe
+Miniaturas de Jefe opcionales          Base Ø35 mm                             40–55 mm de alto; prototipo en resina;
+                                                                               ajustar a silueta
+Los marcadores no requieren un anillo de propietario. Dificultad distinguible por texto/símbolo y forma del marco, no
+solo color. Diámetros de fichas aprobados: Bestias Ø30 mm, Jefes Ø35 mm; alturas y materiales sujetos a ensayo.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 9
+
+<PARSED TEXT FOR PAGE: 10 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •   ESPECIFICACIÓN FÍSICA
+
+10 / Cartas de encuentro y huella espacial
+Carta de Bestia/Jefe
+Aprobado para maqueta: formato vertical de 63 × 88 mm para los 24 enemigos, común al formato Karmany aprobado.
+Probar carta densa antes de cerrar. Reversos uniformes por mazo: básica, media, compleja y Jefe, sin revelar identidad.
+Cartulina opaca y acabado mate candidatos; arte canónico y texto editorial v0.75. No imprimir códigos de
+componentes.
+Zona                                                       Información
+Encabezado                                                 Nombre, dificultad, símbolo y nombre elemental.
+Ilustración                                                Retrato distintivo compartido con marcador; área flexible
+                                                           (orientativa 35–40 %).
+Defensa                                                    Valor grande, separado de habilidad; Instinto y afinidad se
+                                                           consultan en ayuda.
+Habilidad                                                  Texto vigente simplificado; conservar disparador, límite y
+                                                           ventana.
+Victoria                                                   PL, recursos/cartas y condiciones exactas; separar claramente
+                                                           alternativas.
+Derrota                                                    Pérdidas y consecuencias impresas, sin repetir huida universal.
+                                                           Las excepciones permanecen.
+
+
+
+Pruebas de densidad (contenido real)
+Encuentro                                                  Contenido que debe leerse sin consultar una segunda carta
+Garravol                                                   Vendaval, básica, Defensa 8. Reflejos de caza: +1 Defensa si el
+                                                           Karmany juega alguna ordinaria de +5 impreso o superior.
+                                                           Victoria: 1 PL + 2 MN. Derrota: pierde 2 comunes a elección.
+Drakmaw                                                    Ascua, Jefe, Defensa 24. No repetir ni modificar Riesgo durante
+                                                           el combate. Victoria: 6 PL + 2 FA + roba hasta 2 Equipos
+                                                           avanzados y conserva 1; otro al fondo. Derrota: pierde 2
+                                                           comunes y 1 Resonancia; huida según regla general.
+Los ejemplos son pruebas de maquetación, no sustituyen textos normativos. Ensayar también Brumagor y Cervix de
+Obsidiana por sus recompensas condicionales y opciones de mercado; no omitir opciones o penalizaciones para ajustar
+espacio.
+
+
+
+Huella de encuentro sobre loseta de 100 mm
+Caso                                                       Ancho lineal con separación de 5 mm
+Entrenador Ø25 + marcador Ø30                              60 mm
+Entrenador Ø25 + Jefe Ø35                                  65 mm
+Entrenador Ø25 + Aeterna Ø50                               80 mm
+Entrenador Ø25 + Aeterna Ø60                               90 mm
+Son cotas de bases, no garantía de espacio útil: deben comprobarse textos impresos, alas/voladizos, acceso manual y
+losetas vecinas. Mantener Karmany activo en zona personal durante encuentros si estorba.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 10
+
+<PARSED TEXT FOR PAGE: 11 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •   ESPECIFICACIÓN FÍSICA
+
+11 / Aeterna Draconis: pieza emblemática
+Aeterna es un encuentro legendario, no vinculable. No pertenece a los mazos de Bestias ni Karmany. El Santuario
+puede ocupar cualquiera de las siete posiciones del núcleo del mapa principal; no colocar su figura sobre el mapa antes
+de revelar la loseta. No agregar bloqueo por la presencia de la figura.
+
+
+
+Propuesta de edición
+Formato                                  Dimensiones candidatas                   Uso
+Estándar (recomendado)                   Figura plana especial, base Ø50 mm;      Representación canónica y fácil
+                                         altura 60–75 mm                          almacenamiento.
+Premium / opcional                       Miniatura 3D, base Ø50 mm; altura 65–    Pieza emblemática con alas/voladizos
+                                         80 mm                                    contenidos; probar estabilidad.
+Alternativa amplia                       Base Ø60 mm; altura por escultura        Solo si pasa prueba de información
+                                                                                  visible y encaje; si no, zona de encuentro
+                                                                                  fuera del mapa.
+Aprobado: Ø50 mm de base y envolvente horizontal candidata de 65 mm; no confundir base con la huella real de alas o
+cola. Si tapa información, trasladar a zona de encuentro sin cambiar posición legal de jugadores. Retirar tras victoria y
+marcar Santuario desactivado con ficha plana especial de estado, visible, sin ocultar identidad ni crear una barrera.
+Ficha candidata Ø25 mm, texto/símbolo “Santuario inactivo”. Su uso físico no modifica el estado normativo.
+
+
+
+Carta legendaria independiente
+Aprobado para maqueta: 70 × 100 mm, no se mezcla con mazos. Nombre, elemento Eco, Defensa 26, habilidad
+Resonancia ancestral (+2 Defensa si el rival lanza Riesgo o juega ordinaria de +5 impreso o superior), requisitos Libro III
+y 1 FA por intento, victoria 8 PL y elección de premio; derrota: consume FA pagado, pierde 2 comunes y descarta 1
+Resonancia, posición según huida/retorno. Mostrar requisitos sin repetir toda la Sintonía de la loseta. Sin códigos. No
+hay requisito de ronda; derrotarla no termina automáticamente la partida.
+
+
+
+Aceptación y decisiones pendientes
+Probar a escala real los 24 marcadores y sus cartas, reconocimiento desde cuatro asientos, acumulación de bloqueos,
+lectura de Drakmaw/Brumagor, colocación y retirada de Aeterna sin revelar el Santuario, huella de bases y voladizos, y
+desactivación sin confundirla con bloqueo. Registrar dimensiones, errores de asociación, tiempo de manipulación y
+coste cotizado. Formatos aprobados; queda pendiente la prueba física y la evaluación de losetas de Bestia. No hay
+cotizaciones, modelos 3D fabricados, pruebas físicas ni cambios del reglamento o repositorio.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 11
+
+<PARSED TEXT FOR PAGE: 12 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA              •   ESPECIFICACIÓN FÍSICA
+
+12 / Cierre fase 04 y alternativa de
+losetas de Bestia
+DECISIÓN 04 APROBADA (05.12.2026): 21 fichas Ø30 mm, 3 fichas de Jefes Ø35 mm y 3 miniaturas opcionales de Jefes.
+Cartas 63 × 88 mm. Aeterna: figura plana estándar y miniatura 3D premium, base Ø50 mm, carta 70 × 100 mm y
+marcador de Santuario inactivo Ø25 mm. Sin códigos de componentes visibles. Alturas, materiales finales y fabricación
+sujetos a pruebas.
+
+
+
+Alternativa solicitada: encuentro superpuesto al terreno
+Evaluar una pieza hexagonal de Bestia que muestre retrato, categoría, elemento, Defensa, habilidad, victoria y derrota.
+Se coloca sobre terreno bloqueado; se retira al resolver victoria, dejando visible el terreno original. No cambia
+adyacencia, nivel, posición ni reglas. No sustituye aún el sistema aprobado.
+
+Formato                                 Área de impresión                       Valoración
+Ficha Ø30 mm                            707 mm² (8 % del terreno)               Referencia aprobada; requiere carta
+                                                                                aparte.
+Hexágono 60 mm entre lados              3.118 mm² (36 %)                        Compacto; probable falta de espacio para
+                                                                                efectos densos.
+Hexágono 70 mm entre lados              4.244 mm² (49 %)                        Control de prueba; 80,8 mm entre
+                                                                                vértices.
+Carta 63 × 88 mm                        5.544 mm² (64 %)                        No encaja centrada sin sobresalir por
+                                                                                esquinas; referencia de lectura.
+Probar cartón mate de 2–3 mm, reversos idénticos por categoría de mazo, sin códigos. La prueba de 70 mm queda
+como control; el propietario solicita cobertura del 90–100 % del contorno territorial. Comparar 90, 95 y 100 mm, con
+95 mm como candidato recomendado. Durante resolución, representar figuras fuera de la superposición si estorban,
+sin cambiar su posición legal.
+
+
+
+Prueba comparativa y criterio de adopción
+Prototipo A: ficha + carta aprobadas. B: loseta de 70 mm (control). C: losetas de 90, 95 y 100 mm con datos completos;
+conservar cartas inicialmente para sorteo y consulta. Ensayar Garravol, Drakmaw, Brumagor y Cervix de Obsidiana. Si C
+conserva toda la información, probar sorteo, consulta de tope y reciclaje equivalentes al mazo. No sustituir hasta
+validación y aprobación. Aeterna conserva su pieza y carta especial.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 12
+
+<PARSED TEXT FOR PAGE: 13 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA            •   ESPECIFICACIÓN FÍSICA
+
+13 / Fase 05: tablero personal y Libro de
+Legado
+APROBADA PARA MAQUETA. Fuente: reglamento v0.75 revisión 13, §§2–5, 6.3, 7.3, 8.2, 9, 14.4 y 16.1. Cuatro tableros
+universales; el tablero registra estado y organiza cartas, no concede acciones, capacidad ni recursos adicionales.
+
+
+
+Dimensiones y organización
+Candidato                                                 Ventajas y limitaciones
+300 × 220 mm                                              Control compacto: seis cartas netas 199 × 181 mm; espacio
+                                                          insuficiente para entrenador, marcadores y recursos con
+                                                          comodidad.
+360 × 270 mm                                              Aprobado: seis huecos de 70 × 96 mm; columna lateral y
+                                                          seguimiento.
+400 × 300 mm                                              Más aire y flexibilidad, pero cuatro tableros ocupan 0,48 m² sin
+                                                          mapa ni mercado.
+Formato aprobado 360 × 270 mm: margen 10 mm; área de cartas 220 mm (3 × 70 + 2 × 5); pasillo 10 mm; columna
+lateral 110 mm. Dos filas de 96 mm separadas por 6 mm: 198 mm de altura. Franja superior/inferior total de 52 mm.
+Cartas Karmany, Entrenador y Equipo de 63 × 88 mm aprobadas. Huella útil real para cartas y fundas, sin rótulos
+invadiendo el alojamiento. Mano privada fuera del tablero.
+
+
+
+Campos funcionales
+Zona                                                      Contenido
+Fila superior                                             Activo destacado + reserva 1 + reserva 2; Libro I deja reserva 2 no
+                                                          disponible.
+Fila inferior                                             Tres Equipos; sin espacios de agotamiento ni mercado personal.
+Columna lateral                                           Entrenador (ficha/carta extraíble), nivel de Libro I/II/III, recursos
+                                                          MN/MR/EK/FA visibles y sin límite.
+Franja superior/inferior                                  Cinco hitos, acciones del turno y usos generales; marcadores
+                                                          compartidos reutilizables sobre cartas para usos específicos.
+Fuera del tablero                                         Mano y misión privadas; anotación mínima de misión; cartas
+                                                          descartadas a zona central.
+Huella de cuatro tableros 360 × 270 mm = 0,389 m²; mapa 41 = 0,355 m² netos. Total neto 0,744 m² antes de mercado,
+cartas de encuentros, mano, recursos comunes y pasillos. Una mesa de 120 × 90 cm ofrece 1,08 m²; el área por sí sola
+no garantiza encaje. Probar 140 × 100 cm y disposición real con cuatro asientos; geometría exacta del mapa pendiente.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 13
+
+<PARSED TEXT FOR PAGE: 14 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                 •    ESPECIFICACIÓN FÍSICA
+
+14 / Libro, marcadores y validación del
+tablero
+Libro de Legado integrado: aprobado
+Aprobado: selector de tres posiciones por jugador con capacidad, costes y efectos impresos; sin cartas sueltas ni
+mecanismo nuevo. Premium: alojamiento de marcador en doble capa; estándar: ficha sobre tablero plano. Evitar
+cavidades rígidas para cartas hasta confirmar fundas.
+
+Nivel                                    Capacidad / coste                            Efecto vigente
+I                                        1 activo + 1 reserva / inicial               Sin efecto adicional.
+II                                       1 activo + 2 reservas / 2 MR + 3 EK          1/ronda durante preparación de combate:
+                                                                                      roba 2, conserva 1.
+III                                      1 activo + 2 reservas / 2 MR + 2 EK + 2 FA   Conserva II, +2 Poder contra
+                                                                                      complejas/Jefes/Legendarios, habilita
+                                                                                      Aeterna; hito único +3 PL.
+
+
+
+Seguimiento visible sin sobrecarga
+Cinco hitos permanentes: primer vínculo N2 (+1 PL), N3 (+2), primer Equipo avanzado creado (+1), ancestral creado (+2)
+y Libro III (+3). Corona y otras habilidades de una vez por partida se marcan en la carta o espacio específico, no son
+hitos nuevos. Registrar usos de Exploración por turno, Llamado y PvP iniciado por ronda, guiado por turno, protección
+tras derrota y tregua bilateral por pareja (última en sistema central, a definir). Primer acceso por nivel de Saira y llegada
+personal a Santuario, conversiones únicas del Santuario Quebrado/Forja Antigua, Sintonizar y otros usos se registran
+solo cuando corresponden. No registro general de 41 losetas ni agotamiento.
+
+
+
+Material y criterios de aceptación
+Aprobado: estándar de cartón plano de 2 mm; premium doble capa de 3–4 mm total, sujeto a fabricante. Acabado
+mate. Color y símbolo, cuatro tableros universales. Probar fundas reales, alcance, recursos apilados y movimientos
+accidentales. Medir preparación, lectura y cambio de activo. Cantidades de fichas pendientes de fase 10.
+DECISIÓN 05 APROBADA: 360 × 270 mm; plano estándar y doble capa premium; Libro integrado; Entrenador 63 × 88
+mm. Prueba de loseta de Bestia aprobada, ampliada a cobertura casi total solicitada. Tablero central con alojamiento
+del mapa y componentes comunes requerido; diseño definitivo en fase 09. Sin cambios al reglamento ni repositorio.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 14
+
+<PARSED TEXT FOR PAGE: 15 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •   ESPECIFICACIÓN FÍSICA
+
+15 / Bestias y tablero central
+Requisito del propietario: las losetas de encuentro deben ocupar entre el 90 y el 100 % del contorno de la loseta
+territorial de 100 mm. Diferenciar cobertura lineal y de superficie; 95 mm cubre 90,25 % del área, con margen nominal
+de 2,5 mm por lado. No es una sustitución definitiva de las 24 fichas y cartas aprobadas.
+
+ Entre lados                             Área de impresión                       Cobertura territorial
+ 70 mm                                   42,4 cm²                                49 % (control)
+ 90 mm                                   70,1 cm²                                81 %
+ 95 mm                                   78,2 cm²                                90,25 % (candidato)
+ 100 mm                                  86,6 cm²                                100 %
+Aprobado para prototipo experimental: 95 mm; cartón mate de 2 mm propuesto, datos completos y reversos por
+categoría. Probar extracción sin levantar terreno, ocultación, legibilidad de efectos densos y manipulación del mazo; no
+apilar cartas y losetas como obligación. Mantener piezas opcionales de Jefe y Aeterna fuera del texto si estorban.
+
+
+
+Tablero central: requisito y distribución preliminar
+Sistema modular aprobado como concepto: base territorial y módulos de mazos, mercado, objetivos, PL/ronda, dados,
+recursos y encuentros. Solo Resonancias conserva descarte; Bestias y Equipos retornan al fondo. Véase la propuesta
+revisada de fase 09. Mantener núcleo indistinguible y ambos mapas.
+
+
+
+
+Esquema histórico de fase 06, sustituido por la propuesta revisada de fase 09 (base 740 × 680 mm; Camino del Legado
+perimetral). Los descartes de Bestias y Equipos de este esquema quedan anulados; solo se conserva el de Resonancias.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 15
+
+<PARSED TEXT FOR PAGE: 16 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA              •      ESPECIFICACIÓN FÍSICA
+
+16 / Fase 06: cartas de Equipo
+Aprobada para maqueta (05.12.2026). Inventario del reglamento v0.75 revisión editorial 13, §5.4 y §16.11: 37 cartas,
+16 básicas, 12 avanzadas y 9 ancestrales. Los niveles representan requisitos de fabricación, no una escala universal de
+potencia. Mantener costes, efectos y todas las excepciones aprobadas.
+
+Dimensiones y fabricación
+ Formato                                                        Valoración
+                                                                Ahorra espacio pero dificulta lectura de efectos complejos y
+ Mini 44 × 67 mm
+                                                                acceso al mercado.
+                                                                Recomendado; compatible con Karmanys, Entrenadores y
+ 63 × 88 mm
+                                                                huecos de 70 × 96 mm.
+                                                                Mayor lectura, obliga a revisar alojamiento y tablero
+ 70 × 100 mm
+                                                                personal.
+Formato vertical aprobado 63 × 88 mm, esquinas redondeadas de radio aproximado 3 mm, cartulina opaca 300–330
+g/m² y acabado mate aprobados para maqueta; validar especificaciones y fundas con fabricante. Sangrado y zona
+segura inicial de 3 mm cada uno; 300 ppp al tamaño final.
+
+Jerarquía gráfica
+ Zona                                                           Contenido
+                                                                Nombre; nivel de fabricación con texto, color y símbolo. Sin
+ Encabezado
+                                                                identificador impreso.
+ Ilustración                                                    Objeto canónico reconocible; 35–40 % orientativo.
+                                                                Recursos con icono, abreviatura y cantidad; nunca deducir
+ Coste
+                                                                por nivel.
+                                                                Texto aprobado; frecuencia en encabezado solo cuando
+ Efecto
+                                                                abarca realmente todo el efecto.
+                                                                Identidad común de Equipo y nivel; tres diseños uniformes
+ Reverso
+                                                                dentro de cada mazo.
+No agregar categorías de ranura, compatibilidad elemental, estadísticas de Poder propias ni límites por tipo de objeto.
+Máximo tres Equipos; la carta es el objeto equipado. Marcadores reutilizables para usos limitados cuando sean
+necesarios, no ficha individual por Equipo. Los premios recibidos no se confunden con fabricación ni conceden hitos de
+creación.
+
+Prueba de lectura con cartas reales
+   Equipo                       Nivel / coste / efecto
+   Cristal de Crecimiento       Básico · 2 MN + 1 EK · +2 Poder contra Bestias.
+                                Avanzado · 2 MR + 1 MN · En tu primera exploración N2 de cada ronda con encuentro
+   Lámpara de Ruinas            obligatorio, mira la primera carta del mazo del encuentro antes de robar: déjala arriba
+                                o al fondo.
+                                Ancestral · 3 MR + 1 EK · Una vez por partida, tras fabricar este Equipo, tu primera
+   Taladro de Cristal
+                                obtención de FA por loseta o victoria contra Bestia te concede +1 FA.
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 16
+
+<PARSED TEXT FOR PAGE: 17 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •   ESPECIFICACIÓN FÍSICA
+
+17 / Mercado y validación de Equipos
+Mercado compartido
+Tres mazos separados, con un Equipo visible de cada nivel. Mantener correspondencia entre reverso, marco y mercado.
+Reponer del mismo nivel y renovar al cierre de ronda si continúa. Por decisión posterior del propietario (fase 09), los
+Equipos retirados regresan al fondo de su mazo; sin zona de descarte. Registrar la enmienda normativa pendiente.
+
+    Nivel                                 Cartas                                   Propuesta de identificación
+                                                                                   Marco bronce, una muesca o símbolo I
+    Básico                                16
+                                                                                   y palabra BÁSICO.
+                                                                                   Marco acero azulado, dos muescas o
+    Avanzado                              12
+                                                                                   símbolo II y palabra AVANZADO.
+                                                                                   Marco oro envejecido, tres muescas o
+    Ancestral                             9
+                                                                                   símbolo III y palabra ANCESTRAL.
+No confundir los indicadores de nivel con el Libro o la potencia del Equipo. Aplicar la paleta aprobada de fase 14; iconos
+originales por desarrollar. El Taladro es ancestral aunque no cueste FA; Sello del Santuario es avanzado aunque cueste
+FA. El coste se lee siempre de la carta.
+
+
+
+Criterios de aceptación
+     Imprimir 63 × 88 mm a tamaño real; evaluar lectura de Lámpara de Ruinas, Égida del Equilibrio, Fragmento del
+      Libro, Corona y Taladro; no recortar efectos para encajar.
+     Probar cartas enfundadas en huecos de 70 × 96 mm; comprobar acceso para retirar y reemplazar tres Equipos sin
+      mover otras cartas.
+     Identificar nivel por texto y símbolo incluso sin color; comprobar que las cartas de un mismo mazo son
+      indistinguibles por detrás.
+     Probar reposición, renovación y premios del nivel correcto, con carta visible y mazo diferenciados, sin ocupar el
+      mapa.
+     Validar texto de 9–10 pt como objetivo de prototipo; ajustar ilustración y espacios antes de reducir tipografía.
+
+
+
+Decisión 06 aprobada por el propietario
+DECISIÓN 06 APROBADA: prototipo de Bestias de 95 mm entre lados; base territorial y módulos auxiliares; Equipos 63 ×
+88 mm, marcos bronce, acero azulado y oro con símbolos y texto; cartulina opaca 300–330 g/m² mate. Validar
+físicamente antes de sustituir cartas/fichas o cerrar fabricación. Sin cambios de reglas, repositorio o código.
+Fuente: Libro de Reglas v0.75, revisión editorial 13, §§2–3, 5.4, 6.2–6.3, 9, 15–16; decisiones del propietario de fases
+01–06. Todos los nuevos parámetros son propuestas de maquetación, no tolerancias de producción garantizadas.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 17
+
+<PARSED TEXT FOR PAGE: 18 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •    ESPECIFICACIÓN FÍSICA
+
+18 / Fase 07: cartas de Resonancia
+APROBADA PARA MAQUETA (05.12.2026). Fuente: Libro de Reglas v0.75, revisión editorial 13, §§3–4, 6.3, 7.1–7.3, 8.1–
+8.2 y 16.12. Las 41 cartas forman un mazo común: 20 ordinarias, 11 reacciones y 10 utilidades. No alterar ventanas,
+efectos, frecuencia ni valores impresos.
+
+
+
+Formato y ergonomía de mano
+Aprobado: vertical de 63 × 88 mm, cartulina opaca de 300–330 g/m², mate; esquinas redondeadas de radio candidato 3
+mm. Probar fundas y barajado. Arte 300 ppp, sangrado y zona segura provisionales de 3 mm. Conservar tipografía
+funcional de 9–10 pt como objetivo; reservar una zona de texto común suficiente para las cartas más densas; no reducir
+individualmente la ilustración. Sin códigos de componentes impresos.
+
+ Tipo                         Cantidad        Señal frontal aprobada
+
+ Ordinaria                    20              Ámbar / espada / palabra ORDINARIA
+ Reacción                     11              Azul / escudo / palabra REACCIÓN
+ Utilidad                     10              Verde jade / brújula / palabra UTILIDAD
+
+
+
+Jerarquía visual y reverso
+ Zona                           Información y criterio
+                                Valor impreso con signo +, incluido +0; símbolo del tipo. Duplicar indicadores para
+ Esquinas superiores
+                                abanicos de ambas manos.
+                                Nombre y tipo en texto. Ventana concreta junto al efecto si requiere precisión; no
+ Encabezado
+                                confundir tipo con momento de activación.
+                                Arte canónico de Resonancia; tamaño uniforme en las 41 cartas. Definir la proporción
+ Centro                         común con los efectos más extensos; 30–40 % solo referencia inicial.
+                                Texto editorial vigente, con condiciones, costes, elecciones y restricciones realmente
+ Bloque de efecto
+                                necesarias.
+                                Un único diseño simétrico de Resonancia para las 41 cartas; opaco e indistinguible por
+ Reverso
+                                tipo, Poder o orientación.
+No mostrar «máximo propio» como segundo atributo: es un dato de análisis, no un valor que se sume
+automáticamente. El +0 impreso no debe convertirse en guion: importa para Maelis, Eryndra y otros efectos. No añadir
+rarezas ni submazos por categoría.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 18
+
+<PARSED TEXT FOR PAGE: 19 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                •   ESPECIFICACIÓN FÍSICA
+
+19 / Ventanas, casos de prueba y
+aceptación
+Casos reales que deben caber a tamaño final
+    Carta / tipo / impreso                     Contenido de referencia para maquetar
+                                               +2 adicional contra Bestias. El +3 del encabezado es el valor impreso; el
+    Embate de Raíz / Ordinaria / +3
+                                               efecto condicional no es otro valor base.
+    Instinto de Caza / Ordinaria / +0          +2 contra Bestia. Mantener visible +0.
+    Calma Interior / Reacción / +0             Cancela descarte de 1 Resonancia por derrota; si cancela, roba 1 y descarta 1.
+                                               Tras llegar a una revelada N2 o superior mediante la acción Mover, roba 2
+    Visita Segura / Utilidad / +0
+                                               Resonancias y descarta 1.
+                                               Si revelas N2, puedes mirar la primera Bestia antes de combatir. Si combates
+    Rastreo de Vael / Utilidad / +2            esa Bestia, +2 Poder total; ocupa cupo ordinario. No sumar dos veces el
+                                               impreso.
+                                               Conservar texto completo del reglamento: ventana tras modificadores y
+                                               Riesgo, derrota provisional 0–4 (0 solo empate del atacante PvP), +4 total o
+    Último Aliento / Reacción / +4
+                                               Riesgo autorizado si no lo lanzó; no repetir/convertir ese dado, ni encadenar
+                                               o reabrir compromiso; recalcular efectos pertinentes.
+Las tres categorías no reemplazan la ventana específica. Rastreo de Vael conserva el tipo Utilidad y ocupa el cupo
+ordinario si aporta Poder; Cambio de Guardia conserva +0 impreso aunque dé +1 al nuevo activo. Contraimpulso y
+Último Aliento no duplican el impreso. No reducir Paso Silencioso, Golpe Salvaje, Furia Controlada ni Destino
+Cambiante si se pierde una condición necesaria; usar texto normativo completo, sin referencias internas impresas.
+
+
+
+Criterios de aceptación
+      Imprimir al 100 % cartas simples y densas. Revisar +0, cifras, acentos y ventanas; probar lectura con iluminación de
+       mesa.
+      Probar abanico de 5 cartas y hasta 7 con Mochila Reforzada; verificar identificación del tipo y Poder sin revelar
+       cartas al rival.
+      Barajar las 41 cartas con reverso común, comprobar opacidad y fundas; preparar mazo y descarte central sin
+       separar tipos.
+      Resolver ordinaria + reacción, Velo de Aeterna, Rastreo de Vael, Contraimpulso, Cambio de Guardia y Último
+       Aliento sin confundir el valor impreso con un bono.
+DECISIÓN 07 APROBADA: 63 × 88 mm, ámbar/azul/jade con símbolos y texto, Poder y categoría duplicados en ambas
+esquinas superiores, ilustraciones uniformes, cartulina opaca de 300–330 g/m² mate, reverso único sin códigos. La
+proporción común del arte se ajustará a la carta más densa. Pendiente de impresión y validación física; sin cambios de
+reglas, repositorio o runtime.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 19
+
+<PARSED TEXT FOR PAGE: 20 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •   ESPECIFICACIÓN FÍSICA
+
+20 / Fase 08: objetivos públicos
+APROBADA PARA MAQUETA. Fuente: Libro de Reglas v0.75 revisión editorial 13, §§3, 9, 14.3–14.4 y 16.13–16.16. Doce
+objetivos: tres de exploración, tres de desarrollo, tres de confrontación y tres ancestrales. Mapa41: uno por familia;
+mapa22: uno por familia excepto ancestral. No cambiar condiciones ni premios. El primero que cumple en su ventana
+reclama; no se repone.
+
+
+
+Formato y distribución
+Formato                        Ancho de 4 cartas¹             Evaluación
+63 × 88 mm vertical            267 mm                         Compacto; menos ancho de lectura.
+88 × 63 mm horizontal          367 mm                         Recomendado: lectura de condición en línea; mismo corte
+                                                              que cartas comunes.
+100 × 70 mm horizontal         415 mm                         Mayor legibilidad; ocupa más espacio.
+¹ Separación de 5 mm entre cartas, sin márgenes de módulo. Para 88 × 63 mm: tres cartas = 274 × 63 mm; cuatro = 367
+× 63 mm. Prever acceso desde ambos lados y no tapar el texto al reclamar.
+
+
+
+Información y diseño gráfico
+Zona                         Propuesta
+Encabezado                   Nombre, familia en texto e icono; premio PL grande en el extremo superior.
+Centro                       Condición exacta, tipografía funcional candidata 11–12 pt; arte discreto de tamaño común o
+                             pequeña viñeta.
+Familia                      Exploración: verde/brújula; desarrollo: azul/libro; confrontación: cobre/espadas; ancestral:
+                             oro/cristal. Iconos candidatos.
+Reverso                      Cuatro reversos de familia, iguales dentro de cada grupo; no mostrar identidad de objetivo.
+Reclamación                  Retirar la carta de su espacio y conservarla visible junto al jugador; dejar el hueco vacío. Sin
+                             marcador redundante ni reposición.
+
+
+
+Casos normativos para validar la plantilla
+Cartógrafo Experto (3 PL): Termina tu turno en N3 con al menos un Karmany en reserva. Preparación Final (5 PL):
+Termina tu turno con Libro II o superior, al menos 2 Equipos y al menos 1 FA. Mano Resonante (4 PL): Gana un combate
+usando dos Resonancias legales. Mantener las ventanas del reglamento, incluida la victoria defensiva reclamable de
+Duelista del Eco.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 20
+
+<PARSED TEXT FOR PAGE: 21 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •     ESPECIFICACIÓN FÍSICA
+
+21 / Misiones personales: privacidad y
+seguimiento
+16 cartas; dos asignadas a cada Entrenador. Elegir una en secreto antes del primer turno. Premio único 4 PL + 1 FA;
+revelar durante el turno propio cuando se cumpla la condición. La estrella de primera partida es una recomendación,
+no un requisito.
+
+
+
+Formato propuesto
+Parámetro                     Especificación candidata
+Dimensiones                   63 × 88 mm vertical; material opaco 300–330 g/m² mate; esquinas redondeadas; mismo
+                              corte que Resonancias.
+Identidad frontal             Nombre del Entrenador y de la misión, condición íntegra, recompensa grande; estrella
+                              visible solo en el anverso de la misión recomendada.
+Arte                          Retrato o símbolo canónico del Entrenador; franja uniforme pequeña. Priorizar lectura y
+                              espacio de seguimiento cuando proceda.
+Reverso                       Un único reverso simétrico para las 16 misiones, distinto del de Objetivos y Resonancias. Sin
+                              color, nombre, estrella ni iconos que distingan Entrenador o misión.
+Preparación                   Organizar por parejas mirando el anverso antes de entregar; elegir en privado. Guardar la
+                              no elegida sin revelar cuál se seleccionó.
+Estado                        Carta boca abajo en zona privada; consultar levantándola sin exponerla. Al completar,
+                              revelar y conservar visible.
+
+
+
+Seguimiento acumulativo
+No imprimir casillas públicas de progreso ni convertirlas en requisito universal. Usar una pequeña anotación privada
+reutilizable cuando haga falta: Alderion, Dorian, Maelis, Kael o Saira. Para Cartografía Viva, anotar nombres de losetas
+distintas en vez de códigos visibles; contar siete incluyendo N2 y N3 según condición. La interpretación de visitas
+voluntarias sigue provisional en §16.16. No crear registro de todo el mapa.
+Ejemplos: Rival de Vael (Dorian): Gana 1 PvP y derrota 1 Bestia durante la partida. Cartografía Viva (Saira): Visita 7
+losetas distintas durante la partida, incluyendo al menos una N2 y una N3. Ambas conservan 4 PL + 1 FA.
+
+
+
+Aceptación y decisión aprobada
+   Imprimir condiciones extensas a escala real, comprobar lectura de objetivos desde distintos asientos y espacio para
+    cuatro cartas en el módulo central.
+   Probar opacidad y reversos de misiones, selección privada y revelación sin exponer el progreso; comprobar que
+    una misión de estado no requiere marcadores.
+   Verificar reclamación de un solo objetivo, hueco sin reposición, premio exacto y misión única. Sin códigos impresos.
+    No cambiar el reglamento.
+DECISIÓN 08 APROBADA: objetivos 88 × 63 mm horizontales; misiones 63 × 88 mm; cuatro familias con
+color/símbolo/texto; objetivos reclamados en zona personal; anotación privada reutilizable; cartulina 300–330 g/m²
+opaca mate, reverso común de misiones, sin códigos. Pendiente prueba física.
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 21
+
+<PARSED TEXT FOR PAGE: 22 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •   ESPECIFICACIÓN FÍSICA
+
+22 / Fase 09: tablero central revisado
+APROBADA PARA MAQUETA (05.12.2026): base territorial 740 × 680 mm, plana estándar y alojamiento superficial
+premium, mapa compacto reversible, módulos independientes, pista 0–39 PL con vueltas y treguas centrales. Nueva
+corrección del propietario: Bestias y Equipos retirados vuelven al fondo de su mazo; no reservar descartes para ellos.
+Camino del Legado en la orilla.
+
+
+
+
+Esquema proporcional de módulos candidatos, no plano de troquel. La geometría de 41 posiciones usa paso 102 mm y
+envolvente 712 × 645,4 mm; mantener núcleo de siete y cuatro inicios exteriores candidatos. Validar geometría del
+compacto sin alterar su montaje canónico. Las referencias previas a descartes de Bestias/Equipos quedan sustituidas
+por esta decisión física.
+
+
+
+Perímetro y plegado
+Dos franjas acoplables de 740 × 40 mm (20 casillas por franja, de 34 × 32 mm; 0–19 arriba, 20–39 abajo en sentido
+inverso), conectadas visualmente por flechas. Base con franjas: 740 × 760 mm. No imprimir pista dentro de las
+posiciones territoriales. Almacenamiento candidato: franjas divididas en dos tramos de 370 mm; base plegada en
+cuatro paneles de 370 × 340 mm. Reversible para ambos modos; ensayar anclaje y nivelación. Premium: cavidades de
+1–1,5 mm con rebajes para agarre, por validar.
+Marcadores PL pequeños (10–12 mm), color y símbolo; cuatro caben en una casilla en cuadrícula 2 × 2. Registro
+acumulable de +40 vueltas en zona personal; la pista no limita puntuación. Metas 22 y 25 destacadas.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 22
+
+<PARSED TEXT FOR PAGE: 23 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA             •    ESPECIFICACIÓN FÍSICA
+
+23 / Módulos compactos y corrección de
+flujo
+Módulo                    Anterior (mm)       Propuesta (mm)          Contenido
+Mercado                   320 × 330           320 × 240               3 mazos + 3 ofertas. Sin descarte.
+Karmanys                  320 × 210           320 × 135               4 mazos; consulta privada.
+Resonancias               320 × 130           165 × 130               Mazo + descarte real.
+Bestias/Jefes             340 × 390           250 × 260               4 mazos de cartas o losetas de 95 mm.
+Objetivos/Aeterna         340 × 160           380 × 155               4 objetivos (2 × 2) + carta de 70 × 100.
+Recursos                  340 × 120           250 × 150               4 bandejas extraíbles, uso desde distintos asientos.
+Ronda/treguas/dados       PL 340 × 200        740 × 45 (candidato)    Módulo auxiliar separado; puede dividirse.
+Camino de Legado          340 × 200           2 × (740 × 40)          Pista integrada visualmente en orilla.
+
+
+
+Destino de componentes y coherencia con v0.75
+Bestia derrotada o retirada y Equipo retirado del juego activo: devolver al fondo de su mazo correspondiente según la
+última decisión del propietario. Bestia bloqueante permanece en el mapa (o ficha y carta asociadas); Equipos equipados
+y visibles no regresan al mazo hasta que corresponda. Resonancias conservan su descarte y recuperación. La v0.75 §§2,
+5.4 y regla de agotamiento aún contempla descarte de Equipos y reciclaje por nivel; registrar enmienda pendiente de
+actualizar el libro de reglas y verificar cualquier efecto que dependa de ese destino. No se ha editado reglamento ni
+código.
+
+
+
+Aceptación espacial
+   Probar base con franjas en mesa de 180 × 150 cm y redistribución en mesas menores. Con 760 mm de profundidad
+    central más 2 × (270 mm tablero + 80 mm mano) = 1460 mm antes de holguras; no prometer encaje cómodo.
+    Colocar módulos a los lados o entre asientos.
+   Verificar que las cartas horizontales completas quepan con separación y márgenes en el módulo de objetivos (2 × 2:
+    181 × 131 mm con 5 mm entre cartas); la carta de Aeterna va al lado. La ilustración esquemática no sustituye la
+    plantilla 1:1.
+   Probar alcance al centro, devoluciones al fondo, separaciones, grupos indistinguibles, plegado y marcador de
+    Santuario inactivo. Si persisten fichas + cartas de Bestias, prever espacio adicional para bloqueantes. Sin fichas de
+    agotamiento.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 23
+
+<PARSED TEXT FOR PAGE: 24 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •   ESPECIFICACIÓN FÍSICA
+
+24 / Fase 10: recursos físicos
+APROBADA PARA MAQUETA (05.12.2026). Fuente: v0.75 rev. 13, §§2–3, 5.3, 6.3, 8.2, 9, 16; decisiones 01–09. Recursos
+visibles, persistentes y sin límite; el suministro físico no es una restricción de juego. Cantidades candidatas de prototipo
+para cuatro jugadores, no demanda demostrada por simulación.
+Recurso                    Forma candidata               Color candidato           Unidades físicas / valor
+Material Natural (MN)      Hoja / semilla                Verde vegetal             30 × 1 + 10 × 5 = 80
+Mineral Rúnico (MR)        Roca facetada                 Gris acero                30 × 1 + 10 × 5 = 80
+Esencia Kármica (EK)       Gota / espiral                Cian azulado              30 × 1 + 10 × 5 = 80
+Fragmento Ancestral (FA)   Cristal angular               Violeta                   24 × 1 = 24
+TOTAL                      144 piezas                    264 unidades              120 comunes + 24 FA
+                                                         equivalentes
+
+
+
+Material y dimensiones
+Candidato estándar: fichas troqueladas de cartón de 3 mm, impresión a doble cara; comunes de valor 1 de 16–18 mm y
+valor 5 de 21–23 mm. FA de 19–21 mm. Forma, símbolo y valor legibles en ambas caras; 5 grande sin confundir con FA.
+Candidato premium: madera grabada/impresa; FA: cristales acrílicos especiales en ambas ediciones. Materiales
+orientativos, decisión definitiva diferida hasta validar maqueta y fabricación. No mezclar formas que se confundan con
+indicadores de jugador.
+
+
+
+Capacidad y reserva
+Preparación de cuatro jugadores: 8 MN, 4 MR, 4 EK y 0 FA; el resto a reserva. El lote de 80 por común y 24 FA es una
+hipótesis deliberadamente holgada, no máximo matemático. Los pagos regresan a reserva; cambios de denominación 5
+↔ cinco unidades de 1 no son intercambio de tipos ni acción. Si se agotan piezas, usar sustituto o registro verificable;
+nunca impedir obtener un recurso legal. Los recursos permanecen visibles; desbordamiento al lado del tablero, no
+apilar sin posibilidad de conteo.
+Cuatro bandejas extraíbles independientes, huella combinada candidata 250 × 150 mm. Probar capacidad por volumen
+real, apertura y agarre. Las zonas personales son referencia de orden, no capacidad máxima.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 24
+
+<PARSED TEXT FOR PAGE: 25 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •    ESPECIFICACIÓN FÍSICA
+
+25 / Marcadores de estado y progreso
+Marcador                        Cantidad      Uso / dimensión candidata
+PL                              4             10–12 mm, color + símbolo; casillas de 34 × 32 mm.
+Libro                           4             12 mm, uno por jugador.
+Hitos                           20            5 por jugador; 9 PL acumulados, permanentes.
+Acciones                        8             2 por jugador, reversibles disponible/usada.
+PvP individual                  8             2 por jugador: inicio y protección tras derrota.
+Usos genéricos                  48            12 por jugador, 10–12 mm; asignación según componente, no límite de uso.
+Tregua bilateral                6             1 por pareja, 12–15 mm, central.
+Ronda / primer jugador          2             1 de ronda y 1 transferible; 18–25 mm.
+Sintonía global                 1             Primera visita resuelta, no repetir FA global.
+Santuario inactivo              1             Ø25 mm, ya aprobado.
+TOTAL                           102           Marcadores de prototipo (sin recursos, fichas Bestia ni figuras).
+
+
+
+Registro selectivo, no hoja de cálculo
+Usos genéricos sobre carta o casilla correspondiente: Llamar por ronda, Explorar y guiado por turno, entradas (hasta
+dos elegibles), Libro II/III, habilidades, Equipo y efectos únicos. Separar físicamente los estados por turno, ronda y
+partida. No reiniciar permanentes al rotar ronda ni al sustituir cartas; mantener registro persistente cuando una carta
+deja la zona. Sintonía personal, conversión N2-06, Forja Antigua, Corona y otros usos únicos en espacios pertinentes.
+Primer acceso por nivel solo donde corresponda; Saira no registra historial general de losetas. Cantidad 12 no supone
+tope de efectos; si faltan marcadores, usar casillas o anotación.
+4 superficies privadas reutilizables para misiones, 4 instrumentos borrables candidatos (fase 12: 90 × 65 mm
+aprobados); registro público adicional para vueltas de PL y ronda, sin límite artificial. No duplicar cartas de objetivos
+reclamados ni crear fichas de agotamiento, visibles Karmany, caducidad o turno extra.
+
+
+
+Pruebas y criterio de aprobación
+Registrar máximos simultáneos por recurso, faltantes, intercambios de denominación, tiempos de conteo, usos
+simultáneos y reinicios. Probar 2–4 jugadores, 8/9 rondas y Carrera larga; medir carga de marcadores y ajustar
+suministro con margen después de pruebas. Sin simulación ejecutada ni fabricación. DECISIÓN 10 APROBADA: franjas
+perimetrales desmontables; 80 MN, 80 MR, 80 EK y 24 FA; comunes de 1 y 5, FA unitarios; 102 marcadores sujetos a
+prueba; cuatro bandejas extraíbles. Cartón estándar, madera premium y FA acrílicos son candidatos, no especificación
+definitiva. Priorizar medidas y diseño; validar materiales posteriormente. No se ha actualizado el repositorio ni el
+reglamento.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 25
+
+<PARSED TEXT FOR PAGE: 26 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •   ESPECIFICACIÓN FÍSICA
+
+26 / Fase 11: dados personalizados
+APROBADA PARA MAQUETA (05.12.2026). Fuente normativa: Libro de Reglas v0.75, revisión editorial 13, §§7.1, 7.3 y
+8.1. Dos D6 compartidos: uno de Instinto y uno de Riesgo. Cada cara conserva su identificador 1–6 y probabilidad
+nominal de 1/6. No cambiar efectos ni permisos. Materiales y técnicas de fabricación quedan pendientes.
+
+
+
+Dimensiones y arquitectura gráfica
+ Candidato                       Ventaja / inconveniente
+ 16 mm                           Compacto; poco espacio para número de cara, valor y pictograma.
+ 20 mm                           Buen equilibrio, manipulable; comprobar iconos de Riesgo.
+ 22 mm (recomendado)             Más lectura y espacio para signos, número e iconos; ambos dados del mismo tamaño.
+ 24 mm                           Mayor superficie; requiere más espacio de lanzamiento.
+Aprobado: cubos de 22 mm de arista, con aristas suavizadas sin alterar la equidad. Instinto: gris azulado y escudo.
+Riesgo: ámbar oscuro y rayo. Número de cara pequeño y resultado central de alto contraste; icono secundario cuando
+aplique. Sin depender solo del color. No imprimir códigos de componente. Caras opuestas candidatas 1/6, 2/5, 3/4, sin
+marcas que comprometan el equilibrio.
+
+
+
+Instinto: lectura directa de Defensa
+ Cara            Impresión central               Resultado exacto
+ 1               −2                              −2 Defensa enemiga
+ 2               −1                              −1 Defensa enemiga
+ 3               0                               0 Defensa enemiga
+ 4               0                               0 Defensa enemiga
+ 5               +1                              +1 Defensa enemiga
+ 6               +2                              +2 Defensa enemiga
+Se lanza después del compromiso ordinario, solo en PvE y vínculo por combate, no en PvP. Conservar las caras 3 y 4
+diferenciadas por su número, aun cuando el efecto sea idéntico. Un valor positivo beneficia a la Defensa enemiga, no al
+Poder del jugador.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 26
+
+<PARSED TEXT FOR PAGE: 27 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                •      ESPECIFICACIÓN FÍSICA
+
+27 / Riesgo: efectos y pruebas
+Riesgo 2.0: seis caras diferenciadas
+    Cara           Marca principal candidata            Resultado normativo
+    1              −3                                   −3 Poder.
+    2              0 + carta ↓                          Descarta 1 Resonancia después del combate.
+    3              0                                    Sin modificación ni efecto adicional.
+    4              0 + cartas ↔                         Roba 1 Resonancia y descarta 1 después del combate.
+    5              +7                                   +7 Poder.
+    6              +10 + estrella                       +10 Poder; si gana, +1 PL o +2 recursos comunes.
+Los iconos de las caras 2, 4 y 6 son señales de consulta, no sustituyen su texto completo. Mantener número 1–6 en
+todas las caras: Oryn, Vulkai, Volcrin y otros efectos dependen del resultado final. Lanzar Riesgo solo con permiso
+aplicable. Una repetición o conversión por jugador y combate, respetando prohibiciones particulares y demás ventanas
+de §8.1. No modificar Instinto con Riesgo.
+
+
+
+Ubicación de la información auxiliar
+Imprimir una tabla de las seis caras de Riesgo en cada ayuda rápida (fase 12) y una referencia visible junto a la zona
+compartida de dados. Instinto puede resolverse directamente por su valor, con recordatorio de su ventana. Aprobada
+área de lanzamiento libre de 150 × 150 mm, sin obligar a añadir bandeja independiente; ubicarla fuera del mapa y las
+cartas. Compartir un dado de cada tipo y resolver lanzamientos en orden legal, conservando el resultado hasta su
+registro.
+
+
+
+Pruebas de aceptación
+       Leer valores y número de cara a escala 1:1; comprobar que 2, 3 y 4 no se confunden.
+       Simular combate PvE, vínculo y PvP legal; verificar modificadores, permisos y consecuencias posteriores.
+       Probar repetición y conversión de 1 a 3, y habilidades dependientes de caras 3/4/5/6.
+       Verificar contraste en escala de grises, manipulación y espacio de lanzamiento. Evaluar equidad con muestras del
+        fabricante; pruebas de frecuencia no certifican por sí solas un dado.
+       DECISIÓN 11 APROBADA: dos D6 de 22 mm, número de cara, modificador y símbolos; Instinto gris azulado, Riesgo
+        ámbar oscuro; área libre de 150 × 150 mm junto a módulos. Materiales pendientes. Sin cambios al reglamento ni a
+        Godot.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 27
+
+<PARSED TEXT FOR PAGE: 28 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA              •   ESPECIFICACIÓN FÍSICA
+
+28 / Fase 12: ayudas rápidas
+APROBADA PARA MAQUETA (06.12.2026). Fuente: Libro de Reglas v0.75, revisión editorial 13, §§3–9, 13, 14.5, 16.1 y
+anexo. Se mantienen cuatro ayudas comunes y ocho guías de Entrenador; cuatro superficies privadas ya previstas en
+fase 08. No son nuevas cartas de juego ni efectos de puntuación. Materiales pendientes.
+
+
+
+Formato y ergonomía
+  Alternativa                                  Evaluación
+  63 × 88 mm, doble cara                       Insuficiente para matriz elemental, dados y secuencia sin letra pequeña.
+  105 × 148 mm, doble cara                     Compacta; exige priorizar y omitir consultas menos habituales.
+                                               Recomendada: cuatro paneles A6; un pliegue central; guardada fuera del
+  148 × 210 mm, plegable a 105 × 148 mm
+                                               tablero.
+Cuatro ejemplares idénticos. A5 abierto, 148 × 210 mm; se pliega por el eje de 210 mm para formar A6 de 105 × 148
+mm. Orientar cada panel en vertical. Tipografía objetivo 10–11 pt, encabezados 14 pt, iconos acompañados de texto,
+márgenes de seguridad 5 mm y 4 mm libres a cada lado del pliegue. No duplicar estadísticas de cartas ni imprimir
+códigos.
+
+
+
+Arquitectura de cuatro paneles
+  Panel                         Contenido y jerarquía
+                                Inicio, dos acciones, seis opciones principales, límite Explorar y Llamar, máximo dos
+  1 · Turno y acciones
+                                entradas; cierre, mano y objetivos.
+                                Preparar → comprometer → revelar → Instinto si corresponde → modificadores/Riesgo
+  2 · Combate y PvP             → reacciones → resultado y consecuencias. Empate PvE/vínculo vs PvP; tregua,
+                                protección, recompensa y Resonancia Cruzada.
+                                Matriz de seis elementos, +1 al favorecido; Instinto y seis resultados de Riesgo, incluido
+  3 · Afinidades y dados
+                                efecto después del combate y premio condicionado del 6.
+                                Capacidad y costes del Libro, hitos, límites de equipo, vínculo guiado, Aeterna, objetivos
+  4 · Progresión y final        y misión, cierre y desempate. Preparación resumida; consulta al reglamento en casos
+                                especiales.
+Prueba de uso: localizar una regla frecuente en menos de 10 segundos (objetivo, no resultado medido). Abrir la ayuda
+sin tapar cartas, colocarla al lado del tablero personal y comprobar lectura a escala real. Una ayuda desplegada ocupa
+310,8 cm²; plegada 155,4 cm².
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 28
+
+<PARSED TEXT FOR PAGE: 29 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                •   ESPECIFICACIÓN FÍSICA
+
+29 / Contenido de referencia común
+Panel 1 · Turno y acciones
+Dos acciones: Explorar (1/turno), Mover, Interactuar (una opción), Combatir, Llamar/Vincular (una búsqueda por ronda;
+dos acciones disponibles al declarar, segunda solo si intenta), Mejorar Libro. Lyra y guiado según permiso: una acción
+total. Entrada solo legal a revelada, máximo dos por turno; no por huida o retroceso. Fin de turno: efectos, objetivos y
+mano base 5, modificable por Equipo. Misión se revela durante el turno al cumplir.
+
+
+
+Panel 2 · Combate y PvP
+Compromiso ordinario o pase antes de Instinto. Una ordinaria y una reacción por combate; excepción de Equipo contra
+Jefes/Legendarios: dos ordinarias en lugar de ordinaria y reacción, nunca tercera. Riesgo solo autorizado, máximo una
+repetición o conversión, con prohibiciones particulares. Igualar Defensa = victoria PvE/vínculo; empate PvP favorece
+defensor. PvP desde ronda 2, una iniciativa por jugador/ronda, una vez por pareja/ronda, derrotado protegido contra
+desafíos; 2 PL base y ambos roban 1. Consecuencias y huida según reglas.
+
+
+
+Panel 3 · Afinidades y dados
+   Elemento                   Ventaja                                         Desventaja
+   Ascua                      Raíz, Eco                                       Mineral, Marea
+   Raíz                       Marea, Mineral                                  Ascua, Vendaval
+   Mineral                    Ascua, Vendaval                                 Raíz, Eco
+   Vendaval                   Raíz, Marea                                     Mineral, Eco
+   Marea                      Ascua, Eco                                      Raíz, Vendaval
+   Eco                        Mineral, Vendaval                               Ascua, Marea
+Los demás cruces son neutros. +1 Poder o Defensa al lado favorecido, sin doble modificador. Instinto (caras 1–6): −2,
+−1, 0, 0, +1, +2 Defensa. Riesgo: 1 −3 Poder; 2 descarta 1 Resonancia después del combate; 3 +0; 4 +0, roba 1 y descarta
+1 después; 5 +7; 6 +10 y, si ganas, +1 PL o +2 comunes.
+
+
+
+Panel 4 · Progresión y cierre
+Libro I: activo + 1 reserva; II/III: activo + 2 reservas. II: 2 MR + 3 EK; III: 2 MR + 2 EK + 2 FA. Hitos: primer vínculo N2/N3
++1/+2 PL, primer Equipo avanzado/ancestral creado +1/+2 PL, primer Libro III +3 PL. Máx. 3 Equipos. Aeterna: Libro III y
+1 FA por intento. Misión: 4 PL + 1 FA. Carrera: 22 PL compacto / 25 PL principal al cierre de ronda. Desempate:
+objetivos, misión, Libro, Karmany vinculados, recursos; consultar regla completa. Bestias y Equipos al fondo de su mazo
+según última decisión física; actualizar reglamento antes de imprimir. Resonancias mantienen descarte.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 29
+
+<PARSED TEXT FOR PAGE: 30 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA               •   ESPECIFICACIÓN FÍSICA
+
+30 / Guías de Entrenador y registro
+privado
+Ocho guías independientes, una por identidad, tamaño aprobado A6 (105 × 148 mm) vertical, doble cara. No sustituir la
+carta de Entrenador de 63 × 88 mm. Cara A: identidad canónica, estilo de juego y tres decisiones de aprendizaje. Cara B:
+ejemplos de sinergia, errores habituales, preparación particular y recordatorios de ventanas y límites; no imprimir las
+dos condiciones secretas como checklist público ni crear recompensas.
+
+  Entrenador                   Enfoque de guía (orientativo, no obligatorio)
+  Alderion                     Información y exploración; preparar rutas y Libro, distinguir revelar de entrar.
+  Lyra                         Vínculo eficiente; elegir mirar adicional o descuento, no ambos; gestión de reservas.
+  Dorian                       Duelo legal; elegir rival y oportunidad, mantener tregua y protección.
+  Nara                         Fabricación personal y descuentos; respetar acceso por nivel y costes.
+  Maelis                       Gestionar ordinarias +0; una conversión por carta; distinguir impreso y añadido.
+  Kael                         Planificar Bestias, premios y ventanas de su activa.
+  Saira                        Movilidad y primera entrada por nivel; no confundir huida con llegada voluntaria.
+  Oryn                         Riesgo autorizado, resultado final, límites de conversión y repetición.
+
+
+
+Registro de misión: cuatro superficies privadas
+Formato aprobado 90 × 65 mm, una por jugador; seis a siete líneas o casillas libres, espacio para nombre/nivel de
+loseta y conteos. Reutilizable con instrumento borrable candidato (4); no imprimir una misión concreta en el reverso ni
+exigir que todos registren visitas. Mantener oculto con la misión; no colocar en zona pública. La condición de Saira se
+conserva; el criterio fino de visita sigue pendiente de prueba. El registro no crea nuevos requisitos.
+
+
+
+Aceptación y control editorial
+Verificar lectura del panel de Riesgo sin consultar libro, uso de matriz en cruces neutros, secuencia de combate,
+preparación específica, privacidad y seguimiento de misión. Probar usuarios nuevos con y sin ayuda; registrar dudas y
+consultas. Conservar texto preciso en excepciones y remitir a reglamento; la guía no altera canon, PL, probabilidades ni
+habilidades. No se ha impreso ni probado físicamente. Fase 12 aprobada; materiales, plegado y fabricación definitivos
+se decidirán después. No modificar repositorio ni Godot.
+DECISIÓN 12 APROBADA (06.12.2026): 4 ayudas A5 plegables a A6 con cuatro paneles; 8 guías A6 de 105 × 148 mm a
+doble cara, ilustración canónica y consejos prácticos; 4 registros privados de 90 × 65 mm; materiales pendientes.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 30
+
+<PARSED TEXT FOR PAGE: 31 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA            •      ESPECIFICACIÓN FÍSICA
+
+31 / Fase 13: caja y almacenamiento
+APROBADA PARA MAQUETA (06.12.2026). Fuente: decisiones 01–12 de este manual. Dimensiones interiores útiles, no
+medidas exteriores ni especificaciones de fabricación. Materiales pendientes. Las miniaturas opcionales no condicionan
+la caja estándar.
+
+
+
+Envolvente mínima de piezas rígidas
+  Componente                               Dimensiones (mm)                 Condición
+  Base territorial plegada                 370 × 340                        4 paneles; bisagras por validar.
+  4 tableros personales                    360 × 270                        Sin plegar.
+  Objetivos y Aeterna                      380 × 155                        Mayor longitud de módulo plano.
+                                                                            Dividir elementos de 740 mm en dos
+  Franjas PL y control                     370 × 40 / 370 × 45
+                                                                            segmentos.
+  Terreno y Bestias                        100 / 95 entre lados             115,5 / 109,7 entre vértices.
+
+
+
+Alternativas de caja
+  Dimensiones interiores                     Volumen               Evaluación
+  300 × 300 × 120 mm                         10,8 L                Incompatible con piezas rígidas actuales.
+  400 × 365 × 135 mm                         19,71 L               Aprobada para maqueta.
+  430 × 400 × 150 mm                         25,80 L               Holgada; mayor volumen de transporte.
+La opción de 400 × 365 mm deja 30 × 25 mm de diferencia respecto al tablero plegado y 20 mm respecto al módulo
+más largo. Insertos, tolerancia de bisagra y agarre consumen parte del margen. No reducir componentes aprobados
+para encajar una caja sin nueva decisión. El módulo de ronda/treguas de 740 mm debe dividirse o plegarse; dos piezas
+de 370 mm son una propuesta.
+
+
+
+Inventario a alojar
+167 cartas: 166 de corte común 63 × 88 mm (12 horizontales) y Aeterna 70 × 100 mm. Si las 24 losetas de Bestia
+reemplazan cartas y fichas, quedan 143 cartas y 24 losetas de encuentro. 41 losetas territoriales, 8 figuras de
+Entrenador, 4 bases de jugador, 1 Aeterna plana con base, 144 recursos, 102 marcadores (incluido Santuario inactivo),
+2 dados D6, ayudas y guías, 4 registros y 4 instrumentos candidatos. No contar marcadores dos veces.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 31
+
+<PARSED TEXT FOR PAGE: 32 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA              •   ESPECIFICACIÓN FÍSICA
+
+32 / Organizador: capas y distribución
+Bandejas extraíbles y compartimentos configurables. La caja almacena la edición estándar; las losetas de Bestia siguen
+experimentales. Cotas de planificación, no planos de corte. Usar separadores extraíbles por familia y rebajes de agarre.
+
+
+
+
+Izquierda: terreno, cartas y piezas pequeñas. Derecha: bandeja de recursos y opción de cuatro pilas de Bestia. Si las
+losetas sustituyen cartas y fichas, sus alojamientos anteriores se reutilizan.
+
+  Capa                      Altura asignada      Contenido y condiciones
+                                                 4 pozos de terreno: 9, 9, 12 y 11; máximo 12 × 3 = 36 mm. Separar
+  Inferior                  42 mm                Inicio del núcleo. 6 alojamientos de cartas (78 × 108 mm) y zona de
+                                                 figuras/estados.
+                                                 Recursos (250 × 150 mm combinados); opción de 4 pilas de Bestia (máx.
+  Intermedia                32 mm
+                                                 8 × 2 = 16 mm); registros, útiles y reserva.
+                                                 Base plegada, 4 tableros personales, módulos planos, franjas en
+  Superior                  45 mm
+                                                 segmentos, reglamento y ayudas. Altura estimada.
+  Margen de cierre          16 mm                Tolerancias, retención y separadores. Total: 135 mm.
+Prever fundas reales: 41 Resonancias es el grupo más largo; la altura de 42 mm incluye fondo y paredes. Separar los
+niveles de Equipo, grupos de Karmany, familias de objetivos y parejas de misiones. La bandeja de Bestias de 232 × 250
+mm es un inserto de almacenamiento, no necesariamente el módulo de mesa de 250 × 260 mm. Verificar el agarre,
+incluida extracción de la última carta.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 32
+
+<PARSED TEXT FOR PAGE: 33 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                    •    ESPECIFICACIÓN FÍSICA
+
+33 / Ediciones, módulos y aceptación
+Caja principal y ampliaciones
+                                                                                                     Dimensiones útiles
+    Formato                       Contenido
+                                                                                                     candidatas
+                                  Componentes funcionales y figuras planas; sin miniaturas
+    Estándar                                                                                         400 × 365 × 135 mm
+                                  obligatorias.
+                                  8 miniaturas de Entrenador y Aeterna 3D; opción de 3               Módulo de 300 × 220 × 100
+    Premium
+                                  Jefes. Insertos separados.                                         mm, sujeto a esculturas.
+                                                                                                     300 × 220 × 100 mm; dos
+                                  28 miniaturas opcionales; dos bandejas de 14, bases de
+    Colección Karmany                                                                                capas de ~45 mm, sujeto a
+                                  20/25 mm.
+                                                                                                     envolventes.
+Premium puede requerir más altura en la caja principal por tableros de doble capa y alojamientos. No dar por
+compatible la misma caja hasta medir la pila real. No comprometer espacio de Jefes si sus voladizos no caben. Sujetar
+por la base, sin cargar alas, cola o partes delicadas. Las medidas de los módulos de figuras son estimaciones, no
+capacidad verificada.
+
+
+
+Preparación y recogida
+Extraer tableros y franjas superiores; montar territorio y módulos; colocar las cuatro bandejas de recursos
+directamente en mesa; extraer mazos agrupados, figuras, dados y ayudas. Recogida inversa. Clasificar losetas por
+grupos sin revelar identidad oculta en la preparación. Mantener únicamente descarte de Resonancias; Bestias y Equipos
+retirados regresan al fondo según la corrección normativa pendiente.
+
+
+
+Pruebas de aceptación
+    Maqueta 1:1 con todas las piezas, fundas y separadores. Medir grosor real de bisagras, pila, holgura y cierre sin
+     presión. Probar las dos representaciones de Bestia como variantes separadas.
+    Verificar acceso de dedos, clasificación, extracción y retorno al fondo. Medir preparación y recogida por separado;
+     objetivo inicial menor de 10 minutos cada una, no resultado medido.
+    Ensayar transporte horizontal y vertical: sin mezcla de fichas, presión sobre miniaturas ni deformación de cartas y
+     losetas. Añadir retención desmontable si hace falta.
+    Medir peso real, volumen y coste de envío solo con muestras y materiales elegidos. Ajustar plegado o caja antes de
+     cotizar.
+DECISIÓN 13 APROBADA (06.12.2026): caja interior 400 × 365 × 135 mm, tres capas extraíbles, miniaturas en módulos independientes y
+compatibilidad con fundas. Materiales y peso pendientes. División o plegado de módulos largos sigue como requisito dimensional por
+validar. Estado: fases 01–14 aprobadas para maqueta. Sin pruebas físicas ejecutadas ni cambios al reglamento, repositorio o Godot. Fase
+14: sistema gráfico, iconografía y preparación de archivos de producción.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 33
+
+<PARSED TEXT FOR PAGE: 34 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                  •   ESPECIFICACIÓN FÍSICA
+
+34 / Fase 14: identidad gráfica
+APROBADA PARA MAQUETA (06.12.2026). Sistema común de todas las familias físicas y referencia para la UI digital
+cuando proceda. Base: decisiones 01–13 y Libro de Reglas v0.75, revisión editorial 13, §§6.3, 7, 8, 15–16. La paleta final
+sustituye Jade nocturno como identidad general; los colores funcionales aprobados se mantienen. No modifica el
+canon.
+
+
+
+Dirección artística: Índigo astral híbrido
+Estilo aprobado: ilustración 2D estilizada pictórica, siluetas claras, luz mágica contenida y fondos controlados. Marcos,
+reversos, tableros y caja en índigo; habilidades, condiciones y premios sobre marfil antiguo; oro estelar para Legado y
+ancestral. Mantener arte canónico y diversidad de regiones, sin filtro azul obligatorio. Los tonos de categorías,
+elementos y jugadores conservan su función.
+
+  Color principal                     Valor digital              Uso
+  Índigo profundo                     #161E35                    Estructura, marcos, reversos, tableros y caja.
+  Pizarra astral                      #28334F                    Paneles estructurales, bordes y zonas de organización.
+  Marfil antiguo                      #EDE4D0                    Fondos claros de habilidades, condiciones y recompensas.
+  Petróleo oscuro                     #263B3B                    Texto funcional sobre marfil antiguo.
+  Oro estelar                         #D9B875                    Legado, títulos y contenido ancestral.
+  Azul etéreo                         #93BCD9                    Acentos, guías y detalles sobre índigo.
+Complementos: marfil lunar #F4F0E7 y plata espectral #BBC5DF para texto sobre índigo. Los colores de elementos,
+recursos, Equipos, Resonancias, objetivos, jugadores y dados permanecen diferenciados. Los esquemas de fases
+anteriores son referencias geométricas, no muestras cromáticas finales.
+
+
+
+Tipografía y legibilidad
+Familias aprobadas como candidatas: Cinzel para títulos cortos y Source Sans 3 para datos y efectos. Verificar licencia,
+disponibilidad, incrustación y caracteres españoles antes de producción; no se adjuntan fuentes. Mantener jerarquía
+uniforme y no utilizar la tipografía decorativa en habilidades.
+
+  Nivel                                               Tamaño objetivo a escala real
+  Nombre de carta                                     13–16 pt; admitir dos líneas.
+  Poder / Defensa / PL principal                      18–24 pt, cifras alineadas y legibles.
+  Texto funcional de carta y loseta                   9–10 pt objetivo; no reducir automáticamente para encajar.
+  Ayudas y objetivos públicos                         10–12 pt según distancia y densidad.
+  Rótulos secundarios                                 8–9 pt; nunca ocultar condición o coste esencial.
+Usar mayúsculas en etiquetas breves, no en párrafos; alinear el texto a la izquierda, reservar aire, evitar texto
+directamente sobre arte. Si no cabe, reorganizar la maqueta o remitir solo precisiones generales a la ayuda, nunca
+recortar efectos necesarios.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 34
+
+<PARSED TEXT FOR PAGE: 35 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                     •    ESPECIFICACIÓN FÍSICA
+
+35 / Iconografía: elementos y recursos
+Sistema semántico aprobado: símbolos, color y texto funcional. Cada símbolo conserva su significado entre cartas,
+losetas, tableros, ayudas y futuras interfaces. Los originales vectoriales quedan pendientes de desarrollo. No crean
+categorías, reglas ni ventajas. La matriz sigue §7.2 (EL-02).
+
+
+
+Seis elementos
+  Elemento                   Símbolo propuesto                       Color candidato            Ventaja contra
+  Ascua                      Llama de tres puntas                    #B9704B                    Raíz y Eco
+  Raíz                       Brote con raíces                        #719B56                    Marea y Mineral
+  Mineral                    Roca facetada                           #8996A4                    Ascua y Vendaval
+  Vendaval                   Tres líneas de viento                   #79AEB2                    Raíz y Marea
+  Marea                      Ola doble                               #527FAE                    Ascua y Eco
+  Eco                        Anillos concéntricos                    #9A81B5                    Mineral y Vendaval
+Ventaja = +1 al lado favorecido; sin duplicar ajuste. La desventaja se consulta mediante la relación inversa. Mantener
+icono, nombre y color; probar la matriz en escala de grises. No asignar elemento a componentes sin elemento
+normativo.
+
+
+
+Cuatro recursos
+  Recurso                                       Forma y símbolo propuestos                                       Color candidato
+  MN · Material Natural                         Hoja ancha / rama; diferente del brote Raíz.                     #769A56
+  MR · Mineral Rúnico                           Piedra con veta o runa; no roca elemental.                       #8596A4
+  EK · Esencia Kármica                          Gota con núcleo luminoso.                                        #489CAA
+  FA · Fragmento Ancestral                      Fragmento alargado de cristal; no gema elemental.                #AC8DC8
+Los valores 1 y 5 aparecen en fichas comunes, diferenciados también por tamaño; FA unitarios. No confiar en el color
+para distinguir Mineral/MR, Raíz/MN o Marea/EK. La iconografía de coste mantiene abreviaturas MN, MR, EK y FA en
+ayudas y textos densos.
+
+
+
+Indicadores de juego
+  Concepto                        Símbolo                                   Convención
+                                  Espada / escudo / emblema de              Cifra grande y etiqueta; distinguir estadística de
+  Poder / Defensa / PL
+                                  Legado                                    categoría.
+  Libro / Vínculo                 Libro abierto / lazo con huella           I, II, III; coste o Defensa de vínculo.
+  Victoria / derrota              Laurel con ✓ / escudo roto                Etiqueta y contraste, no solo verde/rojo.
+  Uso limitado                    Reloj / flecha circular / sello           Por turno, ronda o partida; texto junto al efecto.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 35
+
+<PARSED TEXT FOR PAGE: 36 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                •    ESPECIFICACIÓN FÍSICA
+
+36 / Familias, acciones y jerarquías
+Diferenciación gráfica aprobada por familia
+  Familia                   Distinción visible                                              Reverso / identidad oculta
+                            Inicio, N1 verde, N2 azul, N3 violeta; nombre y nivel.          N3 y Santuario indistinguibles en
+  Territorio
+                            Santuario singular solo revelado.                               mapa41.
+  Karmanys                  Elemento, nivel y Poder; vínculo separado.                      Agrupados por nivel, iniciales aparte.
+                            Dificultad, elemento y Defensa; victoria/derrota                Indistinguibles dentro de cada mazo
+  Bestias / Jefes
+                            separadas.                                                      de dificultad.
+                            Bronce / acero azulado / oro; básico / avanzado /
+  Equipos                                                                                   Tres grupos de nivel.
+                            ancestral.
+                            Ámbar espadas / azul escudo / jade brújula; Poder y             Único, simétrico, sin pistas de
+  Resonancias
+                            categoría en ambas esquinas. Arte uniforme.                     categoría.
+                            Exploración verde / desarrollo azul / confrontación             Cuatro familias, cada una con reverso
+  Objetivos
+                            cobre / ancestral oro; símbolo y texto.                         común.
+                            Nombre de Entrenador, condición, recompensa y estrella
+  Misiones                                                                                  Único para 16 cartas.
+                            introductoria cuando corresponda.
+  Dados                     Instinto gris azulado; Riesgo ámbar oscuro.                     Caras numeradas y modificadores.
+
+
+
+Acciones principales y ventanas
+  Acción                          Pictograma candidato                            Aclaración
+  Explorar                        Hexágono abierto / ojo                          Revelación de loseta.
+  Mover                           Dos huellas / flecha                            Llegada a revelada.
+  Interactuar                     Mano abierta                                    Uso posterior; no acción extra.
+  Combatir                        Espadas cruzadas                                Encuentro legal.
+  Llamar / Vincular               Huella + lazo                                   Consulta e intento según reglas.
+  Mejorar Libro                   Libro + flecha ascendente                       Progresión I→II→III.
+Las losetas conservan tres rótulos inequívocos: AL EXPLORAR, ENTRADA, INTERACTUAR. No utilizar un pictograma
+aislado para indicar una ventana que modifica la resolución. Los símbolos de categorías de Resonancia se distinguen
+por su banda de encabezado; no confundir escudo de reacción con cifra de Defensa. Usar símbolos de propietario
+(círculo azul, triángulo naranja, cuadrado verde, rombo violeta, candidatos previos) en todas las piezas de jugador; no
+son elementos.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 36
+
+<PARSED TEXT FOR PAGE: 37 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                   •   ESPECIFICACIÓN FÍSICA
+
+37 / Plantillas y lenguaje visual común
+Ejemplos de contenido tomados del reglamento v0.75, revisión editorial 13, §16. No imprimir IDs internos. Las
+proporciones se aplicarán a escala física; los ejemplos son esquemas editables, no originales de producción.
+
+
+
+Cartas estándar · 63 × 88 mm
+  Karmany                                     Equipo                                     Resonancia
+  RAÍZ · INICIAL                              BÁSICO · BRONCE                            ORDINARIA · +3
+  Terrakor                                    Guante Rúnico                              Embate de Raíz
+
+  Ilustración canónica                        Ilustración canónica                       Ilustración uniforme
+  40–45 % adaptable                           35–40 % adaptable                          Área común 30–40 % candidata
+
+  PODER 6                                     COSTE 2 MR + 1 EK                          PODER IMPRESO +3
+  1/RONDA
+                                              Primera Resonancia ordinaria de +0
+  Puedes obtener +2 Poder contra
+                                              impreso jugada en combate cada ronda:      +2 Poder adicional contra Bestias.
+  Bestias, Jefes o Legendarios, o +1 en PvP
+                                              +2 Poder.
+  o vínculo por combate.
+Terrakor conserva el uso opcional; la maqueta muestra el límite en el encabezado, sin repetirlo. La referencia normativa
+prevalece. En Resonancias no imprimir máximo teórico ni confundir +0 impreso con ausencia de valor; no truncar
+Último Aliento ni Destino Cambiante para igualar el espacio de arte.
+
+
+
+Tableros y losetas
+  Componente                              Jerarquía
+                                          Nombre/nivel → arte y ocupación → Explorar/Entrada/Interactuar → límites
+  Terreno 100 mm
+                                          específicos.
+                                          Nombre/dificultad → Defensa y elemento → habilidad → victoria/derrota; priorizar
+  Bestia 95 mm experimental
+                                          lectura sobre arte. Sin alterar bloqueo.
+                                          Activo destacado, reservas, Equipos, Entrenador, Libro integrado, recursos y estados;
+  Personal 360 × 270 mm
+                                          no invadir alojamientos de cartas.
+                                          Territorio, franjas perimetrales, módulos extraíbles; rótulos y zonas legibles desde
+  Central 740 × 680 mm
+                                          asientos opuestos. Sin descartes de Bestia/Equipo; corrección normativa pendiente.
+                                          Matriz, secuencia y recompensas visibles; títulos, texto y símbolos; evitar
+  Ayudas / objetivos
+                                          redundancias.
+Las cartas de Entrenador, objetivos y misiones mantienen formatos aprobados; Aeterna 70 × 100 mm y arte propio. Las
+ilustraciones y figuras compartirán hoja de referencia de cada personaje: vista frontal/lateral/trasera, paleta, detalles y
+escala de base, a definir con canon verificado.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 37
+
+<PARSED TEXT FOR PAGE: 38 / 38>
+
+KARMANY MONSTA / FORJA DE RESONANCIA                •    ESPECIFICACIÓN FÍSICA
+
+38 / Control gráfico y cierre de prototipo
+Archivos maestros a preparar en la fase de prototipo
+    Entregable                             Contenido
+                                           Paletas y tokens semánticos, familias tipográficas, rejilla, tamaños de texto, estilos y
+    Sistema de diseño
+                                           estados.
+                                           Vectores editables, variantes monocromas, positivo/negativo, rótulos y diccionario
+    Biblioteca de iconos
+                                           de uso.
+                                           Cartas por familia, terreno, superposición de Bestia, tableros, fichas, dados, ayudas,
+    Plantillas editables
+                                           caja e insertos.
+                                           Referencias aprobadas de criaturas, personajes, regiones y objetos. No inventar
+    Guía de arte canónico
+                                           rasgos ni efectos.
+                                           ID interno estable vinculado a contenido v0.75; no visible en pieza. Original editable,
+    Datos y exportación
+                                           prueba de lectura y exportación por lote. Nombres y versiones coherentes.
+
+
+
+Pruebas de aceptación antes de producción
+     Imprimir muestras 1:1 de Terrakor, un Karmany con pasiva, Drakmaw, Santuario Quebrado, Último Aliento, un
+      Equipo ancestral y un objetivo largo. Verificar medidas con regla, lectura normal y cartas enfundadas.
+     Probar contraste de texto pequeño (objetivo digital 4,5:1 como referencia, no certificación de impresión), escala de
+      grises, luz cálida y baja iluminación. Identificar recursos, elementos, categorías y propietarios por forma/texto sin
+      color.
+     Probar reversos boca abajo dentro de cada grupo; comprobar cantos, orientación y marcas. Las 41 Resonancias
+      comparten reverso y N3/Santuario no revelan identidad.
+     Comprobar montaje completo de 2–4 jugadores, alcance, giro y extracción de losetas, superposición de Bestia,
+      visibilidad desde lados opuestos, plegado y caja con piezas y fundas.
+     Comparar textos de cada muestra con catálogo normativo: números, costes, ventanas, límites, recompensas y
+      consecuencias. Mantener registro de errores y resolver antes de reproducir el conjunto.
+
+
+
+Parámetros de producción pendientes
+Arte raster candidato a 300 ppp al tamaño final; iconos y tipografía preferentemente vectoriales; sangrado/margen
+seguro provisionales 3 mm, adaptar a cada troquel. Perfil CMYK, tolerancias, materiales, peso, licencias, formatos de
+entrega y pruebas de color se fijan con el fabricante. No producir moldes ni tiradas definitivas sin validar muestras y
+cotización.
+DECISIÓN 14 APROBADA (06.12.2026): 2D estilizado pictórico; Índigo astral híbrido con paneles de marfil antiguo; Cinzel
+y Source Sans 3 candidatas; símbolos, colores y texto; plantillas editables vinculadas al catálogo, arte independiente.
+Estado: 14/14 fases aprobadas para maqueta. Pendientes: corrección normativa del retorno de Bestias/Equipos al
+fondo, prueba de losetas de Bestia, geometría y encaje, legibilidad, balance, materiales y fabricación. No se modificaron
+reglamento, repositorio ni Godot.
+
+
+
+
+Edición integral 1.0 | 06.12.2026 | 14 fases aprobadas para maqueta • 38

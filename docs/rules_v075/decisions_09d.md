@@ -1,0 +1,18 @@
+# Decisiones 9D — movilidad y marcadores
+
+**Cierre posterior 11A:** [decisions_11a.md](decisions_11a.md) aprueba MAT-01 y PR-01 con las enmiendas 10C/10D, sin agotamiento ni visibles, y 42 casos focales. Las cantidades definitivas siguen sujetas a prueba.
+
+**Enmienda 10C:** [decisions_10c.md](decisions_10c.md) elimina visibles/caducidad, no incluir fichas de revelador; HU-01/02/03 aprobados, agotamiento pendiente. MAT-01/PR-01 siguen pendientes.
+
+Fecha: 2026-12-05. HEAD anterior verificado f98e1effb6a72060f5086943648ab1bc1bc7ac6c. Fuente: [revisión 9D](mobility_material_playtest_09d_review.md). Cuatro aprobaciones completas; dos solicitudes de revisión, ninguna omitida.
+
+## Aprobaciones
+- RG-08: resolver completamente cada llegada (encuentro, consecuencias, entrada elegible y efectos) antes de otro movimiento adicional; revalidar destino y fuentes disponibles, respetar límites de cada fuente, no repetir una activación ni transportar una oportunidad condicionada a permanecer. Permitir encadenar fuentes distintas; no añadir límite global. Máximo dos bonificaciones de entrada por turno, no dos movimientos. EQ-20/24 y Saira una vez/ronda, R-24/28 consumen carta, R-17 protección y paso tras derrota, R-21 evasión sin paso. No activar EQ-20/24 por derrota con retroceso. Sin activo disponible no entrar bloqueada. Zephyr antes de encuentro obligatorio según su texto; Saira SP-12 tras llegada legal, sin retroactividad.
+- R-23-R: «Después de usar Mover para entrar en una loseta revelada N2 o superior, roba 2 Resonancias y descarta 1.» +0 utilidad; llegada ordinaria resuelta, sin retroceso, no Explorar ni paso gratuito. Elimina historial personal de losetas.
+- R-27-R: «Antes de Explorar, mira una loseta oculta adyacente N3 o el Santuario. Si es el Santuario, roba 1 Resonancia; si no, roba 1 y descarta 1.» +0 utilidad, consulta privada sin revelar ni mover, requiere objetivo válido y no sustituye acción normal.
+- MAT-02: minimizar marcadores utilizando cartas y tableros, conservar estados y usos necesarios, no añadir registro de visitas ni contadores históricos de objetivos nuevos. Cantidades finales por pruebas; 12 agotados es máximo teórico, no cantidad de fabricación aprobada. Tregua C solo usa indicador de atacante mientras vigente; no consolidar marcador definitivo antes de revisar PR-01. No añadir límite reglamentario de recursos por falta de piezas.
+
+## Reformulaciones solicitadas
+MAT-01: «Quiero que verifiquemos los componentes donde habiamos aclarado que los efectos habilidades no deberían ser más complejas de lo necesario, habíamos declarado y asignado correctamente desde ahí, pero algunas anteriores seguían con esa complejidad innecesaria, revisemos antes de continuar». Inventario/maquetación final no aprobados; mantener cantidades actuales como referencia, auditar todas las habilidades y priorizar simplificación de las aprobadas antes del criterio 7A. No cambiar estadísticas, efectos ni costes sin aprobación; no confundir detalles de implementación con complejidad de juego.
+PR-01: «El tema de retroceso y treguas quiero que se analise para ver si se puede resolver de otra manera el final de un PVP o pve,  analiza si la tregua es necesario o como podríamos resolver sin agregar estado de tregua». Reabrir específicamente consecuencias de derrota PvE/PvP y limitación de PvP, no reabrir comparación de Poder ni modificar otros componentes por inferencia. Mantener SYS-22 provisional, SYS-28 C condicionada y reglas actuales de combate hasta decisión de alternativas. No cerrar protocolo de prueba ni diseñar marcadores definitivos.
+6C pendiente, VC-02B sin techo, mapa aleatorio por nivel hasta pruebas. Sin runtime, sin merge.
